@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>AI &amp; Medical AI Daily · 2026-11-29</title>
+<meta property="og:url" content="https://ai-medical-daily.peteraim.com/en/reports/2026-11-29.html" />
+<link rel="canonical" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-29.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-29.html" />
+<link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-29.html" />
+<link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-29.html" />
+<meta name="description" content="Weekly review: both AI clearances the FDA issued this week sell future risk rather than the lesion in front of the clinician — neither DeepHealth's Mammo Risk nor Mediwhale's Dr. Noon CVD comes with outcome data, and one publishes no AUC at all. The same week, the FDA wrote two classes of AI software into the CFR, Tencent led a Nature paper for the first time, and an Ohio hospital moved to phase out dozens of telemetry technician jobs.">
+<meta name="report-date" content="2026-11-29">
+<meta name="report-theme" content="weekly-review">
+<meta name="report-title-zh" content="這一週 FDA 發出的兩張 AI 執照賣的都不是「看見現在的病灶」，是「預測你的未來」——而兩張都沒附上結果數據：11/23 核准的 DeepHealth Mammo Risk（510(k) K262709）從一張既有的 3D 乳房攝影推估三到五年乳癌風險，廠商新聞稿寫了逾 65,000 張篩檢影像、10 個美國臨床場地、約 220,000 份訓練研究，卻一個 AUC、敏感度、信賴區間都沒給，唯一的效能引用就是 510(k) 本身，而 Category III CPT 代碼要 2027/1/1 才生效——那是蒐集證據用的代碼，不是給付；四天後 11/27 韓國 Mediwhale 拿到它第一張 510(k)，Dr. Noon CVD 用一張眼底照加年齡與性別推估 45 至 79 歲無病史者的十年 ASCVD 風險，底層 Reti-CVD 標記在 2026 年的回顧文獻報 Harrell C-index 約 0.75，美國 MESA 世代 4,624 人的驗證標註為 data on file、未經同儕審查，而被報導當天 FDA 公開 510(k) 資料庫裡還查不到這張許可。同一週 FDA 把兩類 AI 軟體從個案判決寫成類別：11/27 送交公開閱覽、11/30 生效的文件 2026-24213 新增 21 CFR 876.1540，把腸胃道膠囊內視鏡分析軟體列為第二類並訂下五項特別管制——包含必須用與訓練場地分離的資料驗證、不含臨床醫師的獨立演算法測試、以及明示不得過度倚賴的標示，源頭是安翰科技 NaviCam ProScan 在 2023/12/12 拿到的 DEN230027；11/28 另一份最終命令把 TechsoMed 的 BioTraceIO Lite 這類消融後組織反應預測軟體也列為第二類。研究端最大的一件事在 11/26：騰訊以第一單位登上 Nature，ORIDTP 從頭設計雙靶點治療胜肽，但全部結果都還在小鼠。而本週唯一一則不談執照、談職位的消息來自俄亥俄——Mercy Health-Springfield 要淘汰數十名心電遙測技術員，廠商沒公開，SEIU 1199 說還在跟院方談下一步。">
+<meta name="report-title-en" content="Both AI clearances the FDA issued this week sell your future, not the lesion in front of the clinician — and neither ships outcome data: DeepHealth's Mammo Risk, cleared 23 Nov under 510(k) K262709, estimates three-to-five-year breast cancer risk from a 3D mammogram the patient already had, and the vendor release counts more than 65,000 screening mammograms across 10 US sites and roughly 220,000 training studies while publishing no AUC, no sensitivity and no confidence interval — its only performance citation is the 510(k) itself — with a Category III CPT code arriving 1 Jan 2027, a code for gathering evidence rather than for payment; four days later, on 27 Nov, Korea's Mediwhale won its first 510(k) for Dr. Noon CVD, which takes one retinal photograph plus age and sex to estimate 10-year ASCVD risk in adults aged 45 to 79 with no prior diagnosis, where a 2026 review of the underlying Reti-CVD biomarker reports a Harrell C-index of about 0.75 and the 4,624-person US MESA validation is marked data on file and not peer reviewed — and on the day it was reported the clearance was not yet visible in the FDA's public 510(k) database. The same week the FDA turned two AI software types from single decisions into codified classes: document 2026-24213, filed for public inspection 27 Nov and effective 30 Nov, adds 21 CFR 876.1540 placing gastrointestinal capsule endoscopy analysis software in class II under five special controls — among them validation on data from sites separate from training sites, standalone algorithm testing without a clinician, and labeling that warns against overreliance — all descended from Ankon Technologies' NaviCam ProScan and its DEN230027 decision of 12 Dec 2023; a second final order on 28 Nov did the same for post-ablation tissue response prediction software, the category TechsoMed's BioTraceIO Lite sits in. The research headline came on 26 Nov: Tencent led a Nature paper as first institution, designing dual-target therapeutic peptides de novo with ORIDTP — all of it still in mice. And the week's one story about jobs rather than licences came from Ohio, where Mercy Health-Springfield is phasing out dozens of cardiac telemetry technicians, with no vendor named and SEIU District 1199 saying it is still talking to administrators about next steps.">
+<meta name="report-summary-zh" content="本週回顧：FDA 這一週發的兩張 AI 執照賣的都是「未來的風險」而不是「眼前的病灶」——DeepHealth Mammo Risk 與 Mediwhale Dr. Noon CVD 都沒有結果數據，一個連 AUC 都沒公布；同一週 FDA 把膠囊內視鏡分析與消融預測兩類軟體寫進 CFR 第二類，騰訊以第一單位登上 Nature，而俄亥俄一間醫院決定淘汰數十個遙測技術員職位。">
+<meta name="report-summary-en" content="Weekly review: both AI clearances the FDA issued this week sell future risk rather than the lesion in front of the clinician — neither DeepHealth's Mammo Risk nor Mediwhale's Dr. Noon CVD comes with outcome data, and one publishes no AUC at all. The same week, the FDA wrote two classes of AI software into the CFR, Tencent led a Nature paper for the first time, and an Ohio hospital moved to phase out dozens of telemetry technician jobs." />
+<meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HJLDQZDK5V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HJLDQZDK5V');
+</script>
+<link rel="stylesheet" href="/assets/report.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html" title="Back to all reports" aria-label="Back to all reports"><span>◆</span> <span class="en-inline">AI &amp; Medical AI Daily</span></a>
+    <div class="bar-sp"></div>
+    <a class="gh-star" href="https://github.com/tingwei161803/ai-medical-daily" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star this project on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b id="ghs">–</b></a>
+    <div class="seg">
+      <a href="/reports/2026-11-29.html" hreflang="zh-Hant" lang="zh-Hant" rel="alternate">中文</a>
+      <a class="on" href="/en/reports/2026-11-29.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    </div>
+    <button class="btn" onclick="toggleTheme()"><span id="theme-ic">◐</span></button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="kicker">
+    <span class="en-inline">Sunday · Weekly Review &amp; Further Reading</span>
+  </div>
+  <h1>
+    <span class="en">Both AI clearances the FDA issued this week sell your future, not the lesion in front of the clinician — and neither ships outcome data</span>
+  </h1>
+  <div class="dateline">
+    <span class="en-inline">Sunday, November 29, 2026 · Covering Nov 23–29 · Taipei time</span>
+  </div>
+  <p class="lede">
+    <span class="en">Line up this week's eight items and one shape emerges: the premium has moved off helping a clinician see what is in today's image and onto telling a patient what happens in three years, or ten. <a href="https://www.globenewswire.com/news-release/2026/11/24/3409857/0/en/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms.html" target="_blank" rel="noopener">DeepHealth's Mammo Risk</a>, cleared 23 Nov under 510(k) K262709 and announced 24 Nov, estimates three-to-five-year breast cancer risk from a 3D mammogram the patient already had; <a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">Mediwhale's Dr. Noon CVD</a>, announced 27 Nov, estimates 10-year ASCVD risk from a single retinal photograph. Neither needs a new scan, both say plainly that they do not replace clinical judgement, and neither comes with evidence that acting on the score prevents a heart attack or a breast cancer death. Regulation spent the same week moving the other way, turning two AI software types from one-off De Novo decisions into codified classes with special controls (<a href="https://www.federalregister.gov/documents/2026/11/30/2026-24213/medical-devices-gastroenterology-urology-devices-classification-of-the-gastrointestinal-capsule" target="_blank" rel="noopener">document 2026-24213</a> and the <a href="https://n.yam.com/Article/20261128505632" target="_blank" rel="noopener">28 Nov ablation-prediction order</a>) — an exception becoming a repeatable bar. And the item most worth remembering is neither a licence nor a paper: in Ohio, <a href="https://futurism.com/artificial-intelligence/healthcare-telemetry-workers-hospital-automation-ai" target="_blank" rel="noopener">Mercy Health-Springfield</a> is phasing out dozens of cardiac telemetry technicians — the week's only story with a union response and no vendor named.</span>
+  </p>
+
+  <nav class="toc">
+    <a href="#top"><span class="en-inline">The Week's Eight</span></a>
+    <a href="#product"><span class="en-inline">Product Analysis</span></a>
+    <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
+    <a href="#taiwan"><span class="en-inline">Taiwan Angle</span></a>
+    <a href="#reading"><span class="en-inline">Further Reading</span></a>
+    <a href="#refs"><span class="en-inline">References</span></a>
+  </nav>
+</div>
+
+<section id="top">
+  <h2>01 — Top Stories</h2>
+  <div class="sec-title">
+    <span class="en">The eight that mattered most, 23–29 Nov, ordered by what each one changed rather than by when it happened</span>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Regulation / Imaging</span></span>
+      <span class="tag">DeepHealth · RadNet</span><span class="tag">Mammo Risk</span><span class="tag">11/23–11/24</span>
+    </div>
+    <h3>
+      <span class="en">The first FDA clearance for five-year breast cancer risk from an image publishes no AUC at all</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On 24 Nov, DeepHealth said Mammo Risk had received FDA 510(k) clearance (K262709, dated 23 Nov), billing it as the first image-based breast cancer risk prediction product for 3D mammography. It estimates three-, four- and five-year risk from a mammogram the patient already had, needs no extra imaging, and works with supported systems from several vendors. The release cites an independent multicentre pivotal study of more than 65,000 screening mammograms across 10 US clinical sites, with the model trained on roughly 220,000 studies. The product is commercially available in the US and folded into parent company RadNet's Enhanced Breast Cancer Detection programme. On payment there is only a Category III CPT code effective 1 Jan 2027, whose purpose is to track utilisation and gather evidence (<a href="https://www.globenewswire.com/news-release/2026/11/24/3409857/0/en/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms.html" target="_blank" rel="noopener">GlobeNewswire release, 2026-11-24</a>; see also <a href="https://radiologybusiness.com/topics/artificial-intelligence/fda-clears-radnet-ai-tool-predicting-five-year-breast-cancer-risk-from-routine-mammograms" target="_blank" rel="noopener">Radiology Business</a> and <a href="https://www.itnonline.com/content/fda-clears-deephealths-ai-can-predict-five-year-breast-cancer-risk-3d-mammogram" target="_blank" rel="noopener">ITN Online</a>).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">For a decade mammography AI sold detection — find the lesion in this image — and both regulation and payment grew up around that. Risk prediction is a different business: it does not change today's read, it changes how often someone gets screened over the next few years and whether supplemental ultrasound or MRI gets added. A score can therefore route an asymptomatic person into an extra imaging pathway whose costs and harms — false positives, follow-up procedures, anxiety — appear nowhere in a 510(k) performance table. The Category III CPT code is itself an honest signal: the US system also treats this as still gathering evidence.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">The release gives no AUC, no sensitivity or specificity, no confidence intervals; its only performance citation is the 510(k) itself, so the claim of consistent performance in Black women and women with dense breasts cannot be checked from this document. The release also cites a figure from an older model that is <strong>not</strong> Mammo Risk — a Karolinska-led study of more than 154,000 women in Science Translational Medicine, reporting roughly 2.4-fold sensitivity versus Tyrer-Cuzick for supplemental screening of the top 12% by risk — without saying whether it carries over. And no outcome data show that acting on the score lowers mortality.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.globenewswire.com/news-release/2026/11/24/3409857/0/en/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms.html" target="_blank" rel="noopener">DeepHealth / GlobeNewswire, 2026-11-24</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Regulation / Cardiovascular</span></span>
+      <span class="tag">Mediwhale</span><span class="tag">Dr. Noon CVD</span><span class="tag">11/27</span>
+    </div>
+    <h3>
+      <span class="en">A retinal photograph estimating 10-year cardiovascular risk wins a 510(k) — not yet visible in the FDA database the day it was reported</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On 27 Nov, Seoul-based Mediwhale announced its first FDA 510(k) clearance, for Dr. Noon CVD. The software takes a retinal photograph plus age and sex, runs a deep learning model that looks for retinal vessel patterns associated with coronary artery calcium, and returns a 10-year ASCVD risk for adults aged 45 to 79 with no prior ASCVD diagnosis, sorted into low (under 5%), moderate (5% to under 20%) and high (20% or more). It does not output a calcium score and does not replace CT or standard risk assessment; the indication is primary prevention only. It is built to run on fundus cameras already in use in US primary care (<a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">i10X analysis, 2026-11-27</a>; see also <a href="https://aiweekly.co/alerts/mediwhale-wins-fda-510k-clearance-for-retinal-ai-heart-risk-tool" target="_blank" rel="noopener">AI Weekly</a>).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">This moves cardiovascular risk stratification off bloods, history and a possible CT and onto a camera primary care already owns. If it holds up, what changes is who does risk stratification and where — not merely how accurate it is. But the three-tier output is itself a problem: i10X notes the 2019 ACC/AHA guideline it cites uses four bands, and the threshold that actually drives statin decisions, 7.5%, sits inside Dr. Noon CVD's single 5%-to-20% moderate tier. The output is vaguest precisely where the decision is sharpest.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">A 2026 review of the underlying Reti-CVD biomarker reports a Harrell C-index of about 0.75 with modest reclassification gains for borderline patients, and the 4,624-person US MESA validation is marked data on file, not peer reviewed. The 510(k) number, predicate device, exact indication wording, US price and billing code are all undisclosed, and when i10X checked on 27 Nov the clearance was not yet in the FDA's public 510(k) database. Most importantly, no randomised or outcome study yet shows that retina-guided care prevents heart attacks. Rival Toku's CLAiR holds Breakthrough Device designation and reported 91.1% sensitivity and 86.2% specificity against the 7.5% threshold in 874 US participants at ACC.26, but had no FDA clearance as of 27 Nov.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">i10X News, 2026-11-27</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Regulation</span></span>
+      <span class="tag">FDA · Ankon · TechsoMed</span><span class="tag">21 CFR 876.1540</span><span class="tag">11/27–11/28</span>
+    </div>
+    <h3>
+      <span class="en">In one week the FDA turned two AI software types from single decisions into codified CFR classes</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">A final order filed for public inspection on 27 Nov and published and effective 30 Nov (document 2026-24213, docket FDA-2026-N-12145) adds 21 CFR 876.1540, placing gastrointestinal capsule endoscopy analysis software in class II with five special controls: clinical performance validation and postmarket surveillance using data from sites separate from the training sites; performance reported at patient, lesion and image level with demographic and subgroup analyses; standalone algorithm testing without a clinician; software and hardware verification and hazard analysis, with electrical and EMC safety testing for hardware; and labeling that warns against overreliance and states the device is not a standalone diagnostic. The type is not exempt from 510(k). It descends from Ankon Technologies' NaviCam ProScan, submitted 14 Apr 2023 and granted DEN230027 on 12 Dec 2023 (<a href="https://casrai.org/news/fda-classifies-gastrointestinal-capsule-endoscopy-analysis-software-class-ii" target="_blank" rel="noopener">CASRAI summary, 2026-11-27</a>; primary texts at the <a href="https://www.federalregister.gov/documents/2026/11/30/2026-24213/medical-devices-gastroenterology-urology-devices-classification-of-the-gastrointestinal-capsule" target="_blank" rel="noopener">Federal Register</a> and the <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN230027" target="_blank" rel="noopener">DEN230027 decision summary</a>). A day later, on 28 Nov, a second final order did the same for post-ablation tissue response prediction software, requested by TechsoMed Medical Technologies for its BioTraceIO Lite. The FDA identified three risks — software failure delaying treatment or forcing repeat procedures, incorrect prediction ranges leading to improper treatment, and clinicians misreading the output — and requires clinical performance testing, software validation data, and compliance with ANSI/AAMI/IEC 62304 and cybersecurity requirements (<a href="https://n.yam.com/Article/20261128505632" target="_blank" rel="noopener">Yam News, 2026-11-28</a>).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">This is the week's longest-lived item and it looks like nothing. A De Novo is a one-off: one company pays to clear the path and the next still has to walk it. Once a type is written into the CFR, the bar shifts from persuading a reviewer to meeting a citation — later sponsors can file a 510(k), as CapsoVision did in September 2026, at far lower cost. The price is that those five special controls are now an entry fee rather than a bonus. For university spinouts especially, multi-site test data, documented ground-truth methods, subgroup reporting and postmarket adverse event reporting must be budgeted, written into data-sharing agreements and put through ethics review from day one. The ablation order shows the other half of the logic: novel software without a predicate defaults to class III, so reclassification to class II pushes a whole product line back from De Novo to 510(k).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">We could not retrieve the Federal Register text directly (the site returned a client error), so the capsule endoscopy details come from CASRAI's summary and the ablation order from Yam News's wire-based write-up — both secondary. Document number, docket, CFR section and De Novo number were cross-checked against the FDA's public DEN230027 page, but for the exact wording of the special controls, defer to the text published on 30 Nov.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://casrai.org/news/fda-classifies-gastrointestinal-capsule-endoscopy-analysis-software-class-ii" target="_blank" rel="noopener">CASRAI, 2026-11-27</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Research / Drug Design</span></span>
+      <span class="tag">Tencent</span><span class="tag">ORIDTP</span><span class="tag">11/26</span>
+    </div>
+    <h3>
+      <span class="en">Tencent leads a Nature paper as first institution: ORIDTP designs dual-target peptides de novo — all results in mice</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On 26 Nov a paper titled "De novo design of high-potency dual-target therapeutic peptides with ORIDTP" appeared in Nature with Tencent's AI for Life Sciences Lab as first affiliation — Tencent's first Nature paper as lead institution. ORIDTP is an AI platform for designing high-potency dual-target therapeutic peptides from scratch, and the team validated its generality on two very different biological systems: metabolic disease (coverage points to weight loss and glucose lowering) and cancer immunology. All experimental results are preclinical, in mice (<a href="https://www.nature.com/articles/s41586-026-11338-1" target="_blank" rel="noopener">Nature paper</a>; <a href="https://pandaily.com/tencent-oridtp-nature-dual-target-therapeutic-peptides" target="_blank" rel="noopener">Pandaily</a>, <a href="https://longbridge.com/en/news/306923395" target="_blank" rel="noopener">Longbridge</a>, <a href="https://www.scmp.com/tech/tech-trends/article/3376082/chinas-tencent-makes-ai-drug-discovery-breakthrough-with-nature-paper" target="_blank" rel="noopener">SCMP</a>).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Dual-target peptides are among the hardest molecules to brute-force: two binding faces have to work at once, and the traditional route is screening plus iterative sequence tweaks. Handing that to generative design is a step in AI drug design from predicting structure towards specifying function and generating directly. Set it beside this month's OpenAI result, where GPT-6's general reasoning designed de novo minibinders and 35 of 322 designs (10.9%) bound their target in the wet lab, and both point the same way: specialised biology models and general models are converging on one generative entry point. And Tencent published as first institution, not as a listed collaborator — a new position for a large Chinese technology company.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">We could not retrieve the paper's full text or abstract (both Nature and PubMed returned client errors), so there are no potency values, no hit rates and no quantified mouse results to cite — the account above of two systems and mouse preclinical work comes from secondary coverage. The identity of the two targets is not clearly named in the coverage available. The gap from preclinical to human has always been wide for peptide drugs; read this as a platform paper, not a drug.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41586-026-11338-1" target="_blank" rel="noopener">Nature, 2026-11-26</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Labour / Automation</span></span>
+      <span class="tag">Mercy Health-Springfield</span><span class="tag">SEIU 1199</span><span class="tag">11/27</span>
+    </div>
+    <h3>
+      <span class="en">An Ohio hospital is phasing out dozens of telemetry technician jobs — and will not name the vendor</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On 27 Nov, Futurism reported that Mercy Health-Springfield Regional Medical Center in southwest Ohio is phasing out the cardiac telemetry technician role — "dozens" of staff, with no exact figure given. The job is to watch patients' heart rhythms and alert bedside nurses and other staff to emergencies. A hospital spokesperson said only that it is "upgrading patient monitoring technology" to support "more direct, responsive patient care," <strong>naming neither vendor nor system</strong>, and gave no timeline. SEIU District 1199 said it is meeting administrators to determine next steps for affected workers (<a href="https://futurism.com/artificial-intelligence/healthcare-telemetry-workers-hospital-automation-ai" target="_blank" rel="noopener">Futurism, 2026-11-27</a>; see also <a href="https://techstartups.com/2026/11/27/ohio-hospital-plans-to-replace-healthcare-workers-with-ai-sparking-outrage-and-patient-safety-concerns/" target="_blank" rel="noopener">Tech Startups</a>).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">The industry's public line is that AI reduces burden and does not replace people — the hospital leaders in this week's Taipei Veterans story said it, the FDA's labeling controls say it, OpenAI's disclaimer says it. This is the week's only case where that sentence was tested against an actual personnel decision, and the role is gone. Note what is being replaced: not interpretation but <strong>vigilance</strong>. A telemetry tech's output is that somebody is always watching. Replacing that with data pushed straight to caregivers' devices moves the work of filtering false alarms from a dedicated person onto nurses who are already at the bedside. Futurism lists three risks: rising false-alarm fatigue, greater exposure to internet outages and cyberattacks, and reduced vigilance through automation bias.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">The report carries no third-party data: no headcount, no timeline, no vendor, no system name, and no before-and-after comparison from the hospital on alarm rates or response times. The claim that this adds work for nurses comes from a community commenter, not a formal union statement; false-alarm fatigue and automation bias are risks the reporter lists, not facts the hospital concedes. This item matters because it is a precedent, not because it is evidenced.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://futurism.com/artificial-intelligence/healthcare-telemetry-workers-hospital-automation-ai" target="_blank" rel="noopener">Futurism, 2026-11-27</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Taiwan / Automation</span></span>
+      <span class="tag">鴻海 Hon Hai · 臺北榮總</span><span class="tag">Nurabot</span><span class="tag">11/26</span>
+    </div>
+    <h3>
+      <span class="en">Hon Hai and Taipei Veterans General unveil chemotherapy automation: about six hours saved a day, starting with 12 drugs</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On 26 Nov, Hon Hai and Taipei Veterans General Hospital unveiled an AI chemotherapy automation system at the hospital and opened the "Beihai AI Center." Three stages are chained together: compounding uses Japanese Yuyama chemotherapy equipment with Kawasaki Heavy Industries dual-arm robots, taking over repetitive compounding and cutting staff contact with high-risk drug solutions; cross-floor transport uses FARobot's autonomous mobile robot (SMR30-MedDrawer), tied into hospital lifts and routes, to reach nursing stations; handover uses Hon Hai's Nurabot care robot, connected to the hospital information system, matching patient identity, physician orders and nurse identity by biometric verification — with the final confirmation still performed by a nurse. Deputy superintendent Li Wei-chiang called it Taiwan's first dual-arm chemotherapy compounding robot; coverage reports an initial scope of 12 chemotherapy drugs and about six hours of working time saved per day. The two signed a letter of intent in October 2025 committing NT$300 million over three years and set up a smart innovation research lab (<a href="https://udn.com/news/story/7266/9906341" target="_blank" rel="noopener">United Daily News, 2026-11-27</a>; <a href="https://technews.tw/2026/11/26/foxconn-smart-medicine" target="_blank" rel="noopener">TechNews, 2026-11-26</a>; <a href="https://www.ftvnews.com.tw/news/detail/2026B26W0438" target="_blank" rel="noopener">FTV News</a>). Nurabot runs edge inference on NVIDIA Jetson AGX Orin, and the deployment was validated in an NVIDIA Omniverse digital twin beforehand.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">This is the week's only deployment story with a named site, a named drug count and a named hours figure — and it deliberately avoids the hardest part. It does no interpretation and no risk prediction: only compounding, transport and identity verification, all tasks with a right answer that can be checked on the spot. That is precisely where Taiwan's comparative advantage sits — manufacturing automation, systems integration, hardware supply chain — rather than competing with the US on clinical data scale. Health Minister Shih Chung-liang said on stage that smart healthcare could become Taiwan's second "guardian mountain" industry and pledged a trustworthy, verifiable medical AI environment. Set against the Ohio item from the same week, superintendent Chen Wei-ming used the same sentence — this does not replace pharmacists and nurses — with one difference: here, when the robot is wrong, you can see it immediately.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">Both the six hours a day and the 12 drugs come from the hospital and vendor at a launch event, with no published measurement method, baseline period or calculation. The two numbers most worth chasing — the error rate on drug and identity verification, and the actual change in staff hours and roles — were not disclosed. The digital twin, Jetson AGX Orin and Omniverse describe a technology stack, not performance evidence. The NT$300 million is three years of research funding, not the cost or revenue of this system.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://udn.com/news/story/7266/9906341" target="_blank" rel="noopener">聯合報 UDN, 2026-11-27</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Consumer / BCI</span></span>
+      <span class="tag">Neuralink</span><span class="tag">LINK Pivotal Study</span><span class="tag">11/25</span>
+    </div>
+    <h3>
+      <span class="en">Neuralink wins the first US pivotal trial approval for an implantable brain-computer interface — enrolment target undisclosed</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On 25 Nov, Neuralink said the FDA had approved the LINK Pivotal Study, which the company calls the first pivotal trial of an implantable brain-computer interface in the US. A pivotal trial is the late-stage study usually run before seeking clearance to sell a device; this approval permits only the study, not wider use. Participants are US adults with ALS, and the aim is to test whether people with severe paralysis can control digital devices by thought, while checking long-term safety and reliability across several clinical sites. The implant is placed by Neuralink's R1 surgical robot, followed by roughly 24 months of visits, some remote. The company says more than 30 people have received the implant in earlier early-feasibility studies in the US, Canada and the UK, with thousands of hours of use (<a href="https://thenextweb.com/news/neuralink-fda-approval-link-pivotal-study-als" target="_blank" rel="noopener">The Next Web, 2026-11-26</a>; see also <a href="https://casrai.org/news/neuralink-link-pivotal-trial-als-fda-clearance-2026" target="_blank" rel="noopener">CASRAI</a>).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Moving a brain-computer interface from early feasibility to a pivotal trial is a regulatory step change: feasibility studies enrol a handful of people and mostly watch safety, while a pivotal trial has to generate multi-site evidence capable of supporting a marketing application. There is also competitive clock pressure: Paradromics implanted its first patient in June, China approved a commercial implant in June and implanted its first patient in July, and Beijing has signalled it wants to set standards and widen real-world use. So this is not just one company's progress but the difference in regulatory tempo between the US and China in the same device class.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">No trial results, efficacy or safety data were released; the enrolment target is undisclosed; and there is no exact approval date, only the company's 25 Nov announcement. Both "more than 30 people, thousands of hours" and "first pivotal trial" are the company's own claims. The record matters too: the first participant's implant had major technical problems in 2024 (he said he had no regrets), and in 2022 the company faced a federal investigation over its animal testing. Earlier feasibility studies also included people with spinal cord injury and brainstem stroke, a different population from this ALS trial.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://thenextweb.com/news/neuralink-fda-approval-link-pivotal-study-als" target="_blank" rel="noopener">The Next Web, 2026-11-26</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Consumer / Platform</span></span>
+      <span class="tag">OpenAI</span><span class="tag">ChatGPT Health · dots</span><span class="tag">11/19–11/25</span>
+    </div>
+    <h3>
+      <span class="en">ChatGPT starts speaking first about your health, triggered by record syncs and trend changes</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On 19 Nov, OpenAI said it was expanding ChatGPT Health so its agents can offer proactive, personalised health suggestions based on connected medical records and wellness data; Becker's covered it on 23 Nov and Forbes followed on 25 Nov. The capabilities: personal agents called "dots" can suggest routine changes, such as moving a workout when a meeting collides with it; preventive care reminders draw on connected medical records; Android Health Connect support lets users link sleep, activity and other metrics; and ChatGPT can push updates on its own when new records sync or it detects a change in health trends. The rollout is gradual — ChatGPT Health for eligible Free, Go, Plus and Pro users in the US, dots for Pro only. OpenAI states the feature supports medical care rather than replacing it and is not for diagnosis or treatment (<a href="https://www.beckershospitalreview.com/healthcare-information-technology/innovation/openai-brings-proactive-health-reminders-to-chatgpt/" target="_blank" rel="noopener">Becker's Hospital Review, 2026-11-23</a>; <a href="https://www.forbes.com/sites/saibala/2026/11/25/chatgpt-will-now-provide-users-with-proactive-health-reminders/" target="_blank" rel="noopener">Forbes, 2026-11-25</a>; <a href="https://www.androidheadlines.com/2026/11/chatgpt-health-android-health-connect-rollout.html" target="_blank" rel="noopener">Android Headlines</a>).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">"Proactive" is the whole point and the most regulatorily sensitive word in it. When a user asks and a model answers, the liability structure is relatively clear. When a model speaks unprompted, drawing on an individual's medical records to issue a health suggestion, it moves towards providing clinical recommendations based on patient-specific data — which in the US is the territory of Clinical Decision Support regulation. In the same week, the FDA's capsule endoscopy order explicitly requires labeling that warns against overreliance; OpenAI's own "does not replace medical care" disclaimer addresses the same risk, but one is a special control and the other is terms of service. Set beside November's GAO finding — that in 2025 nearly one in five Americans aged 12 to 21 had used an AI chatbot for mental health advice while the FDA has cleared none — pushing advice unprompted widens that gap.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">There are no performance, safety or outcome data — this is a product launch, not clinical evidence. Becker's states plainly that its report does not describe privacy protections, data handling or storage, nor any technical limits beyond the disclaimer. "Gradual rollout" leaves the real availability unclear. The trigger conditions for a proactive push, its false-positive rate, and what happens when a detected trend change is really device error, are all undisclosed.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.beckershospitalreview.com/healthcare-information-technology/innovation/openai-brings-proactive-health-reminders-to-chatgpt/" target="_blank" rel="noopener">Becker's Hospital Review, 2026-11-23</a></p></div>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>Three trend lines from the week.</strong> First, <strong>products are moving from detection to prediction while payment has not followed</strong>: Mammo Risk and Dr. Noon CVD both sell future risk, and on reimbursement one has only a Category III tracking code effective 1 Jan 2027 while the other has not even disclosed a US billing code — <a href="https://www.globenewswire.com/news-release/2026/11/24/3409857/0/en/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms.html" target="_blank" rel="noopener">an evidence-gathering code</a> is the system conceding it does not yet know what this is worth. Second, <strong>regulation is converting single decisions into text</strong>: capsule endoscopy analysis software and ablation prediction software each got a slot in the CFR with special controls this week, lowering costs for later entrants while shifting the bar from persuading a reviewer to producing multi-site validation data — a real barrier for teams with no pipeline into hospital data (<a href="https://casrai.org/news/fda-classifies-gastrointestinal-capsule-endoscopy-analysis-software-class-ii" target="_blank" rel="noopener">CASRAI</a>). Third, <strong>the sentence "this does not replace people" met a personnel decision for the first time</strong>: Ohio is removing vigilance as a job, Taipei is removing contact with high-risk drug solutions as a job — the hospitals said the same sentence, and the difference is whether you can see the error (<a href="https://futurism.com/artificial-intelligence/healthcare-telemetry-workers-hospital-automation-ai" target="_blank" rel="noopener">Futurism</a> / <a href="https://technews.tw/2026/11/26/foxconn-smart-medicine" target="_blank" rel="noopener">TechNews</a>).</span>
+    </p>
+  </div>
+</section>
+
+<section id="product">
+  <h2>02 — Product Analysis</h2>
+  <div class="sec-title">
+    <span class="en">Two clearances, two products, one proposition: from an image already taken, estimate a disease that has not happened</span>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Mammo Risk</h3>
+      <p class="sub"><span class="en-inline">Three-to-five-year breast cancer risk from 3D mammography · DeepHealth / RadNet (US)</span></p>
+      <p>
+        <span class="en"><strong>Function and position.</strong> It takes an existing 3D mammogram (supported systems from several vendors, including combined 3D/2D workflows) and returns three-, four- and five-year breast cancer risk with no additional imaging. The buyer is clear: screening operators with mammography volume, and RadNet is the largest of those itself, folding the product straight into its Enhanced Breast Cancer Detection programme (<a href="https://www.globenewswire.com/news-release/2026/11/24/3409857/0/en/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms.html" target="_blank" rel="noopener">source</a>). The distinguishing feature is not the model but that it bolts onto an existing workflow with zero incremental acquisition.</span>
+      </p>
+      <ul class="clean">
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+          <span class="en">: owning the channel is owning the market. Parent RadNet is one of the largest outpatient imaging operators in the US, so the product has volume without having to persuade a third party — <a href="https://radiologybusiness.com/topics/artificial-intelligence/fda-clears-radnet-ai-tool-predicting-five-year-breast-cancer-risk-from-routine-mammograms" target="_blank" rel="noopener">Radiology Business covered it</a> from RadNet's angle too.</span>
+        </li>
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+          <span class="en">: the pivotal study really is large — more than 65,000 screening mammograms, 10 US sites, independent multicentre design, with a training set of roughly 220,000 studies. That scale is uncommon for an image-based risk model.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: none of the numbers that scale produced were published. No AUC, no sensitivity or specificity, no confidence intervals; the only performance citation is the 510(k). The figures are simply missing, and until a peer-reviewed version appears, "strong predictive performance" cannot be checked.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: no outcome data. The release speaks of "consideration of supplemental imaging" and "personalized screening," not demonstrated changes in care or mortality — and the Category III CPT code arrives 1 Jan 2027 to track utilisation, not to pay for it.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Dr. Noon CVD</h3>
+      <p class="sub"><span class="en-inline">Ten-year ASCVD risk from a retinal photograph · Mediwhale (Seoul, Korea)</span></p>
+      <p>
+        <span class="en"><strong>Function and position.</strong> One retinal photograph plus age and sex; the model looks for retinal vessel patterns associated with coronary artery calcium and returns 10-year risk for adults aged 45 to 79 with no prior ASCVD, in low/moderate/high tiers, with no calcium score and no replacement of CT. The target slot is the US primary care clinic, because the fundus camera is already there (<a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">source</a>).</span>
+      </p>
+      <ul class="clean">
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+          <span class="en">: it is ahead on regulatory status. Rival Toku's CLAiR holds Breakthrough Device designation and reported 91.1% sensitivity and 86.2% specificity against the 7.5% threshold in 874 US participants at ACC.26, but had no FDA clearance as of 27 Nov — Mediwhale got the ticket first (<a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">comparison source</a>).</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: the three-tier output hides the cut that matters. The 2019 ACC/AHA guideline uses four bands and the statin-relevant threshold is 7.5%, which sits inside the wide 5%-to-20% moderate tier — exactly the spot CLAiR aims at. Whether the product always returns a percentage rather than just a tier is also undisclosed.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: the evidence is thin and unreviewed. A 2026 review of the underlying Reti-CVD biomarker reports a C-index of about 0.75 with modest reclassification gains for borderline patients, and the 4,624-person US MESA validation is marked data on file. The 510(k) number, predicate, price and billing code are all undisclosed, and the clearance was not yet in the FDA database on the day it was reported.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: the same gap as Mammo Risk — no randomised or outcome study shows that retina-guided care prevents heart attacks. In Korea the test was out-of-pocket; US reimbursement is undetermined.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>Put side by side, the two products expose the same institutional gap.</strong> Both got the commercially hardest thing right: no new equipment, no extra test, no workflow change — just a layer of inference on imaging that already exists. But precisely because acquisition is free, their risk is not accuracy, it is what happens after the score: Mammo Risk may route someone into supplemental imaging, Dr. Noon CVD may shift a statin decision, and neither has evidence that the resulting pathway beats current practice. <strong>The FDA cleared the ability to compute the score, not the proposition that acting on it does better</strong> — and this week those two things were sold together in the same press releases.</span>
+    </p>
+  </div>
+</section>
+
+<section id="company">
+  <h2>03 — Companies &amp; Competition</h2>
+  <div class="sec-title">
+    <span class="en">Who stands where, on what, against whom</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="en-inline">Company</span></th>
+        <th><span class="en-inline">Recent state &amp; numbers</span></th>
+        <th><span class="en-inline">Position &amp; moat</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>DeepHealth / RadNet</strong><br><span class="en-inline">Digital health arm of a top US outpatient imaging operator</span></td>
+          <td>
+            <span class="en">Mammo Risk cleared 23 Nov under 510(k) K262709; pivotal study of 65,000+ mammograms across 10 US sites, trained on ~220,000 studies; commercially available and folded into RadNet's EBCD programme, with a Category III CPT code effective 1 Jan 2027 (<a href="https://www.globenewswire.com/news-release/2026/11/24/3409857/0/en/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms.html" target="_blank" rel="noopener">release</a>).</span>
+          </td>
+          <td>
+            <span class="en">The moat is distribution and volume, not the model. The weakness is that it is both vendor and largest buyer, so the incentive for third-party validation is lowest — and this week it published no performance figure at all.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Mediwhale</strong><br><span class="en-inline">Korean retinal-imaging cardiovascular risk</span></td>
+          <td>
+            <span class="en">Announced its first FDA 510(k) on 27 Nov for Dr. Noon CVD; the Reti-CVD biomarker reports a C-index of about 0.75, and the 4,624-person US MESA validation is marked data on file; the 510(k) number and price are undisclosed (<a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">i10X</a>).</span>
+          </td>
+          <td>
+            <span class="en">The moat is running on cameras clinics already own, plus being first through the regulatory door. The weakness is that its tiers step around the 7.5% decision point — exactly what rival Toku designed for.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Tencent AI for Life Sciences Lab</strong><br><span class="en-inline">Life-sciences research arm of a large Chinese tech company</span></td>
+          <td>
+            <span class="en">Led a Nature paper as first institution on 26 Nov: ORIDTP designs dual-target therapeutic peptides de novo, validated across metabolic disease and cancer immunology, all results preclinical in mice (<a href="https://www.nature.com/articles/s41586-026-11338-1" target="_blank" rel="noopener">Nature</a>).</span>
+          </td>
+          <td>
+            <span class="en">The moat is compute scale plus a willingness to put results through peer review rather than publishing benchmarks only. The weakness is no clinical development pipeline: getting from mice to humans requires outside pharma, where Isomorphic and the large drugmakers are both rivals and necessary partners.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Neuralink</strong><br><span class="en-inline">Implantable brain-computer interfaces</span></td>
+          <td>
+            <span class="en">Announced FDA approval of the LINK Pivotal Study in ALS on 25 Nov; the company says 30+ people are implanted with thousands of hours of use, follow-up runs about 24 months, and the enrolment target is undisclosed; last year's round was $650M at a $9B valuation (<a href="https://thenextweb.com/news/neuralink-fda-approval-link-pivotal-study-als" target="_blank" rel="noopener">The Next Web</a>).</span>
+          </td>
+          <td>
+            <span class="en">The moat is the R1 surgical robot and accumulated implant hours. The weakness is that all data are self-reported and enrolment is opaque, while Paradromics implanted its first patient in June and China approved a commercial implant in June and implanted in July — the tempo gap is closing.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>鴻海 Hon Hai</strong><br><span class="en-inline">Moving manufacturing automation into hospitals</span></td>
+          <td>
+            <span class="en">Unveiled an AI chemotherapy automation system with Taipei Veterans General and opened the Beihai AI Center on 26 Nov; letter of intent signed October 2025 with NT$300M over three years; initial scope 12 chemotherapy drugs, with the hospital citing about six hours saved per day; Nurabot runs on NVIDIA Jetson AGX Orin (<a href="https://technews.tw/2026/11/26/foxconn-smart-medicine" target="_blank" rel="noopener">TechNews</a>, <a href="https://udn.com/news/story/7266/9906341" target="_blank" rel="noopener">UDN</a>).</span>
+          </td>
+          <td>
+            <span class="en">The moat is systems integration and the hardware supply chain — it picked tasks with a right answer that can be checked on the spot, avoiding interpretation and risk prediction. The weakness is that neither the error rate nor the change in staffing is published, and the six-hours claim comes with no measurement method.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI</strong><br><span class="en-inline">The consumer health front door</span></td>
+          <td>
+            <span class="en">On 19 Nov announced proactive reminders in ChatGPT Health, with dots agents speaking first based on records and trends, plus Android Health Connect support; ChatGPT Health for eligible US Free/Go/Plus/Pro users, dots for Pro only; states it is not for diagnosis or treatment (<a href="https://www.beckershospitalreview.com/healthcare-information-technology/innovation/openai-brings-proactive-health-reminders-to-chatgpt/" target="_blank" rel="noopener">Becker's</a>).</span>
+          </td>
+          <td>
+            <span class="en">The moat is reach plus already-connected medical records. The weakness is that it handles with terms of service the same risk the FDA handles with special controls — speaking unprompted pushes it towards the Clinical Decision Support boundary, and privacy and data-handling details remain undisclosed.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Mercy Health-Springfield</strong><br><span class="en-inline">A buyer, and the week's only disclosed job cut</span></td>
+          <td>
+            <span class="en">Reported on 27 Nov to be phasing out "dozens" of cardiac telemetry technicians in favour of technology that pushes real-time patient data straight to caregivers; vendor, system, headcount and timeline all undisclosed; SEIU District 1199 is in talks with administrators (<a href="https://futurism.com/artificial-intelligence/healthcare-telemetry-workers-hospital-automation-ai" target="_blank" rel="noopener">Futurism</a>).</span>
+          </td>
+          <td>
+            <span class="en">This row is not a moat but a sample of buyer behaviour: when a hospital will not name the vendor, the market cannot trace which system absorbed which jobs — the kind of data the sector most lacks.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>This week's competitive structure is two separated layers.</strong> Above are models and papers (Tencent, OpenAI); below are channels and jobs (RadNet's imaging volume, Hon Hai's systems integration, Mercy's personnel decision). The part that joins them — outcome research showing that acting on a score does better — did not appear once all week. Whoever supplies it first converts "cleared" into "reimbursed." Until then, everyone is selling the same thing in different wrappers: one more layer of inference on data that already exists.</span>
+    </p>
+  </div>
+</section>
+
+<section id="taiwan">
+  <h2>04 — Taiwan Angle</h2>
+  <div class="sec-title">
+    <span class="en">Taiwan produced both halves this week — the deployment half and the payment half — and they are not yet joined</span>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>(1) The slot Taiwan chose this week sidesteps the hole both US clearances fell into.</strong> The problem with Mammo Risk and Dr. Noon CVD is not technical: it is that nobody knows what to do once the score exists. The chemotherapy automation system Hon Hai and Taipei Veterans General unveiled on 26 Nov does compounding, transport and identity verification — errors are checkable on the spot and no outcome study is needed to justify the value (<a href="https://technews.tw/2026/11/26/foxconn-smart-medicine" target="_blank" rel="noopener">TechNews, 2026-11-26</a>). Health Minister Shih Chung-liang said on stage that smart healthcare could become Taiwan's second "guardian mountain" industry and pledged a trustworthy, verifiable medical AI environment; superintendent Chen Wei-ming said the robots take over dangerous and repetitive work rather than replacing pharmacists and nurses (<a href="https://udn.com/news/story/7266/9906341" target="_blank" rel="noopener">UDN, 2026-11-27</a>). The bet is explicit: Taiwan's comparative advantage is manufacturing automation and systems integration, not clinical data scale — at the price that this addresses staffing and occupational safety, not diagnosis or risk stratification.</span>
+    </p>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>(2) The US at least issued a code that says "still gathering evidence"; Taiwan does not yet have even that.</strong> What DeepHealth got is a Category III CPT code effective 1 Jan 2027 — not payment, but a number for tracking utilisation and accumulating evidence. In Taiwan, AI chest X-ray reads, osteoporosis assessment and eye disease screening are still not reimbursed by National Health Insurance (<a href="https://www.commonhealth.com.tw/article/93310" target="_blank" rel="noopener">Common Health</a>), while the ministry's line is that some items have begun clinical trials (<a href="https://www.taiwan-healthcare.org/zh/news-detail?id=0syn8rbo8dg19pr7" target="_blank" rel="noopener">Taiwan Healthcare Expo interview</a>). At the "AI-Driven, Healthy Taiwan" summit held at National Cheng Kung University on 20 Nov and reported on 24 Nov, NHI Administration head Chen Liang-yu set out an "888 Plan" covering prevention of the three highs, new cancer drugs, smart medicine and payment reform, citing an NHI global budget of NT$1.0434 trillion for 2027 (<a href="https://n.yam.com/Article/20261124576307" target="_blank" rel="noopener">Yam News, 2026-11-24</a>). <strong>What is worth copying is not the budget figure but the Category III design itself</strong>: a code that openly says temporary, under evidence collection, not an endorsement — letting new technology enter clinical use in a tracked state instead of forcing a choice between full self-pay and full reimbursement.</span>
+    </p>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>(3) On liability, Taiwan asked the question more plainly than the US this week — and has no answer either.</strong> At the same NCKU summit, panellists laid it out: how should negligence be judged if a clinician follows a wrong AI recommendation, ignores an alert, or does not use AI at all? Disclosure duties, product liability and accident relief all remain unclear. Chen Yu-pei, head of Chinese medicine at Tainan Hospital, proposed compensation and liability-sharing mechanisms so the risk does not fall entirely on clinicians; ITRI's Fu Ru-bin spoke about cross-disciplinary talent, and Acer Medical chairman Lien Chia-en argued AI should be judged on usability and workflow fit rather than accuracy alone, since a cumbersome interface breeds resistance (<a href="https://n.yam.com/Article/20261124576307" target="_blank" rel="noopener">Yam News, 2026-11-24</a>). An industry warning landed the same week: Trend Micro's AI security brand noted that healthcare organisations are adopting AI faster than their governance can keep up, with drafting records, replying to patient messages and processing prior authorisations already live (<a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000775047_VQ2LVP9M5VZY946VLJU8Z" target="_blank" rel="noopener">DIGITIMES, 2026-11-18</a>). Join the three: Taiwan has deployment sites, a budget frame and people asking about liability. What is missing is the document that binds them together.</span>
+    </p>
+  </div>
+</section>
+
+<section id="reading">
+  <h2>05 — Further Reading</h2>
+  <div class="sec-title">
+    <span class="en">Chosen because reading it changes a judgement, rather than restating the news</span>
+  </div>
+
+  <ol class="reading">
+    <li>
+      <a href="https://www.nature.com/articles/s41586-026-11338-1" target="_blank" rel="noopener">De novo design of high-potency dual-target therapeutic peptides with ORIDTP — Nature (2026-11-26)</a>
+      <p class="why"><span class="en">The week's only peer-reviewed headline result, and the one we could not retrieve in full — the potency values and mouse data are only in the paper. Tencent publishing as first institution is itself worth noting.</span></p>
+    </li>
+    <li>
+      <a href="https://casrai.org/news/fda-classifies-gastrointestinal-capsule-endoscopy-analysis-software-class-ii" target="_blank" rel="noopener">FDA Classifies Capsule Endoscopy AI as Class II — CASRAI (2026-11-27)</a>
+      <p class="why"><span class="en">It translates a classification order that looks like nothing into four things a university spinout must budget for from day one: multi-site test data, documented ground truth, subgroup reporting and postmarket reporting. The week's most useful read.</span></p>
+    </li>
+    <li>
+      <a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">Dr. Noon CVD: FDA Clears Retinal AI for Heart Risk — i10X News (2026-11-27)</a>
+      <p class="why"><span class="en">A model of how to read a fresh 510(k) press release: it itemises what was not disclosed and points out that the three-tier output buries the 7.5% decision threshold inside the moderate band. Far more useful than the release itself.</span></p>
+    </li>
+    <li>
+      <a href="https://futurism.com/artificial-intelligence/healthcare-telemetry-workers-hospital-automation-ai" target="_blank" rel="noopener">Community Outraged When Hospital Moves to Automate Healthcare Jobs With AI — Futurism (2026-11-27)</a>
+      <p class="why"><span class="en">Thinly evidenced, but the week's only report testing the line about AI reducing burden against an actual personnel decision. The point is not the outrage: it is that the job being replaced is vigilance, and that the hospital will not name the vendor.</span></p>
+    </li>
+    <li>
+      <a href="https://www.healthcare.digital/single-post/nelson-advisors-this-week-in-european-healthtech-medtech-and-health-ai-27th-november-2026" target="_blank" rel="noopener">This Week in European HealthTech, MedTech and Health AI — Nelson Advisors (2026-11-27)</a>
+      <p class="why"><span class="en">Europe spent the week doing the opposite of the US: on 25 Nov, DG SANTE opened calls including €3 million for AI tools supporting European Health Data Space compliance and a separate call funding local performance assessment of healthcare AI (deadline 23 Feb 2027). That is exactly what this week's two US clearances lack — and the EU is paying for it.</span></p>
+    </li>
+    <li>
+      <a href="https://n.yam.com/Article/20261124576307" target="_blank" rel="noopener">醫療AI落地面臨多重關卡 健康台灣論壇匯聚跨域解方 — 蕃新聞 (2026-11-24)</a>
+      <p class="why"><span class="en">The fullest public record of where Taiwan stands: liability, disclosure duties, compensation mechanisms, the NHI 888 Plan and the NT$1.0434 trillion 2027 global budget — plus the industry's blunt point that accuracy is not usability — all from one event.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section id="refs">
+  <h2>06 — References</h2>
+  <div class="sec-title">
+    <span class="en">References</span>
+  </div>
+
+  <div class="panel">
+    <ol class="refs">
+      <li>DeepHealth Receives FDA Clearance for First AI to Predict Five-Year Breast Cancer Risk from 3D Mammograms. <em>GlobeNewswire</em>, 2026-11-24. <a href="https://www.globenewswire.com/news-release/2026/11/24/3409857/0/en/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms.html" target="_blank" rel="noopener">globenewswire.com</a></li>
+      <li>FDA clears RadNet AI tool for predicting five-year breast cancer risk from routine mammograms. <em>Radiology Business</em>, 2026-11. <a href="https://radiologybusiness.com/topics/artificial-intelligence/fda-clears-radnet-ai-tool-predicting-five-year-breast-cancer-risk-from-routine-mammograms" target="_blank" rel="noopener">radiologybusiness.com</a></li>
+      <li>FDA Clears DeepHealth's AI that Can Predict Five-Year Breast Cancer Risk from a 3D Mammogram. <em>ITN Online</em>, 2026-11. <a href="https://www.itnonline.com/content/fda-clears-deephealths-ai-can-predict-five-year-breast-cancer-risk-3d-mammogram" target="_blank" rel="noopener">itnonline.com</a></li>
+      <li>Dr. Noon CVD: FDA Clears Retinal AI for Heart Risk. <em>i10X News</em>, 2026-11-27. <a href="https://i10x.ai/news/mediwhale-dr-noon-cvd-fda-clearance-retinal-ai-heart-risk" target="_blank" rel="noopener">i10x.ai</a></li>
+      <li>Mediwhale wins FDA 510(k) clearance for retinal-AI heart risk tool. <em>AI Weekly</em>, 2026-11-27. <a href="https://aiweekly.co/alerts/mediwhale-wins-fda-510k-clearance-for-retinal-ai-heart-risk-tool" target="_blank" rel="noopener">aiweekly.co</a></li>
+      <li>Medical Devices; Gastroenterology-Urology Devices; Classification of the Gastrointestinal Capsule Endoscopy Analysis Software Device (document 2026-24213, docket FDA-2026-N-12145). <em>Federal Register</em>, 2026-11-30. <a href="https://www.federalregister.gov/documents/2026/11/30/2026-24213/medical-devices-gastroenterology-urology-devices-classification-of-the-gastrointestinal-capsule" target="_blank" rel="noopener">federalregister.gov</a></li>
+      <li>FDA Classifies Capsule Endoscopy AI as Class II. <em>CASRAI</em>, 2026-11-27. <a href="https://casrai.org/news/fda-classifies-gastrointestinal-capsule-endoscopy-analysis-software-class-ii" target="_blank" rel="noopener">casrai.org</a></li>
+      <li>Device Classification Under Section 513(f)(2) (De Novo): DEN230027, NaviCam ProScan, Ankon Technologies. <em>FDA accessdata</em>, 2023-12-12. <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN230027" target="_blank" rel="noopener">accessdata.fda.gov</a></li>
+      <li>美國FDA鬆綁腫瘤消融預測軟體 列第二類醫材加速審查（TechsoMed BioTraceIO Lite）. <em>蕃新聞 Yam News</em>, 2026-11-28. <a href="https://n.yam.com/Article/20261128505632" target="_blank" rel="noopener">n.yam.com</a></li>
+      <li>De novo design of high-potency dual-target therapeutic peptides with ORIDTP. <em>Nature</em>, 2026-11-26. <a href="https://www.nature.com/articles/s41586-026-11338-1" target="_blank" rel="noopener">nature.com</a></li>
+      <li>Tencent Lab Leads Nature Paper on AI-Designed Dual-Target Therapeutic Peptides. <em>Pandaily</em>, 2026-11. <a href="https://pandaily.com/tencent-oridtp-nature-dual-target-therapeutic-peptides" target="_blank" rel="noopener">pandaily.com</a></li>
+      <li>Tencent Publishes in Nature as Lead Institution for the First Time. <em>Longbridge</em>, 2026-11-26. <a href="https://longbridge.com/en/news/306923395" target="_blank" rel="noopener">longbridge.com</a></li>
+      <li>China's Tencent makes AI drug discovery breakthrough with Nature paper. <em>South China Morning Post</em>, 2026-11-27. <a href="https://www.scmp.com/tech/tech-trends/article/3376082/chinas-tencent-makes-ai-drug-discovery-breakthrough-with-nature-paper" target="_blank" rel="noopener">scmp.com</a></li>
+      <li>Neuralink gets FDA approval for a late-stage brain implant trial in ALS. <em>The Next Web</em>, 2026-11-26. <a href="https://thenextweb.com/news/neuralink-fda-approval-link-pivotal-study-als" target="_blank" rel="noopener">thenextweb.com</a></li>
+      <li>Neuralink LINK: First US Pivotal BCI Trial in ALS. <em>CASRAI</em>, 2026-11. <a href="https://casrai.org/news/neuralink-link-pivotal-trial-als-fda-clearance-2026" target="_blank" rel="noopener">casrai.org</a></li>
+      <li>Community Outraged When Hospital Moves to Automate Healthcare Jobs With AI. <em>Futurism</em>, 2026-11-27. <a href="https://futurism.com/artificial-intelligence/healthcare-telemetry-workers-hospital-automation-ai" target="_blank" rel="noopener">futurism.com</a></li>
+      <li>Ohio hospital plans to replace healthcare workers with AI, sparking outrage and patient safety concerns. <em>Tech Startups</em>, 2026-11-27. <a href="https://techstartups.com/2026/11/27/ohio-hospital-plans-to-replace-healthcare-workers-with-ai-sparking-outrage-and-patient-safety-concerns/" target="_blank" rel="noopener">techstartups.com</a></li>
+      <li>鴻海攜手北榮拓展智慧醫療…調配化療藥不再全靠人力 每日省下6小時. <em>聯合報 UDN</em>, 2026-11-27. <a href="https://udn.com/news/story/7266/9906341" target="_blank" rel="noopener">udn.com</a></li>
+      <li>三年砸 3 億元攻智慧醫療，鴻海攜北榮秀 AI 機器人成果. <em>科技新報 TechNews</em>, 2026-11-26. <a href="https://technews.tw/2026/11/26/foxconn-smart-medicine" target="_blank" rel="noopener">technews.tw</a></li>
+      <li>鴻海攜手臺北榮總打造智慧醫療新場域 AI化療自動化系統正式亮相. <em>民視新聞網 FTV News</em>, 2026-11-26. <a href="https://www.ftvnews.com.tw/news/detail/2026B26W0438" target="_blank" rel="noopener">ftvnews.com.tw</a></li>
+      <li>OpenAI brings proactive health reminders to ChatGPT. <em>Becker's Hospital Review</em>, 2026-11-23. <a href="https://www.beckershospitalreview.com/healthcare-information-technology/innovation/openai-brings-proactive-health-reminders-to-chatgpt/" target="_blank" rel="noopener">beckershospitalreview.com</a></li>
+      <li>ChatGPT Will Now Provide Users With Proactive Health Reminders. <em>Forbes</em>, 2026-11-25. <a href="https://www.forbes.com/sites/saibala/2026/11/25/chatgpt-will-now-provide-users-with-proactive-health-reminders/" target="_blank" rel="noopener">forbes.com</a></li>
+      <li>ChatGPT Can Now Read Your Android Health and Smartwatch Data. <em>Android Headlines</em>, 2026-11. <a href="https://www.androidheadlines.com/2026/11/chatgpt-health-android-health-connect-rollout.html" target="_blank" rel="noopener">androidheadlines.com</a></li>
+      <li>醫療AI落地面臨多重關卡 健康台灣論壇匯聚跨域解方. <em>蕃新聞 Yam News</em>, 2026-11-24. <a href="https://n.yam.com/Article/20261124576307" target="_blank" rel="noopener">n.yam.com</a></li>
+      <li>AI幫讀X光、測骨鬆、抓眼疾，但健保都不給付！. <em>康健雜誌 Common Health</em>. <a href="https://www.commonhealth.com.tw/article/93310" target="_blank" rel="noopener">commonhealth.com.tw</a></li>
+      <li>AI醫療給付需為健保省錢 衛福部：有項目開始臨床試驗. <em>台灣醫療科技展 Taiwan Healthcare</em>. <a href="https://www.taiwan-healthcare.org/zh/news-detail?id=0syn8rbo8dg19pr7" target="_blank" rel="noopener">taiwan-healthcare.org</a></li>
+      <li>醫療AI代理浮現責任斷層 人工審核與資安治理待補強. <em>DIGITIMES</em>, 2026-11-18. <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000775047_VQ2LVP9M5VZY946VLJU8Z" target="_blank" rel="noopener">digitimes.com.tw</a></li>
+      <li>This Week in European HealthTech, MedTech and Health AI. <em>Nelson Advisors / healthcare.digital</em>, 2026-11-27. <a href="https://www.healthcare.digital/single-post/nelson-advisors-this-week-in-european-healthtech-medtech-and-health-ai-27th-november-2026" target="_blank" rel="noopener">healthcare.digital</a></li>
+      <li>Health IT Business News, Financial Edition. <em>Health IT Answers</em>, 2026-11-25. <a href="https://www.healthitanswers.net/health-it-business-news-financial-edition-november-25-2026/" target="_blank" rel="noopener">healthitanswers.net</a></li>
+      <li>AI Healthcare News Today: Tools &amp; Research (Nov 2026). <em>Daily Artifact</em>, 2026-11. <a href="https://dailyartifact.ai/healthcare" target="_blank" rel="noopener">dailyartifact.ai</a></li>
+      <li>AI Week in Review 26.11.28. <em>Patrick McGuinness</em>, 2026-11-28. <a href="https://patmcguinness.substack.com/p/ai-week-in-review-261128" target="_blank" rel="noopener">patmcguinness.substack.com</a></li>
+      <li>全球醫療AI市場規模2034年將破兆美元（The Insight Partners, 2026-11-26 發布）. <em>蕃新聞 Yam News</em>, 2026-11-28. <a href="https://n.yam.com/Article/20261128558544" target="_blank" rel="noopener">n.yam.com</a></li>
+    </ol>
+    <div class="note">
+      <span class="en"><strong>Editor's note:</strong> (1) Three primary documents could not be retrieved this issue, each returning a client error: the full text of Federal Register document 2026-24213, the Nature page for the ORIDTP paper, and its PubMed record. The capsule endoscopy classification details therefore come from CASRAI's summary (document number, docket, CFR section and DEN230027 were cross-checked against the FDA's public page), and the ORIDTP item carries <strong>no potency values, hit rates or quantified mouse data at all</strong> — every related statement comes from secondary coverage, so defer to the paper. (2) The class II order for ablation prediction software is cited from Yam News's wire-based write-up, a secondary source; the FDA text is due in the Federal Register on 30 Nov. (3) All performance statements for DeepHealth's Mammo Risk (65,000+ mammograms, 10 sites, 220,000 training studies, "consistent performance") are vendor-reported and not independently audited, and the release provides no AUC, sensitivity or confidence interval. (4) Mediwhale's 4,624-person MESA validation is marked data on file by the vendor and is not peer reviewed; when i10X checked on 27 Nov the 510(k) was not yet in the FDA's public database. (5) The "about six hours saved per day" and "12 chemotherapy drugs" figures for Hon Hai and Taipei Veterans General come from the hospital and vendor at a launch event with no published measurement method; error rates and staffing changes were not disclosed. (6) Neuralink's "30+ implanted, thousands of hours" and "first pivotal trial" are company claims with no third-party verification, and the enrolment target is undisclosed. (7) The Mercy Health-Springfield item has no headcount, timeline or vendor name, and the claim that it adds work for nurses comes from a community commenter rather than a formal union statement. (8) This is a Sunday review covering 23–29 Nov; OpenAI's ChatGPT Health announcement is dated 19 Nov and is included because the main English coverage fell on 23 and 25 Nov. (9) The US$1.07842 trillion 2034 medical AI market figure comes from market research firm The Insight Partners, is a vendor forecast, and is listed in the references only — it is not used in the body.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <div>
+      <span class="en">AI &amp; Medical AI Daily · Generated automatically by Claude, daily, Taipei time · Today's rotation: Sunday / Weekly Review &amp; Further Reading<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span>
+    </div>
+    <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"></path></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+  </div>
+</footer>
+</main>
+
+<div class="fabs">
+  <button class="up" id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  <a class="home-fab" href="../index.html" title="Back to all reports" aria-label="Back to all reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg></a>
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  document.getElementById('theme-ic').textContent =
+    document.body.classList.contains('dark') ? '◑' : '◐';
+}
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+  document.body.classList.add('dark');
+  document.getElementById('theme-ic').textContent = '◑';
+}
+window.addEventListener('scroll', function(){
+  document.getElementById('up').classList.toggle('show', window.scrollY > 600);
+});
+
+(function(){
+  var el = document.getElementById('ghs');
+  if (!el || typeof fetch !== 'function') return;
+  fetch('https://api.github.com/repos/tingwei161803/ai-medical-daily', {headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || typeof d.stargazers_count !== 'number') return;
+      var n = d.stargazers_count;
+      el.textContent = n >= 1000 ? (Math.round(n/100)/10) + 'k' : String(n);
+    })
+    .catch(function(){});
+})();
+</script>
+<p class="lang-alt-link" style="text-align:center;padding:12px;"><a href="/reports/2026-11-29.html" hreflang="zh-Hant" rel="alternate" lang="zh-Hant">中文版</a></p>
+</body>
+</html>
