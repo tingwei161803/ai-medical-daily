@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>AI／醫療AI 每日新知日報 · 2026-12-03</title>
+<meta property="og:url" content="https://ai-medical-daily.peteraim.com/reports/2026-12-03.html" />
+<link rel="canonical" href="https://ai-medical-daily.peteraim.com/reports/2026-12-03.html" />
+<meta name="report-date" content="2026-12-03">
+<meta name="report-theme" content="technology">
+<meta name="report-title-zh" content="開源權重在 12/1 同一天蓋滿細胞、RNA 與 agent 三層，而每一層的新權重都自己附上一句「不是臨床用」——Google DeepMind 把 CellGemma 以 Apache 2.0 放上 Hugging Face（google/cellgemma-e4b），4.5B 有效參數、建在 Gemma 4 E4B 上、以約 5.64 億個單細胞輪廓（約 5,000 億 token）預訓練，在 32 個 held-out 設定上回收 48.9% 的可得訊號，而單純的族群平均基線是 32.7%、七個已發表的深度學習與基礎模型平均連這條基線都打不過（表現最好的 TxPert 在其適用的 30 個設定拿 30.8%），一張工作站 GPU 就跑得動；它的 GPNMB 概念驗證把 19,880 個基因敲降與約 15,000 個化合物各跑十次虛擬篩選、挑五個化合物進甲狀腺癌細胞株，三個真的拉高表面 GPNMB、只有 NVP-BHG712 在三株都有效並在兩株提升 CAR-T 殺傷，而技術報告自己寫明訓練資料集中在癌症細胞株與免疫細胞、未測對腫瘤相對健康組織的選擇性、抗原表現上升反而可能提高脫靶毒性風險。同一天 NVIDIA 在華府 GTC 放出與 Arc Institute 合作、比前一版 1B 放大五倍的 CodonFM 5B，另宣布 8B 的 Nemotron 3.5 Decision 十二月中開權重、Nemotron 4 Super 要等 2027 年初；Amazon 則把 1.1 兆參數、每 token 活化 550 億、256 個路由專家取 8 加 1 個共享專家、100 萬 token 上下文的 Ergo 以自家開放權重授權釋出，DeepSWE 74.2、Terminal-Bench 4.0 46.2、GDPval-AA 86.2，但模型卡明寫純文字、看不懂影像與截圖。真正把「誰來驗」寫成數字的是三份評測：Northwestern 的 MedicalRSI 讓同一個模型同時當 Solver 與 Improver、以反事實增益當獎勵，Qwen3.5-9B 在 MedAgentBench 從 36.9% 推到 85.1%，換到 eICU 這個沒見過的資料庫卻只剩 37.2%；PSB 2026 的 MedAgentBench v2 只靠改寫系統提示、換成結構化 FHIR 工具、加計算器與記憶，就把 GPT-4.1 從 91.0% 推到 98.0%，但自己新出的 300 題只有 88.67%；而 11/25 UW Health 與 Epic 把 PDSQI-9 這張九項量表連同「AI 裁判」放上 Epic 開源 repo 免費給所有醫院，七位醫師答了逾 8,000 題來證明量表可靠，新聞稿卻一個一致性數字都沒給。">
+<meta name="report-title-en" content="Open weights covered all three layers of medical AI on December 1, and every new set of weights came with its own line saying it is not for clinical use. Google DeepMind put CellGemma on Hugging Face under Apache 2.0 as google/cellgemma-e4b: 4.5B effective parameters on the Gemma 4 E4B architecture, pretrained on roughly 564 million single-cell profiles (about 500 billion tokens), recovering 48.9% of achievable signal across 32 held-out settings against 32.7% for a plain population-mean baseline, with none of seven published deep-learning and foundation models beating that baseline on average (the best broad-coverage one, TxPert, managed 30.8% across its 30 applicable settings) and the whole thing running on a single workstation GPU. Its GPNMB proof-of-concept ran ten prediction repeats over 19,880 gene knockdowns and about 15,000 compounds, carried five compounds into thyroid cancer lines, saw three actually raise surface GPNMB, and found only NVP-BHG712 working in all three lines and improving CAR T killing in two — while the technical report itself states that training data concentrate in cancer cell lines and immune cells, that selectivity for tumour over healthy tissue was never tested, and that raising antigen expression could instead increase off-tumour toxicity risk. The same day NVIDIA used GTC Washington to ship CodonFM 5B, built with the Arc Institute and a five-fold scale-up of its 1B predecessor, and to say the 8B Nemotron 3.5 Decision opens its weights in mid-December while Nemotron 4 Super waits for early 2027. Amazon released Ergo under its own open-weights licence: 1.1 trillion parameters, 55 billion active per token, 256 routed experts with 8 active plus one shared, a 1M-token context, DeepSWE 74.2, Terminal-Bench 4.0 46.2, GDPval-AA 86.2 — and a model card stating plainly that it is text-only and cannot read images or screenshots. What actually put numbers on who does the verifying were three evaluations: Northwestern's MedicalRSI makes one model play Solver and Improver at once with counterfactual gain as its reward, pushing Qwen3.5-9B from 36.9% to 85.1% on MedAgentBench but down to 37.2% on eICU, a database it had never seen; MedAgentBench v2 at PSB 2026 lifted GPT-4.1 from 91.0% to 98.0% on prompt rewriting, structured FHIR tools, a calculator and memory alone, yet scored 88.67% on its own 300 new tasks; and on November 25 UW Health and Epic put PDSQI-9, a nine-item scorecard, plus an AI judge on Epic's open-source repository free to any health system, backed by seven physicians answering more than 8,000 questions — with not a single agreement statistic in the announcement.">
+<meta name="report-summary-zh" content="12/1 開源權重同一天蓋滿細胞、RNA 與 agent 三層：CellGemma 回收 48.9% 訊號對基線 32.7%、CodonFM 5B 放大五倍、Ergo 1.1 兆參數 550 億活化；但 MedicalRSI 換資料庫掉到 37.2%、MedAgentBench v2 自家新題只有 88.67%，驗證仍是瓶頸。">
+<meta name="report-summary-en" content="On December 1 open weights covered cells, RNA and agents at once: CellGemma recovered 48.9% of signal against a 32.7% baseline, CodonFM 5B scaled five-fold, Ergo shipped at 1.1T with 55B active. Yet MedicalRSI fell to 37.2% on an unseen database and MedAgentBench v2 scored 88.67% on its own new tasks — verification is still the bottleneck.">
+<meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HJLDQZDK5V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HJLDQZDK5V');
+</script>
+<link rel="stylesheet" href="/assets/report.css">
+</head>
+<body class="lang-zh">
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html" title="回到日報首頁" aria-label="回到日報首頁 / Back to all reports"><span>◆</span> <span class="zh-inline">AI／醫療AI 日報</span><span class="en-inline">AI &amp; Medical AI Daily</span></a>
+    <div class="bar-sp"></div>
+    <a class="gh-star" href="https://github.com/tingwei161803/ai-medical-daily" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star this project on GitHub / 在 GitHub 給這個專案一顆星"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b id="ghs">–</b></a>
+    <div class="seg">
+      <button id="b-zh" class="on" onclick="setLang('zh')">中文</button>
+      <button id="b-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="btn" onclick="toggleTheme()"><span id="theme-ic">◐</span></button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="kicker">
+    <span class="zh-inline">星期四 · 技術突破</span>
+    <span class="en-inline">Thursday · Technology Breakthroughs</span>
+  </div>
+  <h1>
+    <span class="zh">開源權重在 12/1 同一天蓋滿細胞、RNA 與 agent 三層，而每一層的新權重都自己附上一句「不是臨床用」</span>
+    <span class="en">Open weights covered cells, RNA and agents on one day — and every set came with its own line saying it is not for clinical use</span>
+  </h1>
+  <div class="dateline">
+    <span class="zh-inline">2026 年 12 月 3 日（四）· 涵蓋 11/23–12/03 · 台北時間</span>
+    <span class="en-inline">Thursday, December 3, 2026 · Covering Nov 23 – Dec 3 · Taipei time</span>
+  </div>
+  <p class="lede">
+    <span class="zh">12 月 1 日是今年開放權重最密集的一天，而這一天的三份權重剛好落在生物學的三個尺度上。Google DeepMind 把 <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma</a> 以 Apache 2.0 釋出，預測細胞對藥物與基因擾動的轉錄反應；NVIDIA 在華府 GTC 把與 Arc Institute 合作的 <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">CodonFM 5B</a> 放到 BioNeMo，處理的是 RNA 密碼子層的沉默突變；Amazon 則用自家授權放出 1.1 兆參數的 <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Ergo</a>，目標是跑得完長程 agent 工作流。三者都附上「研究用」或「請自行驗證」的字樣，而這一週真正有數字的進展，恰好全在驗證那一端：<a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">MedicalRSI</a> 讓模型自己寫工具、<a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">MedAgentBench v2</a> 把準確率從 69.67% 推到 98.0% 卻只是改了提示與工具、而 UW Health 與 Epic 乾脆把一張<a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">評分量表連同 AI 裁判開源</a>。能力這一天被免費送出去，責任沒有。</span>
+    <span class="en">December 1 was this year's densest day for open weights, and the three releases landed at three different scales of biology. Google DeepMind put <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma</a> out under Apache 2.0 to predict how cells respond transcriptionally to drugs and genetic perturbations. NVIDIA used GTC Washington to add <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">CodonFM 5B</a>, built with the Arc Institute, to BioNeMo, working at the level of silent mutations in RNA codons. Amazon released the 1.1-trillion-parameter <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Ergo</a> under a licence of its own, aimed at finishing long-horizon agent workflows. All three ship with "research use" or "verify it yourself" attached — and the week's advances that actually carry numbers all sit on the verification side: <a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">MedicalRSI</a> has models write their own tools, <a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">MedAgentBench v2</a> moved accuracy from 69.67% to 98.0% by changing nothing but prompts and tools, and UW Health and Epic simply <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">open-sourced a scorecard together with an AI judge</a>. Capability was given away free this week. Responsibility was not.</span>
+  </p>
+
+  <nav class="toc">
+    <a href="#top"><span class="zh-inline">重點新聞</span><span class="en-inline">Top Stories</span></a>
+    <a href="#product"><span class="zh-inline">產品分析</span><span class="en-inline">Product Analysis</span></a>
+    <a href="#company"><span class="zh-inline">公司與競爭</span><span class="en-inline">Companies &amp; Competition</span></a>
+    <a href="#taiwan"><span class="zh-inline">台灣視角</span><span class="en-inline">Taiwan Angle</span></a>
+    <a href="#reading"><span class="zh-inline">延伸閱讀</span><span class="en-inline">Further Reading</span></a>
+    <a href="#refs"><span class="zh-inline">參考文獻</span><span class="en-inline">References</span></a>
+  </nav>
+</div>
+
+<section id="top">
+  <h2>01 — Top Stories</h2>
+  <div class="sec-title">
+    <span class="zh">三層開源權重、三份把 agent 推到九成以上的評測，以及一張被免費送出去的評分量表</span>
+    <span class="en">Three layers of open weights, three evaluations pushing agents past 90%, and a scorecard given away free</span>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">開源基礎模型</span><span class="en-inline">Open foundation model</span></span>
+      <span class="tag">Google DeepMind</span><span class="tag">CellGemma</span><span class="tag">12/01</span>
+    </div>
+    <h3>
+      <span class="zh">CellGemma 以 Apache 2.0 開源：4.5B 參數、單張 GPU、在 32 個設定上回收 48.9% 訊號，而七個已發表模型連族群平均都打不過</span>
+      <span class="en">CellGemma opens under Apache 2.0: 4.5B parameters, one GPU, 48.9% of signal recovered across 32 settings — while seven published models cannot beat a population average</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">12/1 Google DeepMind 與賓州大學把 <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma</a> 釋出，建在 Gemma 4 E4B 架構上、4.5B 有效參數（含逐層 embedding 共 8B），用近 20,000 個專屬基因 token 把每個人類基因當成一個單位，預訓練資料是約 5.64 億個單細胞輪廓、約 5,000 億 token，再在 10 個擾動資料集、<a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">15,905 種擾動、235 個細胞株、20 個組織系</a>上微調。技術報告《Predicting Transcriptional Responses to Diverse Perturbations with CellGemma》報告：在 32 個 held-out 設定上，以 Pearson Δ 正規化後回收 48.9% 的可得訊號，族群平均（mean-shift）基線是 32.7%，而表現最好的廣覆蓋已發表模型 TxPert 在其適用的 30 個設定只有 30.8%；CellGemma 在 32 個設定全數贏過基線，而<a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">七個已發表的深度學習與基礎模型平均都在基線之下</a>。權重與 13 個資料集專屬 decoder 以 Apache 2.0 未設閘門放在 Hugging Face 的 <code>google/cellgemma-e4b</code>，並上了 Colab 與 AI Studio，設計目標是一張現代工作站 GPU 就能跑、不需雲端叢集。</span>
+        <span class="en">On December 1 Google DeepMind and the University of Pennsylvania released <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma</a>, built on the Gemma 4 E4B architecture with 4.5B effective parameters (8B including per-layer embeddings) and nearly 20,000 dedicated gene tokens so each human gene is a single unit. Pretraining used about 564 million single-cell profiles, roughly 500 billion tokens, followed by fine-tuning on ten perturbation datasets covering <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">15,905 perturbations, 235 cell lines and 20 tissue lineages</a>. The technical report, "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma," puts normalised recovery of achievable signal across 32 held-out settings at 48.9% on Pearson Δ, against 32.7% for a population-mean (mean-shift) baseline and 30.8% for TxPert, the best broad-coverage published model, across its 30 applicable settings. CellGemma beats the baseline in all 32 settings, while <a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">none of seven published deep-learning and foundation models beats it on average</a>. Weights and 13 dataset-specific decoders sit ungated on Hugging Face at <code>google/cellgemma-e4b</code> under Apache 2.0, with Colab and AI Studio access, designed to run on a single modern workstation GPU rather than a cloud cluster.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">這是第一次有一個「細胞對擾動的反應」模型同時滿足三件事：權重真的能下載、授權真的允許商用、硬體門檻真的降到一張卡。更關鍵的是那條基線——這份報告最刺人的數字不是 48.9%，是 32.7%：一個不用任何神經網路、單純取族群平均位移的做法，過去三年擊敗了這個領域幾乎所有發表過的深度學習模型。CellGemma 的貢獻因此不只是「更準」，而是第一次把這個領域從「比不過平均值」的狀態推出來。對藥物開發的意義是順序改變：過去先做濕實驗篩選、再用模型解釋，現在可以先用一百萬次虛擬篩選把候選排序、再把前五名送進實驗室。</span>
+        <span class="en">This is the first time a model of cellular response to perturbation satisfies three things at once: the weights genuinely download, the licence genuinely permits commercial use, and the hardware floor genuinely drops to one card. The sharper number, though, is not 48.9% but 32.7%. A method using no neural network at all — simply taking the population mean shift — has for three years beaten almost every published deep-learning model in this field. CellGemma's contribution is therefore not only accuracy but being the first to pull the field out of a state where it could not beat an average. For drug development the consequence is a reordering: screen wet-lab first and explain with a model later becomes rank candidates with a million virtual screens first, then send the top five to the bench.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">技術報告自己把話說得很明白：訓練資料集中在癌症細胞株與免疫細胞，更廣的組織與疾病泛化「未被充分刻畫」；分數是對基線的相關性，不是臨床結果；部分 benchmark 的差距很小、誤差棒重疊，應當讀成點估計；decoder 換到正規化方式不同的 assay 就不轉移。GPNMB 的濕實驗驗證規模也很小：五個化合物中三個拉高表面 GPNMB、只有 NVP-BHG712 在 B-CPAP、IHH-4、TPC-1 三株都有效，CAR-T 殺傷的提升只在兩株（B-CPAP 與 IHH-4）出現、TPC-1 幾乎沒有額外好處，而且只用了兩位 T 細胞捐贈者（578 與 675）。最該被記住的一句是作者自己寫的：抗原表現上升本身可能提高脫靶毒性風險，而對腫瘤相對健康組織的選擇性這次沒有測。模型卡並明訂研究用途、且不可透過提示變成對話式。</span>
+        <span class="en">The technical report says it plainly: training data concentrate in cancer cell lines and immune cells, so broader tissue and disease generalisation is "not well characterised"; the scores are correlations against a baseline, not clinical outcomes; some benchmark margins are small with overlapping error bars and should be read as point estimates; and decoders do not transfer to assays with different normalisation. The GPNMB wet-lab validation is also small. Three of five compounds raised surface GPNMB, and only NVP-BHG712 worked in all three lines (B-CPAP, IHH-4, TPC-1); the CAR T killing gain appeared in two lines (B-CPAP and IHH-4) with limited added benefit in TPC-1; and only two T-cell donors (578 and 675) were used. The line most worth keeping is the authors' own: raising antigen expression could itself increase off-tumour toxicity risk, and selectivity for tumour over healthy tissue was not tested here. The model card also restricts it to research use and states it cannot be made conversational by prompting.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Google Blog, 2026-12-01</a> · <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">CellGemma technical report (preprint)</a> · <a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">Corollary Labs, 2026-12-01</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">開源生醫模型</span><span class="en-inline">Open biomedical model</span></span>
+      <span class="tag">NVIDIA</span><span class="tag">CodonFM 5B</span><span class="tag">12/01</span>
+    </div>
+    <h3>
+      <span class="zh">NVIDIA 在華府 GTC 放出 CodonFM 5B：與 Arc Institute 合作、比前一版放大五倍，抓的是小模型漏掉的 RNA 沉默突變</span>
+      <span class="en">NVIDIA ships CodonFM 5B at GTC Washington: built with the Arc Institute, a five-fold scale-up, catching the silent RNA mutations smaller models miss</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">12/1 NVIDIA 在華府 GTC <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">宣布一整批開放模型</a>，其中唯一的生醫模型是 BioNeMo 的 CodonFM 5B——與 Arc Institute 共同開發、相對前一代 1B 版本放大五倍、現已可用，官方說法是能捕捉小模型會漏掉的 RNA「沉默突變」，應用指向精準醫療、診斷與治療設計，包含 CAR-T、抗體與疫苗工作，Therna Biosciences 已在使用。同一份新聞稿還宣布：8B 的 Nemotron 3.5 Decision 走開放權重、預計十二月中釋出，定位是快速決策（文件分類、工具選擇）；新一代 Nemotron 4 家族的首發 Nemotron 4 Super 要等 2027 年初，官方只給「跨程式、數學與多語 benchmark 吞吐量最高提升 5 倍」，沒有給任何準確率分數；機器人端的 GR00T 2 與 Alpamayo 2 Edge（2B）同場公布。NVIDIA 另推出 Model Risk Bench，一個涵蓋資安、資料保護與偏誤的風險評估框架與 benchmark。</span>
+        <span class="en">At GTC Washington on December 1 NVIDIA <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">announced a batch of open models</a>, of which the only biomedical one is BioNeMo's CodonFM 5B — developed with the Arc Institute, a five-fold scale-up of the previous 1-billion-parameter release, and available now. NVIDIA says it captures the silent mutations in RNA that smaller models miss, with applications in precision medicine, diagnostics and therapeutic design including CAR-T, antibody and vaccine work; Therna Biosciences is using it. The same release said the 8B Nemotron 3.5 Decision will have open weights in mid-December, aimed at fast choices such as classifying documents and selecting tools, while Nemotron 4 Super, the first of the new Nemotron 4 family, waits until early 2027 with only "up to 5x higher throughput across coding, math and multilingual benchmarks" offered and no accuracy score at all. The robotics models GR00T 2 and the 2-billion-parameter Alpamayo 2 Edge appeared alongside. NVIDIA also introduced Model Risk Bench, a risk-assessment framework and benchmark covering cybersecurity, data protection and bias.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">CellGemma 與 CodonFM 5B 同一天出現，意義不在互相競爭，而在它們疊在一起之後蓋住了不同的生物層：CellGemma 預測的是細胞整體轉錄反應（給藥之後基因表現怎麼變），CodonFM 處理的是密碼子層的序列本身（哪一個同義替換其實不沉默）。CAR-T 這條線剛好兩邊都踩到——CellGemma 的概念驗證是把抗原表現拉高、CodonFM 的宣稱應用包含 CAR-T 設計。對做治療設計的團隊來說，這一天之後「從序列到細胞反應」的開源工具鍊第一次接得起來，而且兩端都不需要雲端叢集。NVIDIA 的另一手更值得注意：Model Risk Bench 等於承認開放權重的下一個瓶頸不是能力而是風險評估，而他們想順手把這個框架也定下來。</span>
+        <span class="en">CellGemma and CodonFM 5B arriving on the same day matters not because they compete but because stacked together they cover different layers of biology. CellGemma predicts whole-cell transcriptional response — how gene expression shifts after a drug. CodonFM works on the sequence itself at codon level — which synonymous substitution is not actually silent. CAR-T happens to sit on both: CellGemma's proof-of-concept raises antigen expression, and CodonFM's claimed applications include CAR-T design. For teams doing therapeutic design, this is the first day an open-weight toolchain from sequence to cellular response connects end to end, with neither end needing a cloud cluster. NVIDIA's other move deserves as much attention: Model Risk Bench amounts to conceding that the next bottleneck for open weights is not capability but risk assessment — and that NVIDIA would like to set that framework too.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">這則消息的數字密度遠低於 CellGemma。新聞稿沒有給 CodonFM 5B 任何 benchmark 數字、沒有說授權條款，「捕捉沉默突變」是能力敘述而非量化結果；Nemotron 3.5 Decision 同樣沒有 benchmark。全篇唯一的量化成果是 Nemotron 4 Super 的「最高 5 倍吞吐量」與合作夥伴後訓練後「最高 60% 準確率提升、最高 3 倍推論加速」——兩者都是上限值，不是中位數，也沒有說基線是什麼。GR00T 2 的玩具組裝「至少 97% 試驗成功（無推理 agent 時為 71–84%）」是本篇唯一有對照的數字，但那與醫療無關。所有模型的授權條款在這份新聞稿裡都沒有明確列出。</span>
+        <span class="en">The figures here are far thinner than CellGemma's. The press release gives CodonFM 5B no benchmark numbers and no licence terms, and "captures silent mutations" is a capability claim rather than a quantified result; Nemotron 3.5 Decision likewise has no benchmark. The only quantified results in the whole release are Nemotron 4 Super's "up to 5x higher throughput" and partners' post-training gains of "up to 60%" accuracy and "up to 3x" faster inference — all ceilings rather than medians, with no baseline stated. GR00T 2's toy assembly at "at least 97% of trials" against 71–84% without a reasoning agent is the one figure with a control, and it has nothing to do with medicine. Licence terms for every model are left unspecified in the release.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">NVIDIA Newsroom, 2026-12-01</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">開放權重 · Agent</span><span class="en-inline">Open weights · Agents</span></span>
+      <span class="tag">Amazon</span><span class="tag">Ergo</span><span class="tag">12/01</span>
+    </div>
+    <h3>
+      <span class="zh">Amazon 第一個自研開放權重模型 Ergo：1.1 兆參數、每 token 活化 550 億、100 萬 token 上下文，而模型卡第一條限制是「純文字，看不懂影像」</span>
+      <span class="en">Amazon's first in-house open-weight model, Ergo: 1.1T parameters, 55B active per token, a 1M-token context — and the model card's first limitation is "text only, cannot read images"</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">12/1 Amazon 釋出 <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Ergo</a>，這是它第一個自行開發的開放權重模型：混合專家 transformer，總參數 1.1 兆、每 token 活化 550 億，每層 256 個路由專家取 8 個加 1 個共享專家，上下文 1,048,576 token、最大輸出 128K，預設權重為 MXFP4 精度，授權名為 Amazon Ergo Open-Weights License——免費、允許執行、微調、修改、再散布與商業化，條件是遵守可接受使用政策。模型卡自報分數：DeepSWE pass@1 74.2、Terminal-Bench 4.0 pass@1 46.2、FrontierSWE v2 31.5、GDPval-AA 1.0 加權 86.2、AutomationBench-AA 70.0（標示為獨立公開榜單結果）、Briefcase-AA 1.1 Elo 1615、內部 FMR-Bench 的 AI SWE 65.4 與 Ultra Long Horizon 僅 20.5。<a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">TechCrunch</a> 報導它開發約六個月、在 Bedrock 上透過 Trainium3 可達每秒逾 400 個輸出 token、turbo 模式約每秒 2,200 個，並可用 SGLang 或 vLLM 自架；Amazon 的說法是讓企業把提示與資料留在自己手上，不交給專有模型商。</span>
+        <span class="en">On December 1 Amazon released <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Ergo</a>, its first internally developed open-weight model: a mixture-of-experts transformer with 1.1 trillion total parameters and 55 billion active per token, 256 routed experts per layer with 8 active plus one shared, a 1,048,576-token context, 128K maximum output and MXFP4 precision in the default repository. The licence is the Amazon Ergo Open-Weights License — free, permitting running, fine-tuning, modification, redistribution and commercial products subject to an acceptable use policy. Self-reported card scores: DeepSWE pass@1 74.2, Terminal-Bench 4.0 pass@1 46.2, FrontierSWE v2 31.5, GDPval-AA 1.0 weighted 86.2, AutomationBench-AA 70.0 (marked as an independently run public leaderboard result), Briefcase-AA 1.1 Elo 1615, and on the internal FMR-Bench, AI SWE 65.4 with Ultra Long Horizon at just 20.5. <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">TechCrunch</a> reports about six months of development, over 400 output tokens per second through Bedrock on Trainium3 with a turbo mode near 2,200, and self-hosting via SGLang or vLLM; Amazon's framing is letting enterprises keep prompts and data out of proprietary model makers' hands.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">對醫療機構來說，Ergo 的意義不在它的程式能力，而在那張授權與那句「資料留在自己手上」。醫院採用生成式 AI 最硬的兩道牆是 PHI 外流與成本不可預測；一個可自架、可商用、1M 上下文的開放權重模型，正好同時鬆動兩道。把 Ergo 和同週 <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">John Snow Labs 的 on-prem 決策模型</a>擺在一起看更清楚：這一週出現的新能力幾乎都在往「不送出醫院」的方向走。而 Ultra Long Horizon 只有 20.5 分這件事也值得醫療端記住——它說明即使是專為長程 agent 設計的模型，真正跨越多步驟、多系統的工作流仍然是未解的，而醫院流程正好幾乎全都是這一類。</span>
+        <span class="en">For health systems, Ergo matters less for its coding ability than for that licence and the phrase about keeping data in your own hands. The two hardest walls against generative AI in hospitals are PHI leaving the building and costs nobody can forecast; a self-hostable, commercially usable open-weight model with a 1M context loosens both at once. Put Ergo beside <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">John Snow Labs' on-premises decision models</a> from the same week and the direction is unmistakable: nearly every new capability this week moves toward never leaving the hospital. The Ultra Long Horizon score of 20.5 is worth remembering too — it says that even a model built for long-horizon agents has not solved genuinely multi-step, multi-system workflows, and hospital processes are almost entirely that kind.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">除了 AutomationBench-AA 的 70.0 標示為獨立公開榜單結果之外，其餘分數都是廠商自報、且 FMR-Bench 是 Amazon 自己的內部 benchmark，無法外部重現。模型卡自己列的限制也不輕：純文字，這一版讀不了影像、截圖或圖表；永遠開啟推理，簡單任務也多燒輸出 token；首次嘗試的正確率落後最強的閉源模型，官方建議讓 agent 自己測試驗證修改；一般知識與科學推理分數相對偏低；輸出可能自信地錯，包含跑不起來的程式，上線前務必人工檢視；在訓練代表性較低的語言、框架與領域上表現可能不均。自架或微調的客戶要自行負責評估與防護。TechCrunch 也指出模型卡沒說是否在 Trainium 上訓練，而 400 token／秒的數字綁在 Trainium3 推論上。</span>
+        <span class="en">Apart from AutomationBench-AA's 70.0, marked as an independently run public leaderboard result, every score is vendor-reported, and FMR-Bench is Amazon's own internal benchmark with no external reproduction. The card's own limitations are not light either: text only, so this release cannot read images, screenshots or diagrams; reasoning is always on, burning output tokens on simple tasks; first-attempt accuracy trails the strongest closed models, with the developer recommending agents test and verify their own changes; general knowledge and scientific reasoning score relatively lower; output can be confidently wrong, including code that fails, so changes need review before merging; and performance may be uneven across under-represented languages, frameworks and domains. Customers who fine-tune or self-host are responsible for evaluating and safeguarding their own deployments. TechCrunch also notes the card does not say whether Ergo was trained on Trainium, and the 400-tokens-per-second figure is tied to Trainium3 inference.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Amazon-FMR/Ergo model card, Hugging Face</a> · <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">TechCrunch, 2026-12-01</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">多模態 · 可解釋性</span><span class="en-inline">Multimodal · Explainability</span></span>
+      <span class="tag">SingHealth Duke-NUS</span><span class="tag">EVLF-FM</span><span class="tag">12/01</span>
+    </div>
+    <h3>
+      <span class="zh">新加坡領銜的 EVLF-FM 登上 Nature Medicine：十種影像模態、89.5% 診斷準確率，而它真正賣的是 84.2% 的病灶定位</span>
+      <span class="en">Singapore-led EVLF-FM lands in Nature Medicine: ten imaging modalities, 89.5% diagnostic accuracy — and what it really sells is 84.2% lesion localisation</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">12/1 SingHealth Duke-NUS AI in Medicine Institute、新加坡國家眼科中心、新加坡眼科研究所與 A*STAR 先進智能運算研究院<a href="https://www.brightsurf.com/news/86ZM3068/singapore-led-research-team-develops-groundbreaking-medical-ai-model-that-analyses-and-explains-diagnoses-across-multiple-modalities-and-specialties.html" target="_blank" rel="noopener">公布 EVLF-FM</a>（Explainable Vision Language Foundation Model for Medicine），論文〈A clinical multimodal vision language foundation model with fine-grain explainability〉已於 2026 年 10 月 29 日線上發表於 Nature Medicine（DOI 10.1038/s41591-026-04655-5），通訊作者為陳德明（Daniel Ting）副教授，共同第一作者為 Duke-NUS 醫學生 Haoran Cheng，合作者橫跨美、英、中、日、韓、加、奧、法八國，含哈佛醫學院、史丹佛、牛津與清華。模型涵蓋眼科、放射、皮膚、病理、胸腔與肝膽六個專科與十種影像模態（CT、MRI、X 光、超音波、眼底、病理切片、皮膚影像、PET、內視鏡等），用 18 個資料集逾 130 萬張影像開發，外部驗證再用 17 個資料集逾 13,000 張獨立測試影像。內部測試成績：疾病診斷十模態平均準確率 89.5%，為所有受測的通用與專科模型中最高；視覺定位九模態平均 84.2%；封閉式視覺問答約 90%；解釋品質由 12 位獨立臨床醫師以 S.C.O.R.E. 框架評為 4.25／5。</span>
+        <span class="en">On December 1 the SingHealth Duke-NUS AI in Medicine Institute, the Singapore National Eye Centre, the Singapore Eye Research Institute and A*STAR's Institute of Advanced Intelligence and Computing <a href="https://www.brightsurf.com/news/86ZM3068/singapore-led-research-team-develops-groundbreaking-medical-ai-model-that-analyses-and-explains-diagnoses-across-multiple-modalities-and-specialties.html" target="_blank" rel="noopener">announced EVLF-FM</a>, the Explainable Vision Language Foundation Model for Medicine. The paper, "A clinical multimodal vision language foundation model with fine-grain explainability," appeared online in Nature Medicine on 29 October 2026 (DOI 10.1038/s41591-026-04655-5), with Associate Professor Daniel Ting as corresponding author and Duke-NUS MD student Haoran Cheng as co-first author, alongside collaborators in eight other countries — the US, UK, China, Japan, South Korea, Canada, Austria and France — including Harvard Medical School, Stanford, Oxford and Tsinghua. The model spans six specialties (ophthalmology, radiology, dermatology, pathology, pulmonology, hepatology) and ten imaging modalities including CT, MRI, X-ray, ultrasound, retinal imaging, pathology slides, dermatology images, PET and endoscopy. It was developed on more than 1.3 million images from 18 datasets, with external validation on more than 13,000 independent test images from 17 further datasets. Internal testing: 89.5% average diagnostic accuracy across ten modalities, the highest of all generalist and specialist models evaluated; 84.2% mean localisation accuracy across nine modalities; about 90% on closed-ended visual question answering; and explanation quality rated 4.25 out of 5 by 12 independent clinicians using the S.C.O.R.E. framework.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">89.5% 這個數字本身不新鮮——單一模態的專科模型早就能做到。真正新的是 84.2%：模型指出「我看的是影像的這一塊」並把推理連回視覺證據，而且這件事在九個模態上被量化。這正好接上 12/2 日報裡 FDA 放射影像器材部門主任 Julie Sullivan 在 RSNA 說生成式 AI 的監管路徑「還是開放問題」的那句話——監管者最大的困難是無法審查一個不交代理由的輸出，而定位準確率是第一個可以被放進審查表的可解釋性指標。對臨床端的意義更直接：一個會圈出位置的模型，醫師可以在三秒內否決它；一個只給結論的模型，醫師只能選擇信或不信。</span>
+        <span class="en">The 89.5% is not itself novel — single-modality specialist models have reached that for years. What is new is the 84.2%: the model points at the part of the image it is reading and links its reasoning back to visual evidence, quantified across nine modalities. This connects directly to the line in the December 2 edition, where Julie Sullivan, who heads the FDA's radiological imaging device division, told RSNA that the regulatory path for generative AI is "still an open question." A regulator's hardest problem is reviewing an output that gives no reasons, and localisation accuracy is the first explainability metric that can actually go on a review form. The clinical consequence is more direct still: a model that circles a location can be overruled in three seconds, while a model that offers only a conclusion leaves a clinician nothing to do but believe it or not.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">所有成績都來自回溯性的資料集測試，不是前瞻臨床試驗——陳德明自己說下一步才是「在多元族群與照護場域進行嚴謹的前瞻測試」。這是一個計畫，不是結果。另外幾處要注意：89.5% 與 84.2% 都標示為「內部測試」，新聞稿沒有把外部驗證的對應數字列出來；12 位醫師的評分沒有說明樣本數與方法；新聞稿說十種模態卻只列出九種；而 4.25／5 是主觀評分，不同框架之間不可比。本日報未能直接取得 Nature Medicine 頁面，上述數字全部出自 12/1 的機構新聞稿，不是論文本文。</span>
+        <span class="en">Every figure comes from retrospective dataset testing, not a prospective clinical trial — Ting himself says the next step is "rigorous prospective testing across diverse populations and care settings." That is a plan, not a result. Several other things need noting: both 89.5% and 84.2% are labelled internal testing, and the release does not give the corresponding external-validation figures; the 12-clinician rating comes with no sample size or methodology; the release says ten modalities but names only nine; and 4.25 out of 5 is a subjective score that does not compare across frameworks. This edition could not retrieve the Nature Medicine page directly, so all figures above come from the 1 December institutional release rather than the paper itself.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.brightsurf.com/news/86ZM3068/singapore-led-research-team-develops-groundbreaking-medical-ai-model-that-analyses-and-explains-diagnoses-across-multiple-modalities-and-specialties.html" target="_blank" rel="noopener">BrightSurf / SingHealth Duke-NUS release, 2026-12-01</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">AI agent · 自我改進</span><span class="en-inline">AI agents · Self-improvement</span></span>
+      <span class="tag">Northwestern</span><span class="tag">MedicalRSI</span><span class="tag">11/30</span>
+    </div>
+    <h3>
+      <span class="zh">MedicalRSI 讓同一個模型同時當 Solver 與 Improver：MedAgentBench 從 36.9% 推到 85.1%，但換到沒見過的 eICU 只剩 37.2%</span>
+      <span class="en">MedicalRSI makes one model play Solver and Improver at once: MedAgentBench from 36.9% to 85.1% — and 37.2% on an unseen eICU</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">Northwestern 的 Ziqing Wang、Lili Zhao、Kaize Ding 與華盛頓大學的 Hamid Palangi 發表 <a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">MedicalRSI</a>（Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution）。架構是一個模型兩個角色：Solver 執行 EHR 工作流，Improver 從 Solver 的失敗中寫出「醫療 harness」（技能、工具與記憶），兩個角色用同一個損失、以強化學習共同訓練。獎勵是反事實增益——每個候選 harness 的分數就是它讓 Solver 比用初始 harness 高出多少，不需要參考答案 harness；訓練前先用更強 LLM 寫的 harness 做監督微調暖身，記憶則為每個工作流保留最佳 harness、只在新候選勝出 0.03 以上時替換。結果：Qwen3.5-9B 在 MedAgentBench 整體成果 85.1%（基礎 agent 36.9%），比最強基線 GRPO Solver 的 62.8% 高 22.3 個百分點，in-domain 89.5%、out-of-domain 66.1%；Qwen3.5-4B 達 80.5%（基線 63.7%）、Gemma-4-E4B 達 71.1%；MedAgentGym 的 EHR-SeqSQL 整體 89.0%，高出最強基線 19.5 個百分點；9B 三次訓練平均 84.1%（SD 2.7）。最值得注意的一行是轉移：把訓練好的 9B Improver 寫出的 harness 交給其他 solver，每個受測 solver 都提升 16.8 到 32.3 個百分點。</span>
+        <span class="en">Ziqing Wang, Lili Zhao and Kaize Ding of Northwestern University, with Hamid Palangi of the University of Washington, published <a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">MedicalRSI</a> (Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution). The architecture is one model in two roles: a Solver that carries out EHR workflows, and an Improver that writes a medical harness — skills, tools and memory — from the Solver's failures, both trained together under one loss with reinforcement learning. The reward is counterfactual gain: each candidate harness scores by how much it raises the Solver above the initial harness, requiring no reference harness. Supervised fine-tuning on harnesses written by a stronger LLM warms the model up before RL, and memory keeps the best harness per workflow, replacing it only when a candidate wins by a 0.03 margin. Results: Qwen3.5-9B reaches 85.1% overall outcome on MedAgentBench against 36.9% for the base agent, 22.3 points above the strongest baseline (GRPO Solver, 62.8%), with 89.5% in-domain and 66.1% out-of-domain; Qwen3.5-4B reaches 80.5% against a 63.7% baseline, and Gemma-4-E4B 71.1%. On MedAgentGym's EHR-SeqSQL it scores 89.0% overall, 19.5 points above the strongest baseline, and three 9B training runs average 84.1% (SD 2.7). The line most worth noting is transfer: harnesses written by the trained 9B Improver raised every solver tested by 16.8 to 32.3 points.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">這篇與今天的 MedAgentBench v2 指向同一個結論，但路徑相反。v2 是人類工程師手動改提示與工具，把分數從 69.67% 推到 98.0%；MedicalRSI 是讓模型自己做這件事。兩者合起來說的是：目前醫療 agent 的瓶頸不在模型權重，而在包在模型外面的那層 harness——而這層過去一直是人力密集、無法轉移的手工活。16.8 到 32.3 個百分點的轉移幅度是這篇最有商業意義的數字：它意味著一家醫院調好的 harness 可能直接讓另一家醫院的另一個模型變強，這會是醫療 AI 第一個真正可複製的資產層。</span>
+        <span class="en">This paper and today's MedAgentBench v2 reach the same conclusion from opposite directions. v2 has human engineers hand-tune prompts and tools, lifting scores from 69.67% to 98.0%; MedicalRSI has the model do that itself. Together they say that the bottleneck in medical agents today is not model weights but the harness wrapped around them — a layer that has until now been labour-intensive handwork that did not transfer. The 16.8-to-32.3-point transfer range is the paper's most commercially meaningful figure: a harness tuned at one hospital may straightforwardly strengthen a different model at another, which would be the first genuinely replicable asset layer in medical AI.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">最該打折的是那個 37.2%。把方法轉到 eICU 這個沒見過的資料庫、不更新權重時，整體只剩 37.2%——雖然比基礎 agent 高 11.0 個百分點、比次佳方法高 4.7 個百分點，但距離 in-domain 的 89.5% 有超過五十個百分點的落差。這正是醫療 AI 最常見的失效模式：在 benchmark 上看起來解決了，換一家醫院的資料結構就垮。另外，論文自己指出早期的 harness 常常有害——前五輪的候選有 29% 的分數低於 Solver 單獨作業；整套方法依賴 grader 的成果回饋，而評估只覆蓋兩個 benchmark 的特定 EHR 與 SQL 任務型態。這是 arXiv 預印本，未經同儕審查；本日報取得的頁面內容被截斷，未能讀到完整的限制章節。</span>
+        <span class="en">The figure to discount most is that 37.2%. Transferred to eICU, a database it had never seen, with no weight updates, overall outcome drops to 37.2% — 11.0 points above the base agent and 4.7 above the next method, but more than fifty points below the 89.5% in-domain score. This is the classic failure mode of medical AI: solved on the benchmark, collapsing on another hospital's data structures. The paper also notes that early harnesses often hurt, with 29% of candidates in the first five rounds scoring below the Solver alone; the whole method depends on grader outcome feedback; and evaluation covers specific EHR and SQL task types across two benchmarks. This is an arXiv preprint, not peer reviewed, and the page content retrieved for this edition was truncated before a full limitations section.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">arXiv:2611.26806 (preprint)</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">Benchmark</span><span class="en-inline">Benchmark</span></span>
+      <span class="tag">MIT · Stanford</span><span class="tag">MedAgentBench v2</span><span class="tag">PSB 2026</span>
+    </div>
+    <h3>
+      <span class="zh">MedAgentBench v2：不換模型、只改提示與工具，GPT-4.1 從 91.0% 到 98.0%——但自己新出的 300 題只拿 88.67%</span>
+      <span class="en">MedAgentBench v2: same model, new prompts and tools, GPT-4.1 from 91.0% to 98.0% — yet 88.67% on its own 300 new tasks</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">MIT 的 Eric Chen、Binghamton 的 Sam Postelnik，以及史丹佛的 Kameron Black、Yixing Jiang 與 Jonathan H. Chen 在 <a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">Pacific Symposium on Biocomputing 2026（pp. 354–371）</a>發表 MedAgentBench v2。他們沒有換模型，改的是五件工程上的事：系統提示重寫成要求先給逐步計畫、先改寫指令、先辨認條件邏輯；加入 3–4 個好壞輸出格式的 few-shot 範例（例如避免把數字包成字串、避免空結果）；把原本的裸 HTTP 請求換成結構化 FHIR 工具（<code>fhir_patient_search</code>、<code>fhir_observation_search</code> 等）；新增計算器與一個強制輸出型別的 <code>finish</code> 工具；再加上一個把失敗任務的糾正指示寫回系統提示的記憶元件。原版 MedAgentBench 有 300 題、10 類，最佳成績是 Claude 3.5 Sonnet v2 的 69.67%。v2 的 GPT-4.1：不加記憶 91.0%、加記憶 98.0%，第 9 與第 10 類加記憶後各 100%，需要三個以上工具呼叫的第 5、6、9、10 類加記憶後 96.67%。作者另外新增 300 題（10 種題型各 30 個變體），GPT-4.1 在這組新題只拿 88.67%（266／300）。</span>
+        <span class="en">Eric Chen of MIT, Sam Postelnik of Binghamton University, and Kameron Black, Yixing Jiang and Jonathan H. Chen of Stanford published MedAgentBench v2 at the <a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">Pacific Symposium on Biocomputing 2026 (pp. 354–371)</a>. They changed no model. They changed five engineering things: the system prompt was rewritten to require a step-by-step plan first, paraphrasing the instruction and identifying conditional logic before acting; three to four few-shot examples of good and bad output formatting were added, such as avoiding numbers wrapped in strings and empty results; raw HTTP requests were replaced with structured FHIR tools (<code>fhir_patient_search</code>, <code>fhir_observation_search</code> and others); a calculator and a <code>finish</code> tool enforcing output typing were introduced; and a memory component writes corrective instructions from failed tasks back into the system prompt. The original MedAgentBench has 300 tasks in 10 categories, where the best reported result was Claude 3.5 Sonnet v2 at 69.67%. In v2, GPT-4.1 scores 91.0% without memory and 98.0% with it, hitting 100% on Tasks 9 and 10 with memory and 96.67% on the tasks needing three or more tool calls (5, 6, 9, 10). The authors also added 300 new tasks — 10 types with 30 variations each — where GPT-4.1 managed 88.67% (266/300).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">這篇是今天最便宜、最可操作的一則。它說的是：目前醫療 agent 離上線的距離，有相當一部分不是模型能力問題，而是提示工程與工具設計問題——而這兩件事任何一家醫院的資訊室都做得到，不需要等下一代權重。三個發現特別實用：要求模型先寫計畫、先辨認條件邏輯，顯著減少了因為行動過早或讀錯指令造成的臨床錯誤；few-shot 的格式範例降低輸出型別錯誤；把裸 HTTP 換成專用 FHIR 包裝、把心算換成計算器，可靠性就上去了。最有趣的是記憶的一個意外結果：寫回糾正指示後，模型在一個不相關的任務（第 9 類）上也變好了，作者認為那是 agent 把「條件句該怎麼處理」泛化出去了，並自己形容這結果令人意外。</span>
+        <span class="en">This is today's cheapest and most actionable finding. It says a substantial part of the gap between medical agents and production is not model capability but prompt engineering and tool design — two things any hospital IT department can do without waiting for the next generation of weights. Three findings are especially useful: requiring the model to plan and identify conditional logic first markedly reduced clinical errors from premature or misread actions; few-shot formatting examples cut output-type errors; and swapping raw HTTP for purpose-built FHIR wrappers and in-head arithmetic for a calculator raised reliability. The most interesting result is an accident of the memory component: after corrective instructions were written back, the model also improved on an unrelated task (Task 9), which the authors attribute to the agent generalising how it handles conditional phrasing, and which they themselves describe as surprising.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">98.0% 是在作者自己調過提示與工具的環境裡、對一組已知題目跑出來的分數，而同一套方法在他們新寫的 300 題只有 88.67%——將近十個百分點的落差，就是「調到這組題目」與「真的會做這件事」的差距。作者也列出兩項限制：執行期間搜尋結果上限為 200 筆、而評估時是 5,000 筆；輸出格式比對過於僵硬，正確答案可能被判錯。另外要注意論文的版本時序：這是 PSB 2026 的 proceedings，版權頁註記 2025 年，而 v2 的對照基線（原版最佳 69.67%、Claude 3.5 Sonnet v2）相對於今天的模型世代已經相當舊，所以「從 69.67% 到 98.0%」這個跨度不應該全部記在工程改動上。</span>
+        <span class="en">The 98.0% is a score on a known task set inside an environment whose prompts and tools the authors tuned themselves, and the same method manages only 88.67% on the 300 tasks they newly wrote — a gap of nearly ten points that is exactly the distance between tuned-to-this-set and actually-does-the-job. The authors list two limitations: a search-result cap of 200 items during runs against 5,000 in evaluation, and rigid output-format matching that can mark correct answers wrong. The version timeline deserves care too: these are PSB 2026 proceedings with a copyright notice dated 2025, and v2's comparison baseline (the original best of 69.67%, by Claude 3.5 Sonnet v2) is well behind today's model generation — so the span from 69.67% to 98.0% should not all be credited to the engineering changes.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">PSB 2026 Proceedings, pp. 354–371</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">評估工具 · 開源</span><span class="en-inline">Evaluation tooling · Open source</span></span>
+      <span class="tag">UW Health · Epic</span><span class="tag">PDSQI-9</span><span class="tag">11/25</span>
+    </div>
+    <h3>
+      <span class="zh">UW Health 與 Epic 把一張九項量表加一個「AI 裁判」免費開源：七位醫師答了逾 8,000 題，而新聞稿一個一致性數字都沒給</span>
+      <span class="en">UW Health and Epic open-source a nine-item scorecard plus an AI judge, free: seven physicians answered over 8,000 questions — and the announcement gives no agreement statistic at all</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">11/25 UW Health 與威斯康辛大學醫學與公共衛生學院把 <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">PDSQI-9</a>（Provider Documentation Summarization Quality Instrument，九項量表）連同一個擔任「裁判」的 AI 系統放上 Epic 的開源 repository，任何醫療體系都可以免費使用、不限於 Epic 客戶；Epic 的開發者與臨床醫師參與了建置與測試。量表評的是 AI 寫的病歷摘要在準確性、完整性、組織、清晰度、實用性與是否含汙名化語言等面向的品質；AI 裁判套用這張量表、標出不合格的摘要，但不改寫、不修正——報導把它形容為品質檢查員。主研究中七位醫師針對真實病歷產生的 AI 摘要回答了逾 8,000 個問題，彼此評分高度一致；後續研究比較了橫跨數個商用與免費模型的五種做法，結論是表現最好的 AI 裁判與醫師評審者的一致程度，大致等於醫師之間的一致程度。醫師每份要看約 10 分鐘，AI 裁判幾秒鐘就給分。主研究發表於 JAMIA，後續研究發表於 npj Digital Medicine。<a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">HIStalk 在 12/2 的整理</a>中亦收錄此事。</span>
+        <span class="en">On November 25 UW Health and the University of Wisconsin School of Medicine and Public Health put <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">PDSQI-9</a> — the Provider Documentation Summarization Quality Instrument, a nine-item scorecard — plus an AI system acting as judge on Epic's open-source repository, free to any health system whether or not it uses Epic; Epic developers and clinicians helped build and test it. The instrument scores AI-written summaries of patient records on accuracy, completeness, organisation, clarity, usefulness and freedom from stigmatising language. The AI judge applies the scorecard and flags summaries that fall short, but does not rewrite or correct them — the coverage calls it a quality inspector. In the main study seven physicians answered more than 8,000 questions about AI summaries of real patient records, scoring closely in agreement with one another. A follow-up study compared five approaches across several commercial and free models and concluded that the best AI judge agreed with physician reviewers about as closely as the physicians agreed with each other. Physician review took about ten minutes per summary; the AI judge graded each in seconds. The main study appeared in JAMIA and the follow-up in npj Digital Medicine. <a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">HIStalk's December 2 roundup</a> also carried the item.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">這是今天唯一一則「把驗證工具本身當成公共財送出去」的消息，而它解的正是前面每一則都碰到的那道牆。CellGemma 說自己是研究用、Ergo 說請人工檢視、EVLF-FM 說下一步才是前瞻測試——每一個都把驗證責任推回使用者，而使用者手上沒有可用的尺。PDSQI-9 把那把尺做出來、而且不收費、而且不綁 Epic。放在 Epic 的 repo 上這件事本身也有訊號價值：12/2 日報裡 Menlo 的數字顯示 EHR 內建抄寫市佔已從 33% 升到 46%，而 Epic 現在不只做抄寫，還開始提供評分抄寫品質的工具——在自己的生態系裡同時當裁判與球員。</span>
+        <span class="en">This is today's only item that gives the verification tooling itself away as a public good, and it addresses the exact wall every other item hits. CellGemma says research use only, Ergo says review it yourself, EVLF-FM says prospective testing comes next — each pushes the burden of verification back to the user, and users have had no usable ruler. PDSQI-9 builds that ruler, charges nothing for it, and does not tie it to Epic. Putting it on Epic's repository carries its own signal: the Menlo figures in the December 2 edition showed EHR-embedded scribing taking share from 33% to 46%, and Epic now not only does the scribing but supplies the instrument for scoring scribing quality — judge and player in its own ecosystem.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">公開報導裡沒有任何一個一致性統計量。「醫師之間高度一致」與「最佳 AI 裁判與醫師的一致程度大致等於醫師彼此之間」都是定性描述，沒有 kappa、沒有 ICC、沒有信賴區間；後續研究比較的五種做法橫跨「數個商用與免費模型」，但一個模型名稱都沒點出；摘要的份數沒說（只說逾 8,000 個問題）；AI 裁判的錯誤型態與失效情境完全沒有討論。報導另提到建置、測試與訓練成本「相當可觀」，但沒有給金額。要讀到實際數字，得去看 JAMIA 與 npj Digital Medicine 的原文，本日報未取得這兩篇全文。</span>
+        <span class="en">No agreement statistic appears anywhere in the public coverage. Both "physicians agreed closely" and "the best AI judge agreed with physicians about as closely as physicians agreed with each other" are qualitative — no kappa, no ICC, no confidence interval. The follow-up compared five approaches across "several commercial and free models" without naming a single model; the number of summaries is unstated (only more than 8,000 questions); and the AI judge's error types and failure modes go undiscussed entirely. The coverage also calls development, testing and training costs "considerable" without giving a figure. For actual numbers one has to read the JAMIA and npj Digital Medicine papers, neither of which this edition obtained in full.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">WisBusiness / UW Health, 2026-11-25</a> · <a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">HIStalk, 2026-12-02</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">架構選擇 · 落地</span><span class="en-inline">Architecture choice · Deployment</span></span>
+      <span class="tag">John Snow Labs</span><span class="tag">Medical DM</span><span class="tag">11/23</span>
+    </div>
+    <h3>
+      <span class="zh">John Snow Labs 反著走：不生成文字，只回一個選項加一個機率——九個臨床任務平均 0.917，一百萬份病歷 13 美元</span>
+      <span class="en">John Snow Labs goes the other way: no generated text, just one option and a probability — 0.917 average across nine clinical tasks, a million notes for $13</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">11/23 John Snow Labs 發表 <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">Medical Decision Models</a>（Medical DM），自稱是第一批商業可得、專為醫療打造的決策模型。技術取向與今天其他每一則相反：它不生成文字，而是對一份文件的既定問題回傳一個型別化的答案（是／否、清單中的一個選項、或量尺上的一級）加上一個機率，因此不確定的案例可以直接路由給人工複核，而判定標準改變時只要改問題、不需要重新訓練。數字：九個臨床任務領域平均，Medical DM Small 0.917、Nano 0.901；Small 在世代識別（cohort identification）拿 0.958，Nano 在藥物不良事件拿 0.972；與五個通用決策模型在八個任務領域對比，Small 平均最高 0.930。速度與成本：Small 在 24GB GPU 上每份病歷約 40 毫秒、一百萬份約 10–12 小時、以每 GPU 小時 1.30 美元估算約 13.00–15.60 美元；Nano 每份約 24 毫秒、一百萬份 6–7 小時、約 7.85–9.42 美元。另有 PHI Guard 去識別化品管模型，主測試集 PR-AUC 0.986、判定原始病歷是否含 PHI 達 0.9992，約 300 萬參數、單一 CPU 執行緒約 1.8 小時掃完一百萬份。部署在客戶自己的環境或 AWS、Azure、Databricks、Snowflake，不把病人資料送到外部 AI API；Small 需單張約 16GB GPU、Nano 約 2GB 或純 CPU。</span>
+        <span class="en">On November 23 John Snow Labs launched <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">Medical Decision Models</a> (Medical DMs), which it calls the first commercially available decision models built for healthcare. The technical direction runs opposite to everything else today: instead of generating text, they answer a defined question about a document with a typed answer — yes/no, one option from a list, or a level on a scale — plus a probability, so uncertain cases route straight to human review and changing the decision criteria means editing the question rather than retraining. The numbers: averaged across nine clinical task areas, Medical DM Small scores 0.917 and Nano 0.901; Small reaches 0.958 on cohort identification and Nano 0.972 on adverse drug events; against five general-purpose decision models across eight task areas, Small has the highest average at 0.930. Speed and cost: Small takes about 40 ms per note on a 24 GB GPU, or 10 to 12 hours per million notes, roughly $13.00 to $15.60 at $1.30 per GPU hour; Nano takes about 24 ms per note, 6 to 7 hours per million, roughly $7.85 to $9.42. A separate PHI Guard de-identification QC model reports PR-AUC of 0.986 on the primary test set and 0.9992 for detecting whether an original note contains PHI, at about 3 million parameters, screening a million notes in about 1.8 hours on one CPU thread. Deployment runs on premises or on AWS, Azure, Databricks and Snowflake without sending patient data to external AI APIs; Small needs a single GPU with about 16 GB, Nano about 2 GB or a CPU.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">今天前六則都在談讓模型更會想、更會自己改進，這一則在談讓模型少做一點事。醫院有一大類工作其實不需要生成能力：這份病歷符不符合試驗收案條件、這段文字支不支持這個診斷碼、這份去識別化檔案有沒有漏掉識別資訊——這些要的是一個可稽核的二元或分級判斷加一個可設門檻的機率，而不是一段讀起來很好的文字。把 0.917 的平均準確率、40 毫秒的延遲與一百萬份 13 美元擺在一起，就看得出為什麼這條路線在財務上很難被說服放棄。更重要的是那個機率：有了它，醫院可以明確定義「哪些案例一定送人工」，而這是生成式輸出很難給的治理介面。</span>
+        <span class="en">The first six items today are about making models think better and improve themselves. This one is about making a model do less. A large class of hospital work needs no generative capability at all: does this note meet trial eligibility, does this text support this diagnosis code, did this de-identified file miss an identifier. What those need is an auditable binary or graded judgment plus a thresholdable probability, not a passage that reads well. Put 0.917 average accuracy, 40 ms latency and $13 per million notes side by side and it is clear why this route is financially hard to argue away. The probability matters more still: with it, a hospital can define exactly which cases must go to a human — a governance interface generative output struggles to provide.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">全部數字都是廠商自報、未經第三方稽核，包括「與五個通用決策模型對比」這組——新聞稿沒有點出那五個是哪些模型，也沒有說各任務領域的樣本數與資料來源。0.917 與 0.930 這類數字沒有標明是準確率、F1 還是 AUC 的哪一種，不同任務之間也不可逕行比較。成本估算建立在每 GPU 小時 1.30 美元這個假設上，實際雲端或自建成本可能明顯不同，且不含授權費——新聞稿沒有列任何授權價格。另外，決策模型的適用範圍被廠商自己限定在「重複性、結構化的判斷」，摘要、草擬與複雜推理仍需生成式模型，所以這不是替代方案而是分工。</span>
+        <span class="en">Every figure is vendor-reported and not independently audited, including the comparison against five general-purpose decision models — the release names none of the five and gives no sample sizes or data sources per task area. Numbers like 0.917 and 0.930 are not labelled as accuracy, F1 or any particular AUC, and do not compare across tasks. The cost estimates rest on an assumption of $1.30 per GPU hour; real cloud or on-premises costs may differ markedly, and they exclude licensing, for which the release lists no price at all. The vendor also confines decision models to "repetitive, structured judgments," saying generative models remain necessary for summarisation, drafting and complex reasoning — so this is a division of labour, not a replacement.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">John Snow Labs, 2026-11-23</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">RSNA 2026</span><span class="en-inline">RSNA 2026</span></span>
+      <span class="tag">Duly Health · Aidoc</span><span class="tag">多任務預測</span><span class="tag">11/30</span>
+    </div>
+    <h3>
+      <span class="zh">RSNA 現場兩種技術路線：一個用 165 個體型量測預測 13 種疾病機率卻沒報 AUC，一個用草稿報告省下 27–31% 判讀時間</span>
+      <span class="en">Two technical routes on the RSNA floor: 165 body-shape measurements predicting 13 disease probabilities with no AUC reported, and draft reporting cutting read time 27–31%</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="zh">11/30 在 RSNA 年會上，伊利諾 Duly Health and Care 的神經放射科醫師 Ayis Pyrros 領銜<a href="https://gizmodo.com/ai-is-getting-scary-good-at-predicting-disease-risk-from-just-3d-scans-of-your-gut-fat-2000847184" target="_blank" rel="noopener">發表一個多任務神經網路</a>：輸入是從 CT 建出的 3D 體表模型推導的 165 個體型量測（寬度、深度、周長等），輸出是 10 個 CT 衍生生物標記（含過多脂肪與血管鈣化）加 13 種疾病機率，包含心衰竭、腎病、高血壓、全死因死亡與第二型糖尿病。訓練用約 23,500 份腹部 CT、來自逾 18,700 位病人，以威斯康辛大學的 OSCAR 工具處理；驗證用史丹佛 Merlin 腹部 CT 資料集逾 24,900 份獨立掃描。同一場會議的另一條路線更貼近當下採購：<a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">STAT 的 RSNA 報導</a>指出 Radiology Partners 的 Cognita 草稿報告工具把判讀時間在 CT 改善 27%、X 光改善 31%，該工具有 1,400 位放射科醫師在用；Aidoc 的 First Read 則以回溯性回顧報告，使用它的放射科醫師在具臨床意義的胸部 X 光與 CT 發現上彼此歧異較少。</span>
+        <span class="en">At the RSNA annual meeting on November 30, neuroradiologist Ayis Pyrros of Duly Health and Care in Illinois <a href="https://gizmodo.com/ai-is-getting-scary-good-at-predicting-disease-risk-from-just-3d-scans-of-your-gut-fat-2000847184" target="_blank" rel="noopener">presented a multi-task neural network</a> taking 165 body-shape measurements — width, depth, circumference and the like — derived from CT-based 3D body-surface models, and outputting 10 CT-derived biomarkers including excess fat and vascular calcification plus 13 disease probabilities covering heart failure, kidney disease, hypertension, all-cause mortality and type 2 diabetes. Training used about 23,500 abdominal CT scans from over 18,700 patients, processed with the University of Wisconsin's OSCAR tools; validation used more than 24,900 independent scans from Stanford's Merlin abdominal CT dataset. A second route at the same meeting sits closer to current purchasing: <a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">STAT's RSNA coverage</a> reports that Radiology Partners' Cognita draft reporting tool improved reading time by 27% on CTs and 31% on X-rays, with 1,400 radiologists using it, while Aidoc's First Read reported, from a retrospective review, that radiologists using it disagreed less on clinically meaningful chest X-ray and CT findings.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="zh">Pyrros 這條路線的技術意義在於它把已經拍完的 CT 當成一個尚未被讀完的資料源：同一份掃描除了原本的適應症之外，還能同時產出十個生物標記與十三個疾病機率，邊際成本接近零。這與 11/29 日報裡 FDA 核准的兩張「預測未來風險」執照是同一個趨勢，差別是那兩張已經拿到 510(k)、這一個還只是年會摘要。而 27% 與 31% 這兩個數字代表另一種務實：它不預測未來，只是把現在的工作做快一點，而這恰好是放射科現在真正會付錢的東西。兩條路線擺在一起，說明了 RSNA 現場的分裂——研究端在賣預測，採購端在買時間。</span>
+        <span class="en">The technical significance of Pyrros's route is treating an already-acquired CT as a data source not yet fully read: beyond its original indication, the same scan yields ten biomarkers and thirteen disease probabilities at close to zero marginal cost. That is the same trend as the two "predict your future risk" clearances in the November 29 edition, with the difference that those hold 510(k)s and this is still a conference abstract. The 27% and 31% figures represent a different pragmatism: they predict nothing, they simply make today's work faster — which happens to be what radiology actually pays for right now. Side by side, the two routes describe the split on the RSNA floor: research is selling prediction, procurement is buying time.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="zh">Pyrros 的研究沒有報告任何 AUC 或 C-index——報導明確指出沒有效能數字，只說模型在第二型糖尿病風險上「還可以」、在女性比男性準、在年輕人比年長者準（可能與 OSCAR 病人有 57% 為女性有關），在動脈鈣化與骨密度上偏弱、因為年齡本身就預測得更好。這是年會摘要而非同儕審查論文，尚未取得 FDA 核准；報導中提到的智慧型手機掃描原型也還沒對照 CT 驗證。Cognita 的 27%／31% 沒有說參與計時的醫師人數與方法；Aidoc 的回顧是回溯性的、且「歧異較少」完全沒有量化成百分比；兩者都是廠商提供的數字，而報導自己也寫出現場對臨床採用仍有疑慮。</span>
+        <span class="en">Pyrros's study reports no AUC or C-index — the coverage says explicitly that no performance figures were given, only that the model is "decent" on type 2 diabetes risk, more accurate in women than men and in younger than older adults (possibly related to 57% of OSCAR patients being female), and weak on arterial calcium and bone density because age predicts those better. This is a conference abstract rather than a peer-reviewed paper, and it has no FDA clearance; the smartphone scanning prototype mentioned in the coverage has not been validated against CT. Cognita's 27%/31% comes with no participant count or methodology for the timing results, and Aidoc's review is retrospective with "disagreed less" never quantified as a percentage. Both are vendor-supplied figures, and the coverage itself notes continuing scepticism about clinical adoption among attendees.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://gizmodo.com/ai-is-getting-scary-good-at-predicting-disease-risk-from-just-3d-scans-of-your-gut-fat-2000847184" target="_blank" rel="noopener">Gizmodo, 2026-12-01</a> · <a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">News Minimalist / STAT, 2026-12-01</a></p></div>
+  </div>
+</section>
+
+<section id="product">
+  <h2>02 — Product Analysis</h2>
+  <div class="sec-title">
+    <span class="zh">同一天、同一個「開源生醫基礎模型」標籤，兩種完全不同的證據密度</span>
+    <span class="en">Same day, same "open biomedical foundation model" label, two completely different densities of evidence</span>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>CellGemma</h3>
+      <p class="sub"><span class="zh-inline">細胞層轉錄反應預測 · Google DeepMind × 賓州大學（美國）</span><span class="en-inline">Cell-level transcriptional response prediction · Google DeepMind × University of Pennsylvania (US)</span></p>
+      <p>
+        <span class="zh"><strong>功能與定位。</strong>輸入一個細胞情境與一個擾動（小分子藥物、細胞激素、CRISPR 基因編輯，或病人腫瘤資料集裡的真實治療），輸出該細胞的轉錄反應，也能處理基因改變的組合。賣給的是藥物開發與標的探索團隊——不是醫院、不是診斷。技術上值得注意的是它的 token 設計：近 20,000 個專屬基因 token 讓每個人類基因成為一個單位，而不是被 subword 切碎，這是它能在 4.5B 參數下做到這件事的關鍵之一。預訓練用 4.45 億個「細胞句子」、微調用 1.18 億個輪廓，<a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">技術報告</a>並附 13 個資料集專屬 decoder。</span>
+        <span class="en"><strong>Function and position.</strong> Give it a cell context and a perturbation — a small-molecule drug, a cytokine, a CRISPR edit, or a real treatment from a patient tumour dataset — and it returns that cell's transcriptional response, including combinations of genetic changes. It is sold to drug development and target discovery teams, not to hospitals and not for diagnosis. The token design deserves technical attention: nearly 20,000 dedicated gene tokens make each human gene a single unit rather than something chopped into subwords, and that is part of how this works at 4.5B parameters. Pretraining used 445 million cell sentences and fine-tuning 118 million profiles, with 13 dataset-specific decoders shipped alongside the <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">technical report</a>.</span>
+      </p>
+      <ul class="clean">
+        <li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span>
+          <span class="zh">：證據密度是今天所有開源模型裡最高的。<a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">32 個 held-out 設定全數勝過基線</a>、48.9% 對 32.7%，而且作者還報了一個反方向的檢驗：只用 5% 資料訓練的版本，分數仍高於用全部資料訓練的每一個基線。</span>
+          <span class="en">: the densest evidence of any open model today. <a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">It beats the baseline in all 32 held-out settings</a>, 48.9% against 32.7%, and the authors report a check in the opposite direction: a version trained on 5% of the data still scored above every baseline trained on all of it.</span>
+        </li>
+        <li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span>
+          <span class="zh">：Apache 2.0、未設閘門、一張工作站 GPU 可跑。這三件事同時成立的開源生醫模型非常少，而它直接把「要不要先申請」這一步從流程裡拿掉了。</span>
+          <span class="en">: Apache 2.0, ungated, and runnable on a single workstation GPU. Very few open biomedical models satisfy all three at once, and it removes the "do we need to apply first" step from the process entirely.</span>
+        </li>
+        <li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span>
+          <span class="zh">：濕實驗驗證只有五個化合物、三株細胞、兩位 T 細胞捐贈者，且作者自己說效果依細胞株而異、對腫瘤相對健康組織的選擇性沒有測。要把它當成候選排序器用可以，當成「這個藥會有效」的證據還太早。</span>
+          <span class="en">: wet-lab validation covers five compounds, three cell lines and two T-cell donors, and the authors say effects varied by line and that tumour-versus-healthy selectivity was not tested. Fine as a candidate ranker; far too early as evidence that a given drug will work.</span>
+        </li>
+        <li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span>
+          <span class="zh">：訓練覆蓋決定了它的族群先驗，作者明寫未見過的擾動與情境會落在資訊量較低的先驗上；加上截斷式殘差表示限制了連續基因排序，某些無門檻指標會因此變差。技術報告是預印本，未經同儕審查。</span>
+          <span class="en">: training coverage determines its population priors, and the authors state plainly that unseen perturbations and contexts fall back on less informative ones; the truncated residual representation also limits continuous gene ranking, hurting some threshold-free metrics. The technical report is a preprint, not peer reviewed.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>CodonFM 5B</h3>
+      <p class="sub"><span class="zh-inline">RNA 密碼子層序列模型 · NVIDIA BioNeMo × Arc Institute（美國）</span><span class="en-inline">RNA codon-level sequence model · NVIDIA BioNeMo × Arc Institute (US)</span></p>
+      <p>
+        <span class="zh"><strong>功能與定位。</strong>處理的不是細胞反應，而是序列本身：官方說法是能捕捉小模型會漏掉的 RNA「沉默突變」——也就是那些理論上不改變胺基酸、實際上卻改變表現量或穩定性的同義替換。應用指向精準醫療、診斷與治療設計，<a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">新聞稿</a>點名 CAR-T、抗體與疫苗工作，並說 Therna Biosciences 已在使用。規模是相對前一代 1B 版本的五倍放大，現已可用，透過 BioNeMo 發布。</span>
+        <span class="en"><strong>Function and position.</strong> Not cellular response but the sequence itself: NVIDIA says it captures the silent RNA mutations smaller models miss — the synonymous substitutions that in theory change no amino acid and in practice change expression or stability. Applications point at precision medicine, diagnostics and therapeutic design, with the <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">press release</a> naming CAR-T, antibody and vaccine work and saying Therna Biosciences is using it. The scale is a five-fold step up from the previous 1-billion-parameter release, available now through BioNeMo.</span>
+      </p>
+      <ul class="clean">
+        <li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span>
+          <span class="zh">：它補的是 CellGemma 補不到的那一層。要設計一段序列、而不只是預測一段既有序列造成的反應，密碼子層的模型是必需的，而與 Arc Institute 的合作讓它在資料側有相當的分量。</span>
+          <span class="en">: it covers the layer CellGemma cannot. Designing a sequence, rather than predicting the response an existing sequence produces, requires a codon-level model, and the Arc Institute collaboration gives it real weight on the data side.</span>
+        </li>
+        <li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span>
+          <span class="zh">：進入 BioNeMo 代表它會被包進 NVIDIA 既有的推論與部署工具鍊，對已經在用 NVIDIA 生態的藥廠與研究單位，整合成本遠低於從零接一個學術模型。</span>
+          <span class="en">: being inside BioNeMo means it arrives wrapped in NVIDIA's existing inference and deployment toolchain, so for pharma and research groups already on that stack the integration cost is far below wiring up an academic model from scratch.</span>
+        </li>
+        <li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span>
+          <span class="zh">：新聞稿沒有給任何 benchmark 數字。「捕捉小模型漏掉的沉默突變」是能力敘述，沒有對照組、沒有指標、沒有與前一代 1B 的量化比較——而「放大五倍」是參數量而非效能。</span>
+          <span class="en">: the release gives no benchmark figures. "Captures silent mutations smaller models miss" is a capability claim with no control, no metric and no quantified comparison against the 1B predecessor — and "five-fold scale-up" describes parameters, not performance.</span>
+        </li>
+        <li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span>
+          <span class="zh">：授權條款在新聞稿裡沒有明確列出。對打算把它放進商業治療設計流程的團隊來說，這是比任何 benchmark 都該先確認的一件事，而 CellGemma 在這一點上直接寫了 Apache 2.0。</span>
+          <span class="en">: the licence terms are not stated in the release. For any team planning to put it inside a commercial therapeutic design pipeline that matters more than any benchmark — and CellGemma simply says Apache 2.0.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <h2>03 — Companies &amp; Competition</h2>
+  <div class="sec-title">
+    <span class="zh">誰站在哪裡、憑什麼、跟誰打</span>
+    <span class="en">Who stands where, on what, against whom</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="zh-inline">公司</span><span class="en-inline">Company</span></th>
+        <th><span class="zh-inline">近況與數字</span><span class="en-inline">Recent state &amp; numbers</span></th>
+        <th><span class="zh-inline">競爭定位與護城河</span><span class="en-inline">Position &amp; moat</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Google DeepMind</strong><br><span class="zh-inline">開源生醫基礎模型</span><span class="en-inline">Open biomedical foundation models</span></td>
+          <td>
+            <span class="zh">12/1 以 Apache 2.0 釋出 CellGemma，4.5B 有效參數、5.64 億細胞輪廓、32 個設定回收 48.9% 訊號對基線 32.7%，<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">官方公告</a>由 Shekoofeh Azizi 與 Joelle Barral 署名，並開放研究團隊合作意向表。</span>
+            <span class="en">Released CellGemma under Apache 2.0 on December 1 — 4.5B effective parameters, 564 million cell profiles, 48.9% signal recovery across 32 settings against a 32.7% baseline — with the <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">announcement</a> authored by Shekoofeh Azizi and Joelle Barral and an interest form for partner research teams.</span>
+          </td>
+          <td>
+            <span class="zh">護城河是 Gemma 生態與資料規模，加上把硬體門檻壓到一張卡所換來的採用率。弱點是它交出的是研究工具而非產品，變現路徑完全不明；而 11/26 日報裡螞蟻的 LingSante-3.1 已證明開源醫療模型這條賽道的參賽者正在變多。</span>
+            <span class="en">The moat is the Gemma ecosystem and data scale, plus the adoption bought by pushing the hardware floor to one card. The weakness is that what it hands over is a research tool rather than a product, with no visible path to revenue — and Ant Group's LingSante-3.1 in the November 26 edition already showed this lane filling up.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>NVIDIA</strong><br><span class="zh-inline">開放權重 + 硬體 + 風險框架</span><span class="en-inline">Open weights + hardware + risk framework</span></td>
+          <td>
+            <span class="zh">12/1 華府 GTC 一次宣布 CodonFM 5B（現已可用）、Nemotron 3.5 Decision 8B（十二月中開權重）、Nemotron 4 Super（2027 年初，最高 5 倍吞吐量）、GR00T 2、Alpamayo 2 Edge 2B，以及 <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">Model Risk Bench 風險評估框架</a>。</span>
+            <span class="en">At GTC Washington on December 1 it announced CodonFM 5B (available now), the 8B Nemotron 3.5 Decision (weights mid-December), Nemotron 4 Super (early 2027, up to 5x throughput), GR00T 2, the 2B Alpamayo 2 Edge, and the <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">Model Risk Bench risk-assessment framework</a>.</span>
+          </td>
+          <td>
+            <span class="zh">護城河不是任何單一模型，而是「開放權重 → 跑在自家硬體上 → 由自家 benchmark 評估風險」這條閉環。弱點是這些模型的證據密度明顯低於 CellGemma，而且 Nemotron 4 Super 要等到 2027 年初才到，中間這一季是真空。</span>
+            <span class="en">The moat is not any single model but the loop: open the weights, run them on its own hardware, assess their risk with its own benchmark. The weakness is that the evidence density here is visibly below CellGemma's, and with Nemotron 4 Super not arriving until early 2027 there is a hole for a quarter.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Amazon / AWS</strong><br><span class="zh-inline">企業自架的開放權重</span><span class="en-inline">Open weights for enterprise self-hosting</span></td>
+          <td>
+            <span class="zh">12/1 釋出首個自研開放權重模型 Ergo，1.1 兆參數／550 億活化、100 萬上下文，<a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">模型卡</a>自報 DeepSWE 74.2、GDPval-AA 86.2，Ultra Long Horizon 僅 20.5；<a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">開發約六個月</a>，Trainium3 上逾 400 token／秒。</span>
+            <span class="en">Released Ergo, its first in-house open-weight model, on December 1 — 1.1 trillion parameters with 55 billion active and a 1M context — with the <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">model card</a> self-reporting DeepSWE 74.2, GDPval-AA 86.2 and Ultra Long Horizon at just 20.5, after <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">about six months of development</a> and over 400 tokens per second on Trainium3.</span>
+          </td>
+          <td>
+            <span class="zh">打的是「別把你的提示與資料交給專有模型商」這個訴求，護城河是 Trainium 成本結構加 Bedrock 通路。弱點是純文字——醫療場景幾乎都要讀影像或掃描文件，而這一版讀不了；首次嘗試正確率也自承落後閉源模型。</span>
+            <span class="en">The pitch is do not hand your prompts and data to proprietary model makers, and the moat is the Trainium cost structure plus Bedrock distribution. The weakness is text-only: almost every healthcare scenario involves reading an image or a scanned document, and this release cannot. It also concedes first-attempt accuracy behind closed models.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI</strong><br><span class="zh-inline">閉源 + 通路 + 免費醫師入口</span><span class="en-inline">Closed weights + distribution + free clinician entry</span></td>
+          <td>
+            <span class="zh">11/16 的 <a href="https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare/" target="_blank" rel="noopener">ChatGPT for Healthcare 更新</a>帶來電腦操作 agent、GPT-6.2 Astra／Sol 的醫療設定與逾 20 個醫療外掛（22 個，含 UpToDate Expert AI、Redox、IMO Health MCP Server）；自報 HealthBench Professional 525 題拿 74.4%、高於最佳非 OpenAI 系統 6.3 個百分點，回應約 23 秒、每次 1.37 美元。12/2 另被報導<a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">反轉七月承諾</a>，開始允許以連結病歷的 ChatGPT Health 對話改進模型。</span>
+            <span class="en">The November 16 <a href="https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare/" target="_blank" rel="noopener">ChatGPT for Healthcare update</a> brought computer-use agents, healthcare configurations of GPT-6.2 Astra and Sol, and more than 20 healthcare plugins (22, including UpToDate Expert AI, Redox and the IMO Health MCP Server), with a self-reported 74.4% on HealthBench Professional's 525 tasks, 6.3 points above the top non-OpenAI system, at about 23 seconds and $1.37 per response. On December 2 it was reported to have <a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">reversed a July pledge</a>, now allowing ChatGPT Health conversations with connected records to improve its models.</span>
+          </td>
+          <td>
+            <span class="zh">護城河是通路與外掛生態——22 個外掛等於 22 條別人替它接好的整合。弱點正在這一週被放大：當 Ergo 與 CellGemma 把「資料不出院」做成預設，OpenAI 卻在同一週改用連結病歷的對話訓練模型，這個對比會直接進到醫院的採購會議。</span>
+            <span class="en">The moat is distribution and the plugin ecosystem — 22 plugins are 22 integrations someone else wired up for it. The weakness is being amplified this week: as Ergo and CellGemma make data-never-leaves-the-building the default, OpenAI spent the same week switching to training on conversations with connected records, and that contrast walks straight into hospital procurement meetings.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Epic / UW Health</strong><br><span class="zh-inline">把評估工具開源的 EHR 大廠</span><span class="en-inline">The EHR incumbent open-sourcing its evaluation tooling</span></td>
+          <td>
+            <span class="zh">11/25 <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">PDSQI-9 與 AI 裁判上 Epic 開源 repo</a>，不限 Epic 客戶、免費；主研究七位醫師答逾 8,000 題（JAMIA），後續研究比較五種做法（npj Digital Medicine），醫師每份約 10 分鐘、AI 裁判幾秒。</span>
+            <span class="en">On November 25 <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">PDSQI-9 and the AI judge went onto Epic's open-source repository</a>, free and not restricted to Epic customers; the main study had seven physicians answer over 8,000 questions (JAMIA) and a follow-up compared five approaches (npj Digital Medicine), with physician review at about ten minutes per summary against seconds for the judge.</span>
+          </td>
+          <td>
+            <span class="zh">這是最聰明的一步：把評量標準開源，等於讓自己的抄寫與摘要產品在自己定的尺上被量。護城河是 EHR 裝機量加上「評分標準由我們寫」這個隱性位置。弱點是球員兼裁判的治理爭議遲早要面對，而公開報導連一個 kappa 都還沒給。</span>
+            <span class="en">This is the shrewdest move on the board: open-source the measuring instrument and your own scribing and summarisation products get measured on a ruler you wrote. The moat is installed base plus the quiet position of defining the standard. The weakness is that the player-and-referee governance question arrives eventually, and the public coverage has yet to supply even one kappa.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>John Snow Labs</strong><br><span class="zh-inline">反生成式的 on-prem 決策模型</span><span class="en-inline">Anti-generative on-premises decision models</span></td>
+          <td>
+            <span class="zh">11/23 推出 <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">Medical DM Small／Nano</a>，九個任務領域平均 0.917／0.901，Small 對五個通用決策模型平均最高 0.930；Small 每份病歷約 40 毫秒、一百萬份約 13.00–15.60 美元；PHI Guard 約 300 萬參數、PR-AUC 0.986。</span>
+            <span class="en">Launched <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">Medical DM Small and Nano</a> on November 23 — 0.917 and 0.901 average across nine task areas, with Small highest at 0.930 against five general-purpose decision models; Small runs about 40 ms per note at roughly $13.00–15.60 per million; PHI Guard is about 3 million parameters at PR-AUC 0.986.</span>
+          </td>
+          <td>
+            <span class="zh">護城河是成本結構與治理介面：型別化輸出加機率，讓醫院能把「哪些送人工」寫成規則。弱點是適用範圍被自己限定在重複性結構化判斷，天花板低；而所有數字都是自報、連對照的五個模型都沒點名。</span>
+            <span class="en">The moat is cost structure and governance interface: typed output plus a probability lets a hospital write "which cases go to a human" as a rule. The weakness is a ceiling it set itself, confining the models to repetitive structured judgments — and every figure is self-reported, down to five comparison models it declines to name.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Aidoc · Radiology Partners</strong><br><span class="zh-inline">草稿報告的時間生意</span><span class="en-inline">The time business in draft reporting</span></td>
+          <td>
+            <span class="zh">RSNA 2026 現場：<a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">Cognita 判讀時間 CT 改善 27%、X 光 31%</a>，1,400 位放射科醫師在用；Aidoc First Read 以回溯性回顧稱使用者在胸部 X 光與 CT 的臨床意義發現上歧異較少，未給百分比。</span>
+            <span class="en">On the RSNA 2026 floor: <a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">Cognita improved reading time 27% on CT and 31% on X-ray</a> with 1,400 radiologists using it, while Aidoc's First Read claimed, from a retrospective review, that users disagreed less on clinically meaningful chest X-ray and CT findings, with no percentage given.</span>
+          </td>
+          <td>
+            <span class="zh">它們賣的是今天就能結算的東西——判讀時間。護城河是放射科醫師的使用習慣與既有工作流嵌入度。弱點是這條線正在被 11/27 拿到 FDA 突破性器材認定的 Harrison.ai 從上游追，而現場對臨床採用的疑慮也還沒散。</span>
+            <span class="en">What they sell settles today: reading time. The moat is radiologist habit and depth of workflow embedding. The weakness is being chased from upstream by Harrison.ai, which took an FDA breakthrough device designation on November 27 — and the scepticism about clinical adoption on the floor has not cleared.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="zh"><strong>把這一節收束成一句話：今天的競爭結構不是模型對模型，是「能力免費送、驗證各自負責」對「能力收費、驗證我幫你定標準」。</strong>Google、NVIDIA、Amazon 這一天送出了三層權重，三份都附上研究用或請自行檢視的字樣；而 Epic 把量表開源、John Snow Labs 把機率做成治理介面、OpenAI 用 22 個外掛把自己接進醫院工作流——後面這三家賣的其實都不是推論能力，是「你可以向誰交代」。前者的邊際成本趨近於零，後者的護城河在於責任的歸屬，而醫院真正缺的從來是後者。</span>
+      <span class="en"><strong>Close the section in one sentence: today's competitive structure is not model against model, but capability-given-free-with-verification-on-you against capability-charged-for-with-the-standard-written-for-you.</strong> Google, NVIDIA and Amazon shipped three layers of weights in a day, all three carrying research-use or review-it-yourself notices. Epic open-sourced the instrument, John Snow Labs turned a probability into a governance interface, and OpenAI wired itself into hospital workflows with 22 plugins — and what those three actually sell is not inference but who you can answer to. The first group's marginal cost trends to zero; the second group's moat is where responsibility lands, and what hospitals have always lacked is the second.</span>
+    </p>
+  </div>
+</section>
+
+<section id="taiwan">
+  <h2>04 — Taiwan Angle</h2>
+  <div class="sec-title">
+    <span class="zh">台灣醫療科技展今天在南港開幕，而這一天國際上的三份權重正好決定了展場裡哪些攤位的成本結構被改寫</span>
+    <span class="en">Healthcare Expo Taiwan opens in Nangang today — and the three sets of weights released internationally this week rewrite the cost structure behind some of those booths</span>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="zh"><strong>(1) 時間點剛好對上：第十屆台灣醫療科技展 12/3 在台北南港展覽館開幕、展至 12/6。</strong><a href="https://tech.tvbs.com.tw/tech/4059748" target="_blank" rel="noopener">TVBS 的現場報導</a>指出逾 50 個醫療體系參與，國科會共同推動的 AI 創新競賽吸引 435 件提案；展場上的技術重心明顯落在 agent 編排與模擬：華碩的 Maestro 智慧指揮中樞串聯 AI 代理、醫院資訊系統與機器人，在設備故障或路線受阻時重新分派任務；輝達用 Isaac Sim 打造虛擬醫院，展示病患入院接待、衛教與檢查導引情境；仁寶則展 PolyMedX 醫療機器人平台。這正好是今天第 5、6 則在講的同一件事——瓶頸在 harness 與編排，不在權重。而 MedicalRSI 那個 37.2% 的警告對這類展示特別重要：在一家醫院調好的 agent 編排，換到另一家的資訊系統結構可能掉掉一大半。</span>
+      <span class="en"><strong>(1) The timing lines up exactly: the tenth Healthcare Expo Taiwan opens at the Taipei Nangang Exhibition Center on December 3 and runs to December 6.</strong> <a href="https://tech.tvbs.com.tw/tech/4059748" target="_blank" rel="noopener">TVBS's floor report</a> counts more than 50 health systems taking part and 435 proposals drawn by the AI innovation competition co-run with the National Science and Technology Council. The technical centre of gravity on the floor is plainly agent orchestration and simulation: ASUS's Maestro command hub links AI agents, hospital information systems and robots, reassigning tasks when equipment fails or a route is blocked; NVIDIA built a virtual hospital with Isaac Sim showing admission reception, patient education and examination guidance; Compal showed its PolyMedX medical robot platform. That is precisely what items 5 and 6 above are about — the bottleneck is the harness and the orchestration, not the weights. And MedicalRSI's 37.2% warning matters especially for demonstrations of this kind: an agent orchestration tuned at one hospital can lose much of its performance against another's information architecture.</span>
+    </p>
+    <p>
+      <span class="zh"><strong>(2) CellGemma 的硬體門檻對台灣的研究端是真的有差。</strong>一個 4.5B 有效參數、設計成單張工作站 GPU 可跑、Apache 2.0 未設閘門的模型，意味著國內實驗室不需要排 GPU 叢集排程就能開始做細胞擾動預測。對已有國網中心（NCHC）配額的團隊，這反而把算力留給更該用叢集的工作；對沒有配額的醫院研究室，這是第一次這個題目的入場券降到一張卡。值得留意的是訓練覆蓋的偏差——技術報告自己說資料集中在癌症細胞株與免疫細胞，而台灣臨床關切較重的肝癌、鼻咽癌等本地流行病學特徵在這批細胞株中的代表性，需要各團隊自行確認而非假設。</span>
+      <span class="en"><strong>(2) CellGemma's hardware floor genuinely changes things for research in Taiwan.</strong> A model with 4.5B effective parameters, designed to run on a single workstation GPU and ungated under Apache 2.0, means a local lab can start on cell perturbation prediction without queueing for a GPU cluster. For teams holding National Center for High-performance Computing (NCHC) allocations it frees that capacity for work that actually needs a cluster; for hospital labs with no allocation, the ticket into this subject has dropped to one card for the first time. The coverage bias deserves attention: the technical report itself says data concentrate in cancer cell lines and immune cells, and how well local epidemiological priorities such as hepatocellular carcinoma or nasopharyngeal carcinoma are represented among those lines is something each team must verify rather than assume.</span>
+    </p>
+    <p>
+      <span class="zh"><strong>(3) PDSQI-9 的可移植性比它掛在 Epic 上這件事更重要。</strong>台灣用 Epic 的醫院極少，所以「上 Epic 開源 repo」聽起來像別人的事；但 PDSQI-9 的本體是一張九項評分量表，評的是摘要的準確性、完整性、組織、清晰度、實用性與是否含汙名化語言——這些維度與 HIS 廠牌無關。對正在導入 AI 病摘的台灣醫院，這張量表可以直接拿來當院內驗收標準的起點，而且不必付費、不必綁定。唯一要自己補的是中文語境：汙名化語言這一項在中文病歷書寫裡的判準與英文不同，需要本地化而非直譯。另外提醒一個對照：<a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">主研究的七位醫師每份摘要要看約 10 分鐘</a>——若院內要自建驗收流程，這就是人力成本的量級參考。</span>
+      <span class="en"><strong>(3) PDSQI-9's portability matters more than the fact that it sits on Epic.</strong> Very few hospitals in Taiwan run Epic, so "published on Epic's open-source repository" sounds like somebody else's news. But PDSQI-9 itself is a nine-item scorecard rating summaries on accuracy, completeness, organisation, clarity, usefulness and freedom from stigmatising language — dimensions that have nothing to do with which HIS vendor you bought. For Taiwanese hospitals rolling out AI-written discharge summaries it can serve directly as the starting point for an internal acceptance standard, free and unbound. The one thing to supply locally is the Chinese context: what counts as stigmatising language in Chinese-language charting differs from English and needs localisation rather than translation. One benchmark worth carrying over: <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">the main study's seven physicians spent about ten minutes per summary</a> — that is the order of magnitude for staffing an in-house acceptance process.</span>
+    </p>
+    <p>
+      <span class="zh"><strong>(4) 展場上最值得追的本地技術不是 agent，是奇美與國衛院的細菌抗藥性預測。</strong><a href="https://tech.tvbs.com.tw/tech/4059748" target="_blank" rel="noopener">報導</a>指出這套系統利用既有細菌鑑定儀器的資料做預測——這與今天 RSNA 那則「把已經拍完的 CT 當成未被讀完的資料源」是同一個思路：不新增檢驗、不新增成本，從既有儀器輸出裡再榨出一層臨床資訊。這類作法在健保給付結構下特別有說服力，因為它不需要新的給付碼就能產生價值。同場另一條值得追的是宏碁智醫與新加坡 5 家機構為期兩年的骨質疏鬆篩檢軟體評估——這是台灣醫療 AI 少見的、把驗證做到境外多中心的安排，而驗證恰好是今天每一則新聞的共同缺口。</span>
+      <span class="en"><strong>(4) The local technology most worth following on the floor is not an agent but the bacterial resistance prediction from Chi Mei and the National Health Research Institutes.</strong> <a href="https://tech.tvbs.com.tw/tech/4059748" target="_blank" rel="noopener">The report</a> says the system predicts from data that existing bacterial identification instruments already produce — the same thinking as today's RSNA item treating an already-acquired CT as a data source not yet fully read: no new test, no new cost, one more layer of clinical information squeezed out of equipment output you already have. Under a single-payer reimbursement structure that argument is especially persuasive, because it creates value without needing a new payment code. The other thread worth following is Acer Medical's two-year osteoporosis screening software evaluation with five institutions in Singapore — a rare arrangement in Taiwanese medical AI that takes validation to multiple centres abroad, and validation is exactly the gap common to every story today.</span>
+    </p>
+  </div>
+</section>
+
+<section id="reading">
+  <h2>05 — Further Reading</h2>
+  <div class="sec-title">
+    <span class="zh">挑的是今天唯一報了完整對照數字的那一份、以及三份把「驗證」當主題而非附註的原始文件</span>
+    <span class="en">Chosen for the one document today that reports a full set of controls, plus three that treat verification as the subject rather than a footnote</span>
+  </div>
+
+  <ol class="reading">
+    <li>
+      <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">Predicting Transcriptional Responses to Diverse Perturbations with CellGemma — Google DeepMind technical report (preprint, 2026-12-01)</a>
+      <p class="why"><span class="zh">今天唯一一份自己把限制寫得比成果還細的文件。值得讀的不是 48.9%，是作者如何處理那個族群平均基線，以及他們為什麼選擇在報告裡明白寫出「抗原表現上升可能提高脫靶毒性風險」——這句話在一份自家發表的技術報告裡出現，本身就是訊號。</span><span class="en">The one document today whose limitations are written in more detail than its results. What is worth reading is not the 48.9% but how the authors handle that population-mean baseline, and why they chose to state in their own report that raising antigen expression could increase off-tumour toxicity risk — a sentence appearing in a vendor's own technical report is itself a signal.</span></p>
+    </li>
+    <li>
+      <a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">MedAgentBench v2: Improving Medical LLM Agent Design — PSB 2026 Proceedings, pp. 354–371</a>
+      <p class="why"><span class="zh">任何正在接 FHIR、要讓 agent 動到病歷的團隊，這十八頁的投資報酬率是今天最高的。它把「為什麼 agent 會在臨床任務上犯錯」拆成五個可逐一修的工程問題，而且每一項都附上修前修後的分數。記憶元件那個意外的泛化結果特別值得想一想。</span><span class="en">For any team wiring up FHIR and letting an agent touch records, these eighteen pages have today's highest return on reading time. They decompose why agents err on clinical tasks into five engineering problems that can be fixed one at a time, each with before-and-after scores. The memory component's accidental generalisation result is especially worth sitting with.</span></p>
+    </li>
+    <li>
+      <a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">MedicalRSI: Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution — arXiv:2611.26806</a>
+      <p class="why"><span class="zh">讀它是為了那個 harness 轉移的數字（16.8–32.3 個百分點）與那個 eICU 的 37.2%，兩者擺在一起說明了這整個方法的潛力與邊界。反事實增益這個獎勵設計也值得單獨看——它繞過了「沒有標準答案 harness」這個強化學習上的麻煩。</span><span class="en">Read it for the harness transfer range (16.8–32.3 points) and the 37.2% on eICU, which together mark both the method's promise and its boundary. The counterfactual gain reward deserves separate attention — it sidesteps the reinforcement-learning awkwardness of having no reference harness to compare against.</span></p>
+    </li>
+    <li>
+      <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Amazon-FMR/Ergo model card — Hugging Face (2026-12-01)</a>
+      <p class="why"><span class="zh">把它當成一份「廠商怎麼寫限制」的範本來讀。這張卡把純文字、永遠開啟推理、首次嘗試落後閉源模型、輸出可能自信地錯等等全部列出來，而且標明哪一個分數是獨立榜單跑的。對比今天其他幾份只給上限值的新聞稿，這份卡的誠實程度本身就是可用的採購資訊。</span><span class="en">Read it as a template for how a vendor writes limitations. This card lists text-only, always-on reasoning, first-attempt accuracy behind closed models and confidently wrong output, and marks which single score came from an independent leaderboard. Against today's other releases offering only ceilings, the card's candour is itself usable procurement information.</span></p>
+    </li>
+    <li>
+      <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">UW researchers build AI "judge" to grade AI-written patient summaries — WisBusiness (2026-11-25)</a>
+      <p class="why"><span class="zh">讀這則是為了拿到 PDSQI-9 的九個維度清單，而不是為了數字——因為公開報導一個一致性統計量都沒有。把它當成一張待自己填數字的表格：想在院內導入 AI 病摘的人，可以先用這九項設計自己的驗收，再去 JAMIA 與 npj Digital Medicine 找原始數據。</span><span class="en">Read this one for the list of PDSQI-9's nine dimensions rather than for figures, because the public coverage supplies no agreement statistic at all. Treat it as a form awaiting your own numbers: anyone rolling out AI-written summaries internally can design an acceptance process from those nine items first, then go to JAMIA and npj Digital Medicine for the underlying data.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section id="refs">
+  <h2>06 — References</h2>
+  <div class="sec-title">
+    <span class="zh">參考文獻</span>
+    <span class="en">References</span>
+  </div>
+
+  <div class="panel">
+    <ol class="refs">
+      <li>CellGemma: Predicting cell responses to help accelerate cancer research. <em>Google Blog / Google DeepMind</em>, 2026-12-01. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">blog.google</a></li>
+      <li>Predicting Transcriptional Responses to Diverse Perturbations with CellGemma (technical report, preprint). <em>Google DeepMind</em>, 2026-12-01. <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">storage.googleapis.com</a></li>
+      <li>CellGemma: predicting how cells respond to perturbations. <em>Corollary Labs</em>, 2026-12-01. <a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">corollary-labs.com</a></li>
+      <li>NVIDIA Open Models Advance Frontier for Enterprises and Industries. <em>NVIDIA Newsroom</em>, 2026-12-01. <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">nvidianews.nvidia.com</a></li>
+      <li>Amazon-FMR/Ergo model card. <em>Hugging Face</em>, 2026-12-01. <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">huggingface.co</a></li>
+      <li>Amazon releases its first open-weight model, Ergo, to protect enterprise "exhaust". <em>TechCrunch</em>, 2026-12-01. <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">techcrunch.com</a></li>
+      <li>Singapore-led research team develops medical AI model that analyses and explains diagnoses across multiple modalities and specialties (EVLF-FM; Nature Medicine, DOI 10.1038/s41591-026-04655-5, online 2026-10-29). <em>BrightSurf / SingHealth Duke-NUS AIMI</em>, 2026-12-01. <a href="https://www.brightsurf.com/news/86ZM3068/singapore-led-research-team-develops-groundbreaking-medical-ai-model-that-analyses-and-explains-diagnoses-across-multiple-modalities-and-specialties.html" target="_blank" rel="noopener">brightsurf.com</a></li>
+      <li>MedicalRSI: Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution. <em>arXiv:2611.26806 (preprint)</em>. <a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">arxiv.org</a></li>
+      <li>Chen E, Postelnik S, Black K, Jiang Y, Chen JH. MedAgentBench v2: Improving Medical LLM Agent Design. <em>Pacific Symposium on Biocomputing 2026</em>, pp. 354–371. <a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">psb.stanford.edu</a></li>
+      <li>UW researchers build AI "judge" to grade AI-written patient summaries (PDSQI-9). <em>WisBusiness / UW Health</em>, 2026-11-25. <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">wisbusiness.com</a></li>
+      <li>Healthcare AI News 12/2/26. <em>HIStalk</em>, 2026-12-02. <a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">histalk2.com</a></li>
+      <li>John Snow Labs Launches First Commercially Available Decision Models for Healthcare. <em>John Snow Labs</em>, 2026-11-23. <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">johnsnowlabs.com</a></li>
+      <li>More ways to move care forward with ChatGPT for Healthcare. <em>OpenAI</em>, 2026-11-16. <a href="https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare/" target="_blank" rel="noopener">openai.com</a></li>
+      <li>AI Is Getting Scary Good at Predicting Disease Risk From Just 3D Scans of Your Gut Fat (RSNA 2026, presented 2026-11-30). <em>Gizmodo</em>, 2026-12-01. <a href="https://gizmodo.com/ai-is-getting-scary-good-at-predicting-disease-risk-from-just-3d-scans-of-your-gut-fat-2000847184" target="_blank" rel="noopener">gizmodo.com</a></li>
+      <li>RSNA 2026: AI draft reporting boosts radiology accuracy and speed (summarising STAT, 2026-11-30). <em>News Minimalist</em>, 2026-12-01. <a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">newsminimalist.com</a></li>
+      <li>台灣醫療科技展登場 AI走進醫院日常作業. <em>TVBS TECH</em>, 2026-12-02. <a href="https://tech.tvbs.com.tw/tech/4059748" target="_blank" rel="noopener">tech.tvbs.com.tw</a></li>
+    </ol>
+    <div class="note">
+      <span class="zh"><strong>編輯說明：</strong>本期採用窗口為 11/23–12/03，重心在 12/01–12/02。四件事要誠實交代。<strong>一、未取得的原始文獻：</strong>EVLF-FM 的 Nature Medicine 頁面（DOI 10.1038/s41591-026-04655-5）本期多次嘗試皆無法取得，該則的所有數字（89.5%、84.2%、約 90%、4.25／5）全部出自 12/1 的機構新聞稿，不是論文本文；PDSQI-9 的 JAMIA 主研究與 npj Digital Medicine 後續研究亦未取得全文，該則只能依二手報導撰寫，而該報導沒有提供任何一致性統計量。MedicalRSI 的 arXiv 頁面取得的內容被截斷（讀到約 10 萬字元／共約 14.2 萬字元），未讀到完整限制章節，且該頁未標示投稿日期，本期以其被收錄的時序列為 11/30 前後，若需精確日期請逕查 arXiv。<strong>二、廠商自報、未經第三方稽核的數字：</strong>Ergo 的所有分數（DeepSWE 74.2、Terminal-Bench 4.0 46.2、FrontierSWE v2 31.5、GDPval-AA 86.2、FMR-Bench 全部項目）除 AutomationBench-AA 70.0 與 Briefcase-AA 1615 標示為獨立公開榜單外，皆為自報，FMR-Bench 更是 Amazon 內部 benchmark；John Snow Labs 的 0.917／0.901／0.930 與 PR-AUC 0.986／0.9992、成本估算（建立在每 GPU 小時 1.30 美元的假設上）皆為自報，對照的五個通用決策模型未點名，且數字未標明是準確率、F1 或 AUC 的哪一種；OpenAI 的 HealthBench Professional 74.4% 與每次 1.37 美元為其自家評估；Cognita 的 27%／31% 與 Aidoc First Read 的「歧異較少」均為廠商提供，後者未量化；NVIDIA 的「最高 5 倍吞吐量」與「最高 60% 準確率提升」皆為上限值而非中位數，且 CodonFM 5B 與 Nemotron 3.5 Decision 完全沒有 benchmark 數字、所有模型授權條款在新聞稿中均未列出。<strong>三、CellGemma 的數字層級：</strong>48.9%／32.7%／30.8%、15,905 種擾動、19,880 個基因敲降、五個化合物的逐株結果、兩位 T 細胞捐贈者等細節取自 DeepMind 技術報告本身（預印本，未經同儕審查）；「回收近 50% 更多訊號」一語出自 Google 官方部落格，而報告本身的表述是 48.9% 對 32.7%，約為基線的 1.5 倍、相差 16 個百分點，本期以報告數字為準。<strong>四、會議摘要而非論文：</strong>Pyrros 等人的體型多任務模型為 RSNA 年會發表（11/30），非同儕審查論文、未取得 FDA 核准，且報導明確指出未提供任何 AUC 或 C-index；MedAgentBench v2 為 PSB 2026 proceedings，其版權頁註記 2025 年，而其對照基線（原版最佳 69.67%）相對今日模型世代已舊。本期未使用付費牆後內容；STAT 的 RSNA 報導係透過 News Minimalist 的摘要引用，屬二手，原文未直接取得。</span>
+      <span class="en"><strong>Editor's note:</strong> This edition's window is November 23 to December 3, weighted to December 1–2. Four things need accounting for. <strong>One, primary sources not obtained:</strong> the Nature Medicine page for EVLF-FM (DOI 10.1038/s41591-026-04655-5) could not be retrieved despite repeated attempts, so every figure in that item (89.5%, 84.2%, about 90%, 4.25/5) comes from the 1 December institutional release rather than the paper; the JAMIA main study and npj Digital Medicine follow-up for PDSQI-9 were likewise not obtained in full, so that item rests on secondary coverage which supplies no agreement statistic whatsoever. The MedicalRSI arXiv page was retrieved truncated (about 100,000 of roughly 141,750 characters), so no full limitations section was read, and the page carried no submission date — this edition places it around November 30 by the sequence in which it was indexed, and anyone needing an exact date should check arXiv directly. <strong>Two, vendor-reported figures not independently audited:</strong> all of Ergo's scores (DeepSWE 74.2, Terminal-Bench 4.0 46.2, FrontierSWE v2 31.5, GDPval-AA 86.2 and every FMR-Bench entry) are self-reported except AutomationBench-AA 70.0 and Briefcase-AA 1615, which the card marks as independently run leaderboard results, and FMR-Bench is Amazon's own internal benchmark; John Snow Labs' 0.917/0.901/0.930 and PR-AUC 0.986/0.9992, plus cost estimates resting on an assumption of $1.30 per GPU hour, are all self-reported, the five comparison decision models go unnamed, and the figures are not labelled as accuracy, F1 or any particular AUC; OpenAI's HealthBench Professional 74.4% and $1.37 per response are its own evaluations; Cognita's 27%/31% and Aidoc First Read's "disagreed less" are vendor-supplied, the latter unquantified; and NVIDIA's "up to 5x throughput" and "up to 60% accuracy gains" are ceilings rather than medians, while CodonFM 5B and Nemotron 3.5 Decision carry no benchmark figures at all and no model's licence terms appear in the release. <strong>Three, the provenance of CellGemma's numbers:</strong> 48.9%/32.7%/30.8%, 15,905 perturbations, 19,880 gene knockdowns, the per-line results for five compounds and the two T-cell donors all come from the DeepMind technical report itself (a preprint, not peer reviewed); the phrase "nearly 50% more true biological signal" is from Google's official blog, whereas the report states 48.9% against 32.7%, roughly 1.5 times the baseline and a 16-point gap, and this edition uses the report's figures. <strong>Four, conference abstracts rather than papers:</strong> the Pyrros body-shape multi-task model was presented at the RSNA annual meeting on November 30, is not peer reviewed, holds no FDA clearance, and the coverage states explicitly that no AUC or C-index was given; MedAgentBench v2 appears in the PSB 2026 proceedings with a copyright notice dated 2025, and its comparison baseline (the original best of 69.67%) is behind today's model generation. No paywalled content was used in this edition; STAT's RSNA coverage is cited through News Minimalist's summary and is therefore secondary, the original not having been retrieved directly.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <div>
+      <span class="zh">AI／醫療AI 每日新知日報 · 由 Claude 於台北時間每日自動產出 · 本期主題：星期四／技術突破<br>本報告內容經來源查證，但不構成投資或醫療建議。所有數據請以原始出處為準。</span>
+      <span class="en">AI &amp; Medical AI Daily · Generated automatically by Claude, daily, Taipei time · Today's rotation: Thursday / Technology Breakthroughs<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span>
+    </div>
+    <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com / 返回 peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"></path></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+  </div>
+</footer>
+</main>
+
+<div class="fabs">
+  <button class="up" id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  <a class="home-fab" href="../index.html" title="回到日報首頁" aria-label="回到日報首頁 / Back to all reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg></a>
+</div>
+
+<script>
+function setLang(l){
+  document.body.classList.remove('lang-zh','lang-en');
+  document.body.classList.add('lang-'+l);
+  document.documentElement.lang = (l==='zh') ? 'zh-Hant' : 'en';
+  document.getElementById('b-zh').classList.toggle('on', l==='zh');
+  document.getElementById('b-en').classList.toggle('on', l==='en');
+  document.title = (l==='zh')
+    ? 'AI／醫療AI 每日新知日報 · 2026-12-03'
+    : 'AI & Medical AI Daily · 2026-12-03';
+}
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  document.getElementById('theme-ic').textContent =
+    document.body.classList.contains('dark') ? '◑' : '◐';
+}
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+  document.body.classList.add('dark');
+  document.getElementById('theme-ic').textContent = '◑';
+}
+window.addEventListener('scroll', function(){
+  document.getElementById('up').classList.toggle('show', window.scrollY > 600);
+});
+
+(function(){
+  var el = document.getElementById('ghs');
+  if (!el || typeof fetch !== 'function') return;
+  fetch('https://api.github.com/repos/tingwei161803/ai-medical-daily', {headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || typeof d.stargazers_count !== 'number') return;
+      var n = d.stargazers_count;
+      el.textContent = n >= 1000 ? (Math.round(n/100)/10) + 'k' : String(n);
+    })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
