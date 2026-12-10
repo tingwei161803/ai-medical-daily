@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-08-27.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-08-27.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-08-27.html" />
-<meta name="description" content="CliniCARE-Bench ran 16 agentic systems over 750 patient cases: four-way accuracy of 65.3–76.1%, dropping another 4.8–14.8 points once shortcut answers are stripped out. The same week, ConceptCLIP baked interpretability into pretraining with 23M concept triplets and open weights — while Nature Medicine showed the same explanation helps clinicians and misleads laypeople.">
+<meta name="description" content="CliniCARE-Bench ran 16 agentic systems over 750 cases at 65.3–76.1%, dropping up to 14.8 points once shortcuts are stripped; ConceptCLIP baked explanations in.">
 <meta name="report-date" content="2026-08-27">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="答對不等於做對：過程要能查">
 <!-- 原標題：答對不等於做對：這一週三份醫療 AI 技術成績單，全部卡在「過程能不能查」 -->
 <meta name="report-title-en" content="Right answer, wrong route: the process must be auditable">
 <!-- 原標題：Right Answer, Wrong Route: Three Medical-AI Scorecards This Week All Broke on the Same Question — Can You Audit the Path? -->
-<meta name="report-summary-zh" content="CliniCARE-Bench 讓 16 個醫療 AI 代理跑 750 個病例，四分類準確率 65.3–76.1%，但扣掉抄捷徑的答案再掉 4.8–14.8 個百分點；同一週 ConceptCLIP 用 2,300 萬組概念三元組把可解釋性寫進預訓練並開源權重，Nature Medicine 卻證明同一份解釋對醫師有用、對外行有害。">
-<meta name="report-summary-en" content="CliniCARE-Bench ran 16 agentic systems over 750 patient cases: four-way accuracy of 65.3–76.1%, dropping another 4.8–14.8 points once shortcut answers are stripped out. The same week, ConceptCLIP baked interpretability into pretraining with 23M concept triplets and open weights — while Nature Medicine showed the same explanation helps clinicians and misleads laypeople.">
+<meta name="report-summary-zh" content="16 個 AI 代理跑 750 個病例，準確率 65.3–76.1%，扣掉抄捷徑再掉 4.8–14.8 點；ConceptCLIP 把解釋寫進預訓練。">
+<meta name="report-summary-en" content="CliniCARE-Bench ran 16 agentic systems over 750 cases at 65.3–76.1%, dropping up to 14.8 points once shortcuts are stripped; ConceptCLIP baked explanations in.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HJLDQZDK5V"></script>
 <script>
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Not 'a few points higher' this week: the frontier moved from accuracy to auditability.</span></li>
+      <li><span class="en">16 agents answered about 70% right; stripping shortcuts cost up to 14.8 points.</span></li>
+      <li><span class="en">ConceptCLIP baked explanations into pretraining with 23M triplets.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,20 +110,23 @@
     <h3>
       <span class="en">ConceptCLIP: 23 million image–text–concept triplets turn interpretability from a post-hoc patch into a pretraining objective</span>
     </h3>
+    <p class="takeaway"><span class="en">Post-hoc explanations share one flaw: explanation and decision come from different sources. ConceptCLIP puts concept alignment in the loss function, making explanation part of the representation.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On August 17, Hao Chen's group at the Hong Kong University of Science and Technology published ConceptCLIP in <a href="https://www.nature.com/articles/s41551-026-01764-x" target="_blank" rel="noopener">Nature Biomedical Engineering</a>, releasing alongside it MedConcept-23M — 23 million biomedical image–text–concept triplets. Where ordinary contrastive vision–language pretraining aligns an image with a block of text, ConceptCLIP adds region–concept alignment, so the model can point to the part of the image it relied on and name the medical concept that region maps to. Evaluation spans <strong>78 datasets across 10 imaging modalities</strong> — chest X-ray, CT, MRI, mammography, whole-slide histopathology, endoscopy, ultrasound, dermatology, retinal imaging and more — comprising 68 public datasets, 9 private ones, and a newly curated PMC-9K set of 9,222 image–text pairs. Weights are on Hugging Face, code on <a href="https://github.com/JerrryNie/ConceptCLIP" target="_blank" rel="noopener">GitHub</a>, and the dataset captions at <a href="https://huggingface.co/datasets/JerrryNie/MedConcept-23M" target="_blank" rel="noopener">Hugging Face Datasets</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41551-026-01764-x" target="_blank" rel="noopener">Nature Biomedical Engineering, 2026-08-17</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">For two years, interpretability in medical imaging foundation models has been almost entirely post-hoc: Grad-CAM heat maps, attention visualisations, or asking an LLM to narrate its reasoning. All share one flaw — the explanation and the decision come from different places. How the model computed its answer is one thing; the story generated afterwards is another. ConceptCLIP puts concept alignment inside the loss function, making the explanation part of the representation itself. The paper's accompanying clinician user study, run across three imaging modalities, found that concept-based explanations helped clinicians verify predictions and spot potential errors — a more interesting result than any benchmark number, because it answers whether the explanation is *useful*, not merely whether one exists.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Nine of the 78 datasets are private, so that portion of the results cannot be fully reproduced externally. The user study covers three modalities, not all ten. Parameter count and training compute are not disclosed in the accessible material, and what MedConcept-23M releases on Hugging Face is the captions rather than every source image — rebuilding the full corpus requires sourcing the images yourself.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41551-026-01764-x" target="_blank" rel="noopener">Nature Biomedical Engineering, 2026-08-17</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,20 +137,23 @@
     <h3>
       <span class="en">CliniCARE-Bench: 16 agentic systems get roughly seven in ten right — until shortcut answers are subtracted, costing up to 14.8 points</span>
     </h3>
+    <p class="takeaway"><span class="en">Audit and Q&amp;A differ fundamentally: an audit demands a reviewable chain of reasoning, not a conclusion that happens to be right.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A multi-institution team including Stanford's Nigam H. Shah released <a href="https://arxiv.org/abs/2608.07796" target="_blank" rel="noopener">CliniCARE-Bench</a> (arXiv:2608.07796) on August 7. It takes 25 clinician-validated retrospective audit scenarios and instantiates them as 750 patient-specific cases derived from real MIMIC-IV data, asking each system for one of four verdicts: Yes, No, Indeterminate (Lack of Data), or Indeterminate (Medically Ambiguous). Across 16 agentic systems, four-way accuracy ranged from <strong>65.3% to 76.1%</strong>. The paper then defines defect-free accuracy — credit only when the verdict is correct *and* the reasoning avoided explicitly prohibited shortcuts — and that figure comes in <strong>4.8 to 14.8 points lower</strong>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2608.07796" target="_blank" rel="noopener">arXiv:2608.07796, 2026-08-07</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Two design choices deserve to be copied. First, splitting "not enough data" from "medically ambiguous" into separate verdicts: most medical QA benchmarks offer only right or wrong, forcing a guess when information is missing and thereby rewarding confident error. Second, defect-free accuracy moves evaluation from *was the output correct* to *was the process acceptable*. That is precisely the difference between an audit and a quiz — an audit demands a reviewable chain of reasoning, not a conclusion that happens to be right. Read it against the Microsoft Research and Scripps finding published earlier this year in <a href="https://www.nature.com/articles/s41591-026-04501-8" target="_blank" rel="noopener">Nature Medicine</a>, where frontier models held their accuracy even after critical visual information was removed — meaning they were not looking at the image at all — and the two results are the same lesion in different contrast.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is an arXiv preprint and has not been peer reviewed. The abstract does not name the 16 systems or break out individual scores, so the public summary gives no way to tell which vendor lost the most. All 25 scenarios derive from MIMIC-IV — critical-care data from a single US academic centre — and transferability to Taiwanese or European health systems is untested.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2608.07796" target="_blank" rel="noopener">arXiv:2608.07796, 2026-08-07</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,20 +164,23 @@
     <h3>
       <span class="en">EHR-Complex: 52K tasks, 3,800 failure traces, a 62.3% ceiling — and consistency below 50% when you run it four times</span>
     </h3>
+    <p class="takeaway"><span class="en">62.3% single-shot accuracy looks usable in a demo, but a system that disagrees with itself more than half the time over four runs cannot do claims audits.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Yitong Qiao and colleagues built <a href="https://arxiv.org/abs/2606.23301" target="_blank" rel="noopener">EHR-Complex</a> (arXiv:2606.23301) on top of MIMIC-IV — 365,000 patients, 31 tables, over 500 million records — generating roughly <strong>52,000 tasks</strong> across six clinical intents, supporting both patient-level and population-level queries. Agents must actually execute SQL or Python in a sandbox to answer. Top exact-match performance is <strong>62.3%</strong>. More telling: <strong>Pass^k consistency drops below 50% for nearly all evaluated models at k=4</strong>. Analysis of more than 3,800 failed attempts sorts the errors into three buckets: SQL logic mistakes, medical-code lookup failures, and semantic misreadings.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2606.23301" target="_blank" rel="noopener">arXiv:2606.23301, 2026-06-22</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Pass^k is the number worth citing. It asks not "does one run get it right" but "does the same question come out right every time across k runs". A 62.3% single-shot score looks usable in a demo video, but a system that answers inconsistently on two of four attempts cannot compute a hospital quality metric or audit a reimbursement claim — those jobs need reproducibility, not an expected value. It also explains why medical-code lookup earns its own failure category: the hierarchy relations in ICD-10 and SNOMED are not something a language model can infer from general knowledge, they must be looked up, and models are unusually good at papering over a missing lookup with fluent prose.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Also an unreviewed arXiv preprint, submitted June 22. Tasks are programmatically generated, so their distribution may not match what clinical staff actually ask. The author list is weighted toward Ant Group and Zhejiang University; whether the evaluated model set includes their own systems requires reading the full paper.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2606.23301" target="_blank" rel="noopener">arXiv:2606.23301, 2026-06-22</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,16 +191,19 @@
     <h3>
       <span class="en">The same explanation helps the expert and fools the novice: Nature Medicine shows XAI has no universal setting</span>
     </h3>
+    <p class="takeaway"><span class="en">The same explanation can help experts and mislead beginners: the clinician version and the patient version must be two different UIs.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Led by Orson Xu of Columbia's Department of Biomedical Informatics, with MIT's Marzyeh Ghassemi and Stanford's Roxana Daneshjou among the co-authors, this <a href="https://www.nature.com/articles/s41591-026-04553-w" target="_blank" rel="noopener">Nature Medicine</a> paper of August 4 tested explainable AI in dermatological diagnosis. Non-experts and primary care physicians diagnosed skin conditions from images, with and without various XAI aids — confidence scores, similar-image retrieval, heat maps, and LLM-written explanations. The two groups diverged sharply. <strong>Lay accuracy rose, but by deference</strong>: they trusted LLM explanations regardless of correctness, and found vaguer explanations more convincing. <strong>Clinicians did best with the bare prediction and no explanation at all</strong> — they caught the model's errors and were not led astray by incorrect assistance. <a href="https://news.mit.edu/2026/medical-ai-assistance-benefits-vary-based-on-user-expertise-0804" target="_blank" rel="noopener">MIT News</a> quotes the researchers' conclusion: "the same explanation can help an expert and mislead a beginner."</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04553-w" target="_blank" rel="noopener">Nature Medicine, 2026-08-04</a> · <a href="https://news.mit.edu/2026/medical-ai-assistance-benefits-vary-based-on-user-expertise-0804" target="_blank" rel="noopener">MIT News, 2026-08-04</a></p></div>
+    <details><summary><span class="en-inline">Why it matters ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is a counterpunch to the two benchmarks above. CliniCARE-Bench and ConceptCLIP both assume better explanations mean safer systems; this paper shows the effect depends entirely on the receiver's ability to push back. For someone equipped to disagree, an explanation is an auditing tool. For someone who is not, it is a persuasion tool. The design implication is blunt: the clinician-facing and patient-facing renderings of the same model output have to be two different interfaces, not the same one in a different font. And with OpenAI having wired <a href="https://openai.com/index/introducing-chatgpt-health/" target="_blank" rel="noopener">ChatGPT Health</a> straight into patient portals, where the overwhelming majority of users are non-experts, "vaguer explanations were more convincing" is the sentence in this study that should keep product managers awake.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04553-w" target="_blank" rel="noopener">Nature Medicine, 2026-08-04</a> · <a href="https://news.mit.edu/2026/medical-ai-assistance-benefits-vary-based-on-user-expertise-0804" target="_blank" rel="noopener">MIT News, 2026-08-04</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -187,20 +214,23 @@
     <h3>
       <span class="en">The engineering half of Epic UGM 2026: a generative model on 320 million patients, and an agent factory handed to people who cannot code</span>
     </h3>
+    <p class="takeaway"><span class="en">Academia is pushing evaluation toward 'auditable process, consistent reruns' while industry's biggest bet is a generative model trained on data too vast to trace case by case.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Epic held its annual Users Group Meeting in Verona, Wisconsin on August 17–20 (<a href="https://healthtechhotspot.com/epic-ugm-2026-recap-cosmos-curiosity-epicops-and-an-expanding-ai-footprint/" target="_blank" rel="noopener">20,000-plus attendees across roughly 500 sessions</a>; <a href="https://www.fiercehealthcare.com/health-tech/epic-expands-ai-ambitions-agent-platform-cosmos-powered-predictions-and-deeper-workflow" target="_blank" rel="noopener">Fierce Healthcare counts 8,400 in person and around 70,000 including virtual</a>). Three engineering outputs: <strong>Curiosity</strong>, a generative model trained on Cosmos data to forecast outcomes such as readmission and stroke risk, available to data-contributing Cosmos members from March 2027, with Cosmos now covering 320 million patients and 23 billion encounters; <strong>Agent Factory</strong>, a no-code platform for building and orchestrating agents with 120-plus pre-built ones included, going broadly available in 2027, where early adopter ECU Health built a transfer-request summarisation agent estimated to save 20 hours a week; and <strong>Ergo / Ergo Visit</strong>, an AI-native clinical interface shipping November 2026, whose visit-prep function draws on 320 million de-identified records.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.fiercehealthcare.com/health-tech/epic-expands-ai-ambitions-agent-platform-cosmos-powered-predictions-and-deeper-workflow" target="_blank" rel="noopener">Fierce Healthcare, 2026-08</a> · <a href="https://healthtechhotspot.com/epic-ugm-2026-recap-cosmos-curiosity-epicops-and-an-expanding-ai-footprint/" target="_blank" rel="noopener">HealthTech HotSpot, 2026-08</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Set Curiosity beside the three items above and an awkward mismatch appears. Academia is pushing evaluation toward auditable process and run-to-run consistency; the industry's largest single bet is a generative risk-prediction model trained on a corpus too large to trace case by case. That is not to say Epic is wrong — longitudinal data on 320 million people is an asset perhaps three organisations on earth possess — but when Curiosity begins emitting readmission risk scores in March 2027, CliniCARE-Bench's defect-free framing lands squarely on it. Agent Factory's exposure is more concrete: 120 pre-built agents, no code required, each hospital customising its own, distributes the agent safety boundary from one vendor's responsibility across thousands of hospital configuration screens — and EHR-Complex's Pass^k result already tells us the same agent run four times need not give the same answer.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">ECU Health's "20 hours a week" and Ask Emmie's "1,000 call-centre hours saved" at Sutter Health are customer-reported and not independently audited. Neither Curiosity nor Agent Factory has shipped (March 2027 and 2027 respectively), so every description comes from vendor presentations with no independently verified performance figure attached. The two attendance counts conflict (20,000 versus 8,400 in person); both are listed here rather than reconciled.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.fiercehealthcare.com/health-tech/epic-expands-ai-ambitions-agent-platform-cosmos-powered-predictions-and-deeper-workflow" target="_blank" rel="noopener">Fierce Healthcare, 2026-08</a> · <a href="https://healthtechhotspot.com/epic-ugm-2026-recap-cosmos-curiosity-epicops-and-an-expanding-ai-footprint/" target="_blank" rel="noopener">HealthTech HotSpot, 2026-08</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -211,20 +241,23 @@
     <h3>
       <span class="en">Suki goes the other way: in the age of ambient scribing, rebuilding plain dictation as an API</span>
     </h3>
+    <p class="takeaway"><span class="en">The real bottleneck is not 'can it generate' but 'can it edit precisely': Suki split dictation into an API.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">AI scribe company Suki launched <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/ai-scribe-suki-rolls-out-ai-driven-clinical-dictation-tool" target="_blank" rel="noopener">Suki Dictation</a> on August 25 — natively built inside Epic and Meditech, deployable standalone or alongside Suki for Clinicians, and offered via API and SDKs for third-party health tech products to embed. Unlike ambient documentation, which passively records the encounter, this lets clinicians actively edit by typing or voice command, placing text exactly where they want it in the chart. Pilot user Edward Mintz, a pulmonary and critical care physician at Witham Medical Group, reports saving at least one to two hours a day. Chief product officer Abhi Pathak framed it this way: "We are not trying to win by locking people into a bigger bundle. We are trying to give health system clinicians the freedom to choose exactly what they need." The company also previewed next-generation streaming speech recognition, conversational voice editing and AI-assisted procedure notes.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.fiercehealthcare.com/ai-and-machine-learning/ai-scribe-suki-rolls-out-ai-driven-clinical-dictation-tool" target="_blank" rel="noopener">Fierce Healthcare, 2026-08-25</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is a technical fork worth noticing. The dominant narrative of the last three years has been that ambient AI would eat dictation: the clinician does nothing, the AI listens and drafts. Suki is betting the opposite way — that when a generated draft still needs heavy editing, the bottleneck is not generation but precise correction. Turning dictation into an API concedes that voice is an atomic operation inside the clinical workflow rather than a complete product. It also explains the refusal to bundle: with Epic shipping Ergo and Agent Factory, any third party competing head-on for the whole workflow is fighting uphill, and becoming the component everyone else has to license is a defensible place to stand.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The "one to two hours a day" figure comes from a single pilot physician — sample size one, with no control arm or time-and-motion study. The coverage discloses no pricing, no word error rate, no supported languages, and no count of contracted organisations.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.fiercehealthcare.com/ai-and-machine-learning/ai-scribe-suki-rolls-out-ai-driven-clinical-dictation-tool" target="_blank" rel="noopener">Fierce Healthcare, 2026-08-25</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -235,20 +268,23 @@
     <h3>
       <span class="en">A JAMA viewpoint argues that once AI clearly beats physicians, mandating a human in the loop locks in worse care</span>
     </h3>
+    <p class="takeaway"><span class="en">Human–AI collaboration losses may not come from humans dragging the model down — the interface may simply put the human in the wrong place.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A <a href="https://jamanetwork.com/journals/jama/article-abstract/2852952" target="_blank" rel="noopener">JAMA viewpoint</a> (DOI 10.1001/jama.2026.15380) with Ezekiel J. Emanuel of the University of Pennsylvania's Department of Medical Ethics and Health Policy as corresponding author appeared on August 17 under the title "Will Autonomous AI Exceed AI-Aided Physicians as the Best Medical Care?", with an <a href="https://www.eurekalert.org/news-releases/1140050" target="_blank" rel="noopener">EurekAlert release the same day</a>. <a href="https://the-decoder.com/as-ai-beats-doctors-regulators-shouldnt-force-a-human-into-the-loop-jama-piece-says/" target="_blank" rel="noopener">The Decoder's August 18 summary</a> lists the evidence cited: Google's AMIE outperformed primary care doctors in simulated consultations; ChatGPT o3 reached the correct diagnosis first in 60% of complex cases against 15.9% for internists; GPT-4 alone scored 92% on diagnostic reasoning while physicians with AI access scored 76%. The piece argues that rules requiring physician sign-off risk institutionalising inferior care by 2030. Co-authors include Curai Health CEO Neal Khosla, whose father invests in both OpenAI and Curai.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://jamanetwork.com/journals/jama/article-abstract/2852952" target="_blank" rel="noopener">JAMA, 2026-08-17</a> · <a href="https://www.eurekalert.org/news-releases/1140050" target="_blank" rel="noopener">EurekAlert, 2026-08-17</a> · <a href="https://the-decoder.com/as-ai-beats-doctors-regulators-shouldnt-force-a-human-into-the-loop-jama-piece-says/" target="_blank" rel="noopener">The Decoder, 2026-08-18</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Read alongside today's dermatology XAI paper, an uncomfortable question surfaces. Emanuel and colleagues' "GPT-4 alone 92%, doctors with AI 76%" and Nature Medicine's finding that clinicians perform best with a bare prediction and worse once explanations are added may be two readings of the same phenomenon: the loss in human–AI collaboration need not come from humans dragging the model down, it may come from interfaces putting the human in the wrong place. The two attributions point to opposite policies — remove the human, or rebuild the interface. Given that nearly all the evidence comes from simulation rather than delivered care, the first is a far harder bet to unwind than the second.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is a viewpoint, not primary research. The authors themselves concede that nearly all the evidence comes from simulations rather than delivered patient care, and that invasive procedures still require physicians. Two authors hold direct financial interests in the spread of autonomous AI — a conflict to discount for while reading. The JAMA text sits behind a paywall; the figures in this item are taken from the EurekAlert release and The Decoder's secondary summary, not from the full article.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://jamanetwork.com/journals/jama/article-abstract/2852952" target="_blank" rel="noopener">JAMA, 2026-08-17</a> · <a href="https://www.eurekalert.org/news-releases/1140050" target="_blank" rel="noopener">EurekAlert, 2026-08-17</a> · <a href="https://the-decoder.com/as-ai-beats-doctors-regulators-shouldnt-force-a-human-into-the-loop-jama-piece-says/" target="_blank" rel="noopener">The Decoder, 2026-08-18</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -259,20 +295,23 @@
     <h3>
       <span class="en">Six Nordic countries turn national longitudinal health data into a federated AI platform — and publish the blueprint in Nature Medicine</span>
     </h3>
+    <p class="takeaway"><span class="en">The Nordics wrote cross-border data governance first, models second — the opposite of Epic concentrating 320 million people's data in one vendor.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The <a href="https://www.nature.com/articles/s41591-026-04575-4" target="_blank" rel="noopener">Nordic AI-Health Initiative</a> paper, led by Ole A. Andreassen with 22 authors, appeared in Nature Medicine on August 14 under the subtitle "technical foundations, data assets, and a roadmap for deployment". Authors span Norway, Sweden, Denmark, Finland, Iceland and Estonia. The goal is a federated Nordic health ecosystem: rather than centralising data, models travel to where the data sits, under regulation-compliant access controls, to support development of generalisable medical AI.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04575-4" target="_blank" rel="noopener">Nature Medicine, 2026-08-14</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">What matters here for a Taiwanese reader is not novelty — federated learning is not a new idea — but sequencing. The Nordics fixed cross-border data governance and standards first, then talked about models; that is very nearly the path Taiwan's Ministry of Health has taken by building FHIR Box before deploying AI applications (see the Taiwan section). Epic's Cosmos, by contrast, concentrates 320 million people's data with one vendor and wins on scale. The difference between the two architectures will show up concretely in two places over the next few years: who can build models that generalise across systems, and who is answerable when a model errs — centralised gives you one accountable party, federated distributes responsibility across each participating country's governance framework.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The paper is a blueprint and roadmap; the publicly accessible portion does not state the exact record counts of each country's data assets, nor list dated milestones. No unverified scale figures are quoted here.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04575-4" target="_blank" rel="noopener">Nature Medicine, 2026-08-14</a></p></div>
+    </details>
   </div>
 </section>
 

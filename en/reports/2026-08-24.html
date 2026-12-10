@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-08-24.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-08-24.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-08-24.html" />
-<meta name="description" content="Two prospective studies landed in Nature Medicine on Aug 19. LiON, a contrast-CT liver AI, hit AUC 0.952 in a 10,333-patient prospective trial, surfaced 51 previously overlooked lesions including 15 malignancies, and triggered 37 amended reports. SHAKED, an LLM decision-support system in Rambam's emergency department, logged zero adverse events and 99 of 100 expert-approved outputs across 1,138 patients — yet clinician uptake fell from 68% to 30%, and the authors state the findings do not justify deployment. Read against PLOS's 1,357-to-3 audit and an NEJM AI automation-bias trial, today asks one question: which clinical AI actually changes patient outcomes.">
+<meta name="description" content="LiON hit AUC 0.952 and recovered 51 overlooked lesions; SHAKED was safe and accurate yet uptake fell 68% to 30%: accuracy or continued use decides clinical AI?">
 <meta name="report-date" content="2026-08-24">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="AI 讀 CT 撿回病灶，讀病歷被棄用">
 <!-- 原標題：同一天、同一本期刊、兩種結局：AI 讀 CT 撿回 51 個被漏掉的病灶，AI 讀病歷被醫師默默棄用 -->
 <meta name="report-title-en" content="Same day, same journal: CT AI finds lesions, chart AI gets dropped">
 <!-- 原標題：Same day, same journal, two endings: AI reading CT recovered 51 missed lesions; AI reading charts was quietly abandoned -->
-<meta name="report-summary-zh" content="8/19《Nature Medicine》同日刊出兩份前瞻研究：肝臟 AI「LiON」在 10,333 人前瞻試驗中 AUC 0.952、撿回 51 個原被漏掉的病灶（含 15 個惡性）、促成 37 份修正報告；以色列 Rambam 的 LLM 急診決策支援「SHAKED」在 1,138 名病人中零不良事件、99/100 輸出經專家認可，醫師使用率卻從 68% 一路掉到 30%，作者直言「現階段不足以支持臨床部署」。搭配 PLOS 的 1,357 比 3 與一份 NEJM AI 自動化偏誤試驗，今天拆解的問題只有一個：什麼樣的臨床 AI 真的改變了病人結果。">
-<meta name="report-summary-en" content="Two prospective studies landed in Nature Medicine on Aug 19. LiON, a contrast-CT liver AI, hit AUC 0.952 in a 10,333-patient prospective trial, surfaced 51 previously overlooked lesions including 15 malignancies, and triggered 37 amended reports. SHAKED, an LLM decision-support system in Rambam's emergency department, logged zero adverse events and 99 of 100 expert-approved outputs across 1,138 patients — yet clinician uptake fell from 68% to 30%, and the authors state the findings do not justify deployment. Read against PLOS's 1,357-to-3 audit and an NEJM AI automation-bias trial, today asks one question: which clinical AI actually changes patient outcomes.">
+<meta name="report-summary-zh" content="LiON AUC 0.952、撿回 51 個病灶；SHAKED 安全準確，使用率卻從 68% 掉到 30%：成敗看準確率，還是「有沒有人繼續用」？">
+<meta name="report-summary-en" content="LiON hit AUC 0.952 and recovered 51 overlooked lesions; SHAKED was safe and accurate yet uptake fell 68% to 30%: accuracy or continued use decides clinical AI?">
 <link rel="stylesheet" href="/assets/report.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HJLDQZDK5V"></script>
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Two prospective evaluations on the same day, opposite conclusions.</span></li>
+      <li><span class="en">LiON hit AUC 0.952, recovering 51 lesions, 15 of them malignant.</span></li>
+      <li><span class="en">SHAKED was safe and accurate, yet clinician uptake fell from 68% to 30%.</span></li>
+    </ul>
+  </div>
+</section>
 
 <!-- ============ TOP STORIES ============ -->
 <section id="top">
@@ -97,23 +112,26 @@
     <h3>
       <span class="en">SHAKED, an emergency-department LLM: safe, accurate, and gradually abandoned</span>
     </h3>
+    <p class="takeaway"><span class="en">SHAKED's model was accurate and safe, yet the busier doctors were, the less they used it: OR 0.72 per hour on shift turns adoption into a measurable endpoint.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On August 19, Rambam Health Care Campus in Israel — with collaborators at the Technion, Mayo Clinic and Beth Israel Deaconess — published <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">a DECIDE-AI stage-1 prospective pilot in <em>Nature Medicine</em></a>. The LLM clinical decision support system <strong>SHAKED</strong> ran in one emergency-department wing while a parallel wing kept standard operations, over four weeks, <strong>with 1,138 patients analysed (584 in the intervention wing)</strong>. The result splits three ways. <strong>(1) It was safe</strong>: <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">no adverse events were detected and expert review rated 99 of 100 sampled outputs clinically appropriate</a>. <strong>(2) The benefit did not materialise</strong>: <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">length of stay was 4.9 hours in both wings (P = 0.99) and the 9.4-minute reduction in consultation cycle time missed significance (P = 0.077)</a>. <strong>(3) Uptake collapsed</strong>: <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">adoption fell from 68% to 30% across the study and tracked workload closely (OR = 0.72 per shift hour, 95% CI 0.62–0.83)</a>. The one setting that bucked the trend was radiology consultation (<a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">OR = 2.98, 95% CI 1.58–5.63</a>). The authors' conclusion is unusually blunt: <strong>"sustained clinician engagement, rather than algorithmic accuracy, may be the key barrier," and the findings "do not justify clinical deployment of AI clinical decision support at this stage."</strong></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
-      <p class="val">
-        <span class="en">For three years nearly every clinical-LLM study has answered one question: <strong>is the model accurate enough?</strong> SHAKED replaces the question. The model was accurate (99/100) and safe (zero adverse events), yet in a live emergency department it was <strong>used less each week — and least by the clinicians who were busiest</strong>. That inverts the commercial story about AI saving time: <strong>if AI only gets used when you are not busy, it is not addressing busyness at all.</strong> OR = 0.72 per shift hour is the coefficient of the week, because it turns adoption into something measurable and usable as an endpoint. It also annotates the <em>PLOS Digital Health</em> finding that <a href="https://journals.plos.org/digitalhealth/article?id=10.1371%2Fjournal.pdig.0001597" target="_blank" rel="noopener">only 3 of 1,357 cleared devices were tested on patient outcomes</a>: even when you do run the trial, you may measure nothing — because the intervention was diluted by its own users mid-study. Catching exactly this is what the DECIDE-AI framework was designed for, and SHAKED is one of the few studies to follow it honestly and publish the negative result.</span>
-      </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Players</span></div>
-      <p class="val">
-        <span class="en">SHAKED is an in-house LLM decision-support system at Rambam (Haifa); authors Leibovitch, Ahituv, Gorenshtein, Aran, Sorka, Miron and Shelly are affiliated with Rambam, the Technion, Mayo Clinic and Beth Israel Deaconess. The underlying foundation model is not disclosed. The study is <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">DECIDE-AI stage 1 (early live clinical evaluation)</a>, not an efficacy trial; the comparator is standard operations in a parallel wing of the same department.</span>
-      </p></div>
-    <div class="src">
+<div class="src">
       <span class="en-inline">Sources: </span>
       <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">Nature Medicine（原始論文）</a> ·
       <a href="https://www.nature.com/nm/articles" target="_blank" rel="noopener">Nature Medicine 最新文章列表</a>
     </div>
+    <details><summary><span class="en-inline">Why it matters · Players ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">For three years nearly every clinical-LLM study has answered one question: <strong>is the model accurate enough?</strong> SHAKED replaces the question. The model was accurate (99/100) and safe (zero adverse events), yet in a live emergency department it was <strong>used less each week — and least by the clinicians who were busiest</strong>. That inverts the commercial story about AI saving time: <strong>if AI only gets used when you are not busy, it is not addressing busyness at all.</strong> OR = 0.72 per shift hour is the coefficient of the week, because it turns adoption into something measurable and usable as an endpoint. It also annotates the <em>PLOS Digital Health</em> finding that <a href="https://journals.plos.org/digitalhealth/article?id=10.1371%2Fjournal.pdig.0001597" target="_blank" rel="noopener">only 3 of 1,357 cleared devices were tested on patient outcomes</a>: even when you do run the trial, you may measure nothing — because the intervention was diluted by its own users mid-study. Catching exactly this is what the DECIDE-AI framework was designed for, and SHAKED is one of the few studies to follow it honestly and publish the negative result.</span>
+      </p></div>
+<div class="row"><div class="lab"><span class="en-inline">Players</span></div>
+      <p class="val">
+        <span class="en">SHAKED is an in-house LLM decision-support system at Rambam (Haifa); authors Leibovitch, Ahituv, Gorenshtein, Aran, Sorka, Miron and Shelly are affiliated with Rambam, the Technion, Mayo Clinic and Beth Israel Deaconess. The underlying foundation model is not disclosed. The study is <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">DECIDE-AI stage 1 (early live clinical evaluation)</a>, not an efficacy trial; the comparator is standard operations in a parallel wing of the same department.</span>
+      </p></div>
+    </details>
   </div>
 
   <!-- 2 -->
@@ -125,23 +143,26 @@
     <h3>
       <span class="en">LiON: a liver-cancer CT AI validated in 33,000 patients, catching 51 lesions the workflow had missed</span>
     </h3>
+    <p class="takeaway"><span class="en">LiON and SHAKED differ not in model cleverness but in intervention form: a safety net needs no doctor to switch it on.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The second <em>Nature Medicine</em> paper of the same day comes from Yu Shi (corresponding author) in the radiology department of Shengjing Hospital, China Medical University, with <strong>Alibaba's DAMO Academy, King's College London and EURECOM</strong> among institutions across China, France and the UK: <a href="https://www.nature.com/articles/s41591-026-04589-y" target="_blank" rel="noopener">a multicentre study plus single-arm clinical trial of the Liver DiagnOsis Network (LiON)</a>. Scale is the story: <strong>6,443 patients for training, 22,251 for multicentre retrospective validation, 10,333 in the prospective trial</strong>. Performance: <a href="https://www.nature.com/articles/s41591-026-04589-y" target="_blank" rel="noopener">AUC 0.975 (95% CI 0.971–0.979) for malignancy in retrospective validation, 0.971 in the hepatic-steatosis subgroup and 0.924 in cirrhosis; the prospective primary endpoint was AUC 0.952 (95% CI 0.942–0.961)</a>. The weightier result is secondary: inside routine radiology workflow LiON <strong>surfaced 51 previously overlooked lesions including 15 malignancies, triggered 37 amended reports and led to 22 multidisciplinary-team escalations</strong>. It reads multiphase contrast-enhanced CT with flexible phase input (non-contrast, arterial, venous, optional delayed), outputs a patient-level malignancy score, segments eight lesion types, and folds in demographics, biomarkers and history.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
-      <p class="val">
-        <span class="en">LiON against SHAKED is close to a natural experiment. <strong>Both ran inside live clinical workflow, neither is a randomised efficacy trial, and only one produced identifiable patient-level consequences</strong>: 51 lesions, 37 amended reports, 22 MDT escalations. The difference is not model intelligence but <strong>the shape of the intervention</strong>. LiON exists as a second reader and safety net; its work happens outside the clinician's attention and requires no one to open anything. SHAKED asks a physician to take one more action at their busiest moment. That yields today's most usable design principle: <strong>adoption of clinical AI is inversely proportional to the active attention it demands from a clinician.</strong> The limits are equally clear: a single-arm trial has no comparator, so it cannot say whether those 51 lesions would eventually have been found without AI, nor convert them into survival; the authors themselves call for prospective comparative studies across health systems. LiON still sits outside <a href="https://journals.plos.org/digitalhealth/article?id=10.1371%2Fjournal.pdig.0001597" target="_blank" rel="noopener">that PLOS 0.2%</a> — just nearer the threshold than most.</span>
-      </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Players</span></div>
-      <p class="val">
-        <span class="en">Led by the <a href="https://www.nature.com/articles/s41591-026-04589-y" target="_blank" rel="noopener">radiology department at Shengjing Hospital, China Medical University (Shenyang)</a>, with <strong>Alibaba DAMO Academy</strong> as technical partner — the same group behind the DAMO PANDA pancreatic-cancer screening model, making liver its second organ-scale target. Academic partners: King's College London and EURECOM. Competitive frame: Aidoc (abdominal CT triage), United Imaging Intelligence, Infervision, and Lunit and DeepHealth concentrated in chest and breast — multiphase liver CT is comparatively uncrowded.</span>
-      </p></div>
-    <div class="src">
+<div class="src">
       <span class="en-inline">Sources: </span>
       <a href="https://www.nature.com/articles/s41591-026-04589-y" target="_blank" rel="noopener">Nature Medicine（原始論文）</a> ·
       <a href="https://www.nature.com/nm/articles" target="_blank" rel="noopener">Nature Medicine 最新文章列表</a>
     </div>
+    <details><summary><span class="en-inline">Why it matters · Players ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">LiON against SHAKED is close to a natural experiment. <strong>Both ran inside live clinical workflow, neither is a randomised efficacy trial, and only one produced identifiable patient-level consequences</strong>: 51 lesions, 37 amended reports, 22 MDT escalations. The difference is not model intelligence but <strong>the shape of the intervention</strong>. LiON exists as a second reader and safety net; its work happens outside the clinician's attention and requires no one to open anything. SHAKED asks a physician to take one more action at their busiest moment. That yields today's most usable design principle: <strong>adoption of clinical AI is inversely proportional to the active attention it demands from a clinician.</strong> The limits are equally clear: a single-arm trial has no comparator, so it cannot say whether those 51 lesions would eventually have been found without AI, nor convert them into survival; the authors themselves call for prospective comparative studies across health systems. LiON still sits outside <a href="https://journals.plos.org/digitalhealth/article?id=10.1371%2Fjournal.pdig.0001597" target="_blank" rel="noopener">that PLOS 0.2%</a> — just nearer the threshold than most.</span>
+      </p></div>
+<div class="row"><div class="lab"><span class="en-inline">Players</span></div>
+      <p class="val">
+        <span class="en">Led by the <a href="https://www.nature.com/articles/s41591-026-04589-y" target="_blank" rel="noopener">radiology department at Shengjing Hospital, China Medical University (Shenyang)</a>, with <strong>Alibaba DAMO Academy</strong> as technical partner — the same group behind the DAMO PANDA pancreatic-cancer screening model, making liver its second organ-scale target. Academic partners: King's College London and EURECOM. Competitive frame: Aidoc (abdominal CT triage), United Imaging Intelligence, Infervision, and Lunit and DeepHealth concentrated in chest and breast — multiphase liver CT is comparatively uncrowded.</span>
+      </p></div>
+    </details>
   </div>
 
   <!-- 3 -->
@@ -153,25 +174,28 @@
     <h3>
       <span class="en">The denominator behind today's two papers: 1,357 cleared, 3 ever tested on patient outcomes</span>
     </h3>
+    <p class="takeaway"><span class="en">Neither LiON nor SHAKED would appear among those 3 devices: neither used patient outcomes as its primary endpoint.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Rawan Abulibdeh (University of Toronto) with co-authors including MIT's Laboratory for Computational Physiology published on August 19 in <em>PLOS Digital Health</em> an audit of <strong>all 1,357 FDA-authorised AI medical devices through December 5, 2025</strong>: <a href="https://journals.plos.org/digitalhealth/article?id=10.1371%2Fjournal.pdig.0001597" target="_blank" rel="noopener">just 34 appeared in a registered clinical trial, 12 posted results, 12 reached peer review, and <strong>only 3 were tested against patient-centred outcomes such as mortality, stroke, hospitalisation or quality of life</strong></a>. As <a href="https://www.news-medical.net/news/20260820/FDA-cleared-medical-AI-rarely-tested-for-real-world-benefits.aspx" target="_blank" rel="noopener">News-Medical summarised on Aug 20</a>, the research was conducted almost entirely in well-resourced health systems and systematically excluded pregnant women, adults over 75 and non-English speakers; the authors warn the framework could amplify existing disparities and make low- and middle-income countries unwitting test populations for under-studied devices. <a href="https://www.healio.com/news/primary-care/20260821/most-ai-tools-cleared-by-fda-were-not-tested-on-clinical-outcomes" target="_blank" rel="noopener">Healio (Aug 21)</a> and <a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15832887/most-fdacleared-ai-medical-devices-not-tested-on-patient-outcomes" target="_blank" rel="noopener">AuntMinnie</a> also covered it.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
-      <p class="val">
-        <span class="en">We covered this study in <a href="https://ai-medical-daily.peteraim.com/reports/2026-08-23.html" target="_blank" rel="noopener">yesterday's weekly review</a>; it returns today because it is the <strong>denominator</strong> for the first two stories. Place LiON and SHAKED inside the framework and something easy to miss appears: <strong>neither paper would count among the 3</strong> — LiON is single-arm, SHAKED measured adoption and process metrics, and neither used a patient outcome as its primary endpoint. Even the two most rigorous prospective studies of the week remain some distance from proving patients live longer or better. That is not a failure of the investigators but of the <strong>evaluation infrastructure for clinical AI itself</strong>: no standard endpoints, no established convention for cross-institution comparators, no tradition of treating adoption as a formal endpoint. The structure is what to remember today, not any single number.</span>
-      </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Players</span></div>
-      <p class="val">
-        <span class="en">The unit of analysis is the whole <a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">FDA AI/ML-Enabled Medical Device List</a>; no vendor is named. Taiwan's counterpart is the <a href="https://aimd.fda.gov.tw/" target="_blank" rel="noopener">TFDA AI/ML medical device information and matchmaking platform</a>, for which no equivalent validation audit exists.</span>
-      </p></div>
-    <div class="src">
+<div class="src">
       <span class="en-inline">Sources: </span>
       <a href="https://journals.plos.org/digitalhealth/article?id=10.1371%2Fjournal.pdig.0001597" target="_blank" rel="noopener">PLOS Digital Health</a> ·
       <a href="https://www.news-medical.net/news/20260820/FDA-cleared-medical-AI-rarely-tested-for-real-world-benefits.aspx" target="_blank" rel="noopener">News-Medical</a> ·
       <a href="https://www.healio.com/news/primary-care/20260821/most-ai-tools-cleared-by-fda-were-not-tested-on-clinical-outcomes" target="_blank" rel="noopener">Healio</a> ·
       <a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15832887/most-fdacleared-ai-medical-devices-not-tested-on-patient-outcomes" target="_blank" rel="noopener">AuntMinnie</a>
     </div>
+    <details><summary><span class="en-inline">Why it matters · Players ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">We covered this study in <a href="https://ai-medical-daily.peteraim.com/reports/2026-08-23.html" target="_blank" rel="noopener">yesterday's weekly review</a>; it returns today because it is the <strong>denominator</strong> for the first two stories. Place LiON and SHAKED inside the framework and something easy to miss appears: <strong>neither paper would count among the 3</strong> — LiON is single-arm, SHAKED measured adoption and process metrics, and neither used a patient outcome as its primary endpoint. Even the two most rigorous prospective studies of the week remain some distance from proving patients live longer or better. That is not a failure of the investigators but of the <strong>evaluation infrastructure for clinical AI itself</strong>: no standard endpoints, no established convention for cross-institution comparators, no tradition of treating adoption as a formal endpoint. The structure is what to remember today, not any single number.</span>
+      </p></div>
+<div class="row"><div class="lab"><span class="en-inline">Players</span></div>
+      <p class="val">
+        <span class="en">The unit of analysis is the whole <a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">FDA AI/ML-Enabled Medical Device List</a>; no vendor is named. Taiwan's counterpart is the <a href="https://aimd.fda.gov.tw/" target="_blank" rel="noopener">TFDA AI/ML medical device information and matchmaking platform</a>, for which no equivalent validation audit exists.</span>
+      </p></div>
+    </details>
   </div>
 
   <!-- 4 -->
@@ -183,24 +207,27 @@
     <h3>
       <span class="en">Why "the physician will catch it" is not a safety design: AI-trained doctors still lost 14 points to bad advice</span>
     </h3>
+    <p class="takeaway"><span class="en">'Doctors will catch it' is not a safety design: AI-trained physicians were still pulled 14 points off by wrong suggestions.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">To see why "99 of 100 appropriate" in story 1 is not itself a safety guarantee, it helps to read an earlier randomised trial. <a href="https://ai.nejm.org/doi/full/10.1056/AIoa2501001" target="_blank" rel="noopener">"Automation Bias in Large Language Model–Assisted Diagnostic Reasoning among Physicians Trained in AI Literacy"</a> in <em>NEJM AI</em> (May 2026 issue; NCT06963957) randomised <strong>44 physicians who had each completed 20 hours of AI-literacy training</strong> to receive either error-free or deliberately flawed LLM recommendations. <a href="https://www.bjh.be/automation-bias-persists-in-ai-trained-physicians-erroneous-llm-advice-worsens-diagnostic-reasoning/" target="_blank" rel="noopener">Diagnostic reasoning scores fell from 84.9% to 73.3% (adjusted difference −14.0 percentage points), and top-choice diagnostic accuracy from 90.5% to 76.1% (adjusted −18.3 points)</a>. The preprint is on <a href="https://www.medrxiv.org/content/10.1101/2025.08.23.25334280v1" target="_blank" rel="noopener">medRxiv</a>, and a <a href="https://www.medrxiv.org/content/10.64898/2026.06.01.26354596v1.full" target="_blank" rel="noopener">follow-up RCT preprint from June 2026</a> tests behavioural nudges as mitigation.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
-      <p class="val">
-        <span class="en">Nearly every risk narrative for clinical AI rests on one assumption: <strong>a physician makes the final call, so AI errors get caught.</strong> This trial shows the assumption fails even among specifically trained physicians — and the degradation (−14.0 and −18.3 points) is large enough to cancel the gains most AI tools claim. Connect it back to story 1: SHAKED's "99 of 100 appropriate" means <strong>1 in 100 is not appropriate</strong>, and this RCT says that one will not be reliably intercepted. It is also why LiON's safety-net posture in story 2 is structurally safer: <strong>AI that says "you may have missed something" costs a second look when wrong; AI that says "here is what you should do" costs a persuaded clinician.</strong> Caveat: 44 physicians in a single country (Pakistan) in a simulated-case design — a mid-sized study whose generalisation should stay conservative.</span>
-      </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Players</span></div>
-      <p class="val">
-        <span class="en">No commercial product is involved; a general-purpose LLM supplied the recommendations, with errors deliberately injected to test independent clinical judgement. This kind of adversarial-advice stress test is not yet a pre-market requirement at any regulator — one of the gaps in the <a href="https://www.healthcareitnews.com/news/fda-weighs-regulatory-approach-genai-medical-devices" target="_blank" rel="noopener">generative-AI device pathway the FDA is currently weighing</a>.</span>
-      </p></div>
-    <div class="src">
+<div class="src">
       <span class="en-inline">Sources: </span>
       <a href="https://ai.nejm.org/doi/full/10.1056/AIoa2501001" target="_blank" rel="noopener">NEJM AI</a> ·
       <a href="https://www.bjh.be/automation-bias-persists-in-ai-trained-physicians-erroneous-llm-advice-worsens-diagnostic-reasoning/" target="_blank" rel="noopener">Belgian Journal of Hematology 摘要</a> ·
       <a href="https://www.medrxiv.org/content/10.1101/2025.08.23.25334280v1" target="_blank" rel="noopener">medRxiv 預印本</a>
     </div>
+    <details><summary><span class="en-inline">Why it matters · Players ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Nearly every risk narrative for clinical AI rests on one assumption: <strong>a physician makes the final call, so AI errors get caught.</strong> This trial shows the assumption fails even among specifically trained physicians — and the degradation (−14.0 and −18.3 points) is large enough to cancel the gains most AI tools claim. Connect it back to story 1: SHAKED's "99 of 100 appropriate" means <strong>1 in 100 is not appropriate</strong>, and this RCT says that one will not be reliably intercepted. It is also why LiON's safety-net posture in story 2 is structurally safer: <strong>AI that says "you may have missed something" costs a second look when wrong; AI that says "here is what you should do" costs a persuaded clinician.</strong> Caveat: 44 physicians in a single country (Pakistan) in a simulated-case design — a mid-sized study whose generalisation should stay conservative.</span>
+      </p></div>
+<div class="row"><div class="lab"><span class="en-inline">Players</span></div>
+      <p class="val">
+        <span class="en">No commercial product is involved; a general-purpose LLM supplied the recommendations, with errors deliberately injected to test independent clinical judgement. This kind of adversarial-advice stress test is not yet a pre-market requirement at any regulator — one of the gaps in the <a href="https://www.healthcareitnews.com/news/fda-weighs-regulatory-approach-genai-medical-devices" target="_blank" rel="noopener">generative-AI device pathway the FDA is currently weighing</a>.</span>
+      </p></div>
+    </details>
   </div>
 
   <!-- 5 -->
@@ -212,22 +239,25 @@
     <h3>
       <span class="en">Endoscopy AI arrives at Singapore's NUH: Korea's ENAD claims a 16% lift in adenoma detection</span>
     </h3>
+    <p class="takeaway"><span class="en">Endoscopy AI is the closest to 'proven': ADR is an accepted quality metric, and the AI draws boxes on screen — no doctor has to call it up.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On August 18, <a href="https://www.healthcareitnews.com/news/asia/korean-ai-support-digestive-diagnosis-national-university-hospital" target="_blank" rel="noopener">Healthcare IT News reported</a> that South Korean company Ainex has deployed its real-time endoscopy AI <strong>ENAD (Endoscopy as AI-powered Device)</strong> at <strong>National University Hospital (NUH) in Singapore</strong> for upper and lower gastrointestinal endoscopy, detecting lesions in real time and automatically characterising them to support clinical decisions. <a href="https://www.healthcareitnews.com/news/asia/korean-ai-support-digestive-diagnosis-national-university-hospital" target="_blank" rel="noopener">Ainex says peer-reviewed studies show a 16% increase in adenoma detection rate (ADR), and that ENAD runs in more than 200 health settings in South Korea with approvals in Thailand, Malaysia and Colombia</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
-      <p class="val">
-        <span class="en">Endoscopy AI is the <strong>closest thing clinical AI has to a proven category</strong>: ADR is an accepted colonoscopy quality metric with a documented link to subsequent colorectal cancer incidence, and computer-aided detection (CADe) has accumulated multiple randomised trials. It is also a textbook case of story 2's design principle — <strong>the AI draws a box on the screen and no clinician has to summon it</strong>, so nothing resembling SHAKED's decay in usage occurs. Two honest annotations: <strong>(1)</strong> the 16% is a <strong>vendor-aggregated figure</strong> and the report does not link the underlying paper; <strong>(2)</strong> recent literature notes CADe raises ADR partly by removing more tiny, low-risk adenomas, leaving long-term benefit contested. The market signal is more direct: clinical-AI procurement in Korea and Singapore has entered its <strong>cross-border export phase</strong>, and Taiwanese vendors face exactly this cohort of competitors.</span>
-      </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Players</span></div>
-      <p class="val">
-        <span class="en">Ainex (South Korea); customer: National University Hospital, Singapore. Category competitors: Medtronic GI Genius, Fujifilm CAD EYE, Olympus ENDO-AID, and Korean peers. Taiwanese endoscopy-AI groups remain largely at the hospital-research-collaboration stage, with no cross-border rollout at comparable scale.</span>
-      </p></div>
-    <div class="src">
+<div class="src">
       <span class="en-inline">Sources: </span>
       <a href="https://www.healthcareitnews.com/news/asia/korean-ai-support-digestive-diagnosis-national-university-hospital" target="_blank" rel="noopener">Healthcare IT News</a>
     </div>
+    <details><summary><span class="en-inline">Why it matters · Players ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Endoscopy AI is the <strong>closest thing clinical AI has to a proven category</strong>: ADR is an accepted colonoscopy quality metric with a documented link to subsequent colorectal cancer incidence, and computer-aided detection (CADe) has accumulated multiple randomised trials. It is also a textbook case of story 2's design principle — <strong>the AI draws a box on the screen and no clinician has to summon it</strong>, so nothing resembling SHAKED's decay in usage occurs. Two honest annotations: <strong>(1)</strong> the 16% is a <strong>vendor-aggregated figure</strong> and the report does not link the underlying paper; <strong>(2)</strong> recent literature notes CADe raises ADR partly by removing more tiny, low-risk adenomas, leaving long-term benefit contested. The market signal is more direct: clinical-AI procurement in Korea and Singapore has entered its <strong>cross-border export phase</strong>, and Taiwanese vendors face exactly this cohort of competitors.</span>
+      </p></div>
+<div class="row"><div class="lab"><span class="en-inline">Players</span></div>
+      <p class="val">
+        <span class="en">Ainex (South Korea); customer: National University Hospital, Singapore. Category competitors: Medtronic GI Genius, Fujifilm CAD EYE, Olympus ENDO-AID, and Korean peers. Taiwanese endoscopy-AI groups remain largely at the hospital-research-collaboration stage, with no cross-border rollout at comparable scale.</span>
+      </p></div>
+    </details>
   </div>
 
   <!-- 6 -->
@@ -239,22 +269,25 @@
     <h3>
       <span class="en">"AI ready for real-world cognitive tasks by 2030": Emanuel and Khosla against the AMA</span>
     </h3>
+    <p class="takeaway"><span class="en">Both sides can cite today's evidence — and each cites only half: the debate over 'should AI replace doctors' may be pitched at the wrong level.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On August 21 <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/ai-advances-debate-grows-over-future-role-physicians" target="_blank" rel="noopener">Fierce Healthcare reported</a> on an escalating argument: bioethicist and oncologist <strong>Ezekiel J. Emanuel</strong>, with <strong>Neal Khosla</strong> of Curai Health and <strong>Vinod Khosla</strong> of Khosla Ventures, co-authored a <em>JAMA</em> viewpoint arguing that <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/ai-advances-debate-grows-over-future-role-physicians" target="_blank" rel="noopener">after reviewing all published work on AI in medicine since January 1, 2024, AI now matches or outperforms physicians on five core cognitive tasks — gathering patient information, diagnosing, selecting tests, recommending treatment and managing chronic disease — and will be ready for autonomous deployment in some, perhaps many, workflows by around 2030</a>. They go further: <strong>physician oversight introduces errors and degrades otherwise superior AI performance</strong>. AMA CEO <strong>John Whyte</strong> counters that medicine requires human judgement beyond task execution, likening it to pilots remaining essential in the age of autopilot, and that empathy, communication and shared decision-making cannot be delegated to an algorithm.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
-      <p class="val">
-        <span class="en">The debate belongs beside stories 1 and 4 because <strong>both camps can cite today's evidence, and each cites only half of it</strong>. Emanuel and Khosla can point at story 4 and say physician oversight does introduce error — the RCT does show clinicians pulled off course by bad advice. But that RCT's premise is that <strong>the AI gave the wrong answer first</strong>, which is precisely the case for not removing oversight. The AMA can point at story 1 and say clinicians do not buy it — but SHAKED's decaying uptake does not prove the AI was worthless, only that it was designed to require effort. What both sides skip is story 2's answer: <strong>arguing over whether AI should replace physicians may be the wrong level of the problem. LiON neither replaced the radiologist nor waited to be opened by one; it simply changed the probability that a lesion is seen.</strong></span>
-      </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Players</span></div>
-      <p class="val">
-        <span class="en">Curai Health (AI-first virtual care, backed by Khosla Ventures); the American Medical Association; the University of Pennsylvania (Emanuel). Note the commercial backdrop: of the authors arguing for autonomous AI, one runs an autonomous-care company and one is its investor, so the <em>JAMA</em> viewpoint should be read as <strong>an interested position paper</strong> rather than a neutral literature review.</span>
-      </p></div>
-    <div class="src">
+<div class="src">
       <span class="en-inline">Sources: </span>
       <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/ai-advances-debate-grows-over-future-role-physicians" target="_blank" rel="noopener">Fierce Healthcare</a>
     </div>
+    <details><summary><span class="en-inline">Why it matters · Players ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">The debate belongs beside stories 1 and 4 because <strong>both camps can cite today's evidence, and each cites only half of it</strong>. Emanuel and Khosla can point at story 4 and say physician oversight does introduce error — the RCT does show clinicians pulled off course by bad advice. But that RCT's premise is that <strong>the AI gave the wrong answer first</strong>, which is precisely the case for not removing oversight. The AMA can point at story 1 and say clinicians do not buy it — but SHAKED's decaying uptake does not prove the AI was worthless, only that it was designed to require effort. What both sides skip is story 2's answer: <strong>arguing over whether AI should replace physicians may be the wrong level of the problem. LiON neither replaced the radiologist nor waited to be opened by one; it simply changed the probability that a lesion is seen.</strong></span>
+      </p></div>
+<div class="row"><div class="lab"><span class="en-inline">Players</span></div>
+      <p class="val">
+        <span class="en">Curai Health (AI-first virtual care, backed by Khosla Ventures); the American Medical Association; the University of Pennsylvania (Emanuel). Note the commercial backdrop: of the authors arguing for autonomous AI, one runs an autonomous-care company and one is its investor, so the <em>JAMA</em> viewpoint should be read as <strong>an interested position paper</strong> rather than a neutral literature review.</span>
+      </p></div>
+    </details>
   </div>
 
   <!-- 7 -->
@@ -266,23 +299,26 @@
     <h3>
       <span class="en">In dementia care, detection is not the bottleneck: the 39% MCI window is stuck between three disconnected systems</span>
     </h3>
+    <p class="takeaway"><span class="en">Even perfect AI screening changes nothing if there is no service to hand patients to and no record flowing back.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On August 22, <a href="https://www.healthcareitnews.com/news/asia/dementia-care-detection-not-bottleneck" target="_blank" rel="noopener">Healthcare IT News (APAC)</a> published an interview with Martin Seo, chief business officer at Youngand Inc., framing the structural problem in Asia-Pacific dementia care: <a href="https://www.healthcareitnews.com/news/asia/dementia-care-detection-not-bottleneck" target="_blank" rel="noopener">mild cognitive impairment is the intervention window — a meta-analysis of 41 inception cohorts found roughly <strong>39% of people with MCI progressed to dementia versus about 22% in population samples</strong> — but "detection sits in one place, delivery capacity in another, and no record comes back from either."</a> In Singapore, <a href="https://www.healthcareitnews.com/news/asia/dementia-care-detection-not-bottleneck" target="_blank" rel="noopener">roughly 2,800 private GP clinics, 27 public polyclinics and 230-plus Active Ageing Centres operate without coordination; by 2030 about one in four Singaporean citizens will be 65 or older, and dementia is projected to become the world's third leading cause of death by 2040</a>. The company's Brain Health Playground uses motion recognition and session-level analytics to place structured cognitive training where seniors already gather.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
-      <p class="val">
-        <span class="en">The first six stories ask whether AI is accurate and whether anyone uses it; this one moves up a level: <strong>even a perfect screening AI changes nothing if there is no service to hand the positive case to, and no record coming back.</strong> That maps onto Taiwan closely — Taiwan is not behind on dementia screening instruments, digitised cognitive scales or imaging biomarkers, yet the path from community centres through primary care to medical centres that turns "we found it" into "they are being treated, and it is recorded" is equally missing. In story 1's vocabulary this is <strong>adoption collapse in another form</strong>: not clinicians abandoning the tool, but detected patients falling through the gaps between systems. Caveats: this is an interview with an interested vendor; Brain Health Playground has no peer-reviewed outcome evidence cited, and the 39%/22% figures come from the referenced meta-analysis, not from the company's product.</span>
-      </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Players</span></div>
-      <p class="val">
-        <span class="en">Youngand Inc. (South Korea; Brain Health Playground), operating in Singapore and across APAC. Read alongside <a href="https://www.healthcareitnews.com/news/rural-hospitals-face-high-stakes-allocating-ai-investments" target="_blank" rel="noopener">Healthcare IT News on Aug 21 on how rural hospitals prioritise AI investment</a> — both turn on which tier of institution the AI capability lands in.</span>
-      </p></div>
-    <div class="src">
+<div class="src">
       <span class="en-inline">Sources: </span>
       <a href="https://www.healthcareitnews.com/news/asia/dementia-care-detection-not-bottleneck" target="_blank" rel="noopener">Healthcare IT News APAC</a> ·
       <a href="https://www.healthcareitnews.com/news/rural-hospitals-face-high-stakes-allocating-ai-investments" target="_blank" rel="noopener">Healthcare IT News（偏鄉醫院 AI 投資）</a>
     </div>
+    <details><summary><span class="en-inline">Why it matters · Players ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">The first six stories ask whether AI is accurate and whether anyone uses it; this one moves up a level: <strong>even a perfect screening AI changes nothing if there is no service to hand the positive case to, and no record coming back.</strong> That maps onto Taiwan closely — Taiwan is not behind on dementia screening instruments, digitised cognitive scales or imaging biomarkers, yet the path from community centres through primary care to medical centres that turns "we found it" into "they are being treated, and it is recorded" is equally missing. In story 1's vocabulary this is <strong>adoption collapse in another form</strong>: not clinicians abandoning the tool, but detected patients falling through the gaps between systems. Caveats: this is an interview with an interested vendor; Brain Health Playground has no peer-reviewed outcome evidence cited, and the 39%/22% figures come from the referenced meta-analysis, not from the company's product.</span>
+      </p></div>
+<div class="row"><div class="lab"><span class="en-inline">Players</span></div>
+      <p class="val">
+        <span class="en">Youngand Inc. (South Korea; Brain Health Playground), operating in Singapore and across APAC. Read alongside <a href="https://www.healthcareitnews.com/news/rural-hospitals-face-high-stakes-allocating-ai-investments" target="_blank" rel="noopener">Healthcare IT News on Aug 21 on how rural hospitals prioritise AI investment</a> — both turn on which tier of institution the AI capability lands in.</span>
+      </p></div>
+    </details>
   </div>
 </section>
 
