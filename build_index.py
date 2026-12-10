@@ -595,7 +595,7 @@ a.item:hover{transform:translateY(-1px);border-color:var(--accent)}
 .d{font-size:13px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
 .th{font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:5px;
   background:var(--surface-2);color:var(--bar,var(--accent))}
-a.item h3{margin:0 0 6px;font-size:17.5px;line-height:1.45;font-weight:700;letter-spacing:-.01em}
+a.item h3{margin:0 0 6px;font-size:17.5px;line-height:1.45;font-weight:700;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 a.item p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 .cal{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;
