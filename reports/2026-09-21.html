@@ -14,8 +14,10 @@
 <meta name="description" content="週一臨床線 9/14–9/19：Science 的 RADAR 用 424,911 例檢查訓練、在 146 種腹部 CT 發現上達 AUC 0.913 並開源；高麗大學非顯影 CT 中風 AI 把判讀者 AUC 從 0.718 拉到 0.852；Dresden 院內 AI agent 指出「重複作答的一致性」比模型信心分數更能預測對錯。同一週三份 npj Digital Medicine 研究攤開信任校準的缺口，而 FDA 在 9/17 駁回放射 AI 免 510(k) 的請願。">
 <meta name="report-date" content="2026-09-21">
 <meta name="report-theme" content="clinical">
-<meta name="report-title-zh" content="這一週臨床 AI 交出兩份漂亮的成績單——146 種腹部 CT 發現 AUC 0.913、每 18 張腦部 CT 多救回一個大血管阻塞——同一週另外三份研究說，我們判斷它何時出錯的能力完全沒跟上：汙名字眼讓檢傷降級 9.4%、12 位判讀者只有 3 位察覺影像是合成的、229 個數位健康試驗裡 73% 由開發者自己做">
-<meta name="report-title-en" content="Clinical AI posted two clean wins this week — AUC 0.913 across 146 abdominal CT findings, one extra large-vessel occlusion caught per 18 head CTs — and three other papers said our ability to tell when it is wrong has not kept pace: stigmatizing wording downgraded triage in up to 9.4% of cases, only 3 of 12 readers questioned synthetic images, and 73% of 229 digital-health trials were run by their own developers">
+<meta name="report-title-zh" content="臨床 AI 成績亮眼，卻不知自己何時出錯">
+<!-- 原標題：這一週臨床 AI 交出兩份漂亮的成績單——146 種腹部 CT 發現 AUC 0.913、每 18 張腦部 CT 多救回一個大血管阻塞——同一週另外三份研究說，我們判斷它何時出錯的能力完全沒跟上：汙名字眼讓檢傷降級 9.4%、12 位判讀者只有 3 位察覺影像是合成的、229 個數位健康試驗裡 73% 由開發者自己做 -->
+<meta name="report-title-en" content="Clinical AI aces the tests but can't tell when it's wrong">
+<!-- 原標題：Clinical AI posted two clean wins this week — AUC 0.913 across 146 abdominal CT findings, one extra large-vessel occlusion caught per 18 head CTs — and three other papers said our ability to tell when it is wrong has not kept pace: stigmatizing wording downgraded triage in up to 9.4% of cases, only 3 of 12 readers questioned synthetic images, and 73% of 229 digital-health trials were run by their own developers -->
 <meta name="report-summary-zh" content="週一臨床線 9/14–9/19：Science 的 RADAR 用 424,911 例檢查訓練、在 146 種腹部 CT 發現上達 AUC 0.913 並開源；高麗大學非顯影 CT 中風 AI 把判讀者 AUC 從 0.718 拉到 0.852；Dresden 院內 AI agent 指出「重複作答的一致性」比模型信心分數更能預測對錯。同一週三份 npj Digital Medicine 研究攤開信任校準的缺口，而 FDA 在 9/17 駁回放射 AI 免 510(k) 的請願。">
 <meta name="report-summary-en" content="Monday clinical rotation, Sep 14–19: RADAR in Science hit AUC 0.913 across 146 abdominal CT findings on 424,911 studies and shipped open-source; a Korea University model lifted reader AUC for large-vessel occlusion on non-contrast CT from 0.718 to 0.852; a Dresden on-premise agent found answer consistency beats confidence scores at predicting correctness. The same week, three npj Digital Medicine papers exposed the trust-calibration gap, and on Sep 17 the FDA denied a petition to exempt radiology AI from 510(k).">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
@@ -54,11 +56,15 @@
     <span class="zh-inline">星期一 · 臨床應用與研究</span>
   </div>
   <h1>
-    <span class="zh">這一週臨床 AI 交出兩份漂亮的成績單——146 種腹部 CT 發現 AUC 0.913、每 18 張腦部 CT 多救回一個大血管阻塞——同一週另外三份研究說，我們判斷它何時出錯的能力完全沒跟上：汙名字眼讓檢傷降級 9.4%、12 位判讀者只有 3 位察覺影像是合成的、229 個數位健康試驗裡 73% 由開發者自己做</span>
+    <span class="zh">臨床 AI 成績亮眼，卻不知自己何時出錯</span>
   </h1>
   <div class="dateline">
     <span class="zh-inline">2026 年 9 月 21 日（一）· 涵蓋 9/14–9/19 · 台北時間</span>
   </div>
+  <details class="orig-title">
+    <summary>完整標題</summary>
+    <p>這一週臨床 AI 交出兩份漂亮的成績單——146 種腹部 CT 發現 AUC 0.913、每 18 張腦部 CT 多救回一個大血管阻塞——同一週另外三份研究說，我們判斷它何時出錯的能力完全沒跟上：汙名字眼讓檢傷降級 9.4%、12 位判讀者只有 3 位察覺影像是合成的、229 個數位健康試驗裡 73% 由開發者自己做</p>
+  </details>
   <p class="lede">
     <span class="zh">本週臨床線有一個少見的結構：能力面與校準面同時出現硬數據，而且方向相反。能力面，浙江大學醫學院附屬第一醫院與阿里巴巴達摩院在 <a href="https://www.science.org/doi/10.1126/science.aec6129" target="_blank" rel="noopener">Science</a> 發表的 RADAR，用 424,911 例檢查訓練出單一通用模型，在 146 種腹部 CT 發現上平均 AUC 0.913，八家中心外部驗證 0.895，而且<a href="https://github.com/alibaba-damo-academy/damo-radar" target="_blank" rel="noopener">程式碼直接開源</a>；高麗大學的非顯影 CT 中風模型則把人類判讀者的 AUC 從 0.718 推到 0.852，<a href="https://www.eurekalert.org/news-releases/1143226" target="_blank" rel="noopener">相當於每 18 張 CT 多抓出 1 例原本會漏掉的大血管阻塞</a>。校準面，同一週有三份 npj Digital Medicine 研究各自從不同角度說同一件事：我們沒有能力在當下知道模型什麼時候在騙人——221,556 組檢傷比較顯示<a href="https://www.nature.com/articles/s41746-026-03270-5" target="_blank" rel="noopener">汙名化措辭本身就會造成最高 9.4% 的有害降級</a>；12 位判讀者裡<a href="https://www.nature.com/articles/s41746-026-03209-w" target="_blank" rel="noopener">只有 3 位主動懷疑影像是合成的，而且合成影像的「感知品質」還比真的高 0.44</a>；229 個數位健康 RCT 裡 <a href="https://www.nature.com/articles/s41746-026-03234-9" target="_blank" rel="noopener">73% 由開發者自己執行，且回報統計顯著結果的勝算比高出 23%</a>。而把這兩面綁在一起的，是 9 月 17 日 FDA 那一紙<a href="https://www.federalregister.gov/documents/2026/09/17/2026-19074/medical-devices-exemption-from-premarket-notification-radiology-computer-aided-detection-andor" target="_blank" rel="noopener">駁回放射 AI 免 510(k) 請願的最終命令</a>：能力可以開源、可以一夜擴散，但上市前的證據關卡沒有要放鬆。</span>
   </p>
