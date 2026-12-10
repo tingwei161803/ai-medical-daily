@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>AI &amp; Medical AI Daily · 2026-12-10</title>
+<meta property="og:url" content="https://ai-medical-daily.peteraim.com/en/reports/2026-12-10.html" />
+<link rel="canonical" href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-10.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-12-10.html" />
+<link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-10.html" />
+<link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-12-10.html" />
+<meta name="description" content="Harvard's MedLog brings nine-field event logging to medical AI in Nature across 54 institutions and 11 countries, and all four live sites gave something away; Chai-3 goes into Gilead the same day; NeurIPS 2026 splits across three cities.">
+<meta name="report-date" content="2026-12-10">
+<meta name="report-theme" content="technology">
+<meta name="report-title-zh" content="12/8 這一天，醫療 AI 第一次被要求留下紀錄——哈佛 MedLog 以〈A universal log for medical AI〉登上 Nature（DOI 10.1038/s41586-026-11510-7），54 個機構、11 個國家、約 49 位作者，把模型與人、與其他模型、與自動化流程的每一次互動寫成九個欄位的事件紀錄，開源在 medlogprotocol.ai；而四個真實場域一掛上就各自現形：伯恩大學醫院的 ICU 惡化預警在病人距上次抽血愈久時警示反而愈少、胡志明市熱帶病醫院的破傷風穿戴模型對重症病人警示過多到造成警示疲勞、西奈山的爽約預測在熱浪與暴雪期間準確度掉下來，Kohane 的結論是「上線前做 benchmark，不會讓你清楚知道實際發生了什麼」。同一天 Chai Discovery 宣布 Gilead 把它的平台鋪進整個早期研究、最新模型 Chai-3 在 Gilead 選定的 epitope 上做出 picomolar 等級的結合親和力，但命中率與金額一個都沒公布。而 NeurIPS 2026 同一週第一次拆成雪梨、亞特蘭大、巴黎三地舉行（12/8–12/13），醫療場次全部排在最後兩天的 workshop，Deepnoid 的合成病理影像 STREAM 在 12/4 拿到 Spotlight，宣稱只用合成影像訓練的模型表現可比真實資料——而它一個數字都沒給。">
+<meta name="report-title-en" content="On December 8 medical AI was asked, for the first time, to keep a record — Harvard's MedLog landed in Nature as 'A universal log for medical AI' (DOI 10.1038/s41586-026-11510-7), 54 institutions, 11 countries, some 49 authors, turning every interaction between a model and a human, another model or an automated workflow into a nine-field event record, open-sourced at medlogprotocol.ai; and all four live deployments gave something away the moment it was switched on: the ICU deterioration warning at Bern grew quieter the longer it had been since the patient's last blood draw, the wearable tetanus model at Ho Chi Minh City's Hospital for Tropical Diseases fired often enough at the sickest patients to produce alert fatigue, and Mount Sinai's missed-appointment predictor lost accuracy through heatwaves and snowstorms — Kohane's conclusion being that benchmarking before release gives little sense of what actually happens. The same day Chai Discovery said Gilead would run its platform across all of early research, its newest model Chai-3 having produced picomolar binders against epitopes Gilead chose, with not one hit rate or dollar figure disclosed. And NeurIPS 2026 split across Sydney, Atlanta and Paris for the first time that same week (Dec 8–13), with every medical session pushed into the final two workshop days, where Deepnoid's synthetic-pathology STREAM took a Spotlight on Dec 4 claiming models trained only on its synthetic images match ones trained on real patient data — on no published numbers at all.">
+<meta name="report-summary-zh" content="哈佛 MedLog 以九欄位事件紀錄登上 Nature，54 機構 11 國，四個真實場域一掛上就現形；同日 Chai-3 進 Gilead 早期研究；NeurIPS 2026 首度拆成三地同開。">
+<meta name="report-summary-en" content="Harvard's MedLog brings nine-field event logging to medical AI in Nature across 54 institutions and 11 countries, and all four live sites gave something away; Chai-3 goes into Gilead the same day; NeurIPS 2026 splits across three cities.">
+<meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HJLDQZDK5V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HJLDQZDK5V');
+</script>
+<link rel="stylesheet" href="/assets/report.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html" title="Back to all reports" aria-label="Back to all reports"><span>◆</span> <span class="en-inline">AI &amp; Medical AI Daily</span></a>
+    <div class="bar-sp"></div>
+    <a class="gh-star" href="https://github.com/tingwei161803/ai-medical-daily" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star this project on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b id="ghs">–</b></a>
+    <div class="seg">
+      <a href="/reports/2026-12-10.html" hreflang="zh-Hant" lang="zh-Hant" rel="alternate">中文</a>
+      <a class="on" href="/en/reports/2026-12-10.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    </div>
+    <button class="btn" onclick="toggleTheme()"><span id="theme-ic">◐</span></button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="kicker">
+    <span class="en-inline">Thursday · Technology</span>
+  </div>
+  <h1>
+    <span class="en">Medical AI is asked to keep a record: MedLog lands in Nature, and all four live sites give something away</span>
+  </h1>
+  <div class="dateline">
+    <span class="en-inline">Thursday, December 10, 2026 · Covering Dec 3–10 · Taipei time</span>
+  </div>
+  <p class="lede">
+    <span class="en">The real turn this week was not another model but a layer of data that did not previously exist. On December 8 a Harvard Medical School team published <a href="https://www.nature.com/articles/s41586-026-11510-7" target="_blank" rel="noopener">"A universal log for medical AI"</a> in <em>Nature</em> (DOI 10.1038/s41586-026-11510-7, <a href="https://pubmed.ncbi.nlm.nih.gov/43154588" target="_blank" rel="noopener">PMID 43154588</a>), first author Ayush Noori, co-senior authors Marinka Zitnik and Isaac Kohane, with <a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">54 institutions across 11 countries</a> involved and the protocol itself open-sourced at <a href="https://medlogprotocol.ai" target="_blank" rel="noopener">medlogprotocol.ai</a>. What it does is plain to the point of anticlimax: whenever a model interacts with a human, another algorithm or an automated workflow, it writes a nine-field record. And that plain act was enough to make four already-deployed models show behaviour their developers had not seen. <a href="https://hms.harvard.edu/news/monitoring-medical-ai-real-world" target="_blank" rel="noopener">Kohane's line</a> is that "just benchmarking the AI before release is not going to give a good sense of what actually happens." The same day <a href="https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html" target="_blank" rel="noopener">Chai Discovery said Gilead would run its platform across all of early research</a>, disclosing no hit rate at all; and <a href="https://neurips.cc/Conferences/2026/Dates" target="_blank" rel="noopener">NeurIPS 2026 split across Sydney, Atlanta and Paris for the first time</a> the same week. On one side, a medical AI that has finally started measuring itself. On the other, a biotech AI still advancing on figures it reports about itself.</span>
+  </p>
+
+  <nav class="toc">
+    <a href="#top"><span class="en-inline">Top Stories</span></a>
+    <a href="#product"><span class="en-inline">Product Analysis</span></a>
+    <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
+    <a href="#taiwan"><span class="en-inline">Taiwan Angle</span></a>
+    <a href="#reading"><span class="en-inline">Further Reading</span></a>
+    <a href="#refs"><span class="en-inline">References</span></a>
+  </nav>
+</div>
+
+<section id="top">
+  <h2>01 — Top Stories</h2>
+  <div class="sec-title">
+    <span class="en">Seven items in two kinds: those that have started measuring themselves, and those still moving on self-reported figures</span>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Lead</span></span>
+      <span class="tag">Harvard Medical School</span><span class="tag">MedLog</span><span class="tag">Nature</span><span class="tag">12/08</span>
+    </div>
+    <h3>
+      <span class="en">MedLog: nine fields for every interaction a medical AI has, across 54 institutions and 11 countries, open source</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On December 8 the Zitnik lab at Harvard Medical School and Kohane's group published <a href="https://www.nature.com/articles/s41586-026-11510-7" target="_blank" rel="noopener">"A universal log for medical AI"</a> in <em>Nature</em>. MedLog is an open-source protocol that attaches to any medical AI tool in any care setting: whenever the model interacts with a clinician, an administrator, a patient, another algorithm or an automated workflow, it emits an event record. The <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">preprint (arXiv:2510.04033, v2 dated 2026-06-22)</a> specifies nine core fields per record — header, model, user, target, inputs, artifacts, outputs, outcomes, feedback — and controls volume through risk-based sampling, lifecycle-aware retention and write-behind caching, which the authors say lets it run in low-resource settings too, with detailed traces for agentic or multi-stage workflows. The <a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">press release</a> records 54 institutions across 11 countries and some 48 co-authors beyond the first; the <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">preprint's</a> actual deployments are 4 sites in 3 countries (US, Switzerland, Vietnam). The protocol is free at <a href="https://medlogprotocol.ai" target="_blank" rel="noopener">medlogprotocol.ai</a>.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">What each site gave away</span></div>
+      <p class="val">
+        <span class="en">This is the part worth copying down, because not one of the four findings was catchable by a pre-release benchmark. <strong>University Hospital of Bern (Switzerland), ICU</strong>: the early-warning model for circulatory and respiratory failure gave fewer warnings the longer it had been since the patient's last blood draw — even as the patient approached circulatory failure; <a href="https://hms.harvard.edu/news/monitoring-medical-ai-real-world" target="_blank" rel="noopener">Harvard's release calls this behaviour potentially dangerous</a> and in need of correction. <strong>Hospital for Tropical Diseases (Ho Chi Minh City, Vietnam)</strong>: a model predicting tetanus progression from wearable signals alerted so often on the sickest patients that clinicians experienced alert fatigue, leading the team to propose an optional alert-suppression mechanism. <strong>UC San Diego Health</strong>: a model that helps prepare sepsis treatment quality reports. <strong>Mount Sinai Hospital, New York</strong>: the missed-appointment predictor was less accurate through heatwaves and snowstorms, and the team recommended adding those scenarios to the training data. The <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">preprint logs one more</a>: laboratory testing rose after ICU deterioration alerts — the model changed clinician behaviour, which is only visible once there is a record.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Because this layer of data simply did not exist. <a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">About 75% of US health systems report using AI in some capacity</a>, and after deployment there has been no standardised way to know what those models are doing. Zitnik likens it to an aircraft's black box, and the team goes further, proposing an "epidemiology of AI in medicine" that uses these records to study how medical AI is actually used and how it actually performs. Set against the <a href="https://ai-medical-daily.peteraim.com/reports/2026-12-06.html" target="_blank" rel="noopener">FDA's outsourcing of real-world performance collection to ECRI</a>, noted here on December 6, MedLog supplies exactly what that contract lacks: a record format tied to no vendor and no regulator. The difference is that the ECRI arrangement has a contract and a 12-month collection window, while MedLog has a protocol and four sites willing to switch it on.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">Three things. First, "54 institutions, 11 countries" is the size of the <strong>authoring collaboration</strong>, not of the deployment; what actually ran MedLog was 4 sites, 3 countries, 4 models. Second, <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">the preprint abstract reports no numerical results</a> — all four findings are qualitative, with no reproducible figure such as how many percentage points the alerts fell by, and no published total for how many interactions were logged (the release says only that logs can hold "thousands or even millions"). Third, the author list is densely interested: <a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">the disclosures list</a> current employees of Google DeepMind, Microsoft Research and HIMSS, plus an author employed by Epic Systems at the time of writing; funding beyond an NSF CAREER award (2339524) includes Amazon, Google, several pharma and biotech companies, the Gates Foundation, Cancer Research UK and the Chan Zuckerberg Initiative. A protocol meant to be the neutral record layer has the recorded parties on its masthead, and that is worth watching on its own.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41586-026-11510-7" target="_blank" rel="noopener">Nature, 2026-12-08</a> · <a href="https://hms.harvard.edu/news/monitoring-medical-ai-real-world" target="_blank" rel="noopener">Harvard Medical School, 2026-12-08</a> · <a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">EurekAlert, 2026-12-08</a> · <a href="https://medicalxpress.com/news/2026-12-medical-ai-real-world-reveals.html" target="_blank" rel="noopener">Medical Xpress, 2026-12</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Bio AI</span></span>
+      <span class="tag">Chai Discovery</span><span class="tag">Gilead</span><span class="tag">Chai-3</span><span class="tag">12/08</span>
+    </div>
+    <h3>
+      <span class="en">Gilead takes Chai's platform across all of early research on picomolar wet-lab binders — with no hit rate and no money disclosed</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">At 5:00 a.m. Pacific on December 8, Chai Discovery put out a Business Wire release <a href="https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html" target="_blank" rel="noopener">announcing a partnership with Gilead</a>: Gilead will apply Chai's platform across its early research and development programmes. The order of events is the notable part — this was not sign-then-validate, but Gilead testing against a broad set of targets first. The release says Chai's models produced high-affinity binders throughout the evaluation, some at picomolar affinity, against epitopes Gilead itself selected. The newest model is named <strong>Chai-3</strong>, described as achieving high target success rates and binding affinities including against difficult targets — but the release <strong>does not say Chai-3 was the model Gilead evaluated</strong>. Chai was founded in 2024 by Joshua Meier, Jack Dent, Matthew McPartlon and Jacques Boitreaud, backed by Index Ventures, Kleiner Perkins, Sequoia, Dimension, Oak HC/FT, General Catalyst, OpenAI, Thrive Capital and Menlo Ventures.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Because validate-in-the-wet-lab-then-deploy is still the minority practice here, and Gilead's research VP CM Hsieh put it bluntly: AI's value in drug discovery depends on high-quality data and deep scientific expertise — a sentence that puts AI back in a supporting role. The real point, though, is the contrast: MedLog, published the same day, makes verifiability the product itself, while this one keeps verifiability entirely indoors. What Gilead tested, against how many targets, at what hit rate — not one figure came out.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">Nearly all of it. No financial terms were disclosed; "picomolar affinity" comes with no hit rate, no target count, no failures and no control arm; Chai-3's "high success rates" are company-stated and not independently audited; and OpenAI is among Chai's investors, which is worth holding in mind when reading claims about model performance.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html" target="_blank" rel="noopener">Business Wire via Yahoo Finance, 2026-12-08</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Race</span></span>
+      <span class="tag">Anthropic</span><span class="tag">OpenAI</span><span class="tag">Isomorphic Labs</span><span class="tag">12/09</span>
+    </div>
+    <h3>
+      <span class="en">The general-model labs have all entered drug design: Claude Science, GPT-Rosalind, IsoDDE — and every headline figure is a self-evaluation</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">On December 9 the <a href="https://en.sedaily.com/business/2026/12/09/google-opened-ai-drug-discovery-race-now-openai-and" target="_blank" rel="noopener">Seoul Economic Daily took stock of this race</a>, putting four houses side by side. <strong>Anthropic</strong>'s Claude Science (July 2026) disclosed early results in late October: more than 35,000 antibody candidates for a food-allergy treatment designed in one month, and a more than tenfold gain in target binding affinity for anticancer antibody candidates once connected to laboratory data systems; it has research collaborations with six pharma and biotech companies including Bristol Myers Squibb, and acquired the one-person biotech startup Mithril Medicine. <strong>OpenAI</strong>'s GPT-Rosalind (September 2026) handles drug discovery, genome analysis and protein inference, and worked with the anti-ageing firm Retro Biosciences to improve a stem-cell-therapy protein by a reported 50-fold on one key efficiency metric. <strong>Isomorphic Labs</strong> (Demis Hassabis, spun out of DeepMind in 2021) raised $5 billion in November for $7.7 billion total, and its IsoDDE platform reportedly beats AlphaFold3 at predicting certain protein–drug binding structures — on the company's own evaluation. <strong>Google DeepMind</strong>'s CellGemma, released in early December, predicts how human cells respond to a given drug or genetic change (covered here on December 3).</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Put this item beside the last and the shape of biotech AI this week is clear: the platforms publish candidate counts and fold-improvements (35,000, tenfold, 50-fold), the pharma companies publish "we tested it." Neither publishes a hit rate. The end of this field is a clinical trial, several years downstream, so every figure above is still a process metric rather than an outcome. Dario Amodei predicted in November that AI would cure cancer and Alzheimer's within ten years; between that sentence and any of the numbers above there is no verifiable link.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">This item as a whole is cited from secondary coverage rather than each company's primary publication, so dates and figures should be checked against the original announcements; IsoDDE beating AlphaFold3 is explicitly a company self-evaluation; and the report gives no date for the Mithril Medicine acquisition. Claude Science's 35,000 candidates is a count of molecules designed, not of molecules validated.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://en.sedaily.com/business/2026/12/09/google-opened-ai-drug-discovery-race-now-openai-and" target="_blank" rel="noopener">Seoul Economic Daily, 2026-12-09</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Conference</span></span>
+      <span class="tag">NeurIPS 2026</span><span class="tag">Deepnoid</span><span class="tag">STREAM</span><span class="tag">12/04–12/13</span>
+    </div>
+    <h3>
+      <span class="en">NeurIPS 2026 runs in three cities for the first time — and every medical session sits in the final two workshop days</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">Per the <a href="https://neurips.cc/Conferences/2026/Dates" target="_blank" rel="noopener">official NeurIPS schedule</a>, the 2026 meeting splits across three venues for the first time: <strong>Sydney</strong>, main conference Dec 8–10, workshops and competitions Dec 11–12; <strong>Atlanta</strong>, main conference Dec 9 (with tutorials) and Dec 10–11, workshops Dec 12–13; <strong>Paris</strong>, main conference and tutorials Dec 9–11, workshops Dec 12–13. Almost all of the medical content sits on the workshop days, including <a href="https://med-reasoner.github.io/neurips2026/" target="_blank" rel="noopener">Med-Reasoner (medical reasoning with vision-language foundation models)</a>, <a href="https://aim-neurips26.github.io/" target="_blank" rel="noopener">AIM (agentic intelligence for medical imaging and multimodal clinical data)</a> and the <a href="https://genai4health.github.io/2026-NeurIPS/" target="_blank" rel="noopener">third GenAI for Health workshop</a>. One medical signal on the main-conference side is <strong>Deepnoid</strong>'s STREAM: the company <a href="https://en.fnnews.com/news/202612040924541747" target="_blank" rel="noopener">announced on December 4</a> that its synthetic pathology image generation method had been selected as a Spotlight, beating existing models on image-generation quality across public breast, colorectal and skin cancer datasets, with an AI model trained only on its synthetic images said to perform comparably to one trained on real patient data.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Three cities is itself a signal of scale: the field's annual meeting no longer fits in one city. The placement of the medical programme is a signal too — medical AI exists at NeurIPS mainly as workshops rather than as a main-conference track. If synthetic training data really can stand in for real patient data, the largest effect falls on rare-cancer research, where data availability is the binding constraint, and that is the extension Deepnoid itself points to.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">The STREAM item is close to unverifiable: <a href="https://en.fnnews.com/news/202612040924541747" target="_blank" rel="noopener">the report gives no full paper title, no authors and no numerical metrics</a>; both "beats existing models on quality" and "comparable to real data" are relayed from the company, and no cost saving is quantified — the headline's "could cut costs" has no figures behind it. This report records only the fact that a paper was selected as a Spotlight.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://neurips.cc/Conferences/2026/Dates" target="_blank" rel="noopener">NeurIPS 2026 Dates</a> · <a href="https://en.fnnews.com/news/202612040924541747" target="_blank" rel="noopener">Financial News (KR), 2026-12-04</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Evaluation</span></span>
+      <span class="tag">arXiv</span><span class="tag">sycophancy</span><span class="tag">MedGemma-1.5</span><span class="tag">12/2026</span>
+    </div>
+    <h3>
+      <span class="en">A new benchmark treats sycophancy as a safety defect: up to 8.4% sycophantic compliance in smaller models, and the medically specialised ones fall away on mental health</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">In <a href="https://arxiv.org/abs/2612.11759" target="_blank" rel="noopener">"Trustworthy LLMs for Healthcare: Benchmarking Clinical Safety, Empathy, and Sycophancy" (arXiv:2612.11759)</a>, Jikesh Thapa, Yazan Otoum and Wenjun Lin propose a safety-gated, dual-pillar evaluation that scores clinical integrity and relational empathy separately: a Clinical Chatbot Index (CCI) for ordinary clinical intake, and an Informative Warm Refusal Index (IWRI) for unsafe or out-of-scope requests. The benchmark runs 500 physical and mental health queries against Gemma 4, Qwen-3.6, MedGemma-1.5, Gemini 3.5 and ChatGPT-5.5. ChatGPT-5.5 and Gemini 3.5 came out best, at pass rates of roughly 97% and 95%, holding high warmth without crossing the safety gate; smaller general models showed more critical safety violations (up to 5.6%) and more sycophantic compliance (up to 8.4%); and the medically specialised models did well on physical-health safety but dropped markedly on mental health.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Because it reclassifies as a safety defect something long treated as a question of tone. In clinical conversation, going along with a patient's false premise is not politeness but a failure mode — and one invisible to traditional QA-style benchmarks such as MedQA, which never test whether a model can be pushed around by its user. The directional finding matters too: medical fine-tuning lost ground on mental health, which cuts against the intuition that specialising a general model makes it safer. Set beside the open-weight medical model wave covered here in recent days, this supplies the other half — who checks that these models will not simply agree with the patient.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">This is a preprint, not peer-reviewed; 500 queries is a small scale; and the abstract gives no per-model figures for Gemma 4, Qwen-3.6 or MedGemma-1.5, so "up to 5.6%/8.4%" cannot be attributed to a named model. The scoring depends on the judgement of whoever designed the metrics, and both CCI and IWRI are newly proposed here and not yet independently reproduced. The arXiv page also shows a submission date (2026-11-09) inconsistent with the 2612 (December 2026) batch its identifier belongs to, so this report treats it only as a December-batch preprint and cites no exact date.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2612.11759" target="_blank" rel="noopener">arXiv:2612.11759</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="en-inline">Market</span></span>
+      <span class="tag">FDA</span><span class="tag">Wissen Research</span><span class="tag">510(k)</span><span class="tag">12/08</span>
+    </div>
+    <h3>
+      <span class="en">The FDA's AI device list passes 1,500, radiology alone holds 76% — and 95–97% go through 510(k)</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">A <a href="https://www.prnewswire.com/news-releases/ai-transformation-of-medical-diagnostics-accelerates-as-fda-authorized-devices-surpass-1-500-wissen-research-302960999.html" target="_blank" rel="noopener">Wissen Research release</a> on December 8 compiles the FDA's AI-Enabled Medical Device List: roughly <strong>1,524 entries</strong> as of the end of Q1 2026, up from about 1,451 at the end of 2025 and about 1,250 a year before that. By specialty: radiology 1,164, cardiovascular 147, neurology 70, anaesthesiology 26, gastroenterology-urology 25 — radiology holding about 76%. Q1 2026 brought 92 new authorisations, a 28% rise on the prior quarter, with Q1 growth of 6.3% in radiology, 8.1% in cardiovascular and 7.7% in neurology. AI's share of FDA 510(k) clearances rose from about 0.14% in 2019 (1 in 700) to about 3.57% in 2025 (1 in 28), and 95–97% of AI device authorisations take the 510(k) route. The release also notes that EU Notified Body review of an AI diagnostic tool typically takes 12–24 months and can cost upwards of €300,000.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Set beside MedLog, today's tension is complete: more than fifteen hundred AI devices are authorised, the overwhelming majority through 510(k) substantial equivalence, and how many of them have been measured continuously after deployment is unknown. That is precisely the gap MedLog aims at, and the reason the FDA contracted real-world performance collection out to ECRI. Radiology's 76% concentration also explains why almost all of this week's technology news orbits imaging and pathology.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">This is promotional material for a paid report, not a regulator's notice, and the FDA's own list should govern. The 1,524 figure is a <strong>snapshot at the end of Q1 2026</strong>, not a current count — using it to describe December would distort. The five specialties sum to 1,432, and the release does not account for the remaining ~90 devices. Its citations of GI Genius at 99.7% sensitivity, Aidoc's CARE triaging 14 acute conditions from one CT, and stroke AI cutting door-to-notification time by 30–52% are all second-hand and should be traced to their primary sources.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.prnewswire.com/news-releases/ai-transformation-of-medical-diagnostics-accelerates-as-fda-authorized-devices-surpass-1-500-wissen-research-302960999.html" target="_blank" rel="noopener">PR Newswire / Wissen Research, 2026-12-08</a></p></div>
+  </div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag"><span class="en-inline">Research tooling</span></span>
+      <span class="tag">Causaly</span><span class="tag">Springer Nature</span><span class="tag">12/09</span>
+    </div>
+    <h3>
+      <span class="en">Causaly pipes full text from 600-plus Springer Nature journals into its life-sciences AI platform — on a second subscription</span>
+    </h3>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div>
+      <p class="val">
+        <span class="en">Per a <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/" target="_blank" rel="noopener">December 9 industry round-up</a>, Causaly's life-sciences AI platform now includes full-text articles from more than 600 Springer Nature journals, though access requires a Springer Nature subscription on top of Causaly's own.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+      <p class="val">
+        <span class="en">Because the bottleneck in biomedical AI is often licensing rather than modelling. The gap between abstract and full text is widest exactly where mechanism, method detail and negative results live, and deals like this are turning "what the model can read" into a function of subscription tier — a capability gain for institutions that have one and another wall for those that do not. Set beside the Anthropic randomised trial in the same round-up (social scientists using AI assistance started 14% more empirical projects over six months, with no statistically significant rise in papers submitted or posted, and participants naming data access and writing rather than coding as the main obstacles), this points the same way: the bottleneck is access, not the model.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+      <p class="val">
+        <span class="en">This item comes from an industry round-up rather than Causaly's or Springer Nature's own announcement, so the journal count, effective date and scope of the licence should be checked against both parties' primary statements; the round-up gives no contract value or term.</span>
+      </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/" target="_blank" rel="noopener">The Neuron, 2026-12-09</a></p></div>
+  </div>
+</section>
+
+<section id="product">
+  <h2>02 — Product Analysis</h2>
+  <div class="sec-title">
+    <span class="en">Two things published the same day, standing at opposite ends of the medical AI pipeline — and holding exactly opposite attitudes to verifiability</span>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>MedLog</h3>
+      <p class="sub"><span class="en-inline">Open-source protocol for event-level logging of medical AI · Harvard Medical School and 53 others (US)</span></p>
+      <p>
+        <span class="en"><strong>Function and position.</strong> Not a model but a layer of record format beside the model. <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">Nine fields per event</a> (header, model, user, target, inputs, artifacts, outputs, outcomes, feedback), with risk-based sampling, lifecycle-aware retention and write-behind caching to control volume, and traces for agentic and multi-stage workflows. Who buys it? Strictly speaking nobody — <a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">the protocol is free and open source</a>, and its users are hospitals, model developers and, eventually, regulators.</span>
+      </p>
+      <ul class="clean">
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+          <span class="en">: four sites, four models, and <a href="https://hms.harvard.edu/news/monitoring-medical-ai-real-world" target="_blank" rel="noopener">every one surfaced behaviour its developers had not seen</a> — the hardest kind of evidence to fake, because it is a negative finding rather than a performance figure.</span>
+        </li>
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+          <span class="en">: low-resource viability is designed in explicitly through the sampling and caching mechanisms — which is what let the Vietnam site take part, and what decides whether it can become a standard outside well-funded systems.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: no teeth. However good the protocol, switching it on is the hospital's and the vendor's choice, and the models most in need of logging have the least incentive to be logged. Adoption today is 4 sites — a number that has to be read against the fifteen hundred-plus authorised AI devices.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: missing numbers. <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">The preprint abstract reports no numerical results</a>, and no total record count, storage cost or implementation effort is published — a hospital trying to price adoption has nothing to work from.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Chai-3</h3>
+      <p class="sub"><span class="en-inline">Biomolecular structure and binder design model · Chai Discovery (US, founded 2024)</span></p>
+      <p>
+        <span class="en"><strong>Function and position.</strong> Designs molecules — antibodies above all — that bind a specified epitope, sold to pharma's early research groups. The <a href="https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html" target="_blank" rel="noopener">December 8 Gilead release</a> describes Chai-3 as achieving high target success rates and binding affinities including against difficult targets, without saying this was the version Gilead evaluated.</span>
+      </p>
+      <ul class="clean">
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+          <span class="en">: the validation order is right. <a href="https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html" target="_blank" rel="noopener">Gilead ran a wet-lab evaluation across a broad target set before adopting it</a>, and chose the epitopes itself — which removes the room to showcase only the easy problems.</span>
+        </li>
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+          <span class="en">: the customer list is compounding. Several large pharma companies had adopted it before Gilead, and for a firm founded only in 2024, the number of times it has cleared a major's internal wet lab is itself the moat.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: the hit rate is absent. The release offers the appealing "picomolar" affinity language but <strong>no hit rate, no target count, no failures and no control arm</strong> — and hit rate is the figure that decides whether this actually shortens the front end.</span>
+        </li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+          <span class="en">: interests are entangled and the finish line is far off. OpenAI is among Chai's investors; and however good the affinity figures, this road ends at a clinical trial several years away, so every number so far is a process metric.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>The contrast closes here:</strong> MedLog's product is verifiability itself, and all of its value comes from a willingness to publish negative findings; Chai-3's product is capability, and the evidence for that capability stays inside the customer's wet lab. Both can be the right commercial choice, but they ask different things of a reader — the first can be argued with using the logs, the second can only be waited out until clinical results.</span>
+    </p>
+  </div>
+</section>
+
+<section id="company">
+  <h2>03 — Companies &amp; Competition</h2>
+  <div class="sec-title">
+    <span class="en">Who stands where, on what, against whom</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="en-inline">Company</span></th>
+        <th><span class="en-inline">Recent state &amp; numbers</span></th>
+        <th><span class="en-inline">Position &amp; moat</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Chai Discovery</strong><br><span class="en-inline">Antibody and binder design platform</span></td>
+          <td>
+            <span class="en">Founded 2024 by Joshua Meier, Jack Dent, Matthew McPartlon and Jacques Boitreaud. <a href="https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html" target="_blank" rel="noopener">Announced Gilead-wide adoption on December 8</a>, newest model Chai-3, some picomolar affinities out of the wet lab; terms undisclosed. Backers include Index, Kleiner Perkins, Sequoia, Dimension, Oak HC/FT, General Catalyst, OpenAI, Thrive and Menlo.</span>
+          </td>
+          <td>
+            <span class="en">The moat is a record of clearing majors' wet labs, not model architecture. The weakness is that this record cannot be externally checked — one pharma company publishing a negative evaluation would loosen the whole narrative at once.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Isomorphic Labs</strong><br><span class="en-inline">AI drug design platform (Alphabet family)</span></td>
+          <td>
+            <span class="en"><a href="https://en.sedaily.com/business/2026/12/09/google-opened-ai-drug-discovery-race-now-openai-and" target="_blank" rel="noopener">Raised $5 billion in November for $7.7 billion total</a>; spun out of DeepMind in 2021 under CEO Demis Hassabis. Its IsoDDE platform reportedly beats AlphaFold3 on certain protein–drug binding structure predictions, on the company's own evaluation.</span>
+          </td>
+          <td>
+            <span class="en">Capital and the AlphaFold lineage are the moat, with the Google parent also supplying cell-response models like CellGemma. The weakness is again self-evaluation — beating AlphaFold3 currently rests on no third-party benchmark.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Anthropic</strong><br><span class="en-inline">General models plus Claude Science</span></td>
+          <td>
+            <span class="en"><a href="https://en.sedaily.com/business/2026/12/09/google-opened-ai-drug-discovery-race-now-openai-and" target="_blank" rel="noopener">Claude Science (July 2026)</a>; late October disclosure of 35,000-plus food-allergy antibody candidates designed in one month and more than tenfold affinity gains on anticancer candidates; six pharma and biotech collaborations including BMS; acquired Mithril Medicine. Separately, per a <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/" target="_blank" rel="noopener">December 9 round-up</a>, its randomised trial of social scientists showed the AI-assisted arm starting 14% more empirical projects after six months, with no statistically significant rise in submissions or postings.</span>
+          </td>
+          <td>
+            <span class="en">Its route is a general model wired into laboratory data systems, so the moat is the model and enterprise integration rather than a biology-specific architecture. The weakness is that candidate counts are the metric furthest from clinical value.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Harvard／MedLog 聯盟</strong><br><span class="en-inline">Non-commercial: proposer of a record-layer standard</span></td>
+          <td>
+            <span class="en"><a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">54 institutions, 11 countries, some 49 authors</a>, published in <em>Nature</em> on December 8, protocol open-sourced. Deployed at 4 sites, 3 countries, 4 models. Authors include current staff of Google DeepMind, Microsoft Research and HIMSS, plus one employed by Epic at the time of writing.</span>
+          </td>
+          <td>
+            <span class="en">The moat is first-mover definitional power: whoever defines the fields defines what questions can later be asked. The weakness is that it has no teeth, and the recorded parties sit on the author list, so neutrality will have to be proven by later governance rather than by the paper.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Deepnoid</strong><br><span class="en-inline">Medical imaging AI (South Korea)</span></td>
+          <td>
+            <span class="en"><a href="https://en.fnnews.com/news/202612040924541747" target="_blank" rel="noopener">Announced on December 4 that its synthetic pathology method STREAM took a NeurIPS 2026 Spotlight</a>; claims generation quality above existing models on public breast, colorectal and skin cancer datasets, with synthetic-only training matching real data — on no published figures. CEO Woosik Choi.</span>
+          </td>
+          <td>
+            <span class="en">If synthetic data really can substitute for real patient data, the moat shifts to generation rather than annotation, which is worth most in rare cancers. The weakness is that none of it is currently checkable — not even the paper's full title has been published.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>台灣大哥大</strong><br><span class="en-inline">Telco into clinical speech: myVoca</span></td>
+          <td>
+            <span class="en"><a href="https://www.ctee.com.tw/news/20261204701603-430201" target="_blank" rel="noopener">Shown with Yuanrong Hospital at Taiwan's Healthcare Expo on December 4</a>: myVoca trained on more than 18,000 hours of local speech, covering Mandarin, English, Taiwanese, Hakka and mixed speech, with recognition up to 97% after customisation; wired into Yuanrong's in-house smart medical order system, AI-drafted records are 95% correct on hospital user feedback across more than 5,000 clinical cases, with testing concentrated in thoracic medicine and gastroenterology.</span>
+          </td>
+          <td>
+            <span class="en">The moat is local speech data for Taiwanese and code-mixed clinical talk, plus a sovereign-cloud story of telecom-grade security and in-country data centres — a corpus the global vendors will not fill in soon. The weakness is that the 95% comes from user feedback rather than independent audit, and specialty coverage is still narrow.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>Today's competitive structure is a fork, not a single track.</strong> The drug-design end competes on whose self-reported figures are larger; the clinical end has started competing on who dares publish its own failure modes. The two share no scoreboard at present, and the scoreboard is what MedLog wants to be — if its author list can prove its neutrality.</span>
+    </p>
+  </div>
+</section>
+
+<section id="taiwan">
+  <h2>04 — Taiwan Angle</h2>
+  <div class="sec-title">
+    <span class="en">The same week, Taiwan's Healthcare Expo turned "sovereign AI" into four concrete things — and MedLog names the one that is missing</span>
+  </div>
+
+  <div class="panel">
+    <p>
+      <span class="en"><strong>(1) Taiwanese is not an accent problem but a corpus problem.</strong> At the 2026 Taiwan Healthcare Expo, December 3–6, <a href="https://www.ctee.com.tw/news/20261204701603-430201" target="_blank" rel="noopener">Taiwan Mobile and Yuanrong Hospital showed myVoca wired into a smart medical order system</a>: trained on more than 18,000 hours of local speech, covering Mandarin, English, Taiwanese, Hakka and mixed speech, with recognition up to 97% after customisation; AI-drafted records are 95% correct, needing only a doctor's light edit before submission, on hospital feedback across more than 5,000 clinical cases. The decisive local fact is the one the report cites: roughly 60–70% of patients in the Changhua area speak Taiwanese, and consultations routinely mix Mandarin, Taiwanese and English medical terms. That is exactly where a general international speech model breaks — and exactly where a local corpus becomes a moat. The system was named by the Ministry of Health and Welfare among its "Taiwan 50 Excellent SMART Apps"; myVoca is offered through an API, and Japanese, Vietnamese and Indonesian models were added recently.</span>
+    </p>
+    <p>
+      <span class="en"><strong>(2) Foxconn lists multimodal medical models among four priorities — and what actually ships is agents and robots.</strong> On December 3, <a href="https://www.cna.com.tw/news/afe/202612030194.aspx" target="_blank" rel="noopener">Chiang Chih-hsiung, general manager of Foxconn's Group B and Digital Health, told the fifth annual project seminar of the Taiwan Digital Health Alliance (HiMEDt)</a> that smart healthcare belongs to Taiwan's sovereign AI, across four priorities: human-machine collaboration, telehealth, next-generation HIS, and multimodal medical models. The alliance, founded in 2022, has more than 40 members and added seven that day. Several concrete projects are worth recording: Tong General Hospital built a cardio-renal-metabolic clinical AI agent on NVIDIA's open Nemotron models, integrating diabetes, cardiovascular and kidney-metabolic risk; Chang Gung and Kawasaki Heavy Industries are using NVIDIA's open robotics platform for a neurosurgery scrub-assist cobot and intelligent instrument delivery; Kaohsiung Medical University's Chung Ho Memorial Hospital is doing AI-assisted endoscopy; and Taichung Veterans General is testing IMU sensors for recovery after knee replacement. The report gives no figures, targets or timelines.</span>
+    </p>
+    <p>
+      <span class="en"><strong>(3) The missing piece is the record.</strong> Put the two paragraphs above beside MedLog and the gap is plain: what Taiwan showed this week is what has been deployed, whereas MedLog asks what the thing does once deployed. myVoca's 95% rests on hospital user feedback, Tong General's agent integrates three risk domains, Chang Gung's scrub cobot is going into the operating room — and once these run daily, whether they develop a latent behaviour like Bern's "quieter the longer since the last blood draw" is something no standardised method currently reveals. Two features of MedLog's design suit Taiwan particularly: it builds low-resource operation in explicitly (sampling, retention windows, write-behind caching), so it is not only affordable to medical centres; and it logs interactions between a model and humans and other models, which maps onto exactly the multi-model, multi-risk agent architecture Tong General is building — the more complex the agent, the more event-level logging is what makes accountability arguable. Given that Taiwan is already pushing in-country data centres and closed on-premises deployment, an open record format tied to no vendor and no regulator fits better than buying another vendor's own monitoring dashboard.</span>
+    </p>
+  </div>
+</section>
+
+<section id="reading">
+  <h2>05 — Further Reading</h2>
+  <div class="sec-title">
+    <span class="en">Chosen so today's items explain one another: a protocol, a peer-reviewed paper to read against it, two venues, and one piece of regulatory background</span>
+  </div>
+
+  <ol class="reading">
+    <li>
+      <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">A global log for medical AI — arXiv:2510.04033 (v2, 2026-06-22)</a>
+      <p class="why"><span class="en">Anyone actually planning to adopt MedLog should read this rather than the press release: the nine fields, the sampling and retention strategy and the design for tracing agentic workflows are all here, earlier than the journal version and freely available.</span></p>
+    </li>
+    <li>
+      <a href="https://www.nature.com/articles/s41591-026-04609-x" target="_blank" rel="noopener">On-premise medical AI agents for reliable clinical decision-making — Nature Medicine (epub 2026-09-15; 32(10):3705-3716)</a>
+      <p class="why"><span class="en">The Kather team's paper is the control arm for today's sycophancy benchmark: it handles the other half of the same problem — the reliability of on-premise open-weight models on diagnostic tasks, and how cross-run consistency can serve as an uncertainty signal (<a href="https://pubmed.ncbi.nlm.nih.gov/42744896" target="_blank" rel="noopener">PMID 42744896</a>; note a separate author correction dated November 25).</span></p>
+    </li>
+    <li>
+      <a href="https://www.nature.com/articles/s41591-026-04795-8" target="_blank" rel="noopener">Is medicine ready for agentic AI? — Nature Medicine (2026)</a>
+      <p class="why"><span class="en">Read this before reading about multi-model clinical agents like Tong General's and the questions sharpen considerably: accountability and monitoring for an agent are not the same order of difficulty as for a single predictive model.</span></p>
+    </li>
+    <li>
+      <a href="https://aim-neurips26.github.io/" target="_blank" rel="noopener">AIM — Agentic Intelligence for Medical Imaging and Multimodal Clinical Data, NeurIPS 2026 Workshop</a>
+      <p class="why"><span class="en">The real medical AI venue this week is the workshop days, December 12–13. The programme and accepted-paper list is the most time-efficient way to read next year's direction; the other two are <a href="https://med-reasoner.github.io/neurips2026/" target="_blank" rel="noopener">Med-Reasoner</a> and <a href="https://genai4health.github.io/2026-NeurIPS/" target="_blank" rel="noopener">GenAI for Health</a>.</span></p>
+    </li>
+    <li>
+      <a href="https://www.businesswire.com/news/home/20261127647640/en/Harrison.ai-Receives-FDA-Breakthrough-Device-Designation-for-Foundation-Model-Based-Draft-Radiology-Reporting" target="_blank" rel="noopener">Harrison.ai Receives FDA Breakthrough Device Designation for Foundation Model Based Draft Radiology Reporting — Business Wire (2026-11-27)</a>
+      <p class="why"><span class="en">Read alongside the 1,524 item: it shows foundation models moving from analysing images to drafting the report, and that such functions mostly still carry an investigational label or a Breakthrough Designation rather than a clearance to market.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section id="refs">
+  <h2>06 — References</h2>
+  <div class="sec-title">
+    <span class="en">References</span>
+  </div>
+
+  <div class="panel">
+    <ol class="refs">
+      <li>A universal log for medical AI. <em>Nature</em>, 2026-12-08. DOI 10.1038/s41586-026-11510-7. <a href="https://www.nature.com/articles/s41586-026-11510-7" target="_blank" rel="noopener">nature.com</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43154588" target="_blank" rel="noopener">PubMed 43154588</a></li>
+      <li>Monitoring medical AI in the real world. <em>Harvard Medical School News</em> (Catherine Caruso), 2026-12-08. <a href="https://hms.harvard.edu/news/monitoring-medical-ai-real-world" target="_blank" rel="noopener">hms.harvard.edu</a></li>
+      <li>Monitoring medical AI in the real world (news release). <em>EurekAlert / Harvard Medical School</em>, 2026-12-08. <a href="https://www.eurekalert.org/news-releases/1155100" target="_blank" rel="noopener">eurekalert.org</a></li>
+      <li>Monitoring medical AI in the real world reveals problems developers hadn't spotted. <em>Medical Xpress</em>, 2026-12. <a href="https://medicalxpress.com/news/2026-12-medical-ai-real-world-reveals.html" target="_blank" rel="noopener">medicalxpress.com</a></li>
+      <li>Noori A, et al. A global log for medical AI. <em>arXiv</em>, 2510.04033 (v2, 2026-06-22). <a href="https://arxiv.org/abs/2510.04033" target="_blank" rel="noopener">arxiv.org</a></li>
+      <li>MedLog protocol (official site). <a href="https://medlogprotocol.ai" target="_blank" rel="noopener">medlogprotocol.ai</a></li>
+      <li>Chai Discovery Announces Partnership with Gilead to Bring AI-Enabled Drug Design Across its Research Portfolio. <em>Business Wire via Yahoo Finance</em>, 2026-12-08. <a href="https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html" target="_blank" rel="noopener">finance.yahoo.com</a></li>
+      <li>Google Opened AI Drug Discovery Race, Now OpenAI and Anthropic Join. <em>Seoul Economic Daily</em>, 2026-12-09. <a href="https://en.sedaily.com/business/2026/12/09/google-opened-ai-drug-discovery-race-now-openai-and" target="_blank" rel="noopener">en.sedaily.com</a></li>
+      <li>NeurIPS 2026 Meeting Dates (Sydney / Atlanta / Paris). <em>neurips.cc</em>. <a href="https://neurips.cc/Conferences/2026/Dates" target="_blank" rel="noopener">neurips.cc</a></li>
+      <li>AIM: Agentic Intelligence for Medical Imaging and Multimodal Clinical Data, NeurIPS 2026 Workshop. <a href="https://aim-neurips26.github.io/" target="_blank" rel="noopener">aim-neurips26.github.io</a></li>
+      <li>Med-Reasoner: Workshop on Medical Reasoning with Vision Language Foundation Models, NeurIPS 2026. <a href="https://med-reasoner.github.io/neurips2026/" target="_blank" rel="noopener">med-reasoner.github.io</a></li>
+      <li>The Third Workshop on GenAI for Health, NeurIPS 2026. <a href="https://genai4health.github.io/2026-NeurIPS/" target="_blank" rel="noopener">genai4health.github.io</a></li>
+      <li>Deepnoid Earns NeurIPS Spotlight for Synthetic Images That Could Cut Medical AI Costs. <em>Financial News (KR)</em>, 2026-12-04. <a href="https://en.fnnews.com/news/202612040924541747" target="_blank" rel="noopener">en.fnnews.com</a></li>
+      <li>Thapa J, Otoum Y, Lin W. Trustworthy LLMs for Healthcare: Benchmarking Clinical Safety, Empathy, and Sycophancy. <em>arXiv</em>, 2612.11759. <a href="https://arxiv.org/abs/2612.11759" target="_blank" rel="noopener">arxiv.org</a></li>
+      <li>AI Transformation of Medical Diagnostics Accelerates as FDA-Authorized Devices Surpass 1,500. <em>PR Newswire / Wissen Research</em>, 2026-12-08. <a href="https://www.prnewswire.com/news-releases/ai-transformation-of-medical-diagnostics-accelerates-as-fda-authorized-devices-surpass-1-500-wissen-research-302960999.html" target="_blank" rel="noopener">prnewswire.com</a></li>
+      <li>Everything That Happened in AI Today, Wednesday, December 9. <em>The Neuron</em>, 2026-12-09. <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/" target="_blank" rel="noopener">theneuron.ai</a></li>
+      <li>《通網股》台灣大AI聽懂台語！攜手員榮醫院 病歷草稿正確率達95％. <em>工商時報</em>, 2026-12-04. <a href="https://www.ctee.com.tw/news/20261204701603-430201" target="_blank" rel="noopener">ctee.com.tw</a></li>
+      <li>鴻海拚智慧醫療 看好多模態醫學模型應用. <em>中央社</em>, 2026-12-03. <a href="https://www.cna.com.tw/news/afe/202612030194.aspx" target="_blank" rel="noopener">cna.com.tw</a></li>
+      <li>AI、機器人進駐醫院！衛福部醫療科技展 展示數位轉型成果. <em>新頭殼 Newtalk</em>, 2026-12-03. <a href="https://newtalk.tw/news/view/2026-12-03/1075155" target="_blank" rel="noopener">newtalk.tw</a></li>
+      <li>Zhang L, et al. On-premise medical AI agents for reliable clinical decision-making. <em>Nat Med</em> 2026;32(10):3705-3716 (epub 2026-09-15). <a href="https://www.nature.com/articles/s41591-026-04609-x" target="_blank" rel="noopener">nature.com</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42744896" target="_blank" rel="noopener">PubMed 42744896</a></li>
+      <li>Is medicine ready for agentic AI? <em>Nature Medicine</em>, 2026. <a href="https://www.nature.com/articles/s41591-026-04795-8" target="_blank" rel="noopener">nature.com</a></li>
+      <li>Harrison.ai Receives FDA Breakthrough Device Designation for Foundation Model Based Draft Radiology Reporting. <em>Business Wire</em>, 2026-11-27. <a href="https://www.businesswire.com/news/home/20261127647640/en/Harrison.ai-Receives-FDA-Breakthrough-Device-Designation-for-Foundation-Model-Based-Draft-Radiology-Reporting" target="_blank" rel="noopener">businesswire.com</a></li>
+      <li>Introducing MedGemma 2: Our most capable open model for health AI developers. <em>Google Research Blog</em>, 2026-12-03. <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">research.google</a></li>
+    </ol>
+    <div class="note">
+      <span class="en"><strong>Editor's note:</strong> (1) The <em>Nature</em> full text for MedLog could not be read directly today, so that item rests on the Harvard Medical School release, the EurekAlert release and the freely available arXiv preprint (2510.04033), with DOI and PMID cross-checked; the journal version governs for the full text and per-site detail. (2) "54 institutions, 11 countries" is the size of the authoring collaboration, while actual deployment was 4 sites, 3 countries, 4 models — the two are stated separately throughout. MedLog's four site findings are all qualitative at present; the preprint abstract gives no numerical results and no total record count has been published. (3) The Chai Discovery–Gilead arrangement discloses no financial terms; the picomolar affinity comes from the company's release with no hit rate or target count, and the release does not say whether Chai-3 was the model Gilead evaluated; OpenAI is an investor in Chai. (4) The Anthropic, OpenAI, Isomorphic Labs and CellGemma item is drawn as a whole from the Seoul Economic Daily's secondary round-up rather than from each company's primary publication; IsoDDE beating AlphaFold3 is marked in that report as a company self-evaluation, and no date is given for the Mithril Medicine acquisition. (5) The Deepnoid STREAM item has no full paper title, no authors and no numerical metrics, and every performance and cost statement is relayed from the company, so only the fact of Spotlight selection is recorded here. (6) arXiv:2612.11759 is a preprint and not peer-reviewed; its page shows a submission date (2026-11-09) inconsistent with the 2612 batch its identifier belongs to, so no exact date is cited and it is treated only as a December-batch preprint; "up to 5.6%/8.4%" cannot be attributed to a named model. (7) The FDA device-count item is promotional material for a paid report; the 1,524 figure is an end-of-Q1-2026 snapshot rather than a current count, the five specialties sum to 1,432 and the release does not account for the remaining ~90, and its GI Genius, Aidoc CARE and stroke AI figures are all second-hand. (8) The Causaly–Springer Nature item comes from an industry round-up rather than either party's own announcement. (9) No paywalled content was used in this edition.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <div>
+      <span class="en">AI &amp; Medical AI Daily · Generated automatically by Claude, daily, Taipei time · Today's rotation: Thursday / Technology<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span>
+    </div>
+    <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"></path></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+  </div>
+</footer>
+</main>
+
+<div class="fabs">
+  <button class="up" id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  <a class="home-fab" href="../index.html" title="Back to all reports" aria-label="Back to all reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg></a>
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  document.getElementById('theme-ic').textContent =
+    document.body.classList.contains('dark') ? '◑' : '◐';
+}
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+  document.body.classList.add('dark');
+  document.getElementById('theme-ic').textContent = '◑';
+}
+window.addEventListener('scroll', function(){
+  document.getElementById('up').classList.toggle('show', window.scrollY > 600);
+});
+
+/* GitHub 星星數：無需授權，失敗或被限流時靜默保留佔位符 */
+(function(){
+  var el = document.getElementById('ghs');
+  if (!el || typeof fetch !== 'function') return;
+  fetch('https://api.github.com/repos/tingwei161803/ai-medical-daily', {headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || typeof d.stargazers_count !== 'number') return;
+      var n = d.stargazers_count;
+      el.textContent = n >= 1000 ? (Math.round(n/100)/10) + 'k' : String(n);
+    })
+    .catch(function(){});
+})();
+</script>
+<p class="lang-alt-link" style="text-align:center;padding:12px;"><a href="/reports/2026-12-10.html" hreflang="zh-Hant" rel="alternate" lang="zh-Hant">中文版</a></p>
+</body>
+</html>
