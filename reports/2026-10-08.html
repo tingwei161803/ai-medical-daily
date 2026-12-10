@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-08.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-08.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-08.html" />
-<meta name="description" content="本週醫療 AI 的技術進展幾乎全落在「編排」與「怎麼評估」兩層：RadOnc-Agent（10/7）把放射治療 26 個函式串起來卻自陳未證實臨床效度，臨床推理 rubric 盤點（10/1）指出六個維度沒有單一工具涵蓋得完、faithfulness 最弱，臨床概念中心（10/2）把評估從輸出推進到 11 個開源模型的潛在空間，長程病史實驗（9/30）顯示 Episodic 與 Hybrid 策略勝過餵完整病史，而台灣在 10/5 把 FHIR Box 與新一代 3D PACS 當基礎設施層推進、台大拚 2028 全院自動化 AI 3D 影像。">
+<meta name="description" content="技術週全落在編排與評估：RadOnc-Agent 串 26 個函式自陳未證實效度，rubric 指出 faithfulness 最弱，台灣推 FHIR Box。">
 <meta name="report-date" content="2026-10-08">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="全是編排，沒有一份交出效度">
 <!-- 原標題：「技術突破」這一週交出的全是編排，沒有一份交出效度——10/7 掛上 arXiv 的 RadOnc-Agent 用一個 LLM 把整條放射治療照護路徑的 26 個可呼叫函式串成對話介面，作者卻在自己的論文裡寫下結果「並未證實臨床正確性、臨床效用或前瞻性效益」；10/1 那份 rubric 盤點把臨床推理拆成六個維度後發現沒有任何單一工具涵蓋得完，最弱的 faithfulness 只找到一份臨床因果消融研究、而且用的是選擇題；9/30 那份長程病史實驗更直接——決定成敗的不是模型能讀多少病史，而是證據怎麼挑、怎麼擺；而四個月前那份 54 項任務的 HealthAgentBench，最高分至今仍是 42% -->
 <meta name="report-title-en" content="Orchestration everywhere, validity nowhere">
 <!-- 原標題：Technology week delivered orchestration and not one piece of validity: RadOnc-Agent, posted to arXiv on Oct 7, wires 26 callable functions across the whole radiotherapy pathway behind one LLM and a chat box, yet its own authors write that the results do not establish clinical correctness, clinical utility or prospective benefit; an Oct 1 rubric review split clinical reasoning into six dimensions and found no single instrument covers them all, with faithfulness the weakest — one clinical causal-ablation study, done in multiple choice; a Sept 30 long-horizon experiment put it plainer still, that what decides the outcome is not how much history a model can read but how the evidence is chosen and arranged; and on HealthAgentBench, 54 tasks four months old, the top score is still 42% -->
-<meta name="report-summary-zh" content="本週醫療 AI 的技術進展幾乎全落在「編排」與「怎麼評估」兩層：RadOnc-Agent（10/7）把放射治療 26 個函式串起來卻自陳未證實臨床效度，臨床推理 rubric 盤點（10/1）指出六個維度沒有單一工具涵蓋得完、faithfulness 最弱，臨床概念中心（10/2）把評估從輸出推進到 11 個開源模型的潛在空間，長程病史實驗（9/30）顯示 Episodic 與 Hybrid 策略勝過餵完整病史，而台灣在 10/5 把 FHIR Box 與新一代 3D PACS 當基礎設施層推進、台大拚 2028 全院自動化 AI 3D 影像。">
-<meta name="report-summary-en" content="Medical AI's technical week ran almost entirely on two layers, orchestration and evaluation: RadOnc-Agent (Oct 7) chains 26 radiotherapy functions while disclaiming clinical validity; an Oct 1 rubric review finds no single instrument covers all six clinical-reasoning dimensions, faithfulness weakest; clinical concept centers (Oct 2) push evaluation from outputs into the latent space of 11 open-weight models; a Sept 30 long-horizon study puts Episodic and Hybrid context ahead of feeding the full history; and Taiwan on Oct 5 advanced FHIR Box and next-generation 3D PACS as the infrastructure layer, with NTUH targeting hospital-wide automated AI 3D imaging by 2028.">
+<meta name="report-summary-zh" content="技術週全落在編排與評估：RadOnc-Agent 串 26 個函式自陳未證實效度，rubric 指出 faithfulness 最弱，台灣推 FHIR Box。">
+<meta name="report-summary-en" content="RadOnc-Agent chains 26 functions while disclaiming validity; no instrument covers six clinical-reasoning dimensions; Taiwan pushed FHIR Box and 3D PACS.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -82,6 +83,20 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">全是編排，沒有一份交出效度。</span></li>
+      <li><span class="zh">RadOnc-Agent 串 26 個函式，作者自陳未證實臨床效度。</span></li>
+      <li><span class="zh">真正的進展在量尺：六維度 rubric、11 個模型的臨床概念中心。</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,10 +111,14 @@
     <h3>
       <span class="zh">一個 LLM 串起放射治療 26 個函式，然後作者自己寫下「未證實臨床正確性」</span>
     </h3>
+    <p class="takeaway"><span class="zh">放射治療編排一旦出錯，錯的不是一句建議，而是照進病人身體裡的劑量分布——而作者自己寫下結果未證實臨床正確性。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 7 日掛上 arXiv cs.AI 新投稿列表的 <a href="https://arxiv.org/abs/2610.06923" target="_blank" rel="noopener">RadOnc-Agent（arXiv:2610.06923）</a>，用一個 LLM 當編排者，把橫跨整條放射治療照護路徑的 <strong>26 個可呼叫函式</strong>收進同一個對話介面。放射治療是醫療裡最適合拿來試編排的場景之一：它本身就是一條有明確先後順序的長流程（適應症判斷、靶區與風險器官描繪、劑量處方、計畫最佳化、品保、追蹤），每一段都已經有各自的 AI 工具，缺的一直是把它們接起來的那層。論文的評估結論也寫得毫不含糊——作者自述結果<strong>「並未證實臨床正確性、臨床效用或前瞻性效益」</strong>（<a href="https://arxiv.org/list/cs.AI/new" target="_blank" rel="noopener">arXiv cs.AI 新投稿列表，2026-10-07</a>）。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.06923" target="_blank" rel="noopener">arXiv:2610.06923, 2026-10-07</a> ／ <a href="https://arxiv.org/list/cs.AI/new" target="_blank" rel="noopener">arXiv cs.AI new submissions, 2026-10-07</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這句自陳不是謙虛，是現在整個領域的真實狀態。放射治療的編排一旦出錯，錯的不是一句建議，而是照進病人身體裡的劑量分布；而能證明「這條鏈子接對了」的評估工具，恰好是這一週另外三篇論文在說還不存在的東西。把 RadOnc-Agent 跟那三篇擺在一起讀，會看到同一個缺口從兩邊被指出來：工程端已經能串 26 個函式，量尺端連「串對了」要怎麼量都還沒收斂。</span>
@@ -108,8 +127,7 @@
       <p class="val">
         <span class="zh">撰稿時 arXiv 的 abs 與 HTML 全文頁都被抓取代理以 HTTP 429 擋下，本則只讀到 10/7 新投稿列表層級的標題、arXiv ID、函式數量與上述作者自述限制，<strong>未讀到全文</strong>：使用哪一個 LLM 當編排者、26 個函式的分類、評估設計與任何量化數字，本報一概未能查證，也因此沒有引用。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.06923" target="_blank" rel="noopener">arXiv:2610.06923, 2026-10-07</a> ／ <a href="https://arxiv.org/list/cs.AI/new" target="_blank" rel="noopener">arXiv cs.AI new submissions, 2026-10-07</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,10 +138,14 @@
     <h3>
       <span class="zh">評估從「看它說什麼」走進「看它哪裡亮」：11 個開源模型裡找到專屬的臨床概念中心</span>
     </h3>
+    <p class="takeaway"><span class="zh">模型寫出來的推理過程可能漏掉真正驅動答案的特徵：拿輸出文字評分這條路有結構性的上限。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 2 日投稿的 <a href="https://arxiv.org/abs/2610.02829" target="_blank" rel="noopener">Clinical Concept Centers in LLMs（arXiv:2610.02829）</a>，作者群為 Aishik Nagar、Abhishek Vaidyanathan、Arun-Kumar Kaliya-Perumal、Elijah Tzen Hsuen Boey 與 Stefan Winkler，在他們測試的<strong>全部十一個開源權重模型</strong>的潛在空間裡都找到「專屬的臨床概念中心」。這些中心的四個性質是重點：只對與之對齊的臨床敘事放電、會<strong>因果地</strong>影響模型在限制型與開放型情境下的行為、在對抗性的角色扮演提示下模型仍保持內部一致並繼續動用相關中心，以及沿著這些中心做 steering 能在模擬部署情境裡提升下游表現。另外做了一組<strong>盲測臨床醫師驗證</strong>：這些中心的活化與使用程度，可以預測醫師的偏好。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.02829" target="_blank" rel="noopener">arXiv:2610.02829v1, 2026-10-02</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這篇的論證針對的正是本期主線上那個缺口。作者明說，模型寫出來的推理過程可能漏掉真正驅動答案的特徵——也就是說，拿輸出文字評分這條路有結構性的上限。如果臨床概念真的是可定位、可因果驗證的內部表徵，那麼「這個模型在這個情境下可不可靠」就有機會從讀輸出變成讀內部，而且 steering 還能反過來當成提升手段。對照 <a href="https://arxiv.org/abs/2610.01938" target="_blank" rel="noopener">同一週那份 rubric 盤點</a>把 faithfulness 列為六個維度裡最弱的一項，這兩篇其實是從兩個方向咬同一個問題。</span>
@@ -132,8 +154,7 @@
       <p class="val">
         <span class="zh">本報只讀到 arXiv 摘要與 metadata，<strong>未讀全文</strong>。摘要通篇用質性語言（「meaningful 的提升」、活化「可預測」偏好），<strong>沒有給任何數字</strong>：十一個模型是哪些、效果量多大、盲測醫師人數與一致性統計，摘要層級一律沒有。這是單篇未經同儕審查的 preprint。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.02829" target="_blank" rel="noopener">arXiv:2610.02829v1, 2026-10-02</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,10 +165,14 @@
     <h3>
       <span class="zh">臨床推理拆成六個維度之後：沒有單一工具涵蓋得完，faithfulness 只找到一份研究、而且是選擇題</span>
     </h3>
+    <p class="takeaway"><span class="zh">要證明一條編排鏈臨床上是對的，需要六個維度一起成立，而現有工具連湊都湊不齊：醫療 AI 的評分表得從平均分改成否決制。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 1 日投稿的 <a href="https://arxiv.org/abs/2610.01938" target="_blank" rel="noopener">A rubric landscape for evaluating clinical reasoning in large language models（arXiv:2610.01938）</a>，作者為 Zhangshu Joshua Jiang、Zina Ibrahim 與 James T. Teo，把三支互不相通的文獻擺到一起比對：醫學教育的評量工具、2023 年起的臨床 LLM benchmark，以及一般領域的長文生成評估方法。它先把臨床推理定義成「跨時間與來源更新證據、以形成並辯護病人的問題表徵與處置計畫」，再拆成六個維度檢視——<strong>problem representation、temporal synthesis、differential 與 management reasoning、counterfactual reasoning、calibrated uncertainty、reasoning faithfulness</strong>。結論是<strong>沒有任何單一工具涵蓋全部六項</strong>：problem representation 與 differential／management reasoning 覆蓋算合理（但信度隨工具與場景浮動），TIMER-Eval 針對 temporal synthesis、ER-Reason 評序列式診斷信念更新，uncertainty 與 counterfactual 的專屬評估剛冒出來、用在長程自由文字推理上還很有限，而<strong>最弱的是 faithfulness——只找到一份臨床因果消融研究，而且用的是選擇題</strong>。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.01938" target="_blank" rel="noopener">arXiv:2610.01938v1, 2026-10-01</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這份盤點解釋了為什麼 RadOnc-Agent 那句自陳是誠實而非推託：要證明一條編排鏈「臨床上是對的」，需要的正好是這六個維度一起成立，而現有工具連湊都湊不齊。作者的補救方案本身就是技術建議，而且幾乎每一條都在反對目前流行的單一總分做法——改用<strong>二元 rubric 項目</strong>、把 <strong>completeness 與 correctness 分開計分</strong>、個案重要性加權搭配<strong>不可補償的安全上限</strong>（safety cap 一破，高分不能救）、加入<strong>時序一致性檢查</strong>、報告<strong>chance-corrected 的信度</strong>。換句話說：醫療 AI 的評分表得先從「平均分」改成「否決制」。</span>
@@ -156,8 +181,7 @@
       <p class="val">
         <span class="zh">這是結構化敘事回顧（structured narrative review），不是系統性回顧；摘要與頁面<strong>沒有說共檢視了幾份工具或幾篇論文</strong>，本報因此無法給出覆蓋率數字。收錄範圍包含 preprint（有標記）。作者自己也寫明，這份工作提供的是<strong>設計理據，而不是一個已驗證的量表</strong>——也就是說，它指出缺口，但還沒把缺口補上。本報只讀摘要與 metadata，未讀全文。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.01938" target="_blank" rel="noopener">arXiv:2610.01938v1, 2026-10-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,10 +192,14 @@
     <h3>
       <span class="zh">把整份病史餵進去不是最好的做法：Episodic 與 Hybrid 勝出，而「會答」不等於「會棄答」</span>
     </h3>
+    <p class="takeaway"><span class="zh">可靠的長程推理取決的不是模型能取用多少病歷，而是相關證據怎麼被挑選與呈現；會答不等於會棄答。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">9 月 30 日投稿、10/1 進入列表的 <a href="https://arxiv.org/abs/2610.00562" target="_blank" rel="noopener">Can LLMs Reason Over Long Horizons?（arXiv:2610.00562）</a>，作者為 Taye Akinrele、Noorbakhsh Amiri Golilarz、Subash Neupane、Sudip Mittal 與 Shahram Rahimi，在 <strong>MedLoCoMo</strong> 資料集上用<strong>四個開源權重模型</strong>比較五種把病史交給模型的策略：<strong>Full、Recent、Episodic、Semantic、Hybrid</strong>。量三件事——答案正確率、隨「問題與其支持證據之間距離」拉長的穩健度，以及在前提不被病史支持的題目上<strong>棄答</strong>的能力。結果：<strong>Episodic 與 Hybrid 整體準確率最強</strong>；<strong>Recent Context 隨證據距離拉長衰退最嚴重</strong>，而 Episodic 與 Hybrid 在長距離仍維持最高準確率；而最值得抄下來的一句是——<strong>在可回答題上表現強，並不可靠地轉移成在對抗題上棄答</strong>。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.00562" target="_blank" rel="noopener">arXiv:2610.00562v1, 2026-09-30</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">作者把結論寫成一句可以直接拿去改架構的話：可靠的長程推理，取決的不是模型能取用多少病史，而是<strong>相關證據怎麼被挑選與呈現</strong>。這對過去兩年「把 context window 加長就好」的直覺是正面否定——真正要投資的是檢索與組織那一層。而棄答那個發現更要緊：臨床上最危險的失敗模式不是答錯一題，是對一個前提就不成立的問題給出一個自信的答案，而這份實驗說明準確率高的策略不會自動帶來這項能力，得分開量、分開練。</span>
@@ -180,8 +208,7 @@
       <p class="val">
         <span class="zh">摘要層級<strong>沒有給任何數字</strong>——五種策略的準確率差距多少、衰退曲線多陡、棄答率多低，全部只有方向性描述；<strong>四個開源權重模型是哪四個也沒有列出</strong>。結果來自單一資料集 MedLoCoMo，沒有跨資料集或跨機構的外部驗證。本報只讀摘要與 metadata，未讀全文；這是未經同儕審查的 preprint。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.00562" target="_blank" rel="noopener">arXiv:2610.00562v1, 2026-09-30</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,10 +219,14 @@
     <h3>
       <span class="zh">台灣這一週推的不是模型，是管線：FHIR Box、新一代 3D PACS，台大拚 2028 全院自動化 AI 3D 影像</span>
     </h3>
+    <p class="takeaway"><span class="zh">FHIR Box 與 3D PACS 做的不是模型，是讓證據挑得出來的管線：資料先標準化、跨院可取得，模型才跑得起來。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">衛福部 10 月 5 日舉辦<a href="https://money.udn.com/money/story/7307/9795500" target="_blank" rel="noopener">「2026 國產 AI、3D 醫療影像與元宇宙應用大會」</a>，推的兩樣東西都在基礎設施層：<strong>FHIR Box</strong>——把醫院資料轉成國際 HL7 FHIR 標準、<strong>不必抽換既有核心系統</strong>，讓不同醫院系統之間交換資料；以及<strong>新一代 3D PACS</strong>，負責 3D 影像在臨床場景的儲存、傳輸與共享。台大醫院院長<strong>余忠仁</strong>說 3D 醫療影像有助手術規劃與醫病溝通，台大計畫在<strong>2028 年</strong>完成全院、把醫療影像自動轉成 AI 生成 3D 影像的框架。國產業者<strong>智捷醫學科技</strong>的 <strong>Anatomy Cloud</strong> 平台可把傳統 2D 影像自動轉成 3D 解剖模型，公司稱建模最快約<strong>5 分鐘</strong>；智捷捐出<strong>10 套</strong>工作站，由衛福部配置到醫學中心與公立醫院當示範設備。部長<strong>石崇良</strong>說醫療元宇宙的應用已涵蓋醫學教學、術前病情說明、手術規劃與術中導航，但落地需要<strong>薄層 CT、專用軟體、高效能運算</strong>，以及醫師與生醫工程的協作。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://money.udn.com/money/story/7307/9795500" target="_blank" rel="noopener">經濟日報／聯合報, 2026-10-05</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把這則跟 9/30 那份長程推理實驗擺在一起，台灣這一步的技術意義才看得清楚：既然決勝點是「相關證據怎麼被挑選與呈現」，那麼可挑選的前提就是資料先標準化、跨院可取得——FHIR Box 做的正是這件事，而且走的是「不抽換核心系統」這條阻力最小的路。3D PACS 同理：3D 影像如果沒有自己的儲傳規格，AI 生成的模型就只能停在單機、進不了照護流程。這一層通常不上國際頭條，但它決定了上面所有模型能不能真的跑起來。</span>
@@ -204,8 +235,7 @@
       <p class="val">
         <span class="zh">Anatomy Cloud 的「最快約 5 分鐘」是<strong>廠商自述</strong>，未見第三方量測；台大 2028 全院導入是<strong>計畫目標</strong>，不是已完成的部署。另一篇相關報導的標題提到該系統要在 2028 年進到 29 家醫學中心，但<strong>內文未確認這個數字</strong>，本報不採用。最關鍵的缺口在給付：台中榮總榮譽院長<strong>陳適安</strong>說更廣的臨床使用需要服務與給付機制，目前是<strong>部分醫院在申請 3D 影像自費代碼</strong>、未來才可能接上健保；也就是說，示範設備已經進場，付錢的路還沒鋪好。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://money.udn.com/money/story/7307/9795500" target="_blank" rel="noopener">經濟日報／聯合報, 2026-10-05</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,10 +246,14 @@
     <h3>
       <span class="zh">不合併空間 token 的 3D CT 語言模型：CT-RATE macro-AUROC 0.871，但整篇沒有一個對照模型</span>
     </h3>
+    <p class="takeaway"><span class="zh">0.871 這個數字沒有任何 baseline 擺在旁邊：整篇沒有一個對照模型，無從判斷領先或落後。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh"><a href="https://arxiv.org/abs/2609.27511" target="_blank" rel="noopener">NV-Reason-CT（arXiv:2609.27511，9/23 投稿、v2 於 9/25）</a>由 Andriy Myronenko、Dong Yang、Yucheng Tang、Baris Turkbey、Zongwei Zhou、Wenxuan Li、Daguang Xu 等人提出，做的是胸腹部 CT 的生成式視覺語言模型。架構上最值得注意的一點是它<strong>把所有視覺 token 連同其 3D 座標直接送進語言解碼，不做空間 token 合併</strong>——多數 3D 醫療 VLM 為了壓算力會先把體素池化，這篇選擇不壓。訓練資料是約<strong>55 萬筆多模態指令範例</strong>、來自<strong>70,111 筆獨特 CT 影像輸入</strong>，來源包含標準化報告、以異常與解剖為焦點的問答、多輪互動，以及把放射科醫師錄音逐字轉寫下來的判讀推理；訓練流程是監督微調之後接<strong>帶可驗證獎勵的 GRPO</strong>。結果：<strong>CT-RATE macro-F1 0.614、macro-AUROC 0.871，且未使用任務專用分類頭</strong>；生成報告再反推的 macro-F1 為 <strong>0.592</strong>。作者聲明釋出模型與訓練程式碼。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2609.27511" target="_blank" rel="noopener">arXiv:2609.27511v2, 2026-09-25</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">「不合併 token」這個選擇本身就是論點：3D 醫療影像的病灶常常小、位置關鍵，池化掉的往往正是診斷要的那幾個 voxel。把 3D 座標一起餵進語言端，是在賭解剖定位能力值得那份算力。另一個該注意的設計是訓練資料裡<strong>放射科醫師的口述判讀推理</strong>——不是從報告反推理由，而是錄下醫師邊看邊想的過程；這在直覺上正好對應前面那份 rubric 盤點最缺的 faithfulness 維度：如果你要模型的推理是真的，監督訊號最好也是真的。</span>
@@ -228,8 +262,7 @@
       <p class="val">
         <span class="zh">本報取得的內容裡<strong>完全沒有與其他模型的對照</strong>——0.871 這個數字沒有任何 baseline 擺在旁邊，無從判斷領先或落後。<strong>參數量未揭露</strong>。另有一組 NIH 外部世代被用於評估，但<strong>結果未給</strong>。最該打折的是那句「平均判讀與報告時間少 50%」：這來自作者自述的<strong>初步</strong>專家研究，<strong>未給樣本數</strong>，論文自己標為 preliminary。釋出聲明也沒有附上 repo 連結或授權條款。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2609.27511" target="_blank" rel="noopener">arXiv:2609.27511v2, 2026-09-25</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,10 +273,14 @@
     <h3>
       <span class="zh">Duke 把人體數位孿生做成心衰竭 pilot，Welldoc 選的是小語言模型而非大模型</span>
     </h3>
+    <p class="takeaway"><span class="zh">在所有人加大模型與加長 context 的時候，有人反向把窄域、可驗證、跑得動的小模型當成主幹。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">根據 <a href="https://www.fiercehealthcare.com/health-tech/weekly-rundown-yosi-health-integrates-scheduling-intake-google-services-grindr-acquires" target="_blank" rel="noopener">Fierce Healthcare 10/2 的每週彙整</a>，<strong>Duke 大學</strong>啟動一項「人體數位孿生」計畫，結合醫療影像、AI 與穿戴式裝置資料，由 Duke Center for Computational and Digital Health Innovation（CCDHI）主導，使用整合電子病歷、影像與行為訊號的 <strong>PRISM</strong> 平台；<strong>第一個 pilot 鎖定心衰竭</strong>，長期目標是在症狀出現或住院之前偵測生理功能的下滑。同一批消息裡，<strong>Welldoc</strong> 推出 AI 驅動的照護迴路平台，技術選擇值得記下來——它跑的是該公司<strong>經臨床驗證的小語言模型（small language models）</strong>，而非通用大模型，背後是<strong>超過 5 億筆健康資料點</strong>、橫跨<strong>80 多個健康領域</strong>。另外 <strong>UVA Health 與 K Health</strong> 擴大虛擬初級照護合作，由 K Health 的臨床 AI 基礎設施在 UVA 的病人入口內支援看診。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.fiercehealthcare.com/health-tech/weekly-rundown-yosi-health-integrates-scheduling-intake-google-services-grindr-acquires" target="_blank" rel="noopener">Fierce Healthcare, 2026-10-02</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">Welldoc 的選擇是這一週最被低估的技術訊號。在所有人都在加大模型與加長 context 的時候，有人反向把窄域、可驗證、跑得動的小模型當成主幹——這跟 9/30 那份長程推理實驗的結論同向：如果效能取決於證據怎麼挑而不是模型多大，那麼在特定健康領域裡把挑選做對的小模型，不必輸給通用大模型。Duke 的數位孿生則是另一個方向的賭注：把病人建成一個可模擬的物件，問的不是「這張影像有什麼」，而是「這個人接下來會往哪走」。</span>
@@ -252,8 +289,7 @@
       <p class="val">
         <span class="zh">這整則都是<strong>發布消息，不是結果</strong>。Duke 的心衰竭 pilot 沒有公布規模、收案數或任何前瞻性指標；「症狀出現前偵測生理下滑」目前是目標陳述，不是已達成的效能。Welldoc 的「經臨床驗證」與 5 億筆資料點、80 多個健康領域全為<strong>公司自述</strong>，本報未見對應的同儕審查研究或第三方稽核；「小語言模型」也沒有公布參數量或架構。K Health／UVA 的合作同樣沒有公布臨床或營運成效數字。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.fiercehealthcare.com/health-tech/weekly-rundown-yosi-health-integrates-scheduling-intake-google-services-grindr-acquires" target="_blank" rel="noopener">Fierce Healthcare, 2026-10-02</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,10 +300,14 @@
     <h3>
       <span class="zh">把這一週的編排成果放進 54 項任務的尺上量：最高 42%，影像是瓶頸，連 harness 都能讓分數掉 7 個百分點</span>
     </h3>
+    <p class="takeaway"><span class="zh">最強的前沿代理人在真實形態的醫療任務上只做對四成出頭，而且 harness 本身就能讓分數掉 7 個百分點。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Microsoft Research 的 <a href="https://arxiv.org/abs/2606.31179" target="_blank" rel="noopener">HealthAgentBench（arXiv:2606.31179，2026-06-30）</a>由 Qianchu Liu、Sheng Zhang、Hoifung Poon 等人提出，把<strong>54 項任務分成 7 類</strong>，每一項都是一個 Docker 終端環境（建在 Harbor 框架上）：代理人拿到原始臨床資料與最少量指示，必須自己探索、規劃並產出可驗證的輸出，計分是對專家標註或人類表現的<strong>二元成敗</strong>。七類為 X 光報告校正（10）、CT 異常分類（10）、病理腫瘤區域選取（10）、臨床試驗配對（9）、EHR 資料品質稽核（8）、EHR 事件建模（6）、EHR 格式轉換（1）。十個前沿代理人、三種 harness、xhigh reasoning effort、關閉網頁瀏覽、每題 3 次嘗試。成績：<strong>Codex GPT-5.5 42%（最佳）、Copilot CLI Opus-4.8 36%、Copilot CLI GPT-5.5 35%、Claude Code Opus-4.8 32%、Codex GPT-5.4-mini 16%（最弱）</strong>。分項最刺眼的兩處：<strong>EHR 資料品質稽核沒有任何代理人過 50%</strong>（最佳 Claude Code Opus-4.6 為 42%），而 <strong>EHR 格式轉換十個有九個 100%</strong>。影像是主要瓶頸——Codex 系在影像任務平均 <strong>22%</strong>、Claude Code 系 <strong>12%</strong>，但文字任務幾乎打平（<strong>50% 對 48%</strong>）。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2606.31179" target="_blank" rel="noopener">arXiv:2606.31179v1, 2026-06-30</a> ／ <a href="https://arxiv.org/html/2606.31179v1" target="_blank" rel="noopener">HealthAgentBench 全文 HTML</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這份四個月前的基準是今天唯一能用來量 RadOnc-Agent 這類系統的尺，而尺上的讀數很不客氣：最強的前沿代理人在真實形態的醫療任務上只做對四成出頭。兩個細節尤其值得記住。一是<strong>harness 本身就是變數</strong>——同一個 GPT-5.5 在 Codex 下 42%、換到 Copilot CLI 只剩 35%，意思是你報的分數有一部分不是模型的；二是<strong>成本與效能不同向</strong>：Claude Code 系最貴，每題產出的 output token 約是最佳 Codex 執行的兩倍。而最具診斷意義的發現是——揭露錯誤位置後，EHR 資料品質稽核的 recall 大幅提升；這等於驗證了 9/30 那篇的結論：瓶頸在搜尋與組合，不在知識。</span>
@@ -276,8 +316,7 @@
       <p class="val">
         <span class="zh">這是<strong>6/30 的論文、已在本期 7 天窗口外</strong>，本報把它當量尺與背景引用，不當本週新聞。作者自列的限制也要照抄：benchmark 不窮盡醫療代理人的使用情境；<strong>終端介面是為了評估而選，不是部署形態</strong>；每一類只有約 5–15 項抽樣任務、每題 3 次嘗試；Copilot CLI 是多代理人設計，<strong>其成績不代表單一純模型</strong>。另有五個代理人（Opus-4.7、Opus-4.6、Sonnet-4.6、GPT-5.4、GPT-5.3）的總分在本報取得的內容中未明確給出。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2606.31179" target="_blank" rel="noopener">arXiv:2606.31179v1, 2026-06-30</a> ／ <a href="https://arxiv.org/html/2606.31179v1" target="_blank" rel="noopener">HealthAgentBench 全文 HTML</a></p></div>
+    </details>
   </div>
 </section>
 

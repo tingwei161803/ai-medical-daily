@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-05.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-05.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-05.html" />
-<meta name="description" content="The system that actually moved inpatient mortality is not an LLM but an old-style deterioration score wired into the rapid response team's workflow; the same week's GPT-4o randomized trial missed its primary endpoint — clinical AI's dividing line has moved from the model to the workflow.">
+<meta name="description" content="A deterioration score wired into rapid response cut mortality 23.1%→18.6%; the GPT-4o trial missed its endpoint — the line is the workflow, not the model.">
 <meta name="report-date" content="2026-10-05">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="壓低死亡率的不是 LLM，是流程">
 <!-- 原標題：臨床 AI 這一週交出的不是新試驗，而是三份總帳：10/2 被重新點出來的那份 NEJM AI 研究，用 11 家醫院、23,132 人次把高風險住院病人死亡率從 23.1% 壓到 18.6%（校正後 aOR 0.82，95% CI 0.74–0.91），但它靠的是 Epic 一個不含 LLM 的惡化指數、而且只有 46.6% 的住院真的跳出通知；同一天的 Q3 季度總結把一季的試驗逐條算完，結論是「workflow 才是模型」；而 Nature Medicine 那份肯亞 16 家診所、9,691 名病人、103 位 clinical officer 的 GPT-4o 隨機試驗，主要指標是 2.2% 對 2.0%、aOR 0.77、p=0.13 —— 安全，但沒有效 -->
 <meta name="report-title-en" content="The score that cut mortality had no LLM in it">
 <!-- 原標題：Clinical AI's week produced no new trial — it produced three sets of accounts: the NEJM AI study resurfaced on 10/2 cut in-hospital mortality among high-risk inpatients from 23.1% to 18.6% across 11 hospitals and 23,132 encounters (adjusted aOR 0.82, 95% CI 0.74–0.91), yet it runs on an Epic deterioration index with no LLM in it and fired a notification in only 46.6% of encounters; the same day's Q3 review tallied the quarter trial by trial and concluded the workflow is now the model; and Nature Medicine's GPT-4o cluster-randomized trial across 16 Kenyan clinics, 9,691 patients and 103 clinical officers landed at 2.2% versus 2.0%, aOR 0.77, P = 0.13 — safe, but not effective -->
-<meta name="report-summary-zh" content="真正把住院死亡率往下壓的那套系統不是 LLM，而是一個接進 rapid response team 流程的舊式惡化分數；同一週的 GPT-4o 隨機試驗則在主要指標上落空 —— 臨床 AI 的分水嶺已經從模型搬到流程。">
-<meta name="report-summary-en" content="The system that actually moved inpatient mortality is not an LLM but an old-style deterioration score wired into the rapid response team's workflow; the same week's GPT-4o randomized trial missed its primary endpoint — clinical AI's dividing line has moved from the model to the workflow.">
+<meta name="report-summary-zh" content="把惡化分數接進快速反應流程，死亡率 23.1%→18.6%；同一週肯亞 GPT-4o 試驗主要指標落空，分水嶺在流程不在模型。">
+<meta name="report-summary-en" content="A deterioration score wired into rapid response cut mortality 23.1%→18.6%; the GPT-4o trial missed its endpoint — the line is the workflow, not the model.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -82,6 +83,20 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">What cut mortality was not an LLM but the workflow.</span></li>
+      <li><span class="en">Wiring the deterioration index to the rapid response team took mortality from 23.1% to 18.6%.</span></li>
+      <li><span class="en">Kenya's GPT-4o trial was safe — and missed its primary endpoint.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,10 +111,14 @@
     <h3>
       <span class="en">Wire Epic's deterioration index straight to the rapid response team, and high-risk inpatient mortality across 11 hospitals falls from 23.1% to 18.6%</span>
     </h3>
+    <p class="takeaway"><span class="en">What changed was the workflow: the alert no longer waits to be noticed, it summons a team to the bedside — mortality fell from 23.1% to 18.6%.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">RWJBarnabas Health and Rutgers Robert Wood Johnson Medical School routed real-time alerts from the Epic Deterioration Index (EDI) directly to the rapid response team across 11 acute care hospitals, instead of parking them on a nursing-station dashboard. The study appeared in <em>NEJM AI</em> (DOI <a href="https://hitconsultant.net/2026/07/29/rwjbarnabas-rutgers-nejm-ai-epic-deterioration-index-mortality-reduc/" target="_blank" rel="noopener">10.1056/AIoa2500973</a>), led by Thomas Nahass, the system's VP of health informatics: 10,803 encounters pre-implementation and 12,329 post, <a href="https://www.news-medical.net/news/20260729/AI-enabled-tool-helps-identify-hospitalized-patients-at-risk-of-rapid-clinical-decline.aspx" target="_blank" rel="noopener">23,132 in total</a>. On October 2 a <a href="https://www.2minutemedicine.com/artificial-intelligence-ai-triggered-rapid-response-notifications-were-associated-with-lower-mortality-among-inpatients/" target="_blank" rel="noopener">2 Minute Medicine appraisal</a> pulled it back into view with the full statistics: unadjusted mortality 23.1% → 18.6% (absolute difference −4.5 percentage points, 95% CI −5.6 to −3.5); adjusted aOR 0.82 (95% CI 0.74–0.91); RRT activation OR 1.74 (95% CI 1.61–1.88), with RRT evaluations rising from <a href="https://www.hcinnovationgroup.com/analytics-ai/artifical-intelligence-machine-learning/news/55394336/rwjbarnabas-health-sees-improvements-using-epic-deterioration-index" target="_blank" rel="noopener">25.3% to 37.5%</a> while ICU transfers did not rise proportionally.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.2minutemedicine.com/artificial-intelligence-ai-triggered-rapid-response-notifications-were-associated-with-lower-mortality-among-inpatients/" target="_blank" rel="noopener">2 Minute Medicine, 2026-10-02</a> · <a href="https://hitconsultant.net/2026/07/29/rwjbarnabas-rutgers-nejm-ai-epic-deterioration-index-mortality-reduc/" target="_blank" rel="noopener">HIT Consultant, 2026-07-29</a> · <a href="https://medicalxpress.com/news/2026-07-ai-tool-patient-deterioration-earlier.html" target="_blank" rel="noopener">Medical Xpress, 2026-07</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is one of the year's few clinical-AI studies that moved mortality rather than accuracy — and nothing in it is new. The EDI is a gradient-boosted score built into Epic, driven mostly by structured physiological values, with no LLM anywhere in it. What changed was the workflow: the alert no longer waits for someone to notice it, it summons a team that goes to the bedside. Nahass himself keeps the causal claim modest: "Our goal was to identify patients earlier, before they reached a point where intervention becomes much more difficult. The deterioration index gives us an earlier point in time."</span>
@@ -108,8 +127,7 @@
       <p class="val">
         <span class="en">This is a prospective before-and-after cohort, <strong>not a randomized trial</strong>: the pre- and post-periods have unequal seasonal distributions, two of the hospitals implemented incompletely, and the authors flag generalizability as uncertain. Two figures deserve more weight still. Only <strong>46.6%</strong> of post-implementation encounters actually generated a notification; and in the EDI 55–59 band that sits just across the threshold, the adjusted aOR is 0.86 (95% CI 0.63–1.17) — the interval crosses 1, meaning the closest thing this study has to a quasi-experimental cut is not significant.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.2minutemedicine.com/artificial-intelligence-ai-triggered-rapid-response-notifications-were-associated-with-lower-mortality-among-inpatients/" target="_blank" rel="noopener">2 Minute Medicine, 2026-10-02</a> · <a href="https://hitconsultant.net/2026/07/29/rwjbarnabas-rutgers-nejm-ai-epic-deterioration-index-mortality-reduc/" target="_blank" rel="noopener">HIT Consultant, 2026-07-29</a> · <a href="https://medicalxpress.com/news/2026-07-ai-tool-patient-deterioration-earlier.html" target="_blank" rel="noopener">Medical Xpress, 2026-07</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,10 +138,14 @@
     <h3>
       <span class="en">16 Kenyan clinics, 103 clinical officers, 9,691 patients: GPT-4o as a clinical safety net is "safe but not effective"</span>
     </h3>
+    <p class="takeaway"><span class="en">The largest, cleanest randomised test of a frontier LLM in a consulting room: it does not hurt anyone, and it does not save anyone — 2.2% versus 2.0% on the primary endpoint.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">KEMRI-Wellcome Trust, the University of Birmingham, Penda Health and LSHTM ran a pragmatic cluster-randomized trial across 16 primary care facilities in Nairobi and Kiambu counties, randomizing clinical officers to an electronic medical record with LLM assistance or the same record with the LLM switched off. The tool was <strong>AI Consult 2.0</strong>, built on GPT-4o. Enrollment ran April 22 – July 16, 2025: <a href="https://pubmed.ncbi.nlm.nih.gov/42362867/" target="_blank" rel="noopener">9,691 patients overseen by 103 clinical officers (52 in the LLM-assisted arm, 51 in control)</a>. The primary endpoint was an expert-adjudicated composite of treatment failure within 14 days: 102/4,693 (2.2%) in the intervention arm versus 94/4,654 (2.0%) in control, aOR 0.77 (95% CI 0.55–1.08, P = 0.13) — <strong>no significant difference</strong>. <a href="https://www.nature.com/articles/s41591-026-04503-6" target="_blank" rel="noopener">Nature Medicine</a> published it online on June 26 and in the August print issue.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04503-6" target="_blank" rel="noopener">Nature Medicine, 2026-06-26 (print 2026-08)</a> · <a href="https://www.birmingham.ac.uk/news/2026/ai-clinical-support-tool-improved-clinician-decisions-in-real-world-primary-care-trial" target="_blank" rel="noopener">University of Birmingham</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42362867/" target="_blank" rel="noopener">PubMed 42362867</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the largest and cleanest randomized test to date of putting a frontier LLM straight into a primary care consulting room, and the answer is: it does not hurt anyone, and it does not save anyone either. The authors' own wording: "LLM assistance was safe but did not reduce treatment failure within 14 days and any benefit, if present, is probably modest." Yet every secondary endpoint improved — documentation quality rose significantly (diagnosis aOR 1.74, comprehensive notes aOR 1.68, treatment plans aOR 1.71), mean antibiotic cost fell by <a href="https://trial.medpath.com/news/generative-ai-clinical-decision-support-shows-safety-and-documentation-gains-but-no-significant-reduction-in-treatment-failure-in-kenyan-primary-care-trial" target="_blank" rel="noopener">US$0.15</a> per patient, and patient satisfaction was identical. Put plainly: what an LLM can currently prove is documentation and prescribing discipline, not clinical outcomes.</span>
@@ -132,8 +154,7 @@
       <p class="val">
         <span class="en">Event rates came in far below the design assumption, so the trial is effectively underpowered: secondary write-ups note that detecting a more modest difference would need <strong>100,000-plus</strong> patients. "No significant difference" therefore does not mean "proven ineffective." The sample also comes entirely from a single urban private clinic network (Penda Health), limiting generalizability to rural and public systems, and the 14-day follow-up window may be too short. On safety, only 49.4% of flagged outputs were rated "definitely safe" and 1.1% were judged unsafe — the denominator and severity behind that 1.1% need checking against the paper itself.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04503-6" target="_blank" rel="noopener">Nature Medicine, 2026-06-26 (print 2026-08)</a> · <a href="https://www.birmingham.ac.uk/news/2026/ai-clinical-support-tool-improved-clinician-decisions-in-real-world-primary-care-trial" target="_blank" rel="noopener">University of Birmingham</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42362867/" target="_blank" rel="noopener">PubMed 42362867</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,10 +165,14 @@
     <h3>
       <span class="en">A quarterly review published on 10/2 tallies Q3 trial by trial and lands on five words: the workflow is now the model</span>
     </h3>
+    <p class="takeaway"><span class="en">Models find the risk, but people and processes fail to convert it into action: only 41% of ESTOP-AKI's recommendations were fully followed.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The <a href="https://www.micheledpierri.com/2026/10/02/ai-digital-health-quarterly-review-2026q3/" target="_blank" rel="noopener">AI &amp; Digital Health 2026 Q3 review</a>, published October 2, lines up the quarter's clinical evidence, and it reads consistently. <strong>ESTOP-AKI</strong> (JAMA Network Open, July): in 180 hospitalized patients, machine learning flagged acute kidney injury risk successfully, but earlier nephrology consultation did not improve outcomes (peak creatinine change 0.04 versus −0.03 mg/dL, not significant), and only 41% of non-diet, non-electrolyte recommendations were fully followed. <strong>ALLIANCE</strong> (September, 82 physicians assessing rheumatology cases) found LLM assistance made clinicians much faster without moving accuracy; <a href="https://acdis.org/articles/news-ai-tool-quicker-not-more-accurate-humans-when-diagnosing-rheum-disease-study-finds" target="_blank" rel="noopener">ACDIS's coverage</a> supplies the numbers — top-diagnosis accuracy 33.3% with Prof. Valmed versus 35.0% in control, but 94 seconds versus 206 seconds to reach a diagnosis. The same review lists a September hallucination study: junior clinicians caught only <strong>15.8%</strong> of GPT-4o hallucinations, and 13.1% of them caught none at all.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.micheledpierri.com/2026/10/02/ai-digital-health-quarterly-review-2026q3/" target="_blank" rel="noopener">AI &amp; Digital Health Quarterly Review 2026Q3, 2026-10-02</a> · <a href="https://acdis.org/articles/news-ai-tool-quicker-not-more-accurate-humans-when-diagnosing-rheum-disease-study-finds" target="_blank" rel="noopener">ACDIS, 2026-09-10</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Taken together, Q3's shape is clear: <strong>models find the risk, but people and processes fail to convert it into action</strong>. ESTOP-AKI's 41% adherence and the EDI study's 46.6% notification rate are the same finding wearing different clothes. The review's own verdict is the blunt one: "A better model does not necessarily produce better medicine." That also explains why the quarter's foundation models kept scaling (NeuroVFM on 5.24 million MRI and CT volumes, PRISM2 on 2.3 million whole-slide images and 700,000 pathology reports) with no matching outcome curve beside them.</span>
@@ -156,8 +181,7 @@
       <p class="val">
         <span class="en">This is a bylined curated review, not a peer-reviewed systematic one: it declares no search strategy and no inclusion or exclusion criteria, so selection bias is possible. Every primary study in it should be checked against its own paper; this issue uses only figures for which a separate secondary or primary source could be found, and flags those that could not be corroborated (such as the full citation for the hallucination study) in the editor's note.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.micheledpierri.com/2026/10/02/ai-digital-health-quarterly-review-2026q3/" target="_blank" rel="noopener">AI &amp; Digital Health Quarterly Review 2026Q3, 2026-10-02</a> · <a href="https://acdis.org/articles/news-ai-tool-quicker-not-more-accurate-humans-when-diagnosing-rheum-disease-study-finds" target="_blank" rel="noopener">ACDIS, 2026-09-10</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,10 +192,14 @@
     <h3>
       <span class="en">The number in the Stanford–Harvard report still stands unrefuted: of 500-plus medical AI studies, only 5% used real patient data</span>
     </h3>
+    <p class="takeaway"><span class="en">Of 500-plus medical AI studies, only 5% used real patient data — ninety-five percent of the literature runs on question banks.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">ARISE (AI Research and Science Evaluation, a Stanford–Harvard research network) published its first annual <a href="https://www.arise-ai.org/report" target="_blank" rel="noopener">State of Clinical AI Report 2026</a>, authored by Peter Brodeur, Ethan Goh, Adam Rodman and Jonathan H. Chen, backed by Stanford Computational Medicine, Harvard Medical School's Shapiro Institute and Beth Israel Deaconess. <a href="https://medicine.stanford.edu/news/current-news/standard-news/clinical-ai-has-boomed.html" target="_blank" rel="noopener">Stanford Medicine's write-up</a> carries the load-bearing figures: the FDA has cleared more than 1,200 AI-enabled medical tools; and of the 500-plus medical AI studies reviewed, <strong>nearly 50% used exam-style questions</strong> and <strong>only 5% used real patient data</strong>. The report also records AI predicting patient deterioration 8–24 hours ahead of standard hospital alerts.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.arise-ai.org/report" target="_blank" rel="noopener">ARISE, State of Clinical AI Report 2026</a> · <a href="https://medicine.stanford.edu/news/current-news/standard-news/clinical-ai-has-boomed.html" target="_blank" rel="noopener">Stanford Medicine, 2026-01-15</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">That 5% is the denominator for this entire issue. When ninety-five percent of the literature runs on question banks, there is no way to know how much of "progress in medical AI" converts into change at the bedside — and this issue's first three stories happen to show you what that 5% looks like: one with a mortality signal, two without. The report's own line: "AI is already embedded in health care, and that is unlikely to change. What this report makes clear is that the next phase will not be driven by newer models alone." It also names a "jagged frontier": strong on controlled tasks, brittle the moment real-world variability and uncertainty arrive.</span>
@@ -180,8 +208,7 @@
       <p class="val">
         <span class="en">The report itself was published on January 15 and is not this week's news; it appears here because it is the ruler needed to read the first three stories. ARISE's public page offers only conceptual conclusions, with no full methodology and no list of the 500-plus studies, so the "nearly 50%" and "only 5%" figures can currently be corroborated only through Stanford Medicine's release, not re-checked study by study from the public page.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.arise-ai.org/report" target="_blank" rel="noopener">ARISE, State of Clinical AI Report 2026</a> · <a href="https://medicine.stanford.edu/news/current-news/standard-news/clinical-ai-has-boomed.html" target="_blank" rel="noopener">Stanford Medicine, 2026-01-15</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,10 +219,14 @@
     <h3>
       <span class="en">Nine complete novices scanned 995 adults with handheld ultrasound: 90.1% sensitivity, 99.1% specificity — but the two-step pathway cut sensitivity to 77.0%</span>
     </h3>
+    <p class="takeaway"><span class="en">Nine complete novices scanned 995 adults at 90.1% sensitivity and 99.1% specificity — but the two-step pathway cut sensitivity to 77.0%.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Méabh M. Killalea, Jordan Borgeson, Jared G. Bird and colleagues at Mayo Clinic Rochester published a prospective study in <a href="https://www.nature.com/articles/s41746-026-02856-3" target="_blank" rel="noopener"><em>npj Digital Medicine</em> (June 9, 2026; vol 9, article 712)</a>: 995 adults underwent both AI-enhanced ECG (AI-ECG) and AI-guided focused cardiac ultrasound (AI-FoCUS), against comprehensive echocardiography as reference. The scans were performed by 9 operators with <strong>no prior ultrasound experience</strong>, using a Philips Lumify handheld probe with real-time guidance from UltraSight, with blinded expert interpretation. Results: AI-FoCUS detected structural heart disease (SHD) with 90.1% sensitivity, 99.1% specificity, 95.4% PPV and 98.0% NPV; AI-ECG alone reached 87.0% sensitivity but only 60.7% specificity and 30.6% PPV.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41746-026-02856-3" target="_blank" rel="noopener">npj Digital Medicine, 2026-06-09</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the issue's only evidence of AI genuinely devolving a skill to non-specialists — and devolving it cleanly, with guidance handling acquisition and experts handling interpretation, so the line of responsibility stays legible. But the figure worth copying down is the trade-off: screening first with AI-ECG and confirming with AI-FoCUS cut imaging utilization to <strong>47%</strong> and raised specificity to 99.4% with 96.1% PPV, at the cost of sensitivity falling from 90.1% to <strong>77.0%</strong>. Halve the studies, miss roughly a quarter of the patients. That exchange rate — how much saving buys how much missing — is the question payers actually ask.</span>
@@ -204,8 +235,7 @@
       <p class="val">
         <span class="en">This is a referral cohort with disease prevalence far above community screening, so the 95.4% PPV <strong>cannot</strong> be carried over to a general population; the authors themselves claim only that it is "feasible and accurate for detecting selected SHD phenotypes" — and "selected" bounds which phenotypes. Note too that novices acquired the images but blinded experts read them, so the study never tests the setting where no expert is available.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41746-026-02856-3" target="_blank" rel="noopener">npj Digital Medicine, 2026-06-09</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,10 +246,14 @@
     <h3>
       <span class="en">One AI-ECG took false cath lab activations from 41.8% to 7.9%: a three-network registry of 1,032 STEMI activations</span>
     </h3>
+    <p class="takeaway"><span class="en">Much of AI's value lies not in catching more patients but in stopping unnecessary actions: false-positive cath lab activations fell from 41.8% to 7.9%.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The Queen of Hearts US Registry covers three primary PCI networks — UC Davis Sacramento, UT Health Houston and Beth Israel Deaconess Boston — with <strong>1,032 STEMI activations</strong> from January 2020 to May 2024. <a href="https://www.tctmd.com/news/ai-ecg-finds-stemi-faster-cuts-false-positive-cath-lab-activations" target="_blank" rel="noopener">TCTMD's report</a> (the study appeared concurrently in <em>JACC: Cardiovascular Interventions</em>) gives: 92% sensitivity for the AI versus 71% for standard interpretation, 81% specificity versus 29%, AUC 0.94; false-positive cath lab activations among biomarker-negative patients fell from 41.8% to 7.9%. The model is <a href="https://www.powerfulmedical.com/pmcardio-stemi/" target="_blank" rel="noopener">Powerful Medical's PMcardio "Queen of Hearts"</a>, trained on occlusion myocardial infarction (OMI) rather than conventional STEMI criteria. Timothy Henry's line: "AI-EKG analysis has the potential to reduce false activation by up to fourfold."</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.tctmd.com/news/ai-ecg-finds-stemi-faster-cuts-false-positive-cath-lab-activations" target="_blank" rel="noopener">TCTMD, 2025-10-31</a> · <a href="https://www.powerfulmedical.com/pmcardio-stemi/" target="_blank" rel="noopener">Powerful Medical</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">A jump from 29% to 81% specificity is rare in the clinical AI literature, and it points at an underrated fact: much of AI's value lies not in catching more patients but in <strong>stopping unnecessary actions</strong>. Every false-positive cath lab activation means a team woken at night, a lab tied up, and a patient pushed into an invasive pathway — costs that never appear inside an AUC. Co-investigator Ivan Rokos's line is worth keeping too: "We as physicians are still ultimately responsible for the patient, but AI can certainly turbocharge and augment our abilities."</span>
@@ -228,8 +262,7 @@
       <p class="val">
         <span class="en">This is a <strong>retrospective registry</strong>, not a prospective comparison: the AI re-read 1,032 cases that had already been activated, so it never tests what the AI would miss as a first-line gatekeeper. Both the coverage and the original presentation date to October 2025 (TCT 2025), not this week; it appears here to contrast with the previous story, where AI-ECG used alone returned a PPV of just 30.6% — same modality, different decision point, numbers that far apart. Powerful Medical is also the model's commercial developer, so the registry's data provenance and funding relationships need checking against the paper.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.tctmd.com/news/ai-ecg-finds-stemi-faster-cuts-false-positive-cath-lab-activations" target="_blank" rel="noopener">TCTMD, 2025-10-31</a> · <a href="https://www.powerfulmedical.com/pmcardio-stemi/" target="_blank" rel="noopener">Powerful Medical</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,10 +273,14 @@
     <h3>
       <span class="en">Of 1,430 FDA AI device clearances over thirty years, radiology took 1,094 (76.5%); pathology got 9, psychiatry zero</span>
     </h3>
+    <p class="takeaway"><span class="en">Of 1,430 FDA AI clearances over thirty years, radiology took 76.5% and psychiatry zero — the regulatory path is paved only where there are pixels, signals and a gold standard.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Pouyan Golshani and colleagues at Kaiser Permanente Los Angeles Medical Center audited FDA AI/ML device clearances from 1995 to 2025 in <em>Cureus</em> (July 13, 2026); <a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15830219/radiology-dominates-thirty-years-of-fda-ai-device-approvals" target="_blank" rel="noopener">AuntMinnie's summary</a> gives the counts: <strong>1,430 devices</strong> in total, 1,094 of them radiology (76.5%), with cardiovascular and neurology bringing the top three to 90.6%. Pathology has 9, microbiology 6, obstetrics and gynecology 4, and <strong>psychiatry and behavioral health zero</strong>. The pace is just as lopsided: a mean of 1.8 clearances a year in 1995–2014 against 264 a year in 2023–2025, with 331 in 2025 alone. Among manufacturers, 502 of 740 companies (67.8%) hold exactly one clearance, while 13 companies (1.8%) hold 247 of them (17.3%).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15830219/radiology-dominates-thirty-years-of-fda-ai-device-approvals" target="_blank" rel="noopener">AuntMinnie, 2026-07-16</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This distribution explains why all of today's evidence grows on imaging and the heart: in thirty years the regulatory pathway has only been paved for specialties with pixels, signals and a gold standard. Psychiatry's zero is not for want of effort but for want of a reference standard a 510(k) can accept — which is also why most mental health AI ships as a consumer product outside device regulation, bypassing premarket review altogether. Radiology's 76.5% carries a second implication: if you build non-imaging clinical AI, your problem is not only technical, it is that the road has not been walked yet.</span>
@@ -252,8 +289,7 @@
       <p class="val">
         <span class="en">This is a bibliometric study published July 13, not this week's news — and clearance counts are no proxy for clinical value: the overwhelming majority of the 1,430 are 510(k) substantial-equivalence findings requiring no prospective trial. This issue read only AuntMinnie's secondary summary, which does not break out the cardiovascular and neurology counts, so those are not cited. Separately, the Q3 quarterly review states the FDA has now authorized "more than 1,600" AI-enabled devices; that window differs from the 1,430 here (which stops at end-2025), and the two figures should not be mixed.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15830219/radiology-dominates-thirty-years-of-fda-ai-device-approvals" target="_blank" rel="noopener">AuntMinnie, 2026-07-16</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,10 +300,14 @@
     <h3>
       <span class="en">81% of physicians now use AI themselves, yet 46% do not want patients using AI to read their own radiology results, and 88% fear skill loss</span>
     </h3>
+    <p class="takeaway"><span class="en">81% of physicians use AI themselves, yet 46% do not want patients using AI to read their own radiology results — the next battleground is who may point an AI at their own scan.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The American Medical Association's Center for Digital Health and AI ran its 2026 Physician Survey on Augmented Intelligence, summarized by <a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/news/15819441/physicians-mixed-on-patient-use-of-ai-to-interpret-radiology-results" target="_blank" rel="noopener">AuntMinnie (March 12, 2026)</a>: <strong>81%</strong> of physicians now use AI in practice, up from 38% in 2023, and more than 75% say AI improves their ability to care for patients, up from 65%. Ask about the patient side and it inverts: <strong>46%</strong> would "never or rarely" want patients using AI to interpret radiology results, and <strong>49%</strong> say the same about pathology results. Separately, 88% worry about skill loss, 86% call data privacy critical to broader adoption, and 88% say the same of safety and efficacy validation.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/news/15819441/physicians-mixed-on-patient-use-of-ai-to-interpret-radiology-results" target="_blank" rel="noopener">AuntMinnie, 2026-03-12</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Set 81% beside 46% and the next phase's real battleground appears: not the model, but <strong>who is allowed to point an AI at their own scan</strong>. Physicians accept AI as their own copilot and decline it as the patient's — while patient-facing interpretation tools spread fast as consumer products (the same pathway as the previous story's zero psychiatry clearances). That gap will become a concrete clinic-room conflict within a year or two, not an academic argument. And the 88% who fear skill loss line up with today's Prof. Valmed result — 94 seconds versus 206, with accuracy unchanged: faster is not the same as more capable.</span>
@@ -276,8 +316,7 @@
       <p class="val">
         <span class="en">This is survey coverage from March 12, not this week's news. More importantly, AuntMinnie's report <strong>does not disclose the sample size or sampling method</strong>, and an AMA membership survey carries self-selection bias, so a figure like "81%" should be read as a self-reported share among respondents, not a population estimate for US physicians. The report also never defines the scope of "using AI" — whether ambient documentation, scheduling and billing count.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/news/15819441/physicians-mixed-on-patient-use-of-ai-to-interpret-radiology-results" target="_blank" rel="noopener">AuntMinnie, 2026-03-12</a></p></div>
+    </details>
   </div>
 </section>
 

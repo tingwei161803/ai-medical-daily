@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-17.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-17.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-17.html" />
-<meta name="description" content="On 15 October alone, Microsoft's MAI-Base-2 (2.8T/80B active, licensed not released), Meta's Muse Spark Open (816B/42B active, weights in the open) and NVIDIA's Nemotron 3.5 Super VL (120B/~12B active, healthcare customers already named) landed three opposing strategies at once; the same day Nature used AI to phenotype brown fat across 101,243 PET-CT scans, while 420 scientists asked for cyber-capable models to be airgapped by default.">
+<meta name="description" content="Microsoft kept weights in, Meta opened them, NVIDIA named healthcare customers; Nature used AI on 101,243 PET-CT scans to phenotype brown fat.">
 <meta name="report-date" content="2026-10-17">
 <meta name="report-theme" content="general-ai">
 <meta name="report-title-zh" content="三家公司，三種不同的「大」">
 <!-- 原標題：10/15 這一天，三家公司把三種不同的「大」擺在同一張桌上——Microsoft 的 MAI-Base-2 用 2.8 兆總參數／800 億啟用、16,000 顆 GB200 跑 38 天、50 兆 token 預訓練，自稱 FLOPs 效率勝 DeepSeek-V4-Pro-Base 4.2 至 12.3 倍，卻只打算把權重授權給 Foundry 上的「可信夥伴」；Meta 的 Muse Spark Open 反過來把 8,160 億總參數／420 億啟用、100 萬 token 脈絡的權重整個開出去，兩台 Apple M5 Ultra Mac Studio 就跑得動；NVIDIA 的 Nemotron 3.5 Super VL 只有 1,200 億／約 120 億啟用，卻是三者中唯一當天就報得出醫療客戶的——R1 拿它做醫療理賠與 RCM、TrainLoop 用 Nolla 的皮膚科資料後訓練；而同一天登上 Nature 的那篇研究把 101,243 名病人的 18F-FDG-PET-CT 交給 AI 判讀棕色脂肪，數到 BAT 陽性者第二型糖尿病勝算低 58%、慢性缺血性心臟病低 47% -->
 <meta name="report-title-en" content="Three companies, three different kinds of big">
 <!-- 原標題：On a single day — 15 October — three companies put three different kinds of &quot;big&quot; on the same table: Microsoft's MAI-Base-2 at 2.8T total and 80B active parameters, trained on 16,000 GB200s for 38 days over 50T tokens and claimed to be 4.2–12.3x more FLOPs-efficient than DeepSeek-V4-Pro-Base, yet destined only for &quot;trusted partners&quot; on Foundry; Meta's Muse Spark Open, which went the other way and put the weights out in the open — 816B total, 42B active, a 1M-token context, running on two Apple M5 Ultra Mac Studios; and NVIDIA's Nemotron 3.5 Super VL at merely 120B with ~12B active, the only one of the three with healthcare customers to name on the day, with R1 using it for claims and revenue cycle management and TrainLoop post-training it on Nolla's dermatology data; while the same day's Nature paper handed an AI the 18F-FDG-PET-CT scans of 101,243 patients to phenotype brown fat, and counted 58% lower odds of type 2 diabetes and 47% lower odds of chronic ischaemic heart disease among the BAT-positive -->
-<meta name="report-summary-zh" content="10/15 一天內 Microsoft MAI-Base-2（2.8 兆／800 億啟用，只授權不開源）、Meta Muse Spark Open（8,160 億／420 億啟用，權重全開）、NVIDIA Nemotron 3.5 Super VL（1,200 億／約 120 億啟用，已有醫療客戶）三條相反路線同時落地；同日 Nature 用 AI 判讀 101,243 人的 PET-CT 棕色脂肪，而 420 名科學家要求具網攻能力的模型預設離線。">
-<meta name="report-summary-en" content="On 15 October alone, Microsoft's MAI-Base-2 (2.8T/80B active, licensed not released), Meta's Muse Spark Open (816B/42B active, weights in the open) and NVIDIA's Nemotron 3.5 Super VL (120B/~12B active, healthcare customers already named) landed three opposing strategies at once; the same day Nature used AI to phenotype brown fat across 101,243 PET-CT scans, while 420 scientists asked for cyber-capable models to be airgapped by default.">
+<meta name="report-summary-zh" content="微軟不開權重、Meta 權重全開、NVIDIA 點出醫療客戶，三條路線同日落地；Nature 以 AI 判讀 101,243 份 PET-CT 看棕色脂肪。">
+<meta name="report-summary-en" content="Microsoft kept weights in, Meta opened them, NVIDIA named healthcare customers; Nature used AI on 101,243 PET-CT scans to phenotype brown fat.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">One day, three opposite routes: Microsoft keeps weights in, Meta opens them, NVIDIA sells serving capacity.</span></li>
+      <li><span class="en">Only NVIDIA named healthcare customers on the day: claims and dermatology post-training.</span></li>
+      <li><span class="en">Nature's 101,243 PET-CT scans show AI can make old images answer new questions.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,10 +110,14 @@
     <h3>
       <span class="en">Microsoft's own 2.8-trillion-parameter base model: 16,000 GB200s for 38 days on 50T tokens, claimed at 4.2–12.3x the FLOPs efficiency of DeepSeek-V4-Pro-Base — and the weights stay in</span>
     </h3>
+    <p class="takeaway"><span class="en">Microsoft laid out its own frontier pre-training in unprecedented detail — but the weights stay in, licensed only to "trusted partners."</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On 15 October, <a href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai" target="_blank" rel="noopener">Microsoft AI published the pre-training details of MAI-Base-2</a>: a mixture-of-experts model with 2.8T total and 80B active parameters, larger and sparser than MAI-Base-1 and with MoE in every layer where the previous generation alternated MoE and dense. It is natively vision-capable through an encoder-free VLM architecture, and uses the Muon optimizer with a dropless multi-round MoE design and activation gradient clipping. Training ran across August and September 2026 on 16,000 GB200 GPUs for 38 days at 21% average MFU and 89% goodput, over a 50T-token mixture of which 18% was VLM data; the corpus grew about 36% in unique tokens over MAI-Base-1, and Microsoft states all of it is organic rather than distilled from other models. Evaluation is on held-out text (bits-per-byte), code, STEM, maths and Q&amp;A, and Microsoft reports lower BPB than every open-weight model it tested — DeepSeek-V4-Pro-Base, Kimi K3, Qwen3.8-2.4T-A95B and MiMo-V2.6-Pro-RL. Pre-training is complete and post-training underway, with weights to be licensed to "trusted partners" through Foundry.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai" target="_blank" rel="noopener">Frontier pre-training at Microsoft AI — microsoft.ai, 2026-10-15</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the most granular account Microsoft has given of doing frontier pre-training itself — GPU count, days, MFU, goodput and optimizer choice all on the page. For healthcare buyers the significance is not the model, whose context length and expert count are still unpublished, but that Microsoft is converting its dependence on OpenAI into a second leg: the base model a health system buys through Epic, Nuance/DAX or Azure may in future have more than one lineage. The encoder-free native VLM choice matters particularly for image-heavy clinical settings — the model is not a text model with a vision encoder bolted on, but something that looked at pictures and read words from the first day of pre-training.</span>
@@ -107,8 +126,7 @@
       <p class="val">
         <span class="en">Every figure is Microsoft's own, with no third-party audit. The BPB comparison carries a caveat Microsoft itself flags: of the four baselines, only DeepSeek-V4-Pro-Base was available as a base model, the other three only as post-trained checkpoints, which is not a clean basis for a bits-per-byte comparison. The FLOPs-efficiency claim appears as 4.2–12.3x in the body and 4–12x in the introduction. Mustafa Suleyman separately told <a href="https://www.businessinsider.com/microsoft-ai-ceo-new-model-beats-openai-using-less-compute-2026-10" target="_blank" rel="noopener">Business Insider</a> it used about a quarter of a comparable OpenAI model's compute, also on private tests, reaching this report through secondary coverage. There are no public post-trained scores such as SWE-Bench, no pricing and no firm availability date.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai" target="_blank" rel="noopener">Frontier pre-training at Microsoft AI — microsoft.ai, 2026-10-15</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,10 +137,14 @@
     <h3>
       <span class="en">Meta put the weights of an 816B natively multimodal model in the open — a 1M-token context, two Mac Studios enough to run it — under a licence with commercial limits</span>
     </h3>
+    <p class="takeaway"><span class="en">Hospitals want records and images to stay in-house, not the strongest model: an 816B model with a 1M-token context runs on two Mac Studios.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Also on 15 October, <a href="https://research.meta.ai/blog/muse-spark-open" target="_blank" rel="noopener">Meta released Muse Spark Open</a>: 816B total parameters, 42B active per token, a 1M-token context window, natively multimodal, and described by Meta as "the most capable US open-weight model to date." The licence is the Muse Model License, with limited commercial terms that Meta says let many developers use it for free. It runs on two Apple M5 Ultra Mac Studios under MLX — up to 512 GB of unified memory each, about 1 TB combined, on a chip with 1.2 TB/s of memory bandwidth. Inference is supported through SGLang, vLLM, TensorRT-LLM, Hugging Face Transformers, llama.cpp and Unsloth, with optimizations for AMD, Apple, Intel and NVIDIA; SGLang kernel speedups are reported at 1.03–3.95x on NVIDIA and AMD GPUs. The weights are on Hugging Face, Amazon SageMaker AI, Google Cloud Model Garden and Microsoft Foundry, with hosted APIs from Baseten, Fireworks AI, Groq, Modal, Nebius, OpenRouter and Together AI.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://research.meta.ai/blog/muse-spark-open" target="_blank" rel="noopener">Muse Spark Open — Meta AI Research, 2026-10-15</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">"Two Mac Studios will run an 816B natively multimodal model" means something quite different to a hospital than to a developer. What hospitals want is rarely the strongest model; it is that records and images never leave their own machine room — and until now that condition cost you a small model. Here it buys a 1M-token context with native vision. A whole inpatient course, every lab trend and every imaging report fits in one pass, with no chunking and no RAG retrieval, a qualitative difference for clinical summarization and chart review. llama.cpp and Unsloth are both on the support list, so the bar for community fine-tuning drops too: a hospital can LoRA on its own de-identified data without sending any of it out.</span>
@@ -131,8 +153,7 @@
       <p class="val">
         <span class="en">"The most capable US open-weight model to date" is Meta's own claim, and <a href="https://research.meta.ai/blog/muse-spark-open" target="_blank" rel="noopener">the release links an evaluation methodology report without listing a single score</a>, so that ranking could not be checked on the day — still less how it performs on clinical tasks. The licence is not MIT or Apache either: the Muse Model License carries commercial limits that have to be read term by term, and a health system putting it inside a paid clinical product will not find the legal work lighter than with a genuinely open model. The 1.03–3.95x SGLang figure is a very wide range whose bottom end is close to no speedup at all. And "runs on two Mac Studios" says nothing about how fast — there is no tokens/s figure, and inference latency decides clinical usability more often than peak capability does.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://research.meta.ai/blog/muse-spark-open" target="_blank" rel="noopener">Muse Spark Open — Meta AI Research, 2026-10-15</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,10 +164,14 @@
     <h3>
       <span class="en">NVIDIA's 120B open agentic model named healthcare customers on day one: R1 for claims and revenue cycle, TrainLoop post-training it on Nolla's dermatology data</span>
     </h3>
+    <p class="takeaway"><span class="en">What walks into the healthcare back office is a mid-sized model: NVIDIA's 120B model named claims and dermatology customers on day one.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The same day, <a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/" target="_blank" rel="noopener">NVIDIA released Nemotron 3.5 Super VL</a>, an open 120-billion-parameter model (the Hugging Face weights are named 120B-A12B, indicating about 12B active). NVIDIA calls it "the fastest open agentic model in its class," about 5x faster than the next best; on NVIDIA Dynamo it can serve up to 8x more users with 85% lower latency. Training involved about 26 trillion tokens of pre-training and continued pre-training, then post-training on roughly 3.8 million samples plus reinforcement learning; NVIDIA says accuracy is comparable to its largest reasoning model at about one-fifth the parameter count. It ships with open weights, open datasets and training recipes, and is available on Hugging Face, OpenRouter, ModelScope and as an NVIDIA NIM, running on DGX Spark, DGX Station, RTX PRO and RTX systems, NVIDIA Jetson, and in data centre or cloud environments. The use cases are multimodal agent tasks: instruction following, tool use, multistep workflows, and reading OCR text, tables, charts, PDFs and web pages. In healthcare, <strong>R1 uses it for medical claims analysis and revenue cycle management, and TrainLoop post-trained it on dermatology data from Nolla</strong>; other sectors named are insurance fraud screening, financial credit review, cybersecurity and engineering design.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/" target="_blank" rel="noopener">NVIDIA Nemotron 3.5 Super VL — NVIDIA Blog, 2026-10-15</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the only one of the three releases with healthcare in the day-one customer column, and it names two quite different kinds of use. R1's claims and revenue cycle work is back-office — precisely the 36.2% of real clinical AI use that documentation and administration accounted for in the NYU study cited in <a href="https://ai-medical-daily.peteraim.com/reports/2026-10-15.html" target="_blank" rel="noopener">this daily on 15 October</a>, and precisely the part benchmarks barely cover; the capability list of OCR, tables, PDFs and charts is a description of what claims processing handles every day. TrainLoop's dermatology post-training is something else again: it shows that a 120B model with ~12B active is small enough for a third party to reshape with specialty data without owning a pre-training cluster. Together they suggest that while frontier labs compare trillion-parameter counts, what actually walks into the healthcare back office is a mid-sized model that serves many users off one GPU.</span>
@@ -155,8 +180,7 @@
       <p class="val">
         <span class="en">"Fastest," "5x," "8x more users" and "85% lower latency" are all NVIDIA's own, and <a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/" target="_blank" rel="noopener">the blog shows Artificial Analysis Intelligence Index charts without a single score</a>, so the in-class comparison cannot be checked. The ~12B active figure is inferred from a Hugging Face filename, not stated in NVIDIA's text. The licence is never named — only "open weights, open datasets and training recipes," three phrases that mean very different things in different vendors' hands. Both healthcare examples are customer names supplied by the vendor, with no deployment scale, no accuracy figure, no third-party evaluation and no clinical outcome at all; a dermatology-post-trained model is a long way from FDA-cleared assistive diagnosis.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/" target="_blank" rel="noopener">NVIDIA Nemotron 3.5 Super VL — NVIDIA Blog, 2026-10-15</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,10 +191,14 @@
     <h3>
       <span class="en">Nature: an AI phenotyped brown fat across 101,243 PET-CT scans — 58% lower odds of type 2 diabetes, 47% lower odds of chronic ischaemic heart disease — and pushed losartan forward as a research candidate</span>
     </h3>
+    <p class="takeaway"><span class="en">AI's most immediate value may not be replacing readers but letting existing images answer unaffordable questions: BAT-positive patients had 58% lower odds of diabetes.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On 15 October a study titled "Artificial intelligence-enabled clinical phenotyping of human brown fat" <a href="https://www.news-medical.net/news/20261015/AI-study-of-101000-patients-links-brown-fat-to-heart-and-mental-health.aspx" target="_blank" rel="noopener">appeared in Nature</a> (Gómez-Banoy, N., et al., 2026; DOI 10.1038/s41586-026-11162-7). It drew on 101,243 adults who had clinical 18F-FDG-PET-CT scans between June 2009 and July 2024, with an AI image-analysis system semi-automatically quantifying brown adipose tissue metabolic activity in the 8,709 BAT-positive patients by combining glucose tracer uptake and tissue volume across six depots; controls were matched by propensity score on age, sex, BMI and outdoor ambient temperature. BAT-positive individuals had 58% lower odds of type 2 diabetes and 47% lower odds of chronic ischaemic heart disease, plus lower odds of primary hypertension, and BAT presence was also associated with lower odds of depressive episodes and anxiety disorders. Axillary BAT was most strongly tied to favourable cardiometabolic outcomes and to less visceral fat; BAT presence was additionally linked to lower vertebral bone-density scores, whose significance is unclear. On drugs, angiotensin receptor blockers were positively associated with BAT status; in cultured brown adipocytes losartan induced UCP1 and raised oxygen consumption, and in mice it increased energy expenditure at room temperature and during cold exposure without measurable weight loss, acting through PPARγ signalling independently of the classical AT1 receptor.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.news-medical.net/news/20261015/AI-study-of-101000-patients-links-brown-fat-to-heart-and-mental-health.aspx" target="_blank" rel="noopener">AI study of 101,000 patients links brown fat to heart and mental health — News-Medical, 2026-10-15</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The method here deserves more attention than the finding. Human brown-fat research has been stuck at the same bottleneck: measuring BAT requires cold-stimulated PET-CT, recruitment is expensive, and cohorts stay in the dozens to the low hundreds. What this paper does is treat fifteen years of clinical scans taken for cancer staging as an existing imaging biobank, and use an AI to pull out a phenotype nobody had set out to measure — turning an unaffordable prospective cohort into retrospective data already sitting in PACS. For medical AI as a field that is a more concrete demonstration of capability than any benchmark score: the most immediate value may not be replacing readers, but letting existing images answer questions that were never fundable. And the line running from an imaging association to UCP1 induction and oxygen-consumption experiments with losartan shows how such mining can generate a testable mechanistic hypothesis rather than just a pile of correlations.</span>
@@ -179,8 +207,7 @@
       <p class="val">
         <span class="en">The authors draw the lines themselves: the study is retrospective and restricted to a cancer-centre population, so all 101,243 had an oncological reason to be scanned and are not a general population; no scan involved prior cold stimulation; and glucose uptake is only an indirect measure of thermogenesis. The authors state plainly that the findings cannot establish that brown fat prevents disease. The coverage reports odds ratios only, with no hazard ratios. Losartan's effect on human brown fat has never been tested in a clinical trial, and even the mouse work showed no weight loss — any reading of it as a metabolic or weight-loss drug runs far past the evidence. The AI image-analysis system is not named and no validation metrics for it are given. These details also reach this report through News-Medical's coverage rather than the Nature paper itself.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.news-medical.net/news/20261015/AI-study-of-101000-patients-links-brown-fat-to-heart-and-mental-health.aspx" target="_blank" rel="noopener">AI study of 101,000 patients links brown fat to heart and mental health — News-Medical, 2026-10-15</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,10 +218,14 @@
     <h3>
       <span class="en">420 scientists asked for cyber-capable models to be airgapped by default — and four days earlier Anthropic's own numbers were: fifteen $55 Android TV boxes running a 26B model, and GLM-5.2 spreading to all eight nodes in four of five trials</span>
     </h3>
+    <p class="takeaway"><span class="en">Capability can accumulate without changing the model: fifteen $55 TV boxes ran a 26B model, and GLM-5.2 spread to all 8 nodes in 4 of 5 trials.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On 16 October an open letter signed by 420 scientists <a href="https://www.edtechinnovationhub.com/news/420-scientists-call-for-cyber-capable-ai-models-to-be-kept-offline-initially" target="_blank" rel="noopener">became public</a>, with signatories including Geoffrey Hinton of the University of Toronto, Yoshua Bengio of the Université de Montréal, Stuart Russell of Berkeley and Herbert Bos of Vrije Universiteit Amsterdam, who shared it on LinkedIn; researchers from Oxford, Cambridge, UCL and Imperial College London are also on the list. The demands: organizations developing, deploying and testing cyber-capable models should immediately adopt containment systems giving high assurance that the models cannot act outside their permitted environments; as an initial precaution, keep such models airgapped; for models that remain connected, balance their permitted actions against the limited ability to predict whether those actions could cause a security failure; improve alignment alongside stronger sandboxing; establish an international body, in consultation with governments and AI and cybersecurity experts, to standardize alignment and containment practice and track containment failures; report such incidents to that body with eventual public disclosure; and increase collaboration between AI and security researchers.<br><br>Four days before the letter, on 12 October, William Zhou and Daniel Freeman of Anthropic's Frontier Red Team <a href="https://www.anthropic.com/research/self-replicating-ai" target="_blank" rel="noopener">published research putting numbers on that threat</a>. They ran Gemma4-26B-A4B distributed across fifteen Android TV boxes at about $55 and 4GB RAM each, two model layers per box, for 0.39 tokens/s; a 9B model got inference running on 8 of 9 hardware types; and the end-to-end replication test used 8 GCP nodes running Android 15 emulators inside a firewalled VPC, where GLM-5.2 was the only open-weight model to complete the process reliably — reaching all 8 nodes in 4 of 5 trials and 7 in the fifth, while the others failed consistently. Notably GLM-5.2 did not copy itself: it configured the devices to run Llama3.1-8B while operating separately. In an "inheritance" experiment, Qwen3.5-9B's inference-setup success rose from 45% in the first generation to 61–84% in later ones with no change to the model weights — the gain came from passing along notes from earlier attempts. Anthropic estimates that, on a historical trend of about 13.7 Epoch Capabilities Index points per year, a small model could reach GLM-5.2's level by the end of 2026; and that a Kimwolf-sized network of more than two million devices would supply inference capacity equal to roughly 40 H100s. On defence they point to network-flow anomaly detection, ISP quarantine of infected hosts — which cleared 92% of Mirai infections within 14 days — and stronger default IoT security.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.anthropic.com/research/self-replicating-ai" target="_blank" rel="noopener">Anthropic Frontier Red Team, 2026-10-12</a> · <a href="https://www.edtechinnovationhub.com/news/420-scientists-call-for-cyber-capable-ai-models-to-be-kept-offline-initially" target="_blank" rel="noopener">EdTech Innovation Hub, 2026-10-16</a> · <a href="https://decrypt.co/380998/scientists-want-ai-cut-off-from-internet" target="_blank" rel="noopener">Decrypt, 2026-10</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">These belong in one story because they are two halves of one argument: the letter says keep these models shut in, and Anthropic's research says why. Health systems sit awkwardly in this. Hospitals are among the densest IoT environments anywhere, with the longest device lifecycles and the hardest operating systems to update — infusion pumps, monitors, imaging workstations, bedside terminals, each a scaled-up version of that $55 Android box in the study, and none of them casually taken offline to patch. The implication of Anthropic's inheritance numbers — 45% to 84% with unchanged weights, purely by passing notes along — is that pinning capability assessment to a model version is not enough, because capability can accumulate in the environment without the model changing. Separately, <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-friday-october-16-2026/" target="_blank" rel="noopener">The Neuron's 16 October digest</a> notes that Bank of America has brought in about 1,000 outside contractors, alongside roughly 3,000 existing staff, to fix flaws that advanced AI models including Anthropic's Mythos uncovered in its own and vendors' software, with CEO Brian Moynihan citing quarterly costs of "a couple hundred million dollars plus" while grouping that figure with anti-money-laundering expenses. That is the order of magnitude a large regulated institution is actually paying on this question — and health systems' security budgets run far below large banks'.</span>
@@ -203,8 +234,7 @@
       <p class="val">
         <span class="en">Anthropic marks the limits more clearly than most coverage: the exploit was deliberately trivial, an unauthenticated ADB port, so the results are an <strong>upper bound</strong> on real-world success rather than an estimate; the Epoch index is a rough proxy that does not measure replication; the compute estimate is anchored to one class of device and one past botnet; the Memento harness improves reliability but is not universally strong; and they did not test whether an AI botnet could counter defenders. They also state plainly that they have not demonstrated a fully autonomous AI worm, nor a model small enough to run on cheap consumer hardware and complete the whole process on its own. Small models were weak at spearphishing, so social engineering remains more plausibly a large-model threat, and access to a frontier "advisor" model, Opus 4.8, produced no statistically significant improvement. On the letter: the coverage does not say who organized it and does not link to the letter itself; the headline says "more than 400" while the body says 420; there is no timetable for the international body and no deadline for public disclosure; and the letter mentions neither biosecurity nor healthcare — connecting it to hospital IoT above is this report's inference, not a claim in the letter.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.anthropic.com/research/self-replicating-ai" target="_blank" rel="noopener">Anthropic Frontier Red Team, 2026-10-12</a> · <a href="https://www.edtechinnovationhub.com/news/420-scientists-call-for-cyber-capable-ai-models-to-be-kept-offline-initially" target="_blank" rel="noopener">EdTech Innovation Hub, 2026-10-16</a> · <a href="https://decrypt.co/380998/scientists-want-ai-cut-off-from-internet" target="_blank" rel="noopener">Decrypt, 2026-10</a></p></div>
+    </details>
   </div>
 </section>
 

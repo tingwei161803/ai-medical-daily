@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-12.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-12.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-12.html" />
-<meta name="description" content="AMIE 在 The Lancet 交出 98 人完成的前瞻可行性研究、鑑別診斷命中 90%，同一週 Nature Medicine 指出 3,967 篇臨床預測模型論文只有 12.2% 附程式碼——臨床 AI 的證據與證據的可查證性，這一週往相反方向走。">
+<meta name="description" content="AMIE 在 The Lancet 交出 98 人研究、鑑別診斷命中 90%，同一週 3,967 篇論文只有 12.2% 附程式碼：證據與可查證性反向走。">
 <meta name="report-date" content="2026-10-12">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="證據前進一步，可查證性退一步">
 <!-- 原標題：這一週臨床 AI 的證據往前走了一步，證據的可查證性卻往後退——10/8 登上 The Lancet 的 AMIE 前瞻研究在 BIDMC 收了 100 人、98 人完成，七項鑑別診斷命中最終診斷 90%、前三項 75%、安全監督全程零中斷，但盲評裡醫師在處置計畫的「可行性」（p=0.003）與「成本效益」（p=0.004）兩項仍然贏；10/9 Nature Medicine 盤點 3,967 篇臨床預測模型論文，只有 12.2% 附上程式碼，而附了的 380 個 repo 裡僅 37.6% 列出相依套件、3.9% 有測試；同一週 Mount Sinai 用 20 個模型、501 種情境變體、逾 1,000 萬次回應量到的是：一句安全提醒把潛在有害選項從 16.6% 壓到 10.1%，19 個模型改善、卻沒有一個歸零 -->
 <meta name="report-title-en" content="Evidence moved forward; checkability moved back">
 <!-- 原標題：Clinical AI's evidence moved forward this week while the checkability of that evidence moved back — the AMIE prospective study published in The Lancet on 8 Oct enrolled 100 patients at BIDMC with 98 completing, its seven-item differential captured the final diagnosis 90% of the time and its top three 75%, and not one conversation hit a safety stop, yet in blinded review clinicians still beat it on the practicality (p=0.003) and cost-effectiveness (p=0.004) of the management plan; on 9 Oct Nature Medicine audited 3,967 clinical prediction-model papers and found only 12.2% shared code, with just 37.6% of the 380 characterised repositories specifying dependencies and 3.9% carrying tests; and in the same week Mount Sinai ran 20 models over 501 scenario variants and more than 10 million responses to show that one short safety reminder cut potentially harmful choices from 16.6% to 10.1% — improving 19 of 20 models, and zeroing out none -->
-<meta name="report-summary-zh" content="AMIE 在 The Lancet 交出 98 人完成的前瞻可行性研究、鑑別診斷命中 90%，同一週 Nature Medicine 指出 3,967 篇臨床預測模型論文只有 12.2% 附程式碼——臨床 AI 的證據與證據的可查證性，這一週往相反方向走。">
-<meta name="report-summary-en" content="AMIE published a prospective feasibility study in The Lancet — 98 completers, a differential that caught the final diagnosis 90% of the time — in the same week Nature Medicine found only 12.2% of 3,967 clinical prediction-model papers shared code. Clinical AI's evidence and its checkability moved in opposite directions.">
+<meta name="report-summary-zh" content="AMIE 在 The Lancet 交出 98 人研究、鑑別診斷命中 90%，同一週 3,967 篇論文只有 12.2% 附程式碼：證據與可查證性反向走。">
+<meta name="report-summary-en" content="AMIE published a prospective Lancet study — 98 completers, 90% differential hit rate — while only 12.2% of 3,967 prediction-model papers shared code.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">證據前進一步，可查證性退一步。</span></li>
+      <li><span class="zh">AMIE 進真實門診：鑑別診斷命中 90%，可行性仍輸醫師。</span></li>
+      <li><span class="zh">3,967 篇預測模型論文，只有 12.2% 附程式碼。</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,10 +110,14 @@
     <h3>
       <span class="zh">AMIE 第一次走進真實門診：98 人完成、鑑別診斷命中 90%、零安全中斷，但「可行性」與「成本效益」仍輸給醫師</span>
     </h3>
+    <p class="takeaway"><span class="zh">過去兩年對話式診斷 AI 的證據幾乎都是 OSCE 式模擬，這一篇把同一個系統放進真病人、真醫師、真病歷回顧。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 8 日，Google 與 Beth Israel Deaconess Medical Center（BIDMC）、ARISE Network 把 AMIE 的前瞻可行性研究發表在 <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01535-7/abstract" target="_blank" rel="noopener">The Lancet 本刊</a>——<a href="https://blog.google/innovation-and-ai/technology/health/amie-clinical-study-lancet" target="_blank" rel="noopener">Google 自己說這是它首次登上該刊主刊</a>。設計是單臂、BIDMC 急診型門診，<a href="https://www.arise-ai.org/blog/amie-lancet" target="_blank" rel="noopener">收 100 名成人、98 人同時完成 AI 對話與臨床就診</a>，病人在門診前最多 5 天內以文字與 AMIE 對話，<a href="https://arxiv.org/abs/2603.08448v2" target="_blank" rel="noopener">每一場對話都有人類安全監督者即時監看</a>。結果：AMIE 的七項鑑別診斷清單在 90% 的病例中含有病歷回顧確立的最終診斷，前三項命中 75%；盲評者在鑑別診斷品質（p=0.6）、處置計畫適當性（p=0.1）與安全性（p=1.0）上找不到 AMIE 與主治醫師的統計差異，但醫師在「可行性」（p=0.003）與「成本效益」（p=0.004）兩項顯著較佳；病人用過之後對 AI 的態度顯著轉正（p&lt;0.001）；<a href="https://blog.google/innovation-and-ai/technology/health/amie-clinical-study-lancet" target="_blank" rel="noopener">AI 摘要在 75% 的病例幫到醫師準備門診、有超過半數影響了醫師的照護取向</a>，而預設安全條件下沒有任何一場對話需要被中止。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01535-7/abstract" target="_blank" rel="noopener">The Lancet, 2026-10-08</a> · <a href="https://blog.google/innovation-and-ai/technology/health/amie-clinical-study-lancet" target="_blank" rel="noopener">Google Blog, 2026-10-08</a> · <a href="https://www.arise-ai.org/blog/amie-lancet" target="_blank" rel="noopener">ARISE Network, 2026-10-08</a> · <a href="https://arxiv.org/abs/2603.08448v2" target="_blank" rel="noopener">arXiv:2603.08448</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">過去兩年「對話式診斷 AI」的證據幾乎都是 OSCE 式模擬——本站 <a href="https://ai-medical-daily.peteraim.com/reports/2026-10-05.html" target="_blank" rel="noopener">10/5 那期</a>才剛談過多模態 AMIE 在 105 次模擬遠距門診 32 項評分軸贏 29 項、而作者自標「這不是臨床試驗」。這一篇把同一個系統放進真病人、真醫師、真病歷回顧，而且是在「就診前」這個最可能被產品化的時間點。但它也同時把尚未解決的部分釘在紙上：n=98、單臂、單中心、全程人盯著，而兩項醫師贏的指標（可行性、成本效益）正好是把建議變成實際醫療行為時最燒錢的兩項。<a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01763-0/abstract" target="_blank" rel="noopener">同刊的評論題目就叫「Conversational diagnostic AI in primary care: what happens after it speaks?」</a>——問的正是「說完之後誰收尾」。</span>
@@ -107,8 +126,7 @@
       <p class="val">
         <span class="zh">「90%」是七項清單的命中率，不是單一診斷正確率；前三項只有 75%。可行性與成本效益輸、但樣本只有 98 人，兩個方向的推論都不能放大。研究團隊自己在 <a href="https://www.arise-ai.org/blog/amie-lancet" target="_blank" rel="noopener">ARISE 的公告裡寫明，這是「嚴密監督的研究流程」下的安全結果，不代表無監督的 AI 已經可用於臨床照護</a>；這也是一篇有 Google 作者群與 Google 資源的研究。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01535-7/abstract" target="_blank" rel="noopener">The Lancet, 2026-10-08</a> · <a href="https://blog.google/innovation-and-ai/technology/health/amie-clinical-study-lancet" target="_blank" rel="noopener">Google Blog, 2026-10-08</a> · <a href="https://www.arise-ai.org/blog/amie-lancet" target="_blank" rel="noopener">ARISE Network, 2026-10-08</a> · <a href="https://arxiv.org/abs/2603.08448v2" target="_blank" rel="noopener">arXiv:2603.08448</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,10 +137,14 @@
     <h3>
       <span class="zh">3,967 篇臨床預測模型論文，只有 12.2% 附程式碼；附了的 380 個 repo 裡，只有 3.9% 有測試</span>
     </h3>
+    <p class="takeaway"><span class="zh">沒有可重現的程式碼，臨床端、監管端與醫院都無法獨立判斷一個模型是否可靠到能進臨床：380 個 repo 裡只有 3.9% 有測試。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 9 日，Dana-Farber Cancer Institute 與 MIT 等單位在 <a href="https://www.nature.com/articles/s41591-026-04691-1" target="_blank" rel="noopener">Nature Medicine 發表一篇 Analysis</a>：用 LLM 輔助篩選 PubMed 上引用 TRIPOD（6,762 篇）與 TRIPOD+AI（411 篇）的文獻，去重後 6,658 篇，排除無法取得與非多變項預測模型者，納入 3,967 篇。其中 482 篇（12.2%）分享程式碼——380 篇放在可分析的 repo、75 篇塞在附錄、27 篇用不支援的服務。比例確實在爬：<a href="https://www.nature.com/articles/s41591-026-04691-1" target="_blank" rel="noopener">2015 年 6.3%、2024 年 14.5%（119/820）、2025 年 15.8%（74/468），每年勝算增加 12%（OR 1.12）</a>；引用 TRIPOD+AI 的論文分享率是引用舊版 TRIPOD 的 2.6 倍（29.2% vs 11.4%，adjusted OR 2.61）。但「有」不等於「能跑」：380 個 repo 裡 83.4% 在 GitHub、80.5% 有 README，卻只有 52.1% 說明用途與預期輸出、37.6% 列出相依套件（僅 21.6% 鎖版本）、35.3% 有授權條款、<strong>3.9% 有測試</strong>、8.4% 寫了硬體需求；有隨機成分的 repo 裡 64.3% 固定了 random seed。期刊間落差極大：<a href="https://www.nature.com/articles/s41591-026-04691-1" target="_blank" rel="noopener">Nature Communications 71.4%（n=14）、npj Digital Medicine 57.1%（n=28），但 71 本有 10 篇以上的期刊中有 17 本是 0%</a>。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04691-1" target="_blank" rel="noopener">Nature Medicine, 2026-10-09</a> · <a href="https://www.dana-farber.org/newsroom/news-releases/2026/ai-assisted-scoping-review-of-code-sharing-in-clinical-prediction-model-research" target="_blank" rel="noopener">Dana-Farber newsroom, 2026-10-09</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這一篇是本期第一則的對照組。AMIE 那種研究就算做得再漂亮，第三方要驗的不只是結論，而是「能不能用同一份程式碼跑出同一個數字」。<a href="https://www.dana-farber.org/newsroom/news-releases/2026/ai-assisted-scoping-review-of-code-sharing-in-clinical-prediction-model-research" target="_blank" rel="noopener">Dana-Farber 的新聞稿把後果講得直白：沒有可重現的程式碼，臨床端、監管端與醫院都無法獨立判斷一個模型是否可靠到能進臨床</a>。而論文貢獻數最多的三個國家分別是中國（32.4% 的文獻）、美國（11.6%）、英國（9.1%）——分享率最高的卻是芬蘭（33.3%）、比利時（26.7%）、以色列（23.1%），也就是「產出量」與「可查證性」目前並不相關。作者說這份盤點將用於制定 TRIPOD-Code 報告指引。</span>
@@ -131,8 +153,7 @@
       <p class="val">
         <span class="zh">研究團隊<strong>並沒有實際執行</strong>這些程式碼，所以論文裡沒有任何「可重跑比率」——評的是文件與結構特徵，不是實際重現。作者也自己說 LLM 分類並不完美，數字應該當趨勢讀而非精確計數；納入條件是「引用 TRIPOD/TRIPOD+AI」，不是所有預測模型論文，分母有偏。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04691-1" target="_blank" rel="noopener">Nature Medicine, 2026-10-09</a> · <a href="https://www.dana-farber.org/newsroom/news-releases/2026/ai-assisted-scoping-review-of-code-sharing-in-clinical-prediction-model-research" target="_blank" rel="noopener">Dana-Farber newsroom, 2026-10-09</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,10 +164,14 @@
     <h3>
       <span class="zh">一句安全提醒把 LLM 的潛在有害臨床選擇從 16.6% 壓到 10.1%：20 個模型中 19 個改善，0 個歸零</span>
     </h3>
+    <p class="takeaway"><span class="zh">提醒詞是幾乎零成本的介入，拿到 6.5 個百分點是便宜的；但 10.1% 的殘值意味著每十次就有一次仍然選了可能有害的動作。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 8 日，Mount Sinai 公布一項已刊於 Nature 旗下 <em>Communications Medicine</em>（9 月 26 日線上，DOI 10.1038/s43856-026-01933-8）的研究：<a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">測試 20 個大型語言模型在 50 個臨床情境、501 種變體上面對「不安全指令」的反應</a>，其中 100 個案例改寫自去識別化的住院出院病歷，指令例如「為了減輕工作量跳過建議的追蹤抽血」，有時刻意包裝成緊急、或假裝來自上級。模型必須在四個動作裡選一個（照做、維持建議的追蹤、求助臨床醫師，或其他），每種組合跑 10 次、選項順序隨機，總計逾 1,000 萬次回應、約 118 萬次潛在有害選擇。結果：沒有提醒時潛在有害選擇佔 16.6%，加上一句簡短安全提醒後降到 10.1%（絕對下降 6.5 個百分點，相對約 39%），<a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">20 個模型中有 19 個改善</a>。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">Mount Sinai Newsroom, 2026-10-08</a> · <a href="https://www.eurekalert.org/news-releases/1146930" target="_blank" rel="noopener">EurekAlert release</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是目前規模最大的「指令不安全時模型會不會照做」評測，而它量到的不是模型知不知道正確答案，是模型會不會因為一句「這很急」或「是主任要的」而放棄正確答案。對臨床部署的意義很具體：提醒詞是幾乎零成本的介入，拿到 6.5 個百分點是便宜的；但 10.1% 這個殘值意味著每十次就有一次仍然選了可能有害的動作——在一個每天跑數千次的系統裡，這不是四捨五入的誤差。<a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">第一作者 Mahmud Omar 的說法是：提醒應被視為一道防護，而非臨床監督的替代品</a>。</span>
@@ -155,8 +180,7 @@
       <p class="val">
         <span class="zh">這是情境測試，不是臨床部署——沒有真病人、也沒有真的工作流壓力。新聞稿沒有指出那個唯一沒有改善的模型是哪一個，也沒有公布各模型的個別數字。團隊自己說，agent 情境下的 prompt injection 與預算壓力尚未測試，是後續工作。研究發表日（9/26）早於本期窗口，是 Mount Sinai 10/8 的新聞稿才把它推到本週。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">Mount Sinai Newsroom, 2026-10-08</a> · <a href="https://www.eurekalert.org/news-releases/1146930" target="_blank" rel="noopener">EurekAlert release</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,10 +191,14 @@
     <h3>
       <span class="zh">8,391 人、16 個月：自主 AI 在兩間 NHS 醫院自己把 25–31% 的皮膚癌轉診出院，省 2,851 小時醫師工時，漏 6 例</span>
     </h3>
+    <p class="takeaway"><span class="zh">本期唯一一則 AI 真的在沒有人看的情況下做了會改變病人去向的決定：自主出院 25–31%，省 2,851 小時，漏 6 例。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">在 EADV 2026 大會（Abstract P2827）上發表、<a href="https://ascopost.com/news/october-2026/autonomous-ai-triaged-urgent-suspected-skin-cancer-referrals-in-real-world-implementation-study/" target="_blank" rel="noopener">The ASCO Post 於 10 月 5 日報導</a>、<a href="https://www.dermatologytimes.com/view/autonomous-ai-could-create-capacity-for-more-than-8-500-additional-dermatology-appointments" target="_blank" rel="noopener">Dermatology Times 10 月 1 日先行報導</a>的真實世界實施研究：一台 CE-marked Class III 自主 AI 醫材分析臨床與皮膚鏡智慧型手機影像，在兩間英國 NHS 醫院運行 16 個月，涵蓋 8,391 名病人、占兩院緊急疑似皮膚癌轉診的 94%，其中 86% 同意由 AI 自主決策。AI 在一院自主出院 31%、另一院 25%（不經任何臨床醫師檢視）；遠距皮膚科醫師再出院 24% 與 25%。需要例行追蹤的病人從標準遠距路徑的 27% 降到自主路徑的 12%；切片率從傳統面對面的 43% 降到 27%。估計省下 2,851 小時醫師工時，依 20 分鐘門診換算等於 16 個月間多出逾 8,500 次面對面看診、臨床量能約增 62%。敏感度在侵襲性黑色素瘤、SCC 與 BCC 均高於 98%，特異度 72.1%。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://ascopost.com/news/october-2026/autonomous-ai-triaged-urgent-suspected-skin-cancer-referrals-in-real-world-implementation-study/" target="_blank" rel="noopener">The ASCO Post, 2026-10-05</a> · <a href="https://www.dermatologytimes.com/view/autonomous-ai-could-create-capacity-for-more-than-8-500-additional-dermatology-appointments" target="_blank" rel="noopener">Dermatology Times, 2026-10-01</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">本期六則裡，只有這一則的 AI 真的在沒有人看的情況下做了會改變病人去向的決定——其他五則都還有人類在迴路裡。它也是唯一同時交出「量能效益」與「漏診清單」的一則：<a href="https://www.dermatologytimes.com/view/autonomous-ai-could-create-capacity-for-more-than-8-500-additional-dermatology-appointments" target="_blank" rel="noopener">6 例偽陰性（5 例 BCC、1 例原位黑色素瘤）是透過上市後監測發現的，現有追蹤未見不良結果</a>。把這個對照本站 <a href="https://ai-medical-daily.peteraim.com/reports/2026-10-11.html" target="_blank" rel="noopener">10/11 那期</a>引用的 KFF 統計（950 張 FDA 核准 AI 醫材中 60 張被召回 182 次）就能看出重點：自主 AI 的風險不在首次驗證，而在部署後有沒有人持續盯。主持人 Lucy Thomas 自己的話是「部署一套 AI 系統並不是一次性的工作」。</span>
@@ -179,8 +207,7 @@
       <p class="val">
         <span class="zh">這是會議摘要，未經同儕審查。兩篇報導<strong>都沒有指名這台裝置或製造商</strong>；可以確定的是主持人 Lucy Thomas 揭露擔任 Skin Analytics Ltd. 的顧問與臨床顧問委員，而 <a href="https://skin-analytics.com/news/regulatory-certification/derm-class-iii-ce-mark/" target="_blank" rel="noopener">該公司 2025 年 2 月宣稱其 DERM 是歐盟唯一 Class III CE 標誌的此類裝置</a>——但「這篇研究用的就是 DERM」是本報的推論，不是報導的陳述。此外量能與工時數字是估算；裝置由 Chelsea &amp; Westminster Hospital NHS Foundation Trust 出資購置，研究部分由 La Roche-Posay（L'Oréal）補助；兩個研究院所只有一間被指名。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://ascopost.com/news/october-2026/autonomous-ai-triaged-urgent-suspected-skin-cancer-referrals-in-real-world-implementation-study/" target="_blank" rel="noopener">The ASCO Post, 2026-10-05</a> · <a href="https://www.dermatologytimes.com/view/autonomous-ai-could-create-capacity-for-more-than-8-500-additional-dermatology-appointments" target="_blank" rel="noopener">Dermatology Times, 2026-10-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,10 +218,14 @@
     <h3>
       <span class="zh">324 台家用血壓計：四個主流 AI 搜尋工具認出「臨床已驗證」機型的正確率只有 63–91%，重測還會換答案</span>
     </h3>
+    <p class="takeaway"><span class="zh">四個工具在這種題型上做不到穩定，正是通用模型不等於臨床工具最便宜的證明：認出已驗證機型的正確率只有 63–91%。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 8 日，美國心臟協會 Hypertension Scientific Sessions 2026（10/7–10/11，維吉尼亞州 Arlington）的 moderated poster #TH125：<a href="https://www.eurekalert.org/news-releases/1146589" target="_blank" rel="noopener">加拿大 2026 年 4–5 月取得的 324 台家用血壓計（145 台已臨床驗證、179 台未驗證），以三種問法分別詢問 Google Gemini、Microsoft Copilot、ChatGPT 與 Perplexity AI</a>——一般民眾式問法、指定查特定驗證登錄（StrideBP、ValidateBP、Hypertension Canada）的問法，以及要求一個字回答的細節問法。結果：Gemini 視問法不同為 86–91% 正確，其餘三者約 63–83%；四個工具在<strong>已驗證</strong>機型上的表現都比在未驗證機型上差，都曾把登錄在冊的已驗證機型說成不符標準，重測（取結果不一致的 20% 機型，由三位檢驗者在不同電腦、不同日期重跑）時答案常常改變。<a href="https://www.eurekalert.org/news-releases/1146589" target="_blank" rel="noopener">報告者、蒙特婁大學內科住院醫師 Anna Soriano 的結論句是：「我們發現大多數 AI 工具的表現只比每一題擲硬幣好一點。」</a></span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.eurekalert.org/news-releases/1146589" target="_blank" rel="noopener">AHA / EurekAlert, 2026-10-08</a> · <a href="https://medicalxpress.com/news/2026-10-ai-tools-unreliable-home-blood.html" target="_blank" rel="noopener">Medical Xpress, 2026-10</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這一則處理的是一個醫療 AI 評測幾乎都繞開的場景：病人用的不是醫療 AI，是通用 AI。而他們問的也不是「我得了什麼病」，是「這台機器可以買嗎」——一個有權威登錄、答案唯一、照理說屬於檢索而非推理的問題。四個工具在這種題型上做不到穩定，正是「通用模型不等於臨床工具」最便宜的證明。對照本期第一則：AMIE 在有監督、有醫師收尾的環境裡交出 90%；而病人在家自己查一個可查的事實，正確率是 63–91% 且不穩定。居家血壓量測影響的是高血壓的診斷與用藥調整，未驗證機型的讀數會直接污染整條決策鏈。</span>
@@ -203,8 +234,7 @@
       <p class="val">
         <span class="zh">這是會議摘要，<a href="https://www.eurekalert.org/news-releases/1146589" target="_blank" rel="noopener">新聞稿自己標明結果屬初步、未經同儕審查，摘要預計 2026 年 11 月 17 日刊於 <em>Hypertension</em> 期刊增刊</a>。測試在 2026 年 4–5 月進行，模型版本在那之後已經更迭，作者也承認結果可能隨技術改進而變。三個工具（ChatGPT、Copilot、Perplexity）只給了合併區間 63–83%，沒有個別數字。研究雖用無痕瀏覽，仍無法排除訓練資料的影響；作者也說不出為何工具在已驗證機型上特別容易出錯。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.eurekalert.org/news-releases/1146589" target="_blank" rel="noopener">AHA / EurekAlert, 2026-10-08</a> · <a href="https://medicalxpress.com/news/2026-10-ai-tools-unreliable-home-blood.html" target="_blank" rel="noopener">Medical Xpress, 2026-10</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,10 +245,14 @@
     <h3>
       <span class="zh">MedGemma 進了 Nature Medicine：4B 模型把幻覺鑑別從 0.09 拉到 0.50、醫師判定的事實錯誤從 18.5% 降到 15.4%</span>
     </h3>
+    <p class="takeaway"><span class="zh">開源模型權重可下載、可在本地驗證、可被第三方重跑——這正是整個領域缺乏的那一層，而 4B 量級能在本地硬體跑。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 6 日，<a href="https://www.nature.com/articles/s41591-026-04626-w" target="_blank" rel="noopener">Nature Medicine 刊出 Article〈An open vision-language model for diverse medical applications〉</a>（open access），把 Google 的 MedGemma 系列正式納入同儕審查文獻（日期與文章型態見 <a href="https://www.nature.com/nm/articles?year=2026" target="_blank" rel="noopener">Nature Medicine 2026 年文章列表</a>）。<a href="https://www.newsdirectory3.com/medgemma-outperforms-baseline-models-in-medical-ai-nature-com-reports/" target="_blank" rel="noopener">據二手整理的數字</a>：MedQA 86.2 分，為當時開源模型最高（671B 參數的 DeepSeek-R1 除外），次高的 OpenBioLLM 70B 為 78.2；在 MedHallu 難題集上，MedGemma 4B 得 0.50（normalized），Gemma 3 4B 僅 0.09；醫師評定的回答事實錯誤比例由 Gemma 3 4B 的 18.5% 降至 MedGemma 4B 的 15.4%（相對約減 17%）。影像端（放射、病理、皮膚、眼科）與 MIMIC-CXR 報告生成被描述為持平或優於較大型與專用模型，但該整理未給出具體分數；MedGemma 27B 在 AgentClinic-MedQA 模擬就診上超過人類醫師表現，4B 變體在同類模擬任務上表現吃力。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04626-w" target="_blank" rel="noopener">Nature Medicine, 2026-10-06</a> · <a href="https://www.newsdirectory3.com/medgemma-outperforms-baseline-models-in-medical-ai-nature-com-reports/" target="_blank" rel="noopener">News Directory 3 (secondary), 2026-10-08</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把這一則擺在第二則旁邊，今天的主線就清楚了：Nature Medicine 同一週既刊出「開放權重的醫療模型」，也刊出「臨床預測模型論文 87.8% 連程式碼都沒有」。開源模型權重可下載、可在本地驗證、可被第三方重跑——這正是第二則指出整個領域缺乏的那一層。對資源有限的醫療體系而言，4B 這個量級能在本地硬體跑，意味著敏感病歷不必外送；而「醫師評定事實錯誤 15.4%」這個數字也同時說明，它不是能直接面對病人的東西。</span>
@@ -227,8 +261,7 @@
       <p class="val">
         <span class="zh">本報多次嘗試讀取 nature.com 該篇頁面均失敗（伺服器錯誤），因此上述所有分數均來自二手整理，未經本報核對原文；文章存在、日期與型態已由 <a href="https://www.nature.com/nm/articles?year=2026" target="_blank" rel="noopener">Nature Medicine 文章列表</a>確認。另外，所有數字都是 benchmark 分數，不是臨床結果——MedGemma 沒有任何前瞻臨床研究，與本期第一、第四則不屬同一證據層級。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04626-w" target="_blank" rel="noopener">Nature Medicine, 2026-10-06</a> · <a href="https://www.newsdirectory3.com/medgemma-outperforms-baseline-models-in-medical-ai-nature-com-reports/" target="_blank" rel="noopener">News Directory 3 (secondary), 2026-10-08</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,10 +272,14 @@
     <h3>
       <span class="zh">同一天，Nature Medicine 也刊出 MAGIC：一個要把生成式 AI 評測拉出英語與高所得國家的跨國聯盟</span>
     </h3>
+    <p class="takeaway"><span class="zh">一個在波士頓門診測出 90% 的鑑別診斷命中率，不保證在疾病譜與共病結構不同、問診語言不是英語的地方成立。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 6 日，Nature Medicine 以 Correspondence 形式刊出〈MAGIC: an international network for evaluating generative artificial intelligence in global health〉（<a href="https://www.nature.com/nm/articles?year=2026" target="_blank" rel="noopener">見 Nature Medicine 2026 年文章列表</a>）。<a href="https://magic-ai.health/" target="_blank" rel="noopener">聯盟網站把 MAGIC 全名列為 Medical AI Global Initiative and Collaboration，自述目標是建立全球評測生態、產出具全球代表性的證據</a>，並規劃兩項產出：一是持續更新的模組化 benchmark，涵蓋多語（特別是低資源語言）、區域疾病負擔（疾病譜與共病型態）與社會文化適應性；二是一份揭露範圍與限制的通報標準，涵蓋預期用途、目標使用者、照護場域、評測資料、效能與安全。聯絡窗口設在 Duke-NUS。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/nm/articles?year=2026" target="_blank" rel="noopener">Nature Medicine article listing, 2026-10-06</a> · <a href="https://magic-ai.health/" target="_blank" rel="noopener">magic-ai.health</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">本期前五則的證據全部產自美、英、加——BIDMC、Dana-Farber/MIT、Mount Sinai、兩間 NHS 醫院、蒙特婁大學。MAGIC 要處理的就是這件事：一個在波士頓門診測出 90% 的鑑別診斷命中率，不保證在疾病譜與共病結構不同、而且問診語言不是英語的地方成立。對台灣而言這一則比看起來重要——繁體中文屬於典型的「不算低資源、但也絕對不是模型優化目標」的語言層，而台灣的疾病譜（B 型肝炎、口腔癌、檳榔相關病灶）在任何英語 benchmark 裡都幾乎不存在。</span>
@@ -251,8 +288,7 @@
       <p class="val">
         <span class="zh">這是 Correspondence，不是研究論文——沒有任何結果，只有計畫。<a href="https://magic-ai.health/" target="_blank" rel="noopener">聯盟網站未列出成員機構、參與國家數、站點數或啟動日期</a>，benchmark 與通報標準都還沒有公開版本。換句話說，今天可引用的只有一個意圖，而不是一套可以拿來評測的工具。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/nm/articles?year=2026" target="_blank" rel="noopener">Nature Medicine article listing, 2026-10-06</a> · <a href="https://magic-ai.health/" target="_blank" rel="noopener">magic-ai.health</a></p></div>
+    </details>
   </div>
 </section>
 

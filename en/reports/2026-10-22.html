@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-22.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-22.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-22.html" />
-<meta name="description" content="RFD4-Proteina goes open-weight, Claude runs 64 autonomous hours designing antivenom binders, thousands of GPT-Rosalind agents read an 8M-cell atlas in 32 minutes — and in the same week Epic builds Connectors on MCP while FAHR-Face reads biological age from 40 million faces.">
+<meta name="description" content="RFD4-Proteina open-weight, Claude runs 64 hours on antivenom binders, thousands of agents read an 8M-cell atlas in 32 minutes; Epic builds Connectors on MCP.">
 <meta name="report-date" content="2026-10-22">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="三件事在 72 小時內同時成立">
 <!-- 原標題：三天之內，三家公司各自示範了「AI 自己做生物學」的一種形狀——10/21 GTC Berlin，NVIDIA 與華盛頓大學蛋白質設計研究所把 RFD4-Proteina 以 BSD 3-Clause 開源，4.356 億參數、FP32 權重 1.74 GB、單張 H200 產一個 250 token 設計只要 5.0 秒（regional compilation 後 2.8 秒），在蛋白質結合、小分子結合、酵素骨架、DNA 結合四組 benchmark 全勝受評基線；10/20 Anthropic 公布 Claude 在 Claude Science 裡自主跑約 64 小時、動用 12 個設計工具生成 318,484 個設計、篩過 553,052 組配對、自選 180 個送驗，連同人工補的共 211 個實測只有 17 個過關（單毒素組 11/60、18%），最強的 Cn2-B1 與 Cn2-B2 達個位數 nM，而 Anthropic 自己白紙黑字寫「只證明結合、未證明中和」；10/21 OpenAI 與 PerturbAI、Scripps 用數千個 GPT-Rosalind agent 在 32 分鐘內讀完 800 萬顆細胞的小鼠全腦 CRISPR 圖譜，引用逾 700 篇文獻、對照單一 agent 的 11 篇，盲測專家 75% 偏好分散式產出 -->
 <meta name="report-title-en" content="Three things held true inside one 72-hour window">
 <!-- 原標題：Three companies, three days, three shapes of 'AI doing the biology itself' — at GTC Berlin on 10/21 NVIDIA and the UW Institute for Protein Design put RFD4-Proteina on Hugging Face under BSD 3-Clause: 435.6M parameters, 1.74 GB of FP32 weights, 5.0 seconds for a 250-token design on one H200 (2.8s with regional compilation), beating every evaluated baseline across four benchmark suites; on 10/20 Anthropic reported Claude running roughly 64 hours largely unsupervised inside Claude Science, driving 12 design tools to generate 318,484 designs, screening 553,052 design-toxin pairs and picking 180 for the bench — of 211 tested, 17 bound, 11 of 60 (18%) in the single-toxin arm, with Cn2-B1 and Cn2-B2 at single-digit nanomolar — while Anthropic states in writing that only binding, not neutralisation, has been shown; and on 10/21 OpenAI, PerturbAI and Scripps ran thousands of GPT-Rosalind agents over an 8-million-cell mouse whole-brain CRISPR atlas in 32 minutes, citing 700+ references against a single agent's 11, with blinded experts preferring the distributed output 75% of the time -->
-<meta name="report-summary-zh" content="RFD4-Proteina 開源、Claude 自主跑 64 小時設計抗蛇毒結合蛋白、數千個 GPT-Rosalind agent 32 分鐘讀完 800 萬細胞圖譜——同一週 Epic 把 Connectors 架在 MCP 上、FAHR-Face 用 4,000 萬張臉算生理年齡，技術線與臨床線第一次在同一組基礎設施上對齊。">
-<meta name="report-summary-en" content="RFD4-Proteina goes open-weight, Claude runs 64 autonomous hours designing antivenom binders, thousands of GPT-Rosalind agents read an 8M-cell atlas in 32 minutes — and in the same week Epic builds Connectors on MCP while FAHR-Face reads biological age from 40 million faces.">
+<meta name="report-summary-zh" content="RFD4-Proteina 開源、Claude 跑 64 小時設計抗蛇毒結合蛋白、數千 agent 32 分鐘讀 800 萬細胞；Epic 架 MCP。">
+<meta name="report-summary-en" content="RFD4-Proteina open-weight, Claude runs 64 hours on antivenom binders, thousands of agents read an 8M-cell atlas in 32 minutes; Epic builds Connectors on MCP.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Weights actually shipped, an agent actually ran for two days, and scale got a control arm.</span></li>
+      <li><span class="en">RFD4-Proteina is open under BSD; Claude ran 64 hours on antivenom binders.</span></li>
+      <li><span class="en">Epic built Connectors on MCP, converging the hospital agent interface.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,20 +110,23 @@
     <h3>
       <span class="en">NVIDIA and David Baker&rsquo;s institute open a protein-design model under BSD 3-Clause: 435.6M parameters, five seconds per design on one H200</span>
     </h3>
+    <p class="takeaway"><span class="en">The point is licence plus size: BSD 3-Clause, commercial-ready, and 1.74 GB of weights runs on a single card.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">At GTC Berlin on 10/21, NVIDIA and the UW Medicine Institute for Protein Design released <strong>RFD4-Proteina</strong>, an open BioNeMo model that couples programmable design with search (<a href="https://nvidianews.nvidia.com/news/healthcare-and-life-sciences-leaders-build-on-nvidia-to-advance-drug-discovery-and-expand-patient-care" target="_blank" rel="noopener">NVIDIA newsroom</a>). The specs: a flow-matching architecture generating sequence and all-atom structure together, <strong>435.6 million parameters</strong>, <strong>1.74 GB</strong> of FP32 weights, running in BF16; a 250-token design takes <strong>5.0 seconds</strong> on a single H200, or <strong>2.8 seconds</strong> with regional compilation. The NIM deployment lists seven tasks — generation, motif scaffolding, enzyme design, small-molecule binder design, antibody design, partial diffusion and inverse folding — and supports reward-guided beam search during diffusion. Weights are dated 10/19, diffusers support merged 10/20, and the NIM listing went up on build.nvidia.com and NGC the same day (<a href="https://www.unite.ai/nvidia-debuts-open-protein-design-model-rfd4-proteina-with-uw-medicine/" target="_blank" rel="noopener">unite.ai&rsquo;s technical write-up</a>).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://nvidianews.nvidia.com/news/healthcare-and-life-sciences-leaders-build-on-nvidia-to-advance-drug-discovery-and-expand-patient-care" target="_blank" rel="noopener">NVIDIA Newsroom, 2026-10-21</a> ／ <a href="https://www.unite.ai/nvidia-debuts-open-protein-design-model-rfd4-proteina-with-uw-medicine/" target="_blank" rel="noopener">unite.ai, 2026-10-21</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The combination of licence and size is the point. BSD 3-Clause is about as permissive as it gets, and the NIM card marks the model ready for commercial use; 1.74 GB of weights means one data-centre card — or a good consumer one — rather than a cluster. That pushes the marginal cost of designing a binder down towards the electricity bill, and it makes the model small enough to sit in an agent&rsquo;s toolbox. In the same release, Genedata&rsquo;s AI co-scientist uses RFD4-Proteina to coordinate design and testing inside Danaher&rsquo;s autonomous lab, while the model ships simultaneously through Amazon Bio Discovery, Anthropic&rsquo;s Claude Science, Benchling, Databricks, Google Cloud, Hugging Face, Nebius, OpenAI and Tamarind Bio (<a href="https://www.globenewswire.com/news-release/2026/10/21/3385333/0/en/healthcare-and-life-sciences-leaders-build-on-nvidia-to-advance-drug-discovery-and-expand-patient-care.html" target="_blank" rel="noopener">full GlobeNewswire text</a>). One model landing inside the science products of three rival AI labs at once is the more quotable fact here.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">&ldquo;Beat every evaluated baseline on four suites&rdquo; is NVIDIA&rsquo;s own claim, sourced to a research draft that has not been peer-reviewed, and neither the release nor the secondary coverage gives <strong>a single number</strong> — no success rate, no absolute throughput, no list of baselines. The training-data composition is undisclosed. The four worked examples on the model card (a PD-L1 binder, a HER2 antibody redesign, an enzyme catalytic motif, a small-molecule pocket) are marked on the card itself as <strong>not experimental binding or catalytic results</strong>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://nvidianews.nvidia.com/news/healthcare-and-life-sciences-leaders-build-on-nvidia-to-advance-drug-discovery-and-expand-patient-care" target="_blank" rel="noopener">NVIDIA Newsroom, 2026-10-21</a> ／ <a href="https://www.unite.ai/nvidia-debuts-open-protein-design-model-rfd4-proteina-with-uw-medicine/" target="_blank" rel="noopener">unite.ai, 2026-10-21</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,20 +137,23 @@
     <h3>
       <span class="en">Claude runs 64 autonomous hours designing scorpion-antivenom binders: 318,484 designs in, 17 that actually bind — and Anthropic closes the door on overclaiming first</span>
     </h3>
+    <p class="takeaway"><span class="en">An 18% single-toxin hit rate is in line with ordinary design campaigns: the agent performed no magic, but it ran a weeks-long campaign to completion.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On 10/20 Anthropic&rsquo;s Science team described using an internal research Claude, inside Claude Science, to design minibinders against scorpion neurotoxins (<a href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design" target="_blank" rel="noopener">Anthropic&rsquo;s research report</a>). The run: Claude worked autonomously for about 24 hours after the initial prompt, then took four follow-ups, for roughly <strong>64 hours</strong> and about <strong>10,000 GPU hours</strong> in all, choosing the toxin structures and hotspots, setting its own quality thresholds, picking the tools and drafting the report. Targets were five neurotoxins from four regions: Cn2 (Mexico), Ts1 (Brazil), AaH I and AaH II (North Africa), LqhIII (Middle East). The compute: <strong>12 design tools</strong>, <strong>318,484 designs</strong>, <strong>553,052 design&ndash;toxin pairs</strong> co-folded and screened, 180 selected by Claude plus 31 added by staff for <strong>211 total</strong>, sent to Adaptyv Bio (cell-free expression) and Twist Bioscience (mammalian cells, Fc fusions) and measured by SPR. The bar was set hard: a hit at both labs in every replicate, K<sub>D</sub> at or below 1 µM, and no signal against the off-target protein CLEC12A. <strong>17 of 211</strong> cleared it — seven against Cn2, four AaH II, four AaH I, two LqhIII — and <strong>11 of 60 (18%)</strong> in the single-toxin arm, while <strong>no multi-toxin design met the bar for more than one toxin</strong>. The best two, Cn2-B1 and Cn2-B2, bound at single-digit nanomolar, and competition experiments put their site on or near that of antibody LR, reported to neutralise Cn2 in mice.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design" target="_blank" rel="noopener">Anthropic Research, 2026-10-20</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the most complete public account yet of autonomous agent-hours tied to wet-lab verification in one report. The 18% single-toxin hit rate is, by Anthropic&rsquo;s own framing, in line with ordinary protein-design campaigns — meaning the agent performed no magic, but it did run to completion a campaign that normally takes a team weeks to plan, without step-by-step human direction. More usefully, the failures are reported in full: the pan-specific multi-toxin designs failed across the board, and that is precisely the hard, valuable part of antivenom work. All 211 designs, predicted structures, scores and experimental data are public on Hugging Face. For scale: scorpion stings affect at least 1.2 million people a year and cause more than 3,250 deaths, mostly children with limited access to care.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Anthropic lists its own limitations, and more honestly than most vendors: only recombinant toxins were tested, <strong>neutralisation was not tested in cells or animals</strong>, and nothing was tested against venom-purified toxin. The company states plainly that it has not confirmed neutralisation and does not claim to have produced an antivenom. Next steps would be venom binding, patch-clamp electrophysiology and mouse studies. Separately, 31 of the 211 designs were added by Anthropic staff, so &ldquo;fully autonomous&rdquo; needs a small discount, and the prompt was adapted with Citrini Research, an investment research firm — disclosed in the report, but worth the reader&rsquo;s own weighing.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design" target="_blank" rel="noopener">Anthropic Research, 2026-10-20</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,20 +164,23 @@
     <h3>
       <span class="en">Thousands of agents, 32 minutes, 8 million cells: OpenAI finally puts a control arm next to &ldquo;more agents&rdquo;</span>
     </h3>
+    <p class="takeaway"><span class="en">11 references versus 700-plus: same model, same resources — cutting the work up and running it in parallel is what changed coverage.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On 10/21 OpenAI, PerturbAI and Scripps Research described what they call &ldquo;distributed biological reasoning&rdquo;: thousands of agents powered by <strong>GPT-Rosalind</strong>, running in parallel over a mouse <strong>whole-brain CRISPR atlas</strong> of roughly 8 million cells, each agent taking one gene perturbation — analysing the cellular response, searching the literature, proposing explanations — and the outputs assembled into a &ldquo;reasoning atlas&rdquo; linking genes, cellular effects, publications and candidate mechanisms. The whole run took <strong>32 minutes</strong> (<a href="https://openai.com/index/scaling-ai-research-for-complex-biological-data/" target="_blank" rel="noopener">OpenAI&rsquo;s announcement</a>). The control arm is the interesting part: with model and resources held fixed, <strong>a single agent cited only 11 references at the largest workload, while the distributed agents cited more than 700</strong>, and in blinded comparison human experts preferred the distributed reports <strong>75%</strong> of the time. Two concrete hypotheses came out: in the cerebellum, disrupting Tsc2 shifted the activity of dozens of neuronal-communication genes while disrupting Tsc1 barely moved them (both regulate mTOR, with possible bearing on the learning and behavioural difficulties of tuberous sclerosis); and disrupting Dctn1 raised expression of cholesterol-synthesis genes, which the agents tied to existing work on cholesterol transport defects and thus to neurodegeneration in Perry syndrome. The atlas is on GitHub, the dataset on Hugging Face, the paper on bioRxiv.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://openai.com/index/scaling-ai-research-for-complex-biological-data/" target="_blank" rel="noopener">OpenAI, 2026-10-21</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Whether more agents actually helps has been an article of faith, because papers report the final result and skip the single-agent baseline. Eleven references against 700+ is the cleanest control the year has produced: same model, same resources, the only difference being that the work was cut up and run in parallel. It also shows what distribution costs — 700 citations means 700 reasoning chains someone has to spot-check, and the 75% preference rate says that a quarter of the time the experts wanted the single-agent report instead. The methodological consequence for medical AI is direct: if agent count buys literature coverage this cleanly, then &ldquo;can multi-agent setups close guideline coverage in clinical decision support&rdquo; stops being a philosophical question and becomes a designable experiment.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">&ldquo;Thousands&rdquo; is never given a number, and the announcement does not describe GPT-Rosalind&rsquo;s architecture or training. &ldquo;Months to a year for a human team&rdquo; is the team&rsquo;s own estimate, not a measurement. The claim that novelty and value assessments &ldquo;aligned&rdquo; with blinded expert judgement is qualitative, with no agreement statistic. The single-agent comparison ran at one fixed setup, so generality is not established. <strong>Neither hypothesis has been experimentally validated</strong>, and the announcement itself says scientists remain central to discovery. This is biomedical research, not clinical use.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://openai.com/index/scaling-ai-research-for-complex-biological-data/" target="_blank" rel="noopener">OpenAI, 2026-10-21</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,20 +191,23 @@
     <h3>
       <span class="en">Epic builds Connectors on the Model Context Protocol — when the EHR incumbent picks a wire, the ecosystem wires to it</span>
     </h3>
+    <p class="takeaway"><span class="en">Epic picking MCP effectively sets the de facto standard for the agent layer in North American hospitals.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Ahead of the Open@Epic conference on 10/21, Epic announced <strong>Connectors</strong>: a way for third-party developers to link their apps to Epic&rsquo;s AI agents, so those agents can pull information from an outside app and complete tasks in it (<a href="https://www.epic.com/epic/post/introducing-connectors-a-new-way-for-apps-to-communicate-with-epic/" target="_blank" rel="noopener">Epic&rsquo;s own post</a>). They work with the three existing assistants — <strong>Emmie</strong> for patients, <strong>Art</strong> for clinicians, <strong>Penny</strong> for revenue cycle and operations — and with custom agents a health system builds in <strong>Agent Factory</strong>, which debuted at August&rsquo;s User Group Meeting carrying <strong>over 100 pre-built AI features</strong>. The technical choice that matters: <strong>Connectors will initially use the Model Context Protocol (MCP)</strong>. On timing, Epic plans to start testing with selected health system partners <strong>before the end of 2026</strong>, and developer-built Connectors list on Epic Showroom from <strong>March 2027</strong>; Epic will charge developers to distribute there, at undisclosed prices (<a href="https://www.fiercehealthcare.com/ai-and-machine-learning/epic-launches-connectors-link-its-ai-tools-third-party-apps" target="_blank" rel="noopener">Fierce Healthcare, 10/21</a>). Named launch partners: Availity (coverage, prior authorisation, claims), Gozio Health (wayfinding), VPL (medication delivery timing).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.epic.com/epic/post/introducing-connectors-a-new-way-for-apps-to-communicate-with-epic/" target="_blank" rel="noopener">Epic, 2026-10-21</a> ／ <a href="https://www.modernhealthcare.com/health-tech/mh-epic-systems-connectors-ai-agents-2027/" target="_blank" rel="noopener">Modern Healthcare, 2026-10-21</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">For twenty years the language of health interoperability has been HL7 and FHIR — built to move data. MCP is built to let a model call a tool, which is a different problem: not shipping a lab value across, but letting an agent <em>do something</em> inside another system. Epic picking MCP effectively sets the de facto standard for the agent layer in North American hospitals, and for third-party vendors it decides where the next two years of engineering goes. The governance design is worth noting too: Epic says each health system controls permissions and can review what a Connector may read and change before enabling it, and stresses that Connectors <strong>add no new autonomous actions</strong>. Keeping the decision about what an agent may do on the hospital side is a direct answer to the &ldquo;where does responsibility sit&rdquo; argument in the FDA generative-AI device docket that closed on 10/19.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is an announcement, not a shipment: Showroom opens in March 2027 and testing has yet to begin. Epic published no adoption figures at all — not how many health systems run Art, Emmie or Penny, not how many agents are live in Agent Factory. The only two numbers are the 100+ pre-built features and the &ldquo;thousands of test cases&rdquo; used to evaluate Emmie, both self-reported. The Showroom fee is undisclosed, and for small developers that is the variable that decides everything.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.epic.com/epic/post/introducing-connectors-a-new-way-for-apps-to-communicate-with-epic/" target="_blank" rel="noopener">Epic, 2026-10-21</a> ／ <a href="https://www.modernhealthcare.com/health-tech/mh-epic-systems-connectors-ai-agents-2027/" target="_blank" rel="noopener">Modern Healthcare, 2026-10-21</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,20 +218,23 @@
     <h3>
       <span class="en">FAHR-Face, trained on 40 million faces, lands in Lancet Digital Health: one photo yields both biological age and cancer survival risk — and the most important part is what the paper does <em>not</em> establish</span>
     </h3>
+    <p class="takeaway"><span class="en">One face yields two survival-associated variables — yet the release gives not a single performance figure.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On 10/19 <em>Lancet Digital Health</em> published Mass General Brigham&rsquo;s <strong>FAHR-Face</strong> (Foundation Artificial Intelligence for Health Recognition), a foundation model trained on <strong>more than 40 million face images</strong>, with two derived tools: <strong>FAHR-FaceAge</strong> for biological age and <strong>FAHR-FaceSurvival</strong> for cancer survival risk, DOI 10.1016/j.landig.2026.101056 (<a href="https://news.massgeneralbrigham.org/en/ai-facial-recognition-tools-assess-age-cancer-survival-risk" target="_blank" rel="noopener">MGB newsroom</a>). Raymond Mak is corresponding author, Hugo JWL Aerts co-senior author, funding from the EU ERC. The findings: the <strong>gap</strong> between FAHR-FaceAge and chronological age was <strong>independently associated with survival</strong>; the two tools&rsquo; predictions are <strong>only weakly correlated</strong>, so they capture complementary information, and combining them improved survival-model fit in an external cancer cohort; heavy alcohol, drug and tobacco use were associated with looking biologically older; and age estimates held steady across pose, lighting, expression, makeup and most plastic surgery, with a small shift after rhinoplasty. The team also opened a public upload tool, the FaceAge Research Study at faceage.bwh.harvard.edu, covered by <a href="https://www.bostonglobe.com/2026/10/20/metro/ai-biological-age-face-selfie-free-tool/" target="_blank" rel="noopener">the Boston Globe on 10/20</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://news.massgeneralbrigham.org/en/ai-facial-recognition-tools-assess-age-cancer-survival-risk" target="_blank" rel="noopener">Mass General Brigham Newsroom, 2026-10-19</a> ／ <a href="https://bioengineer.org/facial-ai-estimates-biological-age-and-predicts-cancer-survival/" target="_blank" rel="noopener">bioengineer.org, 2026-10-20</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is an extreme case of the &ldquo;cheapest possible input signal&rdquo; direction: no blood draw, no imaging equipment, no chart — one face yields two continuous variables associated with survival. In radiation oncology the target is the judgement clinicians have long made on impression alone, whether a patient can withstand aggressive treatment. Technically the most interesting result is that the two tools are only weakly correlated, implying the face encodes at least two non-overlapping classes of health signal. <a href="https://www.washingtonpost.com/health/2026/10/20/how-photo-patients-face-could-predict-whether-theyll-survive-cancer/" target="_blank" rel="noopener">The Washington Post on 10/20</a> and <a href="https://www.cnn.com/2026/10/20/health/ai-models-cancer-survival-biological-age" target="_blank" rel="noopener">CNN the same day</a> pushed it into public view, which is exactly where a tool like this warrants the most care.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Neither the release nor the secondary coverage gives <strong>a single performance figure</strong> — no MAE, no C-index, no hazard ratio, no confidence intervals, no cohort sizes for development or external validation, no named comparison models. This is a computational development-and-validation study that <strong>did not test whether physicians using these scores made better decisions or got better outcomes</strong>; the lifestyle links are associations, not causation; facial attention maps show what the model used, not a biological mechanism; and <strong>no clinical decision threshold, treatment-selection rule or safe-use subgroup was established</strong>. MGB concedes that more evaluation is needed to know how the models perform across broader demographic and clinical settings — and <strong>no subgroup fairness data appears anywhere</strong>, which for a face-input model is a serious gap. Disclosure: MGB has filed a US provisional patent (No. 63/769,840) on next-generation facial health algorithms, naming Mak, Haugg and Aerts.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://news.massgeneralbrigham.org/en/ai-facial-recognition-tools-assess-age-cancer-survival-risk" target="_blank" rel="noopener">Mass General Brigham Newsroom, 2026-10-19</a> ／ <a href="https://bioengineer.org/facial-ai-estimates-biological-age-and-predicts-cancer-survival/" target="_blank" rel="noopener">bioengineer.org, 2026-10-20</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,20 +245,23 @@
     <h3>
       <span class="en">Abridge turns the scribe into an Assistant: the reasoning steps are shown as they run, and the citations point at the chart section used</span>
     </h3>
+    <p class="takeaway"><span class="en">The week's only checkable explainability commitment on the hospital side: show the execution steps, cite the chart section used.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On 10/13 Abridge launched <strong>Abridge Assistant</strong>, a chat-and-voice assistant that presents the same way inside the EHR and on the clinician&rsquo;s phone, drawing on the patient&rsquo;s chart (notes, results, outside records), the live conversation, clinical guidelines, and the health system&rsquo;s own pathways and policy libraries (<a href="https://www.abridge.com/blog/abridge-assistant-is-the-ai-assistant-for-healthcare" target="_blank" rel="noopener">Abridge&rsquo;s post</a>). Tasks span summarising what changed for a patient, answering clinical questions, opening calculators prefilled from the chart, personalising notes, and drafting referrals and handoffs. Two design details are worth recording: it <strong>breaks complex requests into a chain of steps — gathering context, checking completeness — and shows those steps as they run</strong>; and it <strong>cites the chart sections and sources it used</strong>, so the clinician can trace the reasoning. Evaluation runs human and LLM judges against clinician-built rubrics, before and after each capability ships. Since the September release, every clinician at every Abridge health system has access, whether or not they use Abridge for documentation. The company reports serving <strong>more than 300 enterprise health systems</strong>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.abridge.com/blog/abridge-assistant-is-the-ai-assistant-for-healthcare" target="_blank" rel="noopener">Abridge, 2026-10-13</a> ／ <a href="https://histalk2.com/2026/10/21/healthcare-ai-news-10-21-26/" target="_blank" rel="noopener">HIStalk, 2026-10-21</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The ambient scribe lane is close to its technical ceiling — turning a conversation into a note is converging across vendors. Assistant is Abridge using its installed EHR connections as distribution and expanding into &ldquo;ask anything inside the chart&rdquo;. The relationship to Epic Connectors is the interesting part: Abridge is building its own assistant layer in the same week Epic standardised the agent layer on MCP, which makes the two simultaneously complementary and head-on — Epic&rsquo;s Art is the clinician assistant. And the two design choices here, showing the execution steps and citing the chart section used, are the only concretely checkable explainability commitments made on the hospital side this week.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Abridge <strong>does not disclose the underlying model vendors, architecture, retrieval method, latency or any accuracy metric</strong>, nor its data-retention policy. The &ldquo;300+ enterprise health systems&rdquo; figure and Sutter Health&rsquo;s &ldquo;78% of clinicians reporting improved work satisfaction&rdquo; are both vendor-reported and not independently audited; the latter is a satisfaction survey, not a clinical quality or safety measure. &ldquo;Every clinician has access&rdquo; describes entitlement, not use — and Abridge has published no utilisation figure.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.abridge.com/blog/abridge-assistant-is-the-ai-assistant-for-healthcare" target="_blank" rel="noopener">Abridge, 2026-10-13</a> ／ <a href="https://histalk2.com/2026/10/21/healthcare-ai-news-10-21-26/" target="_blank" rel="noopener">HIStalk, 2026-10-21</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,20 +272,23 @@
     <h3>
       <span class="en">Siemens Healthineers puts agents into radiotherapy planning: open-weight models plus CUDA dose calculation plus live sensor streams</span>
     </h3>
+    <p class="takeaway"><span class="en">The only item pushing agents onto treatment hardware: attacking the online-replanning time window.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Also at GTC Berlin on 10/21, Siemens Healthineers and NVIDIA announced joint work on next-generation <strong>adaptive radiotherapy</strong>, built from three pieces: agentic co-planning powered by NVIDIA&rsquo;s <strong>open Nemotron models</strong> to help oncologists evaluate treatment strategies, <strong>CUDA-accelerated dose calculation</strong> for patient-specific simulation, and the <strong>Holoscan platform</strong> to connect live sensor data to AI (<a href="https://nvidianews.nvidia.com/news/healthcare-and-life-sciences-leaders-build-on-nvidia-to-advance-drug-discovery-and-expand-patient-care" target="_blank" rel="noopener">NVIDIA newsroom</a>). Arthur Kaindl, who heads Varian, the Siemens Healthineers cancer-care business, tied the work to the recently launched Accela system and said treatment &ldquo;should adapt to the patient, not the other way around&rdquo;. The scale figure cited in the release is a projection of <strong>roughly 35 million cancer diagnoses worldwide each year by 2050</strong>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.globenewswire.com/news-release/2026/10/21/3385333/0/en/healthcare-and-life-sciences-leaders-build-on-nvidia-to-advance-drug-discovery-and-expand-patient-care.html" target="_blank" rel="noopener">GlobeNewswire / NVIDIA, 2026-10-21</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Six of this week&rsquo;s stories sit in software; this is the only one pushing agents onto <strong>treatment hardware</strong>. The bottleneck in adaptive radiotherapy has always been time: the patient is on the table, the anatomy shifts day to day, and recomputing the dose takes long enough that in practice the original plan usually gets delivered anyway. CUDA-accelerated dose calculation plus agent-assisted decisions attacks exactly that online-replanning window. It is also where NVIDIA&rsquo;s open-weight Nemotron strategy lands concretely: not just selling cards, but making an open model the default substrate for a device maker.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The verbs are &ldquo;developing&rdquo; and &ldquo;exploring&rdquo;, not shipping. <strong>The release gives no performance figures at all</strong> — no replanning time, no dose accuracy, no clinical outcome, no timeline and no regulatory path. The 35 million figure is a 2050 epidemiological projection unrelated to this system&rsquo;s performance; it is market-scale framing.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.globenewswire.com/news-release/2026/10/21/3385333/0/en/healthcare-and-life-sciences-leaders-build-on-nvidia-to-advance-drug-discovery-and-expand-patient-care.html" target="_blank" rel="noopener">GlobeNewswire / NVIDIA, 2026-10-21</a></p></div>
+    </details>
   </div>
 </section>
 

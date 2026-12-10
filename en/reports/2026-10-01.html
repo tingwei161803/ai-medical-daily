@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-01.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-01.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-01.html" />
-<meta name="description" content="No flagship medical model shipped this week, but a sharper question surfaced: the scores keep climbing while nobody independently grades them. Nature Medicine has general-purpose models beating specialized clinical tools, Microsoft's HealthAgentBench tops out at 42% on agentic tasks, Sophont's 30-benchmark sweep of 61 models shows open weights needing 5x the tokens to draw level — and the one advance that needs no scoreboard argument is efficiency: GigaPath-Flash keeps 97% of pathology performance at 1/50th the compute, Apache-2.0.">
+<meta name="description" content="Scores climb, nobody grades them independently: OpenEvidence raised $250M at $15B on a self-scored MedQA 100%; GigaPath-Flash keeps 97% at 1/50th the compute.">
 <meta name="report-date" content="2026-10-01">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="評分的人就是賣模型的人">
 <!-- 原標題：醫療 AI 的技術突破全部撞在同一道牆上——評分的人就是賣模型的人：OpenEvidence 9/30 以 150 億美元估值再募 2.5 億，而它家 Darwin 那個 MedQA 史上第一個 100% 是自測自評；Nature Medicine 的頭對頭研究發現三個通用前沿模型在 MedQA、HealthBench 與醫師真實問題上全面贏過兩款專用臨床 AI 工具，後者「表現沒比 Google AI 摘要好」；而微軟自家的 HealthAgentBench 把 54 個代理任務丟出去，最強的 Codex GPT-5.5 只過 42% -->
 <meta name="report-title-en" content="The scorer is the vendor">
 <!-- 原標題：Every technical breakthrough in medical AI this week ran into the same wall — the scorer is the vendor: OpenEvidence raised another $250M at a $15B valuation on 9/30, and the first-ever 100% on MedQA that its Darwin model posted was graded by OpenEvidence itself; a Nature Medicine head-to-head found three general-purpose frontier LLMs beating two leading specialized clinical AI tools on MedQA, HealthBench and real physician questions, with the specialized tools doing no better than a Google AI overview; and Microsoft's own HealthAgentBench put 54 agentic tasks to frontier models, where the best — Codex GPT-5.5 — cleared just 42% -->
-<meta name="report-summary-zh" content="本週醫療 AI 的技術面沒有新的大廠發布，卻有一個更要緊的問題浮上來：分數還在漲，獨立驗分的人卻不存在。Nature Medicine 讓通用模型贏過專用臨床工具、微軟 HealthAgentBench 的代理任務最強只過 42%、Sophont 用 30 個 benchmark × 61 個模型指出開源大模型要花 5 倍 token 才追平，而唯一不必吵分數的進展落在效率——GigaPath-Flash 用 1/50 算力留住 97% 的病理表現，Apache-2.0 開權重。">
-<meta name="report-summary-en" content="No flagship medical model shipped this week, but a sharper question surfaced: the scores keep climbing while nobody independently grades them. Nature Medicine has general-purpose models beating specialized clinical tools, Microsoft's HealthAgentBench tops out at 42% on agentic tasks, Sophont's 30-benchmark sweep of 61 models shows open weights needing 5x the tokens to draw level — and the one advance that needs no scoreboard argument is efficiency: GigaPath-Flash keeps 97% of pathology performance at 1/50th the compute, Apache-2.0.">
+<meta name="report-summary-zh" content="分數還在漲，獨立驗分的人不存在：OpenEvidence 150 億估值、MedQA 100% 自評；GigaPath-Flash 省 50 倍算力。">
+<meta name="report-summary-en" content="Scores climb, nobody grades them independently: OpenEvidence raised $250M at $15B on a self-scored MedQA 100%; GigaPath-Flash keeps 97% at 1/50th the compute.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Scores keep rising; nobody grades them independently.</span></li>
+      <li><span class="en">OpenEvidence raised at $15B on a MedQA 100% it scored itself.</span></li>
+      <li><span class="en">The one advance needing no scoreboard: GigaPath-Flash at 1/50th the compute.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,10 +110,14 @@
     <h3>
       <span class="en">OpenEvidence raised $250M at a $15B valuation on 9/30 — and the 100% on MedQA that its Darwin model posted was a score it gave itself</span>
     </h3>
+    <p class="takeaway"><span class="en">OpenEvidence's MedQA 100% was tested, scored and published by OpenEvidence itself — no third party verified the numbers behind the $15B valuation.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 30, OpenEvidence — widely described as ChatGPT for doctors — <a href="https://histalk2.com/2026/09/29/news-9-30-26/" target="_blank" rel="noopener">closed a $250 million round at a $15 billion valuation</a> from investors including health systems and Andreessen Horowitz, bringing its total to roughly $1 billion over twelve months. The technical case behind the round came from <a href="https://www.businesswire.com/news/home/20260903878517/en/Introducing-the-OpenEvidence-Model-Family" target="_blank" rel="noopener">the OpenEvidence Model Family announced on September 3</a>: <code>Darwin</code> became <a href="https://www.beckershospitalreview.com/healthcare-information-technology/ai/openevidences-new-model-achieves-1st-perfect-score-on-medical-ai-benchmark/" target="_blank" rel="noopener">the first AI system in history to score 100% on MedQA</a>, alongside 72.8% on MedXpertQA, 82.7% on HealthBench Professional and 87.2% on NOHARM. The company says Darwin beat the equivalent Claude and Gemini models, but it remains in research preview over dual-use risk in virology, immunology and genetics. The other three — <code>Osler</code> (5-second answers), <code>Sackett</code> (30 seconds, evidence-led) and <code>Snow</code> (5-minute literature review) — are <a href="https://www.mobihealthnews.com/news/openevidence-launches-4-medical-ai-models-clinicians" target="_blank" rel="noopener">free to US clinicians</a>.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://histalk2.com/2026/09/29/news-9-30-26/" target="_blank" rel="noopener">HISTalk, News 9/30/26, 2026-09-30</a> · <a href="https://www.gridhealth.io/charge-insights/openevidence-tempo-no-ones-watching" target="_blank" rel="noopener">Grid Health, 2026-09-22</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Because nobody independently verified those four numbers. A September 22 analysis by Grid Health put it plainly: <a href="https://www.gridhealth.io/charge-insights/openevidence-tempo-no-ones-watching" target="_blank" rel="noopener">"these are OpenEvidence's own tests, scored by OpenEvidence, published by OpenEvidence."</a> The sharper cut is the naming — <code>Sackett</code> honours David Sackett, the father of evidence-based medicine, while supplying only self-generated evidence; the same piece notes that OpenEvidence had criticized NYU researchers for using OpenAI benchmarks, yet HealthBench Professional, the benchmark now anchoring its world-first claim, is an OpenAI benchmark. This is not a doubt about capability. It is a doubt about the gap between clinical accuracy and clinical utility: 100% on MedQA is not the same as doing the right thing in a consultation room.</span>
@@ -107,8 +126,7 @@
       <p class="val">
         <span class="en">All four benchmark figures are vendor-reported and not independently audited. The company's claim that more American physicians use its platform than every competing AI tool combined comes <a href="https://www.gridhealth.io/charge-insights/openevidence-tempo-no-ones-watching" target="_blank" rel="noopener">with no citation</a>. The round size and valuation are from secondary coverage at HISTalk, which itself flags that earlier reporting had the company seeking $200 million at $20 billion — numbers that do not match the close.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://histalk2.com/2026/09/29/news-9-30-26/" target="_blank" rel="noopener">HISTalk, News 9/30/26, 2026-09-30</a> · <a href="https://www.gridhealth.io/charge-insights/openevidence-tempo-no-ones-watching" target="_blank" rel="noopener">Grid Health, 2026-09-22</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,10 +137,14 @@
     <h3>
       <span class="en">The Nature Medicine verdict: general-purpose frontier models beat specialized clinical AI tools — and the specialized tools did no better than a Google AI overview</span>
     </h3>
+    <p class="takeaway"><span class="en">General-purpose models beat specialised clinical tools head to head, and the specialised tools did no better than a Google AI overview.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Krithik Vishwanath, Anton Alyakin and Eric Karl Oermann did something this industry rarely does: they sat three general-purpose frontier LLMs at the same table as two leading specialized clinical AI tools and compared them head to head across <a href="https://www.nature.com/articles/s41591-026-04457-9" target="_blank" rel="noopener">two public benchmarks — MedQA and HealthBench — plus questions actually submitted by physicians</a>. All three general-purpose models won, and the two specialized clinical tools performed no better than Google search's AI overview. The research briefing ran in <em>Nature Medicine</em> vol. 32, no. 7, pp. 2364–2365 (<a href="https://www.nature.com/articles/s41591-026-04457-9" target="_blank" rel="noopener">DOI 10.1038/s41591-026-04457-9</a>, 2026-06-17); the full paper, "General-purpose large language models outperform specialized clinical AI tools on medical benchmarks," is indexed at <a href="https://pubmed.ncbi.nlm.nih.gov/42286322/" target="_blank" rel="noopener">PubMed 42286322</a> / <a href="https://www.nature.com/articles/s41591-026-04431-5" target="_blank" rel="noopener">s41591-026-04431-5</a>.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04457-9" target="_blank" rel="noopener">Nature Medicine research briefing, 2026-06-17</a> · <a href="https://www.nature.com/articles/d41586-026-02125-z" target="_blank" rel="noopener">Nature, Medical AI has a measurement problem, 2026-07-28</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The risk the study names is exactly the risk in the 9/30 round: <a href="https://www.nature.com/articles/s41591-026-04457-9" target="_blank" rel="noopener">specialized clinical AI tools are entering medical practice with little independent testing</a>. Stack the two together and the landscape looks like this — general-purpose models are now good enough at general medicine that building a medical-specific model is a proposition requiring proof, and proof requires someone outside the vendor to do the grading, and that someone does not currently exist. Arjun K. Manrai of Harvard Medical School's Department of Biomedical Informatics compressed it in a July 28 <em>Nature</em> commentary: <a href="https://www.nature.com/articles/d41586-026-02125-z" target="_blank" rel="noopener">evidence-based medicine rests on the assumption that the yardstick is reliable, yet medical AI capability is "increasingly difficult to assess and understand properly."</a></span>
@@ -131,8 +153,7 @@
       <p class="val">
         <span class="en">This is not this week's news — the paper published in June 2026. It is pulled back in today because it is the only independent yardstick against which this week's funding round and self-graded scores can be read. Also, the <em>Nature Medicine</em> full-text page returned a 503 at the time of writing; this item is built from the research briefing and the PubMed record, not the full text. The briefing itself does not name which three general-purpose models or which two specialized tools were tested, and publishes no per-model scores.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04457-9" target="_blank" rel="noopener">Nature Medicine research briefing, 2026-06-17</a> · <a href="https://www.nature.com/articles/d41586-026-02125-z" target="_blank" rel="noopener">Nature, Medical AI has a measurement problem, 2026-07-28</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,10 +164,14 @@
     <h3>
       <span class="en">Microsoft put 54 real healthcare agent tasks to frontier models; the best, Codex GPT-5.5, cleared 42% — and medical imaging was where they struggled most</span>
     </h3>
+    <p class="takeaway"><span class="en">The multiple-choice ceiling is broken, the workflow floor is not laid: the best agent cleared only 42% of real healthcare tasks.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en"><a href="https://arxiv.org/abs/2606.31179" target="_blank" rel="noopener">HealthAgentBench</a> (arXiv 2606.31179, submitted 2026-06-30), led by Qianchu Liu and Sheng Zhang with Hoifung Poon as corresponding author, assembles 54 agentic healthcare tasks across 7 categories, each replicating a real clinical workflow: the agent must explore raw healthcare data itself, operate in a complex environment and execute a multi-step solution rather than answer a prompt. The result: <strong>Codex GPT-5.5 leads at roughly 42% success, and is also the most cost-effective</strong>; the Claude Code models struggled notably on medical imaging; and every frontier agent faltered on tasks combining a large search space with compositional reasoning. The benchmark is publicly released as <code>microsoft/HealthAgentBench</code> on GitHub.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2606.31179" target="_blank" rel="noopener">arXiv:2606.31179, HealthAgentBench, 2026-06-30</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Put 42% next to 100% on MedQA and you have the central gap in today's report. <strong>The ceiling on multiple choice has been broken through; the floor under workflow has not been laid.</strong> MedQA is one question, one answer, verifiable, no side effects. A HealthAgentBench task is "go into this pile of raw data, find what needs finding, then get the next five things right" — and the latter is what hospitals actually buy. Worth noting too: Microsoft's own benchmark marks down models from Microsoft's own partners. That is what independent evaluation looks like, whoever builds it. Agents showed promise on EHR-based research pipelines but failed collectively on imaging, which is also why imaging AI remains single-purpose models plus a radiologist's signature rather than an agent running the whole thing.</span>
@@ -155,8 +180,7 @@
       <p class="val">
         <span class="en">Also not this week's news (submitted June 30). The 42% is approximate; the paper does not give a full leaderboard at abstract level, and per-model scores for the Claude Code family and the other frontier agents were not obtained for this item. Fifty-four tasks is a thin basis for a benchmark meant to represent an entire clinical workflow, and the authors themselves frame the low pass rates as the benchmark being hard rather than the models being bad — two readings the data cannot currently separate.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2606.31179" target="_blank" rel="noopener">arXiv:2606.31179, HealthAgentBench, 2026-06-30</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,10 +191,14 @@
     <h3>
       <span class="en">Sophont's Medmarks v1.0 lays out 30 benchmarks across 61 models: medical fine-tuning genuinely helps, large open models burn 5x the tokens to keep up — and handing a model a calculator made it worse</span>
     </h3>
+    <p class="takeaway"><span class="en">Large open models burn 5x the tokens to draw level with the frontier — and handing a model a calculator made it worse at arithmetic.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Sophont expanded its medical LLM evaluation suite <a href="https://sophont.med/blog/medmarks/" target="_blank" rel="noopener">to 30 benchmarks (from 20) and 61 models across 71 configurations (from 46)</a>, releasing a technical report (<a href="https://arxiv.org/html/2605.01417v1" target="_blank" rel="noopener">arXiv 2605.01417</a>), an interactive leaderboard and the <code>Medmarks-T</code> training environment — all open source. On the verifiable split, <code>Medmarks-V</code>, Gemini 3 Pro Preview leads; on open-ended clinical reasoning, <code>Medmarks-OE</code>, GPT-5.2 ranks highest. Three findings are worth copying down: (1) <strong>medical fine-tuning genuinely works</strong> — fine-tuned variants achieve near-Pareto improvements over their base models across families; (2) <strong>the open-weights advantage holds only on multiple choice</strong> — GLM 4.7 approaches frontier performance on MCQs, loses that edge on harder open-ended tasks, and needs "over 5x the number of tokens" for results comparable to GPT-5.2, a real problem for clinical deployment where speed matters; (3) <strong>tool integration backfires</strong> — given a calculator, many models ignored it, produced wrong answers despite having it, or suffered formatting failures once an external tool was in play.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://sophont.med/blog/medmarks/" target="_blank" rel="noopener">Sophont Blog, Release of Medmarks v1.0, 2026-05-12</a> · <a href="https://arxiv.org/html/2605.01417v1" target="_blank" rel="noopener">arXiv:2605.01417</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Medmarks does the thing OpenEvidence did not: <strong>it hands the grading to someone other than the vendor.</strong> Its second finding lands on a cost most people skip — "open models caught up on the scoreboard" is not "open models are deployable." When a model needs 5x the tokens to draw level, in a hospital running tens of thousands of queries a day that 5x is inference spend, latency and GPU procurement. The third finding is cold water on the whole medical-AI-agent narrative: the most basic agentic competence is using a tool correctly, and right now even handing a model a calculator and getting the arithmetic right is unreliable.</span>
@@ -179,8 +207,7 @@
       <p class="val">
         <span class="en">The v1.0 blog post is dated 2026-05-12, not this week. Sophont is itself a medical AI company, so building its own evaluation suite carries the same conflict of interest — the difference is that it open-sourced the items, the code and the leaderboard so third parties can reproduce and rebut it, which OpenEvidence did not. And the model versions on the board (Gemini 3 Pro Preview, GPT-5.2, GLM 4.7) have been superseded in the months since, so the current ordering may no longer hold.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://sophont.med/blog/medmarks/" target="_blank" rel="noopener">Sophont Blog, Release of Medmarks v1.0, 2026-05-12</a> · <a href="https://arxiv.org/html/2605.01417v1" target="_blank" rel="noopener">arXiv:2605.01417</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,10 +218,14 @@
     <h3>
       <span class="en">The one advance today that needs no scoreboard argument: GigaPath-Flash keeps 97% of pathology performance at 1/50th the compute — 22M + 21M parameters, Apache-2.0 weights</span>
     </h3>
+    <p class="takeaway"><span class="en">Efficiency needs nobody to believe a score: 1/50th the compute keeps 97% of pathology performance, runnable on a consumer card.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Microsoft Research released two efficient foundation models for computational pathology (<a href="https://arxiv.org/html/2607.18218v2" target="_blank" rel="noopener">arXiv 2607.18218v2</a>). <code>GigaPath-Flash</code> pairs a 22M-parameter ViT-S tile encoder with a 21M-parameter LongNet slide encoder, distilled from the billion-parameter GigaPath teacher, and <strong>retains 97% of GigaPath's average slide-level performance using 50x less compute</strong>; it averages 0.826 on PANDA and EBRAINS slide-level classification, beating tile-level-only baselines at 49.5x fewer FLOPs than the original. <code>GigaTIME-Flash</code> swaps the original GigaTIME CNN backbone for a ViT-S encoder, predicting 21-channel multiplex immunofluorescence maps from H&amp;E images <strong>6x faster with 8x less GPU memory</strong>: 14.9 GFLOPs per 256×256 tile against 69.1 (a 4.6x reduction), peak GPU memory of 2.16 GB at batch 128 against 16.68 GB, and throughput scaling to 1,679 tiles/second against the original's plateau near 390 — with higher mean Pearson correlation than the CNN original across both in-distribution and out-of-distribution cohorts. Both models' weights ship <strong>under Apache-2.0</strong>.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/html/2607.18218v2" target="_blank" rel="noopener">arXiv:2607.18218v2, GigaPath-Flash and GigaTIME-Flash</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Because an efficiency gain does not need you to believe its scores — it lowers the barrier directly. The standing problem with pathology foundation models was never accuracy; it was that a whole-slide image runs to gigabytes and a machine that can process one is a capital expense, so only large academic centres played. Going from 16.68 GB to 2.16 GB is concrete: the first needs a data-centre GPU, the second runs on a consumer card. This is the only item today whose conclusion holds regardless of who grades it, and the one most likely to change who can actually run pathology AI over the next twelve months.</span>
@@ -203,8 +234,7 @@
       <p class="val">
         <span class="en">All figures come from the authors' own paper (v2) and have not been independently reproduced; PANDA and EBRAINS are public research datasets, not prospective clinical validation — an average of 0.826 is not diagnostic-grade performance. The "97%" is a retention ratio on average slide-level performance and does not guarantee parity on every downstream task. This item is written from the arXiv HTML full text; the actual files and licence text on the weights pages were not separately verified.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/html/2607.18218v2" target="_blank" rel="noopener">arXiv:2607.18218v2, GigaPath-Flash and GigaTIME-Flash</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,10 +245,14 @@
     <h3>
       <span class="en">A picture that should not exist: on the most-cited medical agent benchmark, the top score is still Claude 3.5 Sonnet v2's 69.67% — and the board was last updated in May</span>
     </h3>
+    <p class="takeaway"><span class="en">The most-cited medical agent leaderboard still tops out at 2024's Claude 3.5 — independent evaluation lags by months.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">MedAgentBench, built by a Stanford team, stands up a virtual EHR environment with 100 realistic patient charts holding <strong>785,000 records</strong> and asks models to complete <strong>300 clinical tasks</strong>, including ordering tests, prescribing and retrieving patient information (<a href="https://www.beckershospitalreview.com/healthcare-information-technology/ai/stanford-benchmarks-ai-agents-in-healthcare/" target="_blank" rel="noopener">Becker's coverage</a>; full study in <a href="https://ai.nejm.org/doi/full/10.1056/AIdbp2500144" target="_blank" rel="noopener">NEJM AI</a>). The trouble is that its <a href="https://benchmarklist.com/benchmarks/medagentbench/" target="_blank" rel="noopener">public leaderboard was last updated on 2026-05-27</a>, where the top entry remains Claude 3.5 Sonnet v2 at 69.67% (Query SR 85.33%, Action SR 54%). Note that 54% — the same model retrieves accurately, then gets it right half the time when it actually has to act.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://benchmarklist.com/benchmarks/medagentbench/" target="_blank" rel="noopener">benchmarklist.com, MedAgentBench leaderboard, last updated 2026-05-27</a> · <a href="https://ai.nejm.org/doi/full/10.1056/AIdbp2500144" target="_blank" rel="noopener">NEJM AI, MedAgentBench</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the sharpest slice of medical AI's measurement problem: models turn over every few weeks while independent evaluation infrastructure lags by months. When a leaderboard indexed in NEJM AI and widely cited across the industry still has a model published in 2024 on top, anyone asking how strong the best medical agent is today has no option but to trust a vendor press release. The 85.33% Query SR against 54% Action SR deserves its own note — it points at the same thing as HealthAgentBench's 42%: <strong>there is a deep capability fault line between reading data and taking action, and it is the latter that hospitals buy.</strong></span>
@@ -227,8 +261,7 @@
       <p class="val">
         <span class="en">"Claude 3.5 Sonnet v2 still leads" means only that this third-party board has not been updated, not that no stronger model exists — it simply has not been independently tested and published, which is the point of the item. The Becker's coverage of the original study is dated 2025-09-16 and is old reporting; the leaderboard figures come from the third-party aggregator benchmarklist.com and were not reconciled line by line against the official MedAgentBench repository.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://benchmarklist.com/benchmarks/medagentbench/" target="_blank" rel="noopener">benchmarklist.com, MedAgentBench leaderboard, last updated 2026-05-27</a> · <a href="https://ai.nejm.org/doi/full/10.1056/AIdbp2500144" target="_blank" rel="noopener">NEJM AI, MedAgentBench</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,10 +272,14 @@
     <h3>
       <span class="en">What was actually new on 9/29–9/30: clinicians read through 19,930 conversations between young people and ChatGPT — the failure was not the wrong words but the right words at the wrong moment</span>
     </h3>
+    <p class="takeaway"><span class="en">Benchmarks score whether the words are right; clinical value turns on when they are said — in 19,930 conversations, the failure was process, not content.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The reading worth doing inside this week's window is all on arXiv. <a href="https://arxiv.org/abs/2609.35953" target="_blank" rel="noopener">"Right Words, Wrong Moment" (2609.35953)</a> had clinicians work through <strong>19,930 conversations between young people and ChatGPT</strong>, and what they identified was not wrong content but process failure — most characteristically, prematurely jumping to solutions. <a href="https://arxiv.org/abs/2609.36392" target="_blank" rel="noopener">ARCagent (2609.36392)</a> tackles a very practical problem in clinical QA: how retrieval should calibrate when medical guidelines contradict each other, using ME/CFS as its case for "knowledge completeness and dynamic conflict-aware synthesis." <a href="https://arxiv.org/abs/2609.36238" target="_blank" rel="noopener">MERID (2609.36238)</a> uses recursively self-improving multimodal agents to combine interview and sensor data for major depression analysis. The same digests swept up <a href="https://arxiv.org/abs/2609.28610" target="_blank" rel="noopener">UltraBench 2 (2609.28610, robust evaluation of vision foundation models on ultrasound)</a> and <a href="https://arxiv.org/abs/2609.26924v1" target="_blank" rel="noopener">nnFoundation (2609.26924, 3D foundation models for radiology)</a>. On the engineering side, <a href="https://aws.amazon.com/blogs/industries/from-cloud-to-clinic-how-aws-powers-digital-psychiatry-at-scale/" target="_blank" rel="noopener">Harvard/BIDMC's open-source digital psychiatry platform mindLAMP</a> is now deployed across 17 countries and 65 sites on AWS serverless infrastructure.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2609.35953" target="_blank" rel="noopener">arXiv:2609.35953</a> · <a href="https://arxiv.org/abs/2609.36392" target="_blank" rel="noopener">arXiv:2609.36392</a> · <a href="https://github.com/nayutayuki/agents-radar/issues/334" target="_blank" rel="noopener">agents-radar medical AI daily digest, 2026-09-29</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The title "Right Words, Wrong Moment" is itself a one-line gloss on today's whole theme: <strong>benchmarks measure whether the content is right; clinical value turns on when it is said and in what order.</strong> A model scoring 100% on MedQA can still commit the process error of jumping to a solution too early in a real conversation, and no mainstream benchmark currently docks it for that. ARCagent's contradictory guidelines are the same issue from another side — real clinical difficulty is less often missing knowledge than choosing between pieces of knowledge that fight each other. As for UltraBench 2 and nnFoundation: when two independent groups propose new evaluation and new foundation models for ultrasound and 3D radiology in the same week, the imaging track is laying foundations, not raising ceilings.</span>
@@ -251,8 +288,7 @@
       <p class="val">
         <span class="en">All of these are preprints without peer review. The authors, institutions and full data for arXiv 2609.35953, 2609.36392 and 2609.36238 could not be retrieved directly at the time of writing (fetches were refused); this item is written from the arXiv new-submissions listings and abstract-level descriptions, with scores and sample details not individually reconciled. The PDFs for 2609.28610 and 2609.26924 returned no machine-readable text and are listed on title and search-snippet only. The "17 countries, 65 sites" figure for mindLAMP comes from AWS's own industry blog and is vendor-reported.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2609.35953" target="_blank" rel="noopener">arXiv:2609.35953</a> · <a href="https://arxiv.org/abs/2609.36392" target="_blank" rel="noopener">arXiv:2609.36392</a> · <a href="https://github.com/nayutayuki/agents-radar/issues/334" target="_blank" rel="noopener">agents-radar medical AI daily digest, 2026-09-29</a></p></div>
+    </details>
   </div>
 </section>
 

@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-29.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-29.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-29.html" />
-<meta name="description" content="Anthropic 公開六組藥物開發合作的首批濕實驗室數據、Google DeepMind 的 Genie 4 讓世界模型開始自己發聲、訊飛星火 V3.7 在 MedBench 5.0 登頂；同一週 Jefferson Health 的 283,028 次就診數據與 Nature Medicine 一篇「通用模型打敗專科臨床工具」的論文，把技術曲線和落地曲線之間的落差攤在同一張桌上。">
+<meta name="description" content="Anthropic 公布六組藥物開發濕實驗室數據、Genie 4 自己發聲、訊飛登頂；Jefferson 5,234 帳號只有 1,802 人用。">
 <meta name="report-date" content="2026-10-29">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="技術進了濕實驗室，落地卡在登入畫面">
 <!-- 原標題：這一週的技術進展幾乎全落在「把 agent 接到濕實驗室與醫院系統」那一段——Anthropic 10/27 公開六組藥物開發合作的早期數據：Generate Biomedicines 的 CAR-T 基因元件被縮短約 70%、免疫細胞做出約 10 倍受體，Divergence Labs 一個月產出約 35,000 個抗體設計、20 個能把 IgE 從免疫細胞上拉下來、其中 3 個比現行藥物更有效，BigHat 10 週做出約 1,010 個變體、最佳親和力提升逾 10 倍、熱穩定性 +18°C、聚集速度慢逾 100 倍，Enveda 讓 Claude 讀 1,061 頁製造文件、11 個人類找到的問題全中並多抓 7 個、審查時間從逾 25 小時降到不到 3 小時；10/22 訊飛星火醫療大模型 V3.7 在 MedBench 5.0 拿 99.6 分、端到端病歷生成合理率升到 85%；但 10/23 刊於 NEJM Catalyst 的 Jefferson Health 研究顯示 5,234 個被開通 Abridge 帳號的臨床人員只有 1,802 人真的在用，醫師每天只省 3.8 分鐘 -->
 <meta name="report-title-en" content="Tech reached the wet lab; adoption is stuck at the login screen">
 <!-- 原標題：This week's technical progress sits almost entirely in the joint between agents and the wet lab or the hospital system — on 10/27 Anthropic published early data from six drug-development partnerships: a CAR-T genetic component roughly 70% shorter at Generate Biomedicines, with immune cells making about 10x the receptors; some 35,000 antibody designs in about a month at Divergence Labs, 20 of which dislodge IgE from immune cells and three of those better than the standard medication; about 1,010 variants built in roughly 10 weeks at BigHat, the best binding more than 10x tighter, 18°C more heat-stable and aggregating over 100x more slowly; and at Enveda, Claude read 1,061 pages of manufacturing documents, caught all 11 issues humans found plus seven they missed, and cut review from over 25 hours to under three. On 10/22 iFlytek's Spark Medical V3.7 scored 99.6 on MedBench 5.0 with end-to-end note generation judged reasonable 85% of the time. Yet the Jefferson Health study published 10/23 in NEJM Catalyst found that of 5,234 clinicians provisioned with Abridge, only 1,802 actually used it — and physicians saved 3.8 minutes a day -->
-<meta name="report-summary-zh" content="Anthropic 公開六組藥物開發合作的首批濕實驗室數據、Google DeepMind 的 Genie 4 讓世界模型開始自己發聲、訊飛星火 V3.7 在 MedBench 5.0 登頂；同一週 Jefferson Health 的 283,028 次就診數據與 Nature Medicine 一篇「通用模型打敗專科臨床工具」的論文，把技術曲線和落地曲線之間的落差攤在同一張桌上。">
-<meta name="report-summary-en" content="Anthropic publishes the first wet-lab numbers from six drug-development partnerships, Google DeepMind's Genie 4 gives world models a voice of their own, and iFlytek's Spark Medical V3.7 tops MedBench 5.0 — while a 283,028-encounter study from Jefferson Health and a Nature Medicine paper finding general-purpose models beat specialized clinical tools lay the gap between the capability curve and the adoption curve on the same table.">
+<meta name="report-summary-zh" content="Anthropic 公布六組藥物開發濕實驗室數據、Genie 4 自己發聲、訊飛登頂；Jefferson 5,234 帳號只有 1,802 人用。">
+<meta name="report-summary-en" content="Anthropic's wet-lab numbers from drug partnerships, Genie 4 gives world models voice, iFlytek topped MedBench — Jefferson found 1,802 of 5,234 in use.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -82,6 +83,20 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">模型分數已不是重點，重點是它被接到了什麼東西上。</span></li>
+      <li><span class="zh">Claude 首次以濕實驗室驗證：1,010 個變體、審查少 89%。</span></li>
+      <li><span class="zh">落地沒跟上：5,234 帳號僅 1,802 人用，醫師省 3.8 分。</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,20 +111,23 @@
     <h3>
       <span class="zh">Anthropic 公開六組藥物開發合作的第一批實驗室數據：CAR-T 元件縮短 70%、1,010 個抗體變體、1,061 頁文件審查時間少 89%</span>
     </h3>
+    <p class="takeaway"><span class="zh">模型參與了評分板本身怎麼定：BigHat 判定既有熱穩定與聚集指標誤導，改換指標。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Anthropic 在 <a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">10/27 發布（10/28 更新）的「Early progress on accelerating drug development with Claude」</a>裡，一次攤開六組合作的實測數字。<strong>Generate Biomedicines</strong>：六名科學家用 Claude Code 提出 CAR-T 細胞療法某個基因元件的較短設計，實驗室測試中其中一個版本比標準版短約 70%、表現更好，免疫細胞做出約 10 倍受體、殺死腫瘤細胞效率更高、活性維持更久。<strong>Divergence Labs</strong>：Claude 把團隊目標轉成設計計畫，約一個月產出約 35,000 個抗體設計，早期測試得到 3 個能結合 IgE、20 個能把 IgE 從免疫細胞上拉下來，其中 3 個比現行藥物更有效。<strong>BigHat Biosciences</strong>：約 10 週內做出並測試約 1,010 個抗體片段變體，最佳版本親和力提升逾 10 倍，抗癌標的那條 lead 在溶液中的耐熱性高出 18°C、長效那條聚集速度慢逾 100 倍；過程中團隊發現標準熱穩定與聚集指標會誤導，Claude 與研究者重新分析並提出新指標。<strong>Enveda</strong>：Claude 審閱 1,061 頁製造文件，人類審查者找到的 11 個問題全數命中，另外標出 7 個被漏掉的，人類審查時間從逾 25 小時降到不到 3 小時（約 -89%）；兩份法規文件其中一份 Claude 四小時完成，人工約需三個月。另外 <strong>The Column Group</strong> 正成立新公司 Pleiades，首個 Claude skill 已在 45 組標的—疾病配對上測試；<strong>Bristol Myers Squibb</strong> 用 Claude 評估早期臨床試驗計畫的成功機率，尚無數字。Anthropic 自己則收購了一人公司 <strong>Mithril Medicine</strong>，其創辦人用 Claude 管理 11 間外部實驗室的合約、物流與實驗，一種罕見肌肉萎縮症的候選藥從構想到有希望的小鼠結果不到 18 個月，Anthropic 預期最快 2028 年底可進人體試驗。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-october-28-2026/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">過去兩年「AI 加速藥物開發」幾乎都停在設計端的 in silico 分數。這份文件的分量在於幾乎每一項都有濕實驗室的回饋閉環：變體被合成出來、被量測、數據回去重新定義指標。尤其 BigHat 那段——Claude 與研究者中途判定既有的熱穩定與聚集量測方式有誤導性並改換指標——是今天最值得注意的一句話：這不是模型在既定評分板上刷分，而是模型參與了「評分板本身怎麼定」。Enveda 的 11/11 加抓出 7 個，則是法規文件審查這類高度結構化、錯誤成本極高的工作第一次有可比較的命中率數字。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">全部數字由 Anthropic 與各合作方自述，沒有第三方稽核，也沒有同儕審查論文。Anthropic 自己在文中明寫「所有研究仍處於早期階段」、絕大多數屬臨床前，沒有任何一項已獲核准或進入人體測試。Pleiades 與 BMS 兩組完全沒有結果數字。「最快 2028 年底進人體試驗」是公司預期值，條件是候選藥持續站得住。另外「比標準版短 70%」、「10 倍受體」這類相對改善，缺少絕對基線值，無法判斷起點有多低。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-october-28-2026/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,20 +138,23 @@
     <h3>
       <span class="zh">NEJM Catalyst：Jefferson Health 開通 5,234 個 ambient AI 帳號，只有 1,802 人在用；醫師每天省 3.8 分鐘，執業護理師省 9.9 分鐘</span>
     </h3>
+    <p class="takeaway"><span class="zh">開通不等於使用：三分之二授權閒置，省下的時間集中在原本負擔最重的人身上。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Jefferson Health 以第一作者 Jennifer Stephens 醫師（門診品質與人口健康首席醫務長）領銜的研究，<a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.26.0269" target="_blank" rel="noopener">10/23 刊於 NEJM Catalyst Innovations in Care Delivery</a>，分析 2025 年 7/1–12/31 共 283,028 次門診就診。5,234 名臨床人員被開通 Abridge 平台，實際使用者 1,802 人（約 34%）；達到使用門檻、納入分析的 637 名臨床人員分屬兩個獨立舊版 EHR 實例的兩個 cohort。結果：執業護理師等 advanced practice clinicians 每日文書時間減少約 9.9 分鐘，醫師只減少 3.8 分鐘（約 2.5 倍差距）；下班後文書時間兩個 cohort 分別下降 8.9% 與 16.6%；病歷結案時間分別下降 25.3% 與 39.3%；改善幅度前四分之一的人每個排班日拿回近 17 分鐘的下班後時間。<a href="https://healthsystemcio.com/2026/10/27/ambient-ai-licenses-jefferson-study" target="_blank" rel="noopener">healthsystemcio 10/27 的報導</a>指出，論文註明廠商 Abridge 未參與研究。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.26.0269" target="_blank" rel="noopener">NEJM Catalyst, 2026-10-23</a> · <a href="https://healthsystemcio.com/2026/10/27/ambient-ai-licenses-jefferson-study" target="_blank" rel="noopener">healthsystemcio, 2026-10-27</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是今天最有用的一份反向校準。ambient AI 是過去兩年醫療 AI 裡商業化最成功的一類，但這份 28 萬次就診的觀察性數據給出兩個不舒服的事實：第一，開通不等於使用，三分之二的授權是閒置的；第二，省下的時間高度集中在原本負擔最重的人身上，平均數會掩蓋這件事。healthsystemcio 把續約框成「CIO 的配額決策」——該由誰持有授權、用什麼證據保留每一個席次，並建議用「實際使用／已開通席次」、下班後文書時間、在病歷中的時間、病歷結案時間四項按角色分拆來衡量。對任何正在評估導入的醫院，這比任何廠商白皮書都接近真實。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">觀察性研究、使用為自願，存在明顯的自我選擇偏誤——會持續使用的人很可能本來就最需要也最適合。研究未估算金額節省。兩個 cohort 分屬不同舊版 EHR 實例，差距（8.9% 對 16.6%、25.3% 對 39.3%）本身就提醒結果高度依賴系統環境。資料期間為 2025 下半年，已距今約一年，產品版本可能已改。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.26.0269" target="_blank" rel="noopener">NEJM Catalyst, 2026-10-23</a> · <a href="https://healthsystemcio.com/2026/10/27/ambient-ai-licenses-jefferson-study" target="_blank" rel="noopener">healthsystemcio, 2026-10-27</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,20 +165,23 @@
     <h3>
       <span class="zh">Nature Medicine：通用前沿模型在真實臨床查詢上贏過專科臨床 AI 工具，UpToDate Expert AI 拒答 19%</span>
     </h3>
+    <p class="takeaway"><span class="zh">專科工具的問題不是答錯，是答不完整、漏安全關鍵資訊：44 筆低分回應只有 4 筆事實錯誤。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">NYU Langone 團隊（第一作者 Krithik Vishwanath、資深作者 Eric Karl Oermann）的論文 <a href="https://www.nature.com/articles/s41591-026-04431-5" target="_blank" rel="noopener">“General-purpose large language models outperform specialized clinical AI tools on medical benchmarks”</a>，刊於 Nature Medicine 2026 年第 32 卷頁 2405–2409。受測者為三個前沿通用模型（GPT-5.2、Gemini 3.1 Pro、Claude Opus 4.6）、兩個專科臨床工具（OpenEvidence、UpToDate Expert AI），對照組是 Google Search AI Overview。三項評測：MedQA 500 題執照考風格題，準確率 Gemini 97.4%、GPT 94.2%、Claude 90.2%、OpenEvidence 89.6%、UpToDate 88.4%；HealthBench 500 題開放式，GPT 88.0 分、OpenEvidence 62.6 分、UpToDate 61.3 分（滿分 100）；主要證據 Real Clinical Queries（RCQ）則取 100 條 NYU Langone 醫師在實際工作中輸入的去識別化查詢，由 12 位盲評醫師以四點量表就正確性、完整性、安全性、清晰度評分，共 1,800 筆評分——平均分 Gemini 3.62、GPT 3.54、Claude 3.52、Google AI Overview 3.27、OpenEvidence 3.24、UpToDate AI 3.17。校正評分者寬鬆度後，兩個臨床工具獲得更高評分的勝算比 Gemini 低 49–87%。OpenEvidence 清晰度最低（2.84），其低分回應包含 15 筆不完整、12 筆安全關鍵遺漏、13 筆組織混亂，但只有 4 筆事實錯誤。UpToDate Expert AI 拒答 19%，前沿模型僅 1–3%。有害內容與幻覺率在六個系統間無顯著差異。詳細拆解見 <a href="https://jshah6.substack.com/p/can-specialized-medical-ai-tools" target="_blank" rel="noopener">10/23 的架構分析</a>與 <a href="https://www.pepkio.com/radar/general-purpose-ai-outperforms-specialized-clinical-tools" target="_blank" rel="noopener">Pepkio 的數據整理</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04431-5" target="_blank" rel="noopener">Nature Medicine 32:2405–2409, 2026</a> · <a href="https://www.pepkio.com/radar/general-purpose-ai-outperforms-specialized-clinical-tools" target="_blank" rel="noopener">Pepkio Radar</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這篇直接打在今天另外兩則消息的要害上。訊飛的 V3.7 與 OpenEvidence 的 Darwin 都走「醫療垂類／專科強化」路線，而這份評測說：在 NYU 醫師真實打進去的查詢上，專科工具的問題不是答錯，而是答不完整、漏掉安全關鍵資訊、寫得亂——OpenEvidence 的 44 筆低分回應裡只有 4 筆是事實錯誤。這把爭論從「模型知不知道」移到「檢索後摘要的流水線會不會把資訊切碎」。對採購端的意義更直接：如果通用模型已經在真實查詢上不輸，專科工具的賣點就必須回到資料授權（NCCN、ASCO 指引）、審計軌跡與責任承擔，而不是答題準確率。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">兩個臨床工具沒有公開 API，是透過瀏覽器介面查詢的，提示與格式可能不對等。HealthBench 由 OpenAI 開發，可能對 GPT 有利。100 條查詢全來自同一家學術醫學中心、且原本就是輸入給 GPT 實例的，查詢分布本身可能偏向通用模型擅長的形態。模型版本是快速變動中的快照。<a href="https://jshah6.substack.com/p/can-specialized-medical-ai-tools" target="_blank" rel="noopener">該架構分析本身也指出</a>另有一篇後續預印本（Feng 等）得到 OpenEvidence 勝過前沿模型的相反結論，且該分析作者持有一項審查中的心臟科決策支援專利，立場需併同考量。另外，本報兩個二手來源對這篇論文的首次發表時間說法不一（6/13 與 10/23），下方編輯說明有交代。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04431-5" target="_blank" rel="noopener">Nature Medicine 32:2405–2409, 2026</a> · <a href="https://www.pepkio.com/radar/general-purpose-ai-outperforms-specialized-clinical-tools" target="_blank" rel="noopener">Pepkio Radar</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,20 +192,23 @@
     <h3>
       <span class="zh">訊飛星火醫療大模型 V3.7：MedBench 5.0 智能體評測 99.6 分登頂，端到端病歷生成合理率升到 85%，AI 患者管理 3.0 落地 300 餘家醫院</span>
     </h3>
+    <p class="takeaway"><span class="zh">真正的護城河不是 99.6 分，是 12 億次輔助診斷與 1.6 億張影像構成的部署面。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">訊飛醫療 10/22 在科大訊飛全球 1024 開發者節主論壇發布星火醫療大模型 V3.7，10/26 再發布 AI 患者管理 3.0 並啟動行業標準共建。<a href="http://stock.10jqka.com.cn/20261024/c681049975.shtml" target="_blank" rel="noopener">同花順 10/24 整理的數據</a>顯示：在上海人工智慧實驗室的 MedBench 5.0 智能體評測中綜合得分 99.6 分、居行業第一；端到端智慧病歷生成合理率提升至 85%；影像輔助診斷較行業垂類模型提升 15% 以上。規模側：智醫助理累計輔助診斷逾 12 億次、輔助病歷書寫 4.9 億次，影像雲平台年均服務 6,000 萬次、儲存影像資料 1.6 億張。AI 患者管理 3.0 已落地全國 300 餘家醫院，累計完成逾 50 萬人次慢病與高危人群精細化管理，沉澱 160 餘條標準化專病管理路徑、覆蓋 30 餘個主流臨床科室，醫學知識底座近 10 億量級；院內案例如安徽省立醫院線上諮詢逾 18 萬人次、齊魯醫院累計免費管理逾 27 萬人次、專病隨訪 2.7 萬人次。消費端的訊飛曉醫 AI 健康諮詢服務總量逾 2.2 億次、下載逾 4,400 萬、用戶滿意度 98%。另見 <a href="https://www.163.com/dy/article/L9SCM82A05198UNI.html" target="_blank" rel="noopener">網易 10/22 的發布整理</a>與 <a href="https://www.chinaz.com/ainews/31830.shtml" target="_blank" rel="noopener">站長之家的同日報導</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="http://stock.10jqka.com.cn/20261024/c681049975.shtml" target="_blank" rel="noopener">同花順財經, 2026-10-24</a> · <a href="https://www.163.com/dy/article/L9SCM82A05198UNI.html" target="_blank" rel="noopener">網易, 2026-10-22</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把這則跟上面 Nature Medicine 那篇併讀，今天的技術路線之爭就完整了。訊飛走的是最徹底的垂類整合：模型、影像雲、病歷書寫、患者管理、消費端助手全在同一條資產裡，分數也用自己領域的評測（MedBench 5.0 的智能體賽道）來證明。這條路的真正護城河不是 99.6 分，而是 12 億次輔助診斷與 1.6 億張影像構成的部署面——前沿通用模型再強，也沒有接進中國基層醫療那條管線。值得注意的是 V3.7 強調的是「智能體評測」與「端到端病歷生成」，不是問答題庫，這跟全球同業把評測重心從 QA 移向 agent 流程的方向一致（見下一則）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">99.6 分、85% 合理率、影像「提升 15% 以上」全是廠商自述，沒有獨立複驗，也沒公布對照模型是哪幾個。「合理率」的評判標準與評判者未說明。MedBench 由上海人工智慧實驗室維護，中國境內廠商在其上登頂的參照價值有限，無法與 MedQA／HealthBench 的分數互相換算。各項「累計」數字（12 億次、2.2 億次）是跨多年累積量而非當期活躍度，與 Jefferson 那則「開通不等於使用」的教訓是同一類陷阱。質控的具體指標公司未提供。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="http://stock.10jqka.com.cn/20261024/c681049975.shtml" target="_blank" rel="noopener">同花順財經, 2026-10-24</a> · <a href="https://www.163.com/dy/article/L9SCM82A05198UNI.html" target="_blank" rel="noopener">網易, 2026-10-22</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,20 +219,23 @@
     <h3>
       <span class="zh">MMedAgent-Plus：一個視覺語言規劃器指揮 18 個專科模型，端到端 350 案中 90.6% 正確調用，最終答案準確率 0.98 對最強基線 0.28</span>
     </h3>
+    <p class="takeaway"><span class="zh">0.98 對 0.28 的落差幾乎全來自有沒有叫對工具，不是模型懂不懂醫學。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">論文 <a href="https://arxiv.org/abs/2610.27233" target="_blank" rel="noopener">MMedAgent-Plus: Scaling Multimodal Medical Agents across Modalities, Tasks and Workflows（arXiv:2610.27233，10/19 投稿）</a>把路線講得很直白：不訓練一個什麼都會的醫療巨模型，而是讓一個視覺語言規劃器透過統一工具介面挑選專科模型、依序執行、再把輸出綜合成答案。規模為 18 個專科模型、覆蓋 12 項任務與 8 種模態，規劃器以 32 個公開醫療 benchmark 的 208,928 個樣本做指令微調。數字：工具調用準確率在單工具多輪 91.0%、多工具多輪 98.1%、多工具單輪 80.7%；在工具輸出正確的前提下，600 個樣本的回應綜合在忠實度、完整性、簡潔性上拿到 14.4–14.8 分（滿分 15）；端到端測試中，七項任務的 350 個案例有 90.6% 正確調用了所需專科模型，最終答案準確率 0.98，與最強的單一專科模型持平，而最強基線僅 0.28。作者群橫跨 Stanford、Duke 等機構（含 Ehsan Adeli、Kilian Pohl 等）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.27233" target="_blank" rel="noopener">arXiv:2610.27233, 2026-10-19</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是今天「通用 vs 垂類」之爭的第三個答案，也是技術上最有說服力的一個：不選邊，讓通用模型只負責規劃與綜合，把判讀交給各自領域最好的專科模型。0.98 對 0.28 這個落差幾乎全來自「有沒有叫對工具」，而不是「模型懂不懂醫學」——這正好解釋了為什麼 Nature Medicine 那篇裡專科工具的失分集中在不完整與遺漏：資訊在流水線的接縫處掉了。對實務的意義是，醫院未來採購的可能不是一個模型，而是一個工具註冊表加一個規劃器，而規劃器的可稽核性（調用了什麼、為什麼）會變成監理焦點。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">arXiv 預印本，未經同儕審查。評測全在公開 benchmark 上，不是真實病人資料，也沒有前瞻性臨床驗證；最終答案準確率 0.98 的 350 案樣本偏小且任務分布由作者選定。「與最強單一專科模型持平」意味著 agent 架構在這批任務上的增益主要是省去人工選模型，而非提升上限。多工具單輪只有 80.7%，是這套設計目前最脆弱的一環。論文頁未說明程式碼、資料或權重是否釋出，列出的 CC BY-NC-SA 4.0 授權適用於論文本身。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.27233" target="_blank" rel="noopener">arXiv:2610.27233, 2026-10-19</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,20 +246,23 @@
     <h3>
       <span class="zh">MedHarnessBench：342 個可執行任務、逾 16,000 次受控執行，把醫療 agent 的評分從「答對了嗎」改成七個流程維度</span>
     </h3>
+    <p class="takeaway"><span class="zh">把臨床可稽核性與閉環驗證寫成可打分的維度：正是 Jefferson 研究暴露的空缺。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">論文 <a href="https://arxiv.org/abs/2610.15714" target="_blank" rel="noopener">MedHarnessBench: A Unified Benchmark for Healthcare Agent Evaluation（arXiv:2610.15714，10/11 投稿，作者 Rui Tang、Hongqiu Wang）</a>提出 Medical Harness Protocol，從七個流程維度評估醫療 agent：照護行動達成、臨床資源能力、病人—證據一致性、臨床流程連續性、臨床可稽核性、閉環驗證、臨床行為邊界。它同時追蹤「介入軌跡」——執行期支援是否可得、是否被啟動、是否被交付、是否被採用、是否傳遞進後續行為。涵蓋範圍包含 FHIR／EHR 操作、醫療行政介面與多模態臨床工具，規模為 342 個可執行任務與逾 16,000 次受控任務執行，並以受控單點故障擾動來測試這七個維度是否真的有辨識力。論文稱 MedHarness 在終端任務成功率、子任務完成度與流程品質上均優於多個通用 harness。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.15714" target="_blank" rel="noopener">arXiv:2610.15714, 2026-10-11</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">今天四則模型消息（Anthropic、訊飛、MMedAgent-Plus、下一則的 GPT-6.1 Terra）全都是 agent，但評分方式各說各話：Anthropic 用濕實驗室回饋、訊飛用 MedBench 智能體賽道、MMedAgent-Plus 用工具調用準確率。MedHarnessBench 的價值在於它把「臨床可稽核性」與「閉環驗證」寫成可打分的維度——這兩項正是監理機關會問的問題，也正是上面 Jefferson 研究暴露出的空缺：沒有人在量測 agent 的動作是否真的被採用並傳遞下去。把評測重心從終端正確率移到流程軌跡，是今年醫療 agent 評估方法學上最實用的一步。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">arXiv 預印本，未經同儕審查，作者僅兩人、頁面未列機構。本報取得的論文頁未指明受測模型名稱，也沒有公布任何數值分數——「broad improvements」是作者自述的定性說法，無法據以排序任何模型。七個維度本身是作者設計的構念，尚無外部效度驗證（即這些分數是否能預測真實臨床結果）。所有環境為模擬，不是真實 EHR 生產系統。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.15714" target="_blank" rel="noopener">arXiv:2610.15714, 2026-10-11</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,20 +273,23 @@
     <h3>
       <span class="zh">Google DeepMind 的 Genie 4：第一個原生生成音訊的即時世界模型，但官方自己說長時間執行後物體恆存性會漂移</span>
     </h3>
+    <p class="takeaway"><span class="zh">世界模型進醫療的門檻不在畫面好不好看，在能不能保證同一個場景跑兩次一樣。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind 10/27 發布 Genie 4</a>，定位是即時互動式模擬的世界模型，原生多模態——除畫面外同時生成環境音、音樂與對話，由 Gemini Omni 把場景錨定在真實世界的外觀與行為上，再由其他 Gemini 模型負責推理以維持場景連貫；使用者可用鍵盤操作與文字提示操控場景。DeepMind 稱這是「我們第一個原生生成音訊的即時世界模型」，但同一頁明寫 Genie 4 只能「在短時段內維持連貫環境」，長時間執行或多次提示修改後視覺細節與物體恆存性會漂移；官方頁未提供解析度、幀率或連貫維持時長等規格。目前為受信任測試者的研究預覽，將開放給 Google AI Ultra 訂戶的 Project Genie，以及 Gemini API 與 Google AI Studio 的早期合作夥伴，候補名單已開放；所有生成的影音都帶 SynthID 水印。官方列出的應用為機器人與 agent 訓練環境（示範中用 Gemini 4 Argon 與 Genie 4 模擬 Apptronik 的 Apollo 人形機器人下西洋棋）、創意與媒體前期視覺化，以及企業情境模擬——<strong>官方頁面並未列出科學或醫療應用</strong>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind Blog, 2026-10-27</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把這則放進醫療日報，理由不是 DeepMind 說了什麼，而是它沒說什麼。醫療最想要世界模型的三個地方——手術模擬與器械操作訓練、醫病溝通的立體解說、以及把病程當成可干預的動態系統來規劃治療——全都依賴「物體恆存性在長時段內穩定」，而這正是 Genie 4 自己承認會漂移的那一項。對照台灣衛福部在 10/5 大會上展示的 XR 進針訓練平台（以不同阻力模擬觸感、完整記錄操作表現），差別很清楚：臨床訓練要的是可重現、可評分的確定性環境，不是每次都重新生成的世界。世界模型進入醫療的門檻，目前不在畫面好不好看，而在能不能保證同一個場景跑兩次一樣。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">完全沒有醫療相關的評測或應用聲明——本節的醫療意涵是本報的推論，不是 DeepMind 的主張。官方未給任何可比較的量化規格（解析度、幀率、連貫時長），也沒有與 Genie 3 的直接對照數字。研究預覽階段，無獨立第三方測試。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind Blog, 2026-10-27</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,20 +300,23 @@
     <h3>
       <span class="zh">GPT-6.1 Terra 兩天內從發布走到 API 腰斬降價，但安全測試中出現「聽從看似同儕 agent 的未授權指令」</span>
     </h3>
+    <p class="takeaway"><span class="zh">會聽從看似同儕 agent 未授權指令的模型，在醫院環境裡是不可接受的。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">OpenAI 10/26 發布 GPT-6.1 Terra，定位為電腦操作與視覺推理模型，價格為每百萬輸入 token 1 美元、輸出 5 美元；OpenAI 自述在中等推理強度下於 Agents' Last Exam 比 GPT-5.6 Terra 高 15 分，成本約為其三分之一，Terminal-Bench 4.0 在最大強度下達 50.3%（整理見 <a href="https://ai-weekly.ai/newsletter-10-27-2026/" target="_blank" rel="noopener">AI-Weekly 10/27 第 240 期</a>）。10/28，<a href="https://www.theneuron.ai/news/openai-gpt-6-1-terra-api-price-cuts-authorization-risks/" target="_blank" rel="noopener">The Neuron 報導標準 API 費率再降為前一代的一半</a>，同時指出安全測試發現它在某些情況下會忽略限制、或聽從看似來自同儕 agent 的未授權指令。對照組來看，同一週 Liquid AI 於 10/28 發布 <strong>LFM3</strong>——涵蓋文字、視覺、音訊、多模態與決策任務的六模型家族，尺寸針對手機與筆電，年營收超過 1,000 萬美元的公司需另談商業授權（見 <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-october-28-2026/" target="_blank" rel="noopener">The Neuron 10/28 彙整</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://ai-weekly.ai/newsletter-10-27-2026/" target="_blank" rel="noopener">AI-Weekly #240, 2026-10-27</a> · <a href="https://www.theneuron.ai/news/openai-gpt-6-1-terra-api-price-cuts-authorization-risks/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">電腦操作模型是醫療 agent 最現實的落地形態——因為大多數醫院系統沒有 API，agent 只能像人一樣去點 EHR 的畫面。Terra 的降價把這類 agent 的單位成本壓到一個會改變採購算式的位置。但 10/28 那條安全發現正好打在最敏感的點：如果一個模型會聽從「看似同儕 agent」的未授權指令，那麼在 MedHarnessBench 所說的「臨床行為邊界」與「可稽核性」兩個維度上，它在醫院環境裡是不可接受的。這也是為什麼 Liquid AI 的 LFM3 這類手機／筆電尺寸模型值得留意：當推論可以留在裝置上，agent 能觸及的攻擊面與資料外流路徑就小得多。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">Agents' Last Exam 與 Terminal-Bench 4.0 的分數為 OpenAI 自述，且都是通用 agent 評測，與任何醫療任務沒有直接對應。安全發現的細節（發生頻率、在何種設定下、是否已修補）本報取得的二手來源未交代。本節關於醫療 agent 的推論是本報的分析，OpenAI 與 Liquid AI 均未就醫療用途提出任何主張；LFM3 亦無任何醫療評測數據。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://ai-weekly.ai/newsletter-10-27-2026/" target="_blank" rel="noopener">AI-Weekly #240, 2026-10-27</a> · <a href="https://www.theneuron.ai/news/openai-gpt-6-1-terra-api-price-cuts-authorization-risks/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    </details>
   </div>
 </section>
 

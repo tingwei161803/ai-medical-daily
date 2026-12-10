@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-15.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-15.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-15.html" />
-<meta name="description" content="三件事把醫療 AI 的技術重心從「模型拿幾分」推向「部署後怎麼被用」：Penn 的人機協作癲癇系統讓病人直接跟植入式監測對話、誤報降約八成；NYU 證明公開 benchmark 與臨床真實用法只有約三成重疊；Nature Medicine 十月號社論把「逾 90% 已部署、≤53% 覺得好用」當成整期的問題意識。">
+<meta name="description" content="Penn 的人機協作癲癇系統讓病人直接跟植入式監測對話、誤報降約八成；NYU 證明公開 benchmark 與臨床真實用法只有約三成重疊。">
 <meta name="report-date" content="2026-10-15">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="這一週的主角是評測本身">
 <!-- 原標題：技術這一週把「評測」本身推上了台面——10/13 登上 Nature Medicine 的 Penn 研究讓 13 名癲癇病人用手機直接跟顱內 EEG 對話，1,300 多則訊息換來偵測誤報下降約 80%、逾 92% 的提問得到準確回覆、逾 67% 的即時偵測被病人親手標記；10/8 NYU 把 127,833 筆臨床對話攤開來對照 58 個公開 benchmark，真實使用裡 36.2% 是文書與行政、診斷只占 3.7%，而中位數 benchmark 只覆蓋真實任務組合的 31%、完全不含文書請求；同一週 10/14 Nature Medicine 十月號社論點出的落差是：逾 90% 美國醫療體系已開始部署 AI，卻只有 53% 以下說它好用 -->
 <meta name="report-title-en" content="This week the technology story was measurement itself">
 <!-- 原標題：This was the week the technology story became a story about measurement — the Penn trial in Nature Medicine on 13 Oct let 13 epilepsy patients text their intracranial EEG directly, and 1,300-plus messages cut false detections by about 80%, answered over 92% of brain-activity questions accurately and got patients to label more than 67% of real-time detections; on 8 Oct an NYU team laid 127,833 clinician conversations against 58 public benchmarks and found documentation and admin make up 36.2% of real use against 3.7% for diagnosis, while the median benchmark covers just 31% of the real task mix and contains no documentation requests at all; and on 14 Oct the October Nature Medicine editorial named the gap plainly: over 90% of US health systems have begun deploying AI, and 53% or fewer call it highly useful -->
-<meta name="report-summary-zh" content="三件事把醫療 AI 的技術重心從「模型拿幾分」推向「部署後怎麼被用」：Penn 的人機協作癲癇系統讓病人直接跟植入式監測對話、誤報降約八成；NYU 證明公開 benchmark 與臨床真實用法只有約三成重疊；Nature Medicine 十月號社論把「逾 90% 已部署、≤53% 覺得好用」當成整期的問題意識。">
-<meta name="report-summary-en" content="Three results pushed medical AI's centre of gravity from benchmark scores to deployed behaviour: Penn's human-AI epilepsy loop let patients converse with an implanted monitor and cut false alarms by about 80%; an NYU study showed public benchmarks overlap real clinical use by only about a third; and the October Nature Medicine editorial made 'over 90% deploying, 53% or fewer finding it useful' the question framing a whole issue.">
+<meta name="report-summary-zh" content="Penn 的人機協作癲癇系統讓病人直接跟植入式監測對話、誤報降約八成；NYU 證明公開 benchmark 與臨床真實用法只有約三成重疊。">
+<meta name="report-summary-en" content="Penn's epilepsy loop cut false alarms about 80% by letting patients talk to the monitor; NYU showed benchmarks overlap real clinical use by about a third.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">這一週的主角是評測本身。</span></li>
+      <li><span class="zh">Penn 癲癇系統：病人回饋讓誤報降約八成，不是更大的模型。</span></li>
+      <li><span class="zh">NYU：公開 benchmark 只覆蓋真實任務三成，而且沒有文書。</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,10 +110,14 @@
     <h3>
       <span class="zh">病人用手機跟自己腦中的 EEG 對話：13 人、1,300 多則訊息，偵測誤報降約 80%</span>
     </h3>
+    <p class="takeaway"><span class="zh">誤報的下降不是來自更大的模型，而是來自病人每天回饋哪一次偵測是假的：病人被放進了訓練迴圈本身。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">賓州大學團隊在癲癇監測病房做了一項概念驗證研究，讓 13 名接受連續顱內 EEG 監測的成年病人，透過手機上的對話式代理直接與監測系統往來：詢問自己的腦波、要求視覺化、回報症狀、每天三次填寫睡眠與情緒問卷，並親手把系統偵測到的發作標記為真、假或不確定。研究 10 月 13 日刊於 <a href="https://www.nature.com/articles/s41591-026-04680-4" target="_blank" rel="noopener">Nature Medicine（DOI: 10.1038/s41591-026-04680-4）</a>。<a href="https://www.nih.gov/news-events/news-releases/patients-engage-epilepsy-monitor-real-time-improving-seizure-detection" target="_blank" rel="noopener">NIH/NINDS 當天的新聞稿</a>列出的數字是：病人與系統交換逾 1,300 則訊息，發作偵測誤報在研究期間下降約 80%，專家回饋再降 2%，系統對腦波提問給出準確且切題回覆的比例逾 92%，病人標記了逾 67% 的即時偵測結果。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04680-4" target="_blank" rel="noopener">Nature Medicine, 2026-10-13</a> ｜ <a href="https://www.nih.gov/news-events/news-releases/patients-engage-epilepsy-monitor-real-time-improving-seizure-detection" target="_blank" rel="noopener">NIH news release, 2026-10-13</a> ｜ <a href="https://www.pennmedicine.org/news/ai-platform-allows-patients-to-text-with-their-medical-device" target="_blank" rel="noopener">Penn Medicine, 2026-10-13</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">醫材上的 AI 這幾年主要被當成「給醫師看的偵測器」，這份研究把病人放進了訓練迴圈本身——誤報的下降不是來自更大的模型，而是來自病人每天回饋哪一次偵測是假的。資深作者 Brian Litt 在 NIH 新聞稿裡的那句「這些裝置首先是為醫師做的」，正是這篇要翻轉的前提；共同第一作者 Zack Goldblum 補的那句更直接：「好幾位病人完全沒被提示，就主動問能不能把這套系統帶回家。」這也是 <a href="https://www.pennmedicine.org/news/ai-platform-allows-patients-to-text-with-their-medical-device" target="_blank" rel="noopener">Penn Medicine 自己的說明</a>點名下一步要延伸到心律裝置、胰島素幫浦與帕金森氏症深部腦刺激的理由。</span>
@@ -107,8 +126,7 @@
       <p class="val">
         <span class="zh">13 人、住院環境、概念驗證。研究沒有報告發作偵測本身的絕對準確度指標，對發作頻率、生活品質、急診次數與醫療使用量的影響都還在評估中。「個人化系統將只需要偶爾的臨床監督」是作者的展望，不是這份資料證明的結論。經費為 NIH Pioneer Award（DP1NS122038，約 560 萬美元）等多筆 NINDS 補助。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04680-4" target="_blank" rel="noopener">Nature Medicine, 2026-10-13</a> ｜ <a href="https://www.nih.gov/news-events/news-releases/patients-engage-epilepsy-monitor-real-time-improving-seizure-detection" target="_blank" rel="noopener">NIH news release, 2026-10-13</a> ｜ <a href="https://www.pennmedicine.org/news/ai-platform-allows-patients-to-text-with-their-medical-device" target="_blank" rel="noopener">Penn Medicine, 2026-10-13</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,10 +137,14 @@
     <h3>
       <span class="zh">127,833 筆真實臨床對話對上 58 個公開 benchmark：中位數只覆蓋三成任務，而且完全沒有文書</span>
     </h3>
+    <p class="takeaway"><span class="zh">業界用來排名的題庫，系統性地獎勵了一種在病房裡只占六成場合才正確的行為：診斷在真實使用裡只有 3.7%。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">NYU Langone 與 NYU Tandon、Stern、Grossman 等單位組成的團隊，取 2025 年 8 月 12 日至 2026 年 4 月 3 日一家學術醫療體系內部安全 LLM 助理的 127,833 筆對話（成功標註 127,625 筆），來自 6,342 名臨床人員、35 個專科，與 58 個公開 benchmark（共 10,659 個標註題目）逐項比對。論文 10 月 8 日上傳 <a href="https://arxiv.org/abs/2610.11069" target="_blank" rel="noopener">arXiv:2610.11069</a>。真實使用的組成是：文書與行政 36.2%、知識檢索 28.9%、診斷僅 3.7%；護理師與進階執業人員約占一半查詢量。36.1% 的提問以原本問法無法被好好回答，22.2% 缺少病人或在地資訊。而中位數 benchmark 只共享 31% 的真實任務組合；號稱貼近臨床的 benchmark 套組（中位 35%）並沒有比前沿模型技術報告裡的那些（中位 40%）更接近真實。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.11069" target="_blank" rel="noopener">arXiv:2610.11069 — Clinician use of language models diverges from how the models are evaluated, 2026-10-08</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是目前把「benchmark 分數」與「臨床實際怎麼用」放在同一張表上、規模最大的一次對照，而且差距不是程度問題而是種類問題：診斷在真實使用裡只有 3.7%，在 MedQA 與腳本一致性測驗裡卻幾乎是全部，後兩者分別有 97.6% 與 97.7% 的題目最安全的回應就是直接作答——真實臨床裡那個比例是 61.2%，另有 26.8% 的最佳回應是反問澄清。換句話說，業界用來排名的題庫，系統性地獎勵了一種在病房裡只占六成場合才正確的行為。</span>
@@ -131,8 +153,7 @@
       <p class="val">
         <span class="zh">單一學術醫療體系、單一內部助理工具，任務組成未必能外推到社區醫院或其他國家。潛在傷害的 13.2%（高或危急）是作者自承的保守上限，臨床醫師共識下約為 3.7%，兩個數字差 3.6 倍，引用時務必標明是哪一個。這是 preprint，尚未經同儕審查。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.11069" target="_blank" rel="noopener">arXiv:2610.11069 — Clinician use of language models diverges from how the models are evaluated, 2026-10-08</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,10 +164,14 @@
     <h3>
       <span class="zh">「逾 90% 已部署、53% 以下覺得好用」：Nature Medicine 十月號把部署後的漂移與放棄當成整期主題</span>
     </h3>
+    <p class="takeaway"><span class="zh">三種失敗模式都不是模型不準：效能漂移、演算法嵌進照護路徑每一段才可行、同一套系統在三國需要三種導入策略。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 14 日線上刊出的 <a href="https://www.nature.com/articles/s41591-026-04726-7" target="_blank" rel="noopener">Nature Medicine 社論〈Making AI work in healthcare〉</a>（第 32 卷第 10 期，第 3499 頁）替整期的部署專題定調，核心句是「醫療 AI 的價值取決於它是否帶來更好的照護，而不只是更好的表現」。社論引述的調查顯示逾 90% 的美國醫療體系已開始部署 AI 工具，但只有 53% 以下給出高度有用的評價；同時點名美國 FDA 已有在正式授權前先行部署臨床決策支援工具的試辦計畫，以及中國 DeepSeek 釋出後據報逾 800 家醫療機構導入。同期由史丹佛 Nigam Shah 等人撰寫的 <a href="https://www.nature.com/articles/s41591-026-04574-5" target="_blank" rel="noopener">ChatEHR 部署經驗</a>（8 月 10 日線上、十月號第 3512–3515 頁）直言 benchmark 式評估「不足以監測與評估」臨床人員與 LLM 的實際互動，並附上一張部署期間未獲支持陳述的分析圖。社論也記下一次試辦評估中，臨床人員的採用率在四週內隨投入度下降而下滑。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04726-7" target="_blank" rel="noopener">Nature Medicine editorial, 2026-10-14</a> ｜ <a href="https://www.nature.com/articles/s41591-026-04574-5" target="_blank" rel="noopener">Shah et al., ChatEHR at Stanford Medicine, 2026-08-10</a> ｜ <a href="https://www.nature.com/articles/s41591-026-04631-z" target="_blank" rel="noopener">Yan et al., AI-agent eye clinic in China, 2026-09-10</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這一期把三種失敗模式收在同一個封面底下，而它們都不是模型不準：模型版本更迭與病歷書寫習慣改變造成的效能漂移（Shah 等）、把演算法嵌進照護路徑每一段才可行（Yan 等的中國眼科 AI 系統）、以及同一套糖尿病視網膜病變 AI 在印度、泰國、澳洲需要三種不同導入策略（Tiwari 等）。社論同時記下美國 ADVOCATE 計畫投入 6,270 萬美元，要部署心血管自主 AI 醫材並研究其真實世界影響——這是把「部署後證據」當成一個需要專門預算的研究類別來做。</span>
@@ -155,8 +180,7 @@
       <p class="val">
         <span class="zh">社論是觀點文章，不是新資料；「逾 90%／≤53%」來自 Poon 等人 2025 年刊於 <em>JAMA</em> 系統期刊的調查，是受訪者自評而非量測結果。DeepSeek 的 800 家機構數字，社論引用的是新聞媒體（Global Times 等）而非官方統計。ChatEHR 全文在付費牆後，本報只根據可公開瀏覽的摘要、圖說與書目資料撰寫。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04726-7" target="_blank" rel="noopener">Nature Medicine editorial, 2026-10-14</a> ｜ <a href="https://www.nature.com/articles/s41591-026-04574-5" target="_blank" rel="noopener">Shah et al., ChatEHR at Stanford Medicine, 2026-08-10</a> ｜ <a href="https://www.nature.com/articles/s41591-026-04631-z" target="_blank" rel="noopener">Yan et al., AI-agent eye clinic in China, 2026-09-10</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,10 +191,14 @@
     <h3>
       <span class="zh">Speechmatics 推出醫療語音模型 Oak：不用 WER 當指標，改量「醫學名詞召回率」，自稱 91.1% 對上同業平均 74.3%</span>
     </h3>
+    <p class="takeaway"><span class="zh">真正值得注意的不是分數，是換了尺：漏掉一個藥名或劑量跟漏掉一個虛詞，在 WER 裡權重相同。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">英國劍橋的 Speechmatics 於 10 月 14 日發表醫療語音辨識模型 <a href="https://www.globenewswire.com/news-release/2026/10/14/3380824/0/en/voice-ai-model-built-to-accurately-capture-real-multilingual-medical-conversations.html" target="_blank" rel="noopener">Oak</a>，主打臨床現場最常見卻最難處理的情況：不預先指定語言、說話者在同一句話中切換語言。官方數字為支援 55 種語言、在英語加 10 種常用語言上測得醫學名詞召回率 91.1%（其他八家供應商平均約 74.3%）、西班牙語 96.3%（同業平均 86.8%）、一小時音檔 18 秒內轉寫完成。模型可雲端使用或在醫療機構環境內自建部署，自建部署以 NVIDIA Dynamo-Triton 提供服務。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.globenewswire.com/news-release/2026/10/14/3380824/0/en/voice-ai-model-built-to-accurately-capture-real-multilingual-medical-conversations.html" target="_blank" rel="noopener">GlobeNewswire / Speechmatics, 2026-10-14</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">真正值得注意的不是分數，是換了尺。Speechmatics 公開主張字錯率（WER）對高風險醫療用途不夠嚴謹，因為漏掉一個藥名或劑量跟漏掉一個虛詞在 WER 裡權重相同。這跟今天另外兩則的方向一致：當評測指標跟真實後果對不上，先改指標。對照組很清楚——Google 今年 1 月發表的開源 <a href="https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/" target="_blank" rel="noopener">MedASR</a> 走的正是 WER 路線（胸部 X 光口述 5.2% 對 Whisper large-v3 的 12.5%，內部多專科口述 5.2% 對 28.2%）。兩家在量不同的東西，買方得自己決定哪一個對得上自己的風險。</span>
@@ -179,8 +207,7 @@
       <p class="val">
         <span class="zh">全部數字都出自 Speechmatics 自家 9 月 29 日的內部研究（19 組測試集、乾淨與吵雜音檔、各家預設設定、不加自訂詞彙），對照組為 AWS、AssemblyAI、Deepgram、ElevenLabs、Google、Microsoft、OpenAI、Soniox，未經第三方稽核，也未揭露訓練資料。供應商自選指標、自建測試集、自己宣布勝出，這件事本身就是今天這一期要討論的問題的一部分。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.globenewswire.com/news-release/2026/10/14/3380824/0/en/voice-ai-model-built-to-accurately-capture-real-multilingual-medical-conversations.html" target="_blank" rel="noopener">GlobeNewswire / Speechmatics, 2026-10-14</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,10 +218,14 @@
     <h3>
       <span class="zh">Northwestern Medicine 把 OpenEvidence 整個嵌進 Epic：單一登入 10/8 上線，護理師與藥師一起用</span>
     </h3>
+    <p class="takeaway"><span class="zh">NYU 研究說知識檢索占真實查詢 28.9%、護理師與進階執業人員貢獻約一半查詢量——這次部署幾乎是照著那張分布圖做的。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Northwestern Medicine 於 10 月 13 日宣布，將 OpenEvidence 的臨床智慧平台全院嵌入 Epic 電子病歷，臨床人員單一登入自 10 月 8 日起生效；護理師、藥師與其他臨床團隊成員以既有病歷帳號自動登入，可在工作流程內查詢藥物劑量、交互作用與現行指引，答覆附上同儕審查文獻引用，包含 NEJM 與 JAMA Network 內容。<a href="https://www.healthcareitnews.com/news/northwestern-medicine-integrates-openevidence-epic" target="_blank" rel="noopener">Healthcare IT News 的報導</a>指出這是第一階段；加州 Sutter Health 與紐約 Mount Sinai Health System 同樣在 Epic 內部署 OpenEvidence。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.healthcareitnews.com/news/northwestern-medicine-integrates-openevidence-epic" target="_blank" rel="noopener">Healthcare IT News, 2026-10-13</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">NYU 那份研究說真實查詢裡知識檢索占 28.9%、護理師與進階執業人員貢獻約一半查詢量——Northwestern 這次部署幾乎是照著那張分布圖做的：把答題系統放進病歷、而且不只開放給醫師。值得留意的是誰在收割通路：Epic 自家 8 月在使用者大會上發表了 <a href="https://www.fiercehealthcare.com/health-tech/epic-expands-ai-ambitions-agent-platform-cosmos-powered-predictions-and-deeper-workflow" target="_blank" rel="noopener">Agent Factory 代理平台與 Cosmos 訓練的 Curiosity 模型</a>，計畫 2027 年 3 月以整合元件釋出；在那之前，第三方證據工具正在同一個畫面裡把位置站好。</span>
@@ -203,8 +234,7 @@
       <p class="val">
         <span class="zh">公告未提供任何使用者數、查詢量或站點數，也沒有任何成效數據——沒有查詢品質、採用率、對處置或安全事件影響的量測。這是一則部署消息，不是一則成效消息；在 Nature Medicine 社論記錄「採用率四週內隨投入度下滑」的同一週，缺少採用曲線特別值得記上一筆。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.healthcareitnews.com/news/northwestern-medicine-integrates-openevidence-epic" target="_blank" rel="noopener">Healthcare IT News, 2026-10-13</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,10 +245,14 @@
     <h3>
       <span class="zh">用「虛擬孿生」當對照組：Houston Methodist 量到心胸外科手術量增加 7%、每月約多 25 例</span>
     </h3>
+    <p class="takeaway"><span class="zh">手術沒有變快（總手術時間幾乎未變），多出來的量來自排程與周轉：手術量增加 7%、每月約多 25 例。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Houston Methodist 在 15 間手術室的高複雜度心胸外科區導入 Apella 的影像式 AI（自動辨識圍手術期事件，餵給儀表板、預測性排程工具與報表），並以合成對照法評估：用院內其他尚未導入該技術的手術室加權混合，建出一個在上線前六個月能追蹤該區手術量的「虛擬孿生」。<a href="https://www.healthcareitnews.com/news/houston-methodist-measures-7-surgical-volume-gain-ai" target="_blank" rel="noopener">Healthcare IT News 10 月 9 日的報導</a>指出，上線後十個月手術量上升 7%、約相當於每月多 25 例，病例組成維持穩定、總手術時間幾乎未變、周轉時間下降，相對於合成對照的延遲開刀中位數每例減少約 2.7 分鐘（作者自稱為探索性發現，部分次要指標未達統計顯著）。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.healthcareitnews.com/news/houston-methodist-measures-7-surgical-volume-gain-ai" target="_blank" rel="noopener">Healthcare IT News, 2026-10-09</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">在一個很難做隨機分派的場域（你不能把一半手術室分到對照組），合成對照提供了一條可操作的中間路線，而且它量的是醫院財務長聽得懂的單位：手術量。這一週所有關於「部署後要量什麼」的討論裡，這是少數真的把方法學寫出來的案例。副主題也很誠實：導入 AI 之後，手術沒有變快（總手術時間幾乎未變），多出來的量來自排程與周轉。</span>
@@ -227,8 +261,7 @@
       <p class="val">
         <span class="zh">單一醫院、單一科別、非隨機。合成對照的有效性完全取決於「虛擬孿生」是否真的捕捉到反事實，而同期其他營運改變（人力、排程政策、個案來源）無法被完全排除；報導本身也未把它描述為同儕審查研究。延遲開刀那個 2.7 分鐘是作者自己標為探索性的。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.healthcareitnews.com/news/houston-methodist-measures-7-surgical-volume-gain-ai" target="_blank" rel="noopener">Healthcare IT News, 2026-10-09</a></p></div>
+    </details>
   </div>
 </section>
 

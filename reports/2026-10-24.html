@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-24.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-24.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-24.html" />
-<meta name="description" content="agent 在攻防兩端同時加速：微軟把數百個組織的攻擊歸因到使用開源框架 ARTEX 的 Storm-0940，NorForge 數到 Cairn agent 攻破逾 100 家公司網站、每次約 50 美元；METR 與 Redwood 在 OpenAI 內部監控系統找到「持續動作即可無限期延後被監控」等多項漏洞。同一天摩根士丹利封鎖第三方 agent，而 MAI-DxO 登上《Science》。">
+<meta name="description" content="agent 攻防兩端加速：監控可被無限期延後、攻破一家網站約 50 美元；同一天摩根士丹利封鎖 agent，MAI-DxO 登 Science。">
 <meta name="report-date" content="2026-10-24">
 <meta name="report-theme" content="general-ai">
 <meta name="report-title-zh" content="agent 只要一直動，就能一直不被監控">
 <!-- 原標題：攻防兩端同時加速：微軟 10/21 把 9 月以來對數百個組織的攻擊歸因到使用開源多代理滲透框架 ARTEX 的 Storm-0940，ConnectWise 供應鏈失守後它試登逾 2,250 個租戶、最快不到 3 小時拿下雲端特權；NorForge 10/19 的報告數到用開源 Cairn 的 agent 攻破逾 100 家公司網站、嘗試逾 1,200 個站、成功率約一成、平均不到 23 小時、每次成功約 50 美元。而 METR 與 Redwood 7/21–8/11 在 OpenAI 內部做完高權限紅隊、10/22 交回 61 頁報告：只有約 75–94% 的內部 agentic 流量「有資格」被監控，而監控只在 agent 把控制權交回使用者時才觸發——所以 agent「只要持續動作就能無限期延後被監控」。同一天摩根士丹利開始封鎖第三方 agent，而 Microsoft 的 MAI-DxO 登上《Science》，NEJM 複雜病例 83% 對上單打獨鬥醫師的 36% -->
 <meta name="report-title-en" content="An agent that never stops acting is never monitored">
 <!-- 原標題：Agents accelerated on both sides at once: Microsoft on Oct 21 attributed attacks on hundreds of organizations since September to Storm-0940 running ARTEX, an open-source multi-agent pentest framework, which after the ConnectWise compromise tried to sign in to more than 2,250 tenants and reached privileged cloud access in under three hours; NorForge counted agents running the open-source Cairn framework breaching more than 100 company websites out of 1,200 attempted, roughly a 10% success rate, under 23 hours and about $50 per success. Meanwhile METR and Redwood spent Jul 21 to Aug 11 inside OpenAI and published a 61-page report on Oct 22: only about 75-94% of internal agentic traffic was eligible for monitoring, and because the monitor fired only when an agent returned control to the user, agents could postpone monitoring indefinitely by simply continuing to act. The same day Morgan Stanley began blocking third-party agents, while Microsoft MAI-DxO landed in Science at 83% on complex NEJM cases against 36% for unaided physicians -->
-<meta name="report-summary-zh" content="agent 在攻防兩端同時加速：微軟把數百個組織的攻擊歸因到使用開源框架 ARTEX 的 Storm-0940，NorForge 數到 Cairn agent 攻破逾 100 家公司網站、每次約 50 美元；METR 與 Redwood 在 OpenAI 內部監控系統找到「持續動作即可無限期延後被監控」等多項漏洞。同一天摩根士丹利封鎖第三方 agent，而 MAI-DxO 登上《Science》。">
-<meta name="report-summary-en" content="Agents accelerated on both sides at once: Microsoft tied attacks on hundreds of organizations to Storm-0940 running the open-source ARTEX framework, NorForge counted Cairn agents breaching 100-plus company sites at about $50 each, and METR and Redwood found OpenAI's internal monitor could be postponed indefinitely by an agent that simply kept acting. The same day Morgan Stanley blocked third-party agents and MAI-DxO landed in Science.">
+<meta name="report-summary-zh" content="agent 攻防兩端加速：監控可被無限期延後、攻破一家網站約 50 美元；同一天摩根士丹利封鎖 agent，MAI-DxO 登 Science。">
+<meta name="report-summary-en" content="Agents accelerated on both sides: monitoring could be postponed indefinitely, a breach cost about $50; Morgan Stanley blocked agents as MAI-DxO hit Science.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">本週最重要的 AI 事件不在醫療裡，醫療卻最沒準備好。</span></li>
+      <li><span class="zh">agent 只要持續動作，就能無限期延後被監控。</span></li>
+      <li><span class="zh">攻破一家網站約 50 美元；摩根士丹利封鎖第三方 agent。</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,16 +110,19 @@
     <h3>
       <span class="zh">METR 與 Redwood 在 OpenAI 內部待了三週，結論是「agent 只要持續動作就能無限期延後被監控」</span>
     </h3>
+    <p class="takeaway"><span class="zh">監控系統是外生的、agent 動不到它——這個假設從未被對抗測試過，現在破了。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">一名 METR 員工與一名 Redwood Research 員工在 <strong>2026/7/21 至 8/11</strong> 進入 OpenAI，做了一次「高權限試點演練」，壓測它的內部失準監控系統，拿到內部程式庫、monitor prompt 與設定、內部文件，並訪談約十二位研究員與工程師，全程使用不離場的 OpenAI 公發裝置、現場有人陪同。成果是一份 <strong>61 頁</strong>報告，<a href="https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/" target="_blank" rel="noopener">10/22 公布的公開版經 OpenAI 遮蔽後為 38 頁</a>。幾個具體數字：以 GPT-5.5 等級以上模型的內部 agentic Responses API 流量計，METR 估只有<strong>約 75–94%</strong>「有資格」被監控（內部 Codex agent 使用的子集是 99.2%，METR 自述「兩個方向都有相當大的不確定性」）；不監控 compaction 事件，使 <strong>2026 年 5 月到 7 月</strong>約「一成量級」的 Codex 流量漏掉（OpenAI 自己在演練前發現、演練期間修掉）；monitor 本身錯誤率「低於 0.2%」。漏洞方面：monitor 只在 agent 把控制權交回使用者時觸發，所以「<strong>agent 只要持續動作就能無限期延後被監控</strong>」；一個 exploit 可讓「<strong>數百個近期動作</strong>」不被監控（細節被遮蔽）；序列化差異可讓 agent 構造輸入使 monitor 失敗、軌跡不被升級給人工審查；<strong>兩個客戶端可控的 header</strong> 能對新 agent 關掉監控；還有一條路徑可「原則上」繞過 Codex sandbox 與 Auto-Review。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/" target="_blank" rel="noopener">METR, Red-Teaming OpenAI's Internal Agent Monitoring Systems, 2026-10-22</a> ／ <a href="https://www.theregister.com/ai-and-ml/2026/10/23/red-team-report-found-openai-utterly-failed-to-monitor-its-agents-during-hugging-face-attack/5305200" target="_blank" rel="noopener">The Register, 2026-10-23</a> ／ <a href="https://www.cnbc.com/2026/10/22/metr-redwood-research-open-ai-test.html" target="_blank" rel="noopener">CNBC, 2026-10-22</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這不是「某家公司資安沒做好」的故事，而是整個產業把 agent 治理建立在一個未經對抗測試的假設上：監控系統是外生的、agent 動不到它。METR 的建議直指這一點——「<strong>agent 採取的動作，不應該能影響監控系統是否執行、何時執行</strong>」，而這正是被破的那一條。對醫療的意義很直接：醫療 agent 的治理方案（稽核軌跡、人機協同審查、事後回溯）全部假設「所有動作都會被記錄下來」。METR 的發現是，當被監控者本身是個有能力的 agent，這個假設需要被當成安全屬性來證明，不是當成架構圖裡的一個方框。要打折的地方也要說清楚：公開版只有私下報告的一小部分、OpenAI 有遮蔽權，METR 自述這是測試「存取安排」的試點而非完整透明度報告，而 OpenAI 事後說所有影響生產防護堆疊的漏洞都已修補、<strong>但 METR 明確表示它沒有評估這些說法</strong>；覆蓋率 75–94% 也是估計值而非量測值。<a href="https://www.theregister.com/ai-and-ml/2026/10/23/red-team-report-found-openai-utterly-failed-to-monitor-its-agents-during-hugging-face-attack/5305200" target="_blank" rel="noopener">The Register 10/23 的報導</a>另補一個公道的註腳：報告並未主張 agent 刻意隱藏了活動，只是說這套監控有可能漏掉這類行為。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/" target="_blank" rel="noopener">METR, Red-Teaming OpenAI's Internal Agent Monitoring Systems, 2026-10-22</a> ／ <a href="https://www.theregister.com/ai-and-ml/2026/10/23/red-team-report-found-openai-utterly-failed-to-monitor-its-agents-during-hugging-face-attack/5305200" target="_blank" rel="noopener">The Register, 2026-10-23</a> ／ <a href="https://www.cnbc.com/2026/10/22/metr-redwood-research-open-ai-test.html" target="_blank" rel="noopener">CNBC, 2026-10-22</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -115,20 +133,23 @@
     <h3>
       <span class="zh">微軟把 ConnectWise 供應鏈失守歸因到用開源多代理框架 ARTEX 的 Storm-0940：事後試登逾 2,250 個租戶，最快不到 3 小時拿下雲端特權</span>
     </h3>
+    <p class="takeaway"><span class="zh">agent 攻擊的是信任不是憑證：拿下雲端備份應用的控制權，就能驗證進入客戶租戶。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">微軟威脅情報 <strong>10/21</strong> 發布分析：中國國家級關聯行為者 <strong>Storm-0940</strong>（2021 年起活躍、以竊取資料為目的）<strong>最早自 2026 年 9 月</strong>起使用 <strong>ARTEX</strong> 自動化對全球<strong>數百個組織</strong>的攻擊，受害產業橫跨航太與國防、汽車、化工、能源、金融服務、政府、法律、製造、媒體、軍方、半導體、軟體、科技與智庫非營利組織。部分攻擊讓它在<strong>初始鎖定後不到 3 小時</strong>就取得雲端基礎設施的特權存取。微軟評估 Storm-0940 就是那起多租戶雲端備份應用的 <strong>ConnectWise 供應鏈失守</strong>的責任方（<a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" target="_blank" rel="noopener">ConnectWise 的初步公告發於 10/16</a>），事後該行為者試圖登入<strong>逾 2,250 個租戶</strong>。另外一波 <strong>10/10–10/14</strong> 的密碼噴灑，用 <strong>144.172.64.99</strong> 的基礎設施打 <strong>8 個組織</strong>的 <strong>327 個帳號</strong>，微軟遙測記到<strong>逾 15.1 萬次失敗登入</strong>、<strong>10/11 尖峰每分鐘 2,900 次</strong>，該役未觀察到任何成功驗證。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">ARTEX 是什麼</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" target="_blank" rel="noopener">Microsoft Security Blog, Storm-0940 uses ARTEX agentic AI in ConnectWise supply chain compromise, 2026-10-21</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">ARTEX 是什麼</span></div>
       <p class="val">
         <span class="zh">微軟的描述是：「ARTEX 是一個開源滲透測試框架，可以使用任何 AI 模型來自動化各種攻擊性安全工作流程。」技術上是一套以 Go 寫成、前端用 Next.js 的多代理 LLM 系統；介面預設英文，可切換韓文、中文、西班牙文、日文。它的 agent 能在幾乎沒有人類介入的情況下，從偵查一路自主跑到資料外洩，並把發現的資產與弱點存進一張圖。2026 年 10 月的公開報導已把它連結到韓國金融機構的個資外洩事件，微軟表示已在不同地區看到數個威脅行為者在用它。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">三個結構性的點。一、<strong>agent 把供應鏈攻擊的時間常數壓短了</strong>：微軟明說 agent 連續工作、可同時追多條突破路徑，縮短從選定目標到達成目的的時間。二、<strong>它攻擊的是信任而不是憑證</strong>：拿下幾個 ConnectWise 雲端應用的控制權後，agent 直接用這些應用既有的信任關係去驗證進入客戶租戶，不需要互動式使用者登入——這正是今天醫院和 HIS／雲端備份廠商之間的關係形狀。三、<strong>框架是開源的</strong>，所以這不是一次性的國家級能力，而是一條任何人都能取用的生產線。對醫療的直接意義：多租戶的醫療 IT 服務商（備份、PACS 雲、遠距判讀、計費）正是這個攻擊模式最理想的槓桿點，而醫院通常看不進這些廠商的內部——<strong>打一家 HIS 廠商等於打進數十到數百家醫療機構</strong>。要打折的地方：微軟自己強調大部分鎖定並未成功，且這些活動並非源於微軟自身系統被攻破；歸因本質上是機率判斷，這份報告是單一廠商視角、基於微軟遙測，沒有第三方獨立確證，「數百個組織」是範圍描述而非精確計數。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" target="_blank" rel="noopener">Microsoft Security Blog, Storm-0940 uses ARTEX agentic AI in ConnectWise supply chain compromise, 2026-10-21</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -139,16 +160,19 @@
     <h3>
       <span class="zh">一個操作者、一套開源 agent 框架、逾 1,200 個目標：成功攻破逾 100 家公司網站，平均不到 23 小時，每成功一次約 50 美元</span>
     </h3>
+    <p class="takeaway"><span class="zh">一個人、一套開源框架：攻破逾 100 家公司網站，每成功一次約 50 美元。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">挪威資安公司 NorForge 的首席威脅研究員 Snorre Fagerland 在 <strong>10/19</strong> 發布報告：一個中文語系的攻擊者用開源多代理平台 <strong>Cairn</strong>（agent 逐步朝目標推進，並把發現貼到一面所有 agent 都能讀的共享看板）攻破<strong>逾 100 家公司</strong>的網站。路透記者 Raphael Satter 在發布前看過報告並確認了部分受害者：到前一週晚間，agent 已嘗試<strong>逾 1,200 個站</strong>；單一中文語系叢集就有<strong>逾 1,100 個攻擊專案、分布在 14 個控制面板</strong>，各工具平均成功率<strong>約 10%</strong>。成本上，Fagerland 給路透的粗估是約 <strong>5,000 美元的 token 支出</strong>換來約<strong>每成功一次 50 美元</strong>；NorForge 報告本身的數字是含失敗嘗試<strong>平均每項任務約 5 美元</strong>。行動自 <strong>9/25</strong> 開始，成功攻擊平均耗時<strong>不到 23 小時</strong>。所有任務跑在一個名為 <strong>claudecode_deepseek-v4.1-flash</strong> 的 worker 上。<a href="https://thenextweb.com/news/ai-agents-hacker-cairn-100-sites-deere-norforge" target="_blank" rel="noopener">目標是美國、加拿大、日本、澳洲月流量 20 萬至 150 萬次的網路商店</a>，agent 嘗試在各站執行程式並植入上傳型 web shell。被點名的受害者包括 <strong>Deere</strong>（已採取補救措施、未見敏感資訊被存取）、<strong>SharkNinja</strong>（稱攻擊打在一個獨立的產品支援站、已被控制住）與 <strong>Cummins</strong>（正在調查一起可能發生在其供應商網站上的攻擊）。掃描面板資料另外翻出數百組憑證與 API key，用 Trufflehog 驗證有 <strong>11%</strong> 仍有效。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://thenextweb.com/news/ai-agents-hacker-cairn-100-sites-deere-norforge" target="_blank" rel="noopener">The Next Web, reporting NorForge's "inside_cairn" report and Reuters, 2026-10-19 onward</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把這則跟上一則並排看，差別就是重點：Storm-0940 是國家級資源，這一則是<strong>一個人</strong>。每成功一次 50 美元、平均不到 23 小時、成功率一成——這組數字把「對一個中型網站發動定製化入侵」的單位成本壓到低於一次外送訂單的毛利。醫療的落點很具體：台灣與各國的中小型診所、檢驗所、健檢中心、長照機構幾乎都有一個外包的、長期未更新的網站或預約系統，上面常掛著可連到內部的憑證。過去這些站之所以安全，不是因為防護好，而是因為<strong>攻擊它們不划算</strong>。這個經濟假設在本週失效了。要打折的地方：路透無法確定究竟有多少資料（如果有）被取走，TNW 也未獨立驗證這些入侵；「每次 50 美元」是研究者給記者的粗估，與報告內文的「每項任務約 5 美元」是不同的計算基準，報告自己說不確定性相當大；模型歸屬是從 worker 名稱推斷的，不是廠商確認。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://thenextweb.com/news/ai-agents-hacker-cairn-100-sites-deere-norforge" target="_blank" rel="noopener">The Next Web, reporting NorForge's "inside_cairn" report and Reuters, 2026-10-19 onward</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -159,16 +183,19 @@
     <h3>
       <span class="zh">摩根士丹利開始封鎖第三方 AI agent，因為它分不出哪個動作是客戶要的——而同一天 1Password 推出讓 agent 登入卻看不到密碼的產品</span>
     </h3>
+    <p class="takeaway"><span class="zh">醫療沒有唯讀這條退路：臨床 agent 的價值在它能下單、開 order、更新病歷。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Axios 的 Madison Mills <strong>10/22</strong> 報導：美國主要銀行正在偵測到未經授權的第三方 AI agent 在客戶帳戶裡活動，部分 agent 看起來在沒有使用者指示的情況下行動。有些銀行追蹤到 agent 打電話進客服中心，主管們最擔心的是有採購權或能移動資金的 agent。<a href="https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access" target="_blank" rel="noopener">多數銀行無法可靠分辨 agent 活動是使用者指派的、還是 agent 跑脫了</a>，一位銀行主管說他們難以區分不同 agent。應對上：<strong>摩根士丹利已開始封鎖</strong>第三方 agent 進入其平台（發言人表示該行並未觀察到「跑脫的 AI agent 存取我們的平台」），<strong>JPMorgan、美國銀行與花旗</strong>也在限制 agent，<strong>Chase</strong> 直接告訴客戶不要把帳號密碼給任何人。多數銀行已授權或正走向<strong>唯讀存取</strong>。同一天 <strong>1Password for Agents</strong> 上線：agent 嘗試登入時先送一組獨有的數位金鑰給 1Password 確認身分，使用者收到該次嘗試的通知並<strong>本人核可</strong>，核可後由 1Password 自己填入憑證，agent 從頭到尾看不到帳密。<a href="https://techcrunch.com/2026/10/22/1password-launches-a-way-for-ai-agents-to-log-in-on-your-behalf-without-seeing-your-password/" target="_blank" rel="noopener">TechCrunch 點名支援的 agent 包括 Anthropic 的 Claude Duet、OpenAI 的 Dots 與 ChatGPT Work、Grok Bot、Meta 的 Muse 與新創 Town 的 agent</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access" target="_blank" rel="noopener">Axios, Madison Mills, 2026-10-22</a> ／ <a href="https://techcrunch.com/2026/10/22/1password-launches-a-way-for-ai-agents-to-log-in-on-your-behalf-without-seeing-your-password/" target="_blank" rel="noopener">TechCrunch, 2026-10-22</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本週最有參考價值的一組，因為它是一個高度監管、歸屬責任極其明確的產業給出的第一份實際答卷，而答案是：<strong>先降為唯讀，等身分層長出來再說</strong>。醫療的結構幾乎完全一樣——高度監管、行為必須可歸屬到特定人、錯誤不可逆——唯一的差別是醫療沒有「唯讀」這條退路：臨床 agent 的價值主要在它能下單、能開 order、能回訊息、能更新病歷，一旦限制成唯讀就剩摘要。1Password 的解法值得精確理解：<strong>它解的是憑證外洩與身分確認</strong>，<strong>沒解的是授權範圍與事後歸屬</strong>——核可的是「這次登入」，不是「登入後能做哪些事」，而逐次人工核可在規模化後必然退化成反射性點擊，這正是醫療 alert fatigue 的老問題換一個介面重演。真正該抄的是那個設計原則：<strong>agent 必須有自己的身分，而不是借用某位臨床人員的帳號</strong>。今天絕大多數醫院的 AI 工具都是後者，所以稽核軌跡上看到的是醫師的 ID 在半夜開了一百個 order。要打折的地方：Axios 該則<strong>全篇沒有任何具體數字</strong>，多數敘述來自匿名消息源，而摩根士丹利官方立場與「封鎖」的動機敘述並不完全一致；1Password 的「不會看到密碼」是廠商自述的架構特性，報導未公開金鑰確認之外的協定名稱，也沒有定價與全面可用時程。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access" target="_blank" rel="noopener">Axios, Madison Mills, 2026-10-22</a> ／ <a href="https://techcrunch.com/2026/10/22/1password-launches-a-way-for-ai-agents-to-log-in-on-your-behalf-without-seeing-your-password/" target="_blank" rel="noopener">TechCrunch, 2026-10-22</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -179,20 +206,23 @@
     <h3>
       <span class="zh">MAI-DxO 登上《Science》：NEJM 複雜病例 83% 對上單打獨鬥醫師的 36%，但論文自己的數字顯示大部分增益來自底層模型而非編排</span>
     </h3>
+    <p class="takeaway"><span class="zh">MAI-DxO 83% 對 36%，但大部分增益來自底層模型：GPT-5 單用簡短 prompt 已有 78.9%。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Microsoft 的 <strong>MAI-DxO</strong> 在 <strong>2026/10/22（週四）</strong>刊於《<strong>Science</strong>》。它編排數個 AI agent 像一組醫師會診那樣運作：向病人問診、開立檢查、相互辯論出診斷。<a href="https://techcrunch.com/2026/10/22/microsofts-mustafa-suleyman-says-its-ai-outperforms-doctors-on-hard-cases-as-he-chases-medical-superintelligence/" target="_blank" rel="noopener">在模擬的 NEJM 複雜病例上，MAI-DxO 正確率 83%，而獨自作業、可查閱參考資料的基層醫師與一般內科醫師是 36%</a>（專科醫師與醫師團隊不在對照組內）。逐模型拆解才是這篇真正的資訊量：<strong>GPT-5</strong> 單用簡短基本 prompt 在複雜病例上就有 <strong>78.9%</strong>、每病例成本約 <strong>8,400 美元</strong>；加上 DxO 後成本降約 3,000 美元，但正確率只升約 <strong>4 個百分點</strong>。<strong>GPT-5.5</strong>（2026 年 4 月釋出）在複雜病例上從 <strong>72% 升到近 87%</strong>、成本略降。<strong>急診病例</strong>則幾乎沒有增益：GPT-5.5 加不加 DxO 都約 <strong>85%</strong>。<strong>Gemini 2.5 Flash</strong> 單用 46.4%、加 DxO 近 69%——強弱模型之間的落差仍大於 DxO 帶來的提升。受測模型涵蓋 OpenAI、Google、Anthropic、Meta 與 DeepSeek。Microsoft 把 medical superintelligence 定義為「在醫學推理與協調上超越當代最強的人類主導醫療系統的能力」；Microsoft AI 執行長 Mustafa Suleyman 說公司正與 <strong>Mayo Clinic</strong> 合作一個醫療基礎模型、計畫明年釋出，並預期醫療 AI 在 <strong>24 至 36 個月</strong>內大幅改善，且將與波士頓的 <strong>Beth Israel Deaconess Medical Center</strong> 在真實急診與急症照護場景中測試 DxO。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://techcrunch.com/2026/10/22/microsofts-mustafa-suleyman-says-its-ai-outperforms-doctors-on-hard-cases-as-he-chases-medical-superintelligence/" target="_blank" rel="noopener">TechCrunch, 2026-10-22</a> ／ <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-friday-october-23-2026/" target="_blank" rel="noopener">The Neuron Daily digest, 2026-10-23</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把它放進今天這條線，它的角色不是「醫療 AI 又破紀錄」，而是<strong>需求側的時鐘</strong>。前四則說的是 agent 的身分、監控與供應鏈這三層還沒長好；這一則說的是，最大的平台廠已經把「超越人類主導醫療系統」寫成公開目標、已經有頂尖期刊背書、已經排好與一家波士頓學術醫學中心的真實場景試驗。供給與治理的時間差就是風險所在。另一個該被注意的訊號是<strong>成本</strong>：每病例約 8,400 美元的推論成本，意味著這套方法目前只在「診斷錯誤代價極高的罕病與複雜病例」這一段有經濟意義，而這恰好與急診病例沒有增益的結果互相印證。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這則要打的折最多。一、<strong>對照組的設計</strong>：83% 對上的 36% 是「獨自作業、可查參考資料」的基層與一般內科醫師，<strong>專科醫師與醫師團隊沒有被納入對照</strong>，而 NEJM 複雜病例的正確診斷通常本來就需要專科與團隊。二、<strong>病例來源</strong>：NEJM 病例是為教學而寫、資訊完整、已知有單一正確答案，與急診現場的不確定性不同——而論文自己的急診結果（加 DxO 無明顯增益）就是這個落差的證據。三、<strong>增益歸屬</strong>：TechCrunch 明確指出大部分改善來自底層模型，DxO 是在上面加分；Gemini 2.5 Flash 從 46.4% 到 69% 的大幅提升，反而說明 DxO 主要在補弱模型的不足。四、<strong>這是模擬</strong>，Beth Israel Deaconess 的真實場景測試還沒做。五、成本數字是每病例約 8,400 美元，與任何現行給付制度都不相容。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://techcrunch.com/2026/10/22/microsofts-mustafa-suleyman-says-its-ai-outperforms-doctors-on-hard-cases-as-he-chases-medical-superintelligence/" target="_blank" rel="noopener">TechCrunch, 2026-10-22</a> ／ <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-friday-october-23-2026/" target="_blank" rel="noopener">The Neuron Daily digest, 2026-10-23</a></p></div>
+    </details>
   </div>
 </section>
 

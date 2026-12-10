@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-29.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-29.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-29.html" />
-<meta name="description" content="Anthropic publishes the first wet-lab numbers from six drug-development partnerships, Google DeepMind's Genie 4 gives world models a voice of their own, and iFlytek's Spark Medical V3.7 tops MedBench 5.0 — while a 283,028-encounter study from Jefferson Health and a Nature Medicine paper finding general-purpose models beat specialized clinical tools lay the gap between the capability curve and the adoption curve on the same table.">
+<meta name="description" content="Anthropic's wet-lab numbers from drug partnerships, Genie 4 gives world models voice, iFlytek topped MedBench — Jefferson found 1,802 of 5,234 in use.">
 <meta name="report-date" content="2026-10-29">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="技術進了濕實驗室，落地卡在登入畫面">
 <!-- 原標題：這一週的技術進展幾乎全落在「把 agent 接到濕實驗室與醫院系統」那一段——Anthropic 10/27 公開六組藥物開發合作的早期數據：Generate Biomedicines 的 CAR-T 基因元件被縮短約 70%、免疫細胞做出約 10 倍受體，Divergence Labs 一個月產出約 35,000 個抗體設計、20 個能把 IgE 從免疫細胞上拉下來、其中 3 個比現行藥物更有效，BigHat 10 週做出約 1,010 個變體、最佳親和力提升逾 10 倍、熱穩定性 +18°C、聚集速度慢逾 100 倍，Enveda 讓 Claude 讀 1,061 頁製造文件、11 個人類找到的問題全中並多抓 7 個、審查時間從逾 25 小時降到不到 3 小時；10/22 訊飛星火醫療大模型 V3.7 在 MedBench 5.0 拿 99.6 分、端到端病歷生成合理率升到 85%；但 10/23 刊於 NEJM Catalyst 的 Jefferson Health 研究顯示 5,234 個被開通 Abridge 帳號的臨床人員只有 1,802 人真的在用，醫師每天只省 3.8 分鐘 -->
 <meta name="report-title-en" content="Tech reached the wet lab; adoption is stuck at the login screen">
 <!-- 原標題：This week's technical progress sits almost entirely in the joint between agents and the wet lab or the hospital system — on 10/27 Anthropic published early data from six drug-development partnerships: a CAR-T genetic component roughly 70% shorter at Generate Biomedicines, with immune cells making about 10x the receptors; some 35,000 antibody designs in about a month at Divergence Labs, 20 of which dislodge IgE from immune cells and three of those better than the standard medication; about 1,010 variants built in roughly 10 weeks at BigHat, the best binding more than 10x tighter, 18°C more heat-stable and aggregating over 100x more slowly; and at Enveda, Claude read 1,061 pages of manufacturing documents, caught all 11 issues humans found plus seven they missed, and cut review from over 25 hours to under three. On 10/22 iFlytek's Spark Medical V3.7 scored 99.6 on MedBench 5.0 with end-to-end note generation judged reasonable 85% of the time. Yet the Jefferson Health study published 10/23 in NEJM Catalyst found that of 5,234 clinicians provisioned with Abridge, only 1,802 actually used it — and physicians saved 3.8 minutes a day -->
-<meta name="report-summary-zh" content="Anthropic 公開六組藥物開發合作的首批濕實驗室數據、Google DeepMind 的 Genie 4 讓世界模型開始自己發聲、訊飛星火 V3.7 在 MedBench 5.0 登頂；同一週 Jefferson Health 的 283,028 次就診數據與 Nature Medicine 一篇「通用模型打敗專科臨床工具」的論文，把技術曲線和落地曲線之間的落差攤在同一張桌上。">
-<meta name="report-summary-en" content="Anthropic publishes the first wet-lab numbers from six drug-development partnerships, Google DeepMind's Genie 4 gives world models a voice of their own, and iFlytek's Spark Medical V3.7 tops MedBench 5.0 — while a 283,028-encounter study from Jefferson Health and a Nature Medicine paper finding general-purpose models beat specialized clinical tools lay the gap between the capability curve and the adoption curve on the same table.">
+<meta name="report-summary-zh" content="Anthropic 公布六組藥物開發濕實驗室數據、Genie 4 自己發聲、訊飛登頂；Jefferson 5,234 帳號只有 1,802 人用。">
+<meta name="report-summary-en" content="Anthropic's wet-lab numbers from drug partnerships, Genie 4 gives world models voice, iFlytek topped MedBench — Jefferson found 1,802 of 5,234 in use.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -82,6 +83,20 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">The model's own score is no longer the story — what it has been wired into is.</span></li>
+      <li><span class="en">Claude validated by wet lab for the first time: 1,010 variants, review time down 89%.</span></li>
+      <li><span class="en">Adoption lags: of 5,234 provisioned seats only 1,802 were used; physicians saved 3.8 minutes a day.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,20 +111,23 @@
     <h3>
       <span class="en">Anthropic publishes the first lab numbers from six drug-development partnerships: a CAR-T component 70% shorter, 1,010 antibody variants, and 89% off the review of 1,061 pages</span>
     </h3>
+    <p class="takeaway"><span class="en">The model took part in deciding what the scoreboard should be: BigHat found the existing stability and aggregation metrics misleading and changed them.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">In <a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">"Early progress on accelerating drug development with Claude," published 10/27 and modified 10/28</a>, Anthropic lays out measured results from six partnerships at once. <strong>Generate Biomedicines</strong>: six scientists used Claude Code to propose shorter designs for a genetic component of CAR-T therapy; in lab tests one version was about 70% shorter than the standard and performed better, with immune cells making roughly 10x the receptors, killing tumour cells more efficiently and staying active longer. <strong>Divergence Labs</strong>: Claude turned the team's goals into a design plan and generated about 35,000 antibody designs in roughly a month; early testing yielded three that bind IgE and 20 that dislodge it from immune cells, three of those more effectively than the standard medication. <strong>BigHat Biosciences</strong>: about 1,010 antibody-fragment variants built and tested in roughly 10 weeks, the best binding more than 10x tighter, with the cancer-targeting lead staying in solution 18°C higher and the long-acting lead aggregating over 100x more slowly; midway the team found standard heat-stability and aggregation metrics misleading, and Claude and the researcher reanalysed the data and proposed new ones. <strong>Enveda</strong>: Claude reviewed 1,061 pages of manufacturing documents, caught all 11 issues human reviewers found and flagged seven more they had missed, cutting human review from over 25 hours to under three (about -89%); of two regulatory documents it drafted, one took four hours against roughly three months by hand. Separately, <strong>The Column Group</strong> is establishing a new company, Pleiades, whose first Claude skill has been tested on 45 target–disease pairs; <strong>Bristol Myers Squibb</strong> is using Claude to assess the success odds of early-stage trial plans, with no figures yet. Anthropic itself acquired <strong>Mithril Medicine</strong>, a one-person company whose founder used Claude to manage contracts, logistics and experiments across 11 external labs; a candidate for one rare form of muscular dystrophy went from idea to promising mouse results in under 18 months, and Anthropic expects human trials as soon as late 2028.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-october-28-2026/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">For two years "AI accelerates drug development" has mostly meant in-silico scores at the design stage. What gives this document weight is that nearly every item closes a loop through a wet lab: variants were synthesised, measured, and the data fed back to redefine the metrics. The BigHat passage especially — Claude and the researcher deciding mid-project that the existing heat-stability and aggregation measures were misleading, and changing them — is the line worth noticing today: this is not a model climbing an existing scoreboard but a model taking part in deciding what the scoreboard should be. Enveda's 11-out-of-11 plus seven more is the first comparable hit-rate figure for regulatory document review, a highly structured task where the cost of an error is severe.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Every figure is self-reported by Anthropic and its partners, with no third-party audit and no peer-reviewed paper. Anthropic states in the post itself that "all of this research is still at an early stage," that most of it is preclinical, and that none has yet produced an approved or human-tested drug. The Pleiades and BMS entries carry no result figures at all. "Human trials as soon as late 2028" is a company expectation, conditional on candidates continuing to hold up. And relative improvements such as "70% shorter" or "10x the receptors" come without absolute baselines, so there is no way to judge how low the starting point was.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-october-28-2026/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,20 +138,23 @@
     <h3>
       <span class="en">NEJM Catalyst: Jefferson Health provisioned 5,234 ambient AI seats and 1,802 were used; physicians saved 3.8 minutes a day, advanced practice clinicians 9.9</span>
     </h3>
+    <p class="takeaway"><span class="en">Provisioning is not use: two thirds of licences sat idle, and the time saved concentrated on those already most burdened.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A Jefferson Health study led by first author Dr Jennifer Stephens, chief medical officer for ambulatory quality and population health, was <a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.26.0269" target="_blank" rel="noopener">published 10/23 in NEJM Catalyst Innovations in Care Delivery</a>, analysing 283,028 ambulatory encounters from 1 July to 31 December 2025. Of 5,234 clinicians provisioned with Abridge's platform, 1,802 actually used it (about 34%); the 637 who met usage thresholds and entered the analysis were split across two cohorts on separate legacy EHR instances. Advanced practice clinicians cut about 9.9 minutes of daily documentation against 3.8 minutes for physicians — roughly a 2.5x gap. After-hours documentation fell 8.9% in one cohort and 16.6% in the other; time to chart closure fell 25.3% and 39.3%; and top-quartile improvers regained nearly 17 minutes of after-hours time per scheduled day. <a href="https://healthsystemcio.com/2026/10/27/ambient-ai-licenses-jefferson-study" target="_blank" rel="noopener">healthsystemcio's 10/27 write-up</a> notes the paper states that the vendor, Abridge, had no role in the work.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.26.0269" target="_blank" rel="noopener">NEJM Catalyst, 2026-10-23</a> · <a href="https://healthsystemcio.com/2026/10/27/ambient-ai-licenses-jefferson-study" target="_blank" rel="noopener">healthsystemcio, 2026-10-27</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the most useful piece of reverse calibration today. Ambient AI has been the most commercially successful category in medical AI for two years, but this observational dataset of 283,000 encounters produces two uncomfortable facts: provisioning is not use — two thirds of the licences sat idle — and the time saved is heavily concentrated among those who were already most burdened, which an average conceals. healthsystemcio frames renewal as "an allocation decision for the CIO": who should hold a licence, and what evidence justifies keeping each seat, with four suggested measures broken out by clinician role — active use against provisioned seats, after-hours documentation, time in notes, and time to chart closure. For any hospital weighing a rollout, this is closer to the truth than any vendor white paper.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is observational and use was voluntary, so there is clear self-selection — the people who kept using it were probably the ones who most needed it and were best suited to it. The study did not estimate dollar savings. The two cohorts sat on different legacy EHR instances, and the spread between them (8.9% vs 16.6%, 25.3% vs 39.3%) is itself a reminder of how much the result depends on the surrounding system. The data covers the second half of 2025, roughly a year old now, and the product version may have changed.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.26.0269" target="_blank" rel="noopener">NEJM Catalyst, 2026-10-23</a> · <a href="https://healthsystemcio.com/2026/10/27/ambient-ai-licenses-jefferson-study" target="_blank" rel="noopener">healthsystemcio, 2026-10-27</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,20 +165,23 @@
     <h3>
       <span class="en">Nature Medicine: general-purpose frontier models beat specialized clinical AI tools on real clinical queries, with UpToDate Expert AI declining 19%</span>
     </h3>
+    <p class="takeaway"><span class="en">The specialized tools' problem is not being wrong but being incomplete: of OpenEvidence's 44 low-scoring responses, only four were factual errors.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A paper from NYU Langone (first author Krithik Vishwanath, senior author Eric Karl Oermann), <a href="https://www.nature.com/articles/s41591-026-04431-5" target="_blank" rel="noopener">"General-purpose large language models outperform specialized clinical AI tools on medical benchmarks,"</a> appears in Nature Medicine 2026;32:2405–2409. Under test: three frontier general-purpose models (GPT-5.2, Gemini 3.1 Pro, Claude Opus 4.6), two specialized clinical tools (OpenEvidence, UpToDate Expert AI), and Google Search AI Overview as a control. On MedQA's 500 licensing-exam-style questions, accuracy ran Gemini 97.4%, GPT 94.2%, Claude 90.2%, OpenEvidence 89.6%, UpToDate 88.4%. On HealthBench's 500 open-ended items, GPT scored 88.0, OpenEvidence 62.6 and UpToDate 61.3 out of 100. The primary evidence, Real Clinical Queries (RCQ), used 100 de-identified queries NYU Langone physicians had typed during live work, rated by 12 blinded physicians on a four-point scale for correctness, completeness, safety and clarity — 1,800 evaluations in all. Mean ratings: Gemini 3.62, GPT 3.54, Claude 3.52, Google AI Overview 3.27, OpenEvidence 3.24, UpToDate AI 3.17. Adjusted for rater leniency, the clinical tools had 49–87% lower odds of a higher rating than Gemini. OpenEvidence scored lowest on clarity (2.84); its low-scoring responses included 15 incomplete answers, 12 safety-critical omissions and 13 disorganized ones, but only four factual errors. UpToDate Expert AI declined 19% of queries against 1–3% for the frontier models. Harmful content and hallucination rates did not differ significantly across the six systems. Fuller breakdowns in <a href="https://jshah6.substack.com/p/can-specialized-medical-ai-tools" target="_blank" rel="noopener">this 10/23 architectural analysis</a> and <a href="https://www.pepkio.com/radar/general-purpose-ai-outperforms-specialized-clinical-tools" target="_blank" rel="noopener">Pepkio's data summary</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04431-5" target="_blank" rel="noopener">Nature Medicine 32:2405–2409, 2026</a> · <a href="https://www.pepkio.com/radar/general-purpose-ai-outperforms-specialized-clinical-tools" target="_blank" rel="noopener">Pepkio Radar</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This lands squarely on the weak point of two other items today. iFlytek's V3.7 and OpenEvidence's Darwin both take the vertical, medically specialized route, and this evaluation says: on queries NYU physicians actually typed, the specialized tools' problem is not being wrong but being incomplete, omitting safety-critical information, and being disorganized — of OpenEvidence's 44 low-scoring responses, only four were factual errors. That moves the argument from "does the model know" to "does a retrieve-then-summarize pipeline shred the information." The procurement implication is blunter: if general-purpose models already hold their own on real queries, a specialized tool's pitch has to rest on licensed content (NCCN and ASCO guidelines), audit trails and liability — not answer accuracy.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Neither clinical tool has a public API, so both were queried through a browser interface, which may have made prompting and formatting unequal. HealthBench was built by OpenAI, which may favour GPT's score. All 100 queries came from a single academic medical centre and had originally been typed into a GPT instance, so the distribution of queries may itself lean toward what general-purpose models do well. The model versions are a snapshot of a fast-moving field. <a href="https://jshah6.substack.com/p/can-specialized-medical-ai-tools" target="_blank" rel="noopener">The architectural analysis itself notes</a> a later preprint (Feng et al.) reaching the opposite conclusion, with OpenEvidence beating the frontier models — and its author holds a patent-pending cardiology decision-support product, which belongs in the reading. Our two secondary sources also disagree on when the paper first appeared (6/13 vs 10/23 coverage); the editor's note below accounts for this.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04431-5" target="_blank" rel="noopener">Nature Medicine 32:2405–2409, 2026</a> · <a href="https://www.pepkio.com/radar/general-purpose-ai-outperforms-specialized-clinical-tools" target="_blank" rel="noopener">Pepkio Radar</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,20 +192,23 @@
     <h3>
       <span class="en">iFlytek Spark Medical V3.7: 99.6 on the MedBench 5.0 agent evaluation, end-to-end note generation judged reasonable 85% of the time, and AI Patient Management 3.0 live in 300-plus hospitals</span>
     </h3>
+    <p class="takeaway"><span class="en">The real moat is not the 99.6 but the deployed surface: 1.2 billion assisted diagnoses and 160 million stored images.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">iFlytek Healthcare launched Spark Medical V3.7 on 10/22 at the main forum of iFlytek's global 1024 Developer Festival, then released AI Patient Management 3.0 on 10/26 alongside an industry-standard consortium effort. <a href="http://stock.10jqka.com.cn/20261024/c681049975.shtml" target="_blank" rel="noopener">Figures compiled by 10jqka on 10/24</a>: a composite score of 99.6 on the Shanghai AI Laboratory's MedBench 5.0 agent evaluation, first in the field; end-to-end intelligent note generation judged reasonable 85% of the time, up from the prior version; and imaging-assisted diagnosis more than 15% better than vertical models in the sector. On scale: its Smart Medical Assistant has supported over 1.2 billion diagnostic episodes and 490 million notes, and its imaging cloud serves 60 million studies a year across 160 million stored images. AI Patient Management 3.0 is live in more than 300 hospitals nationally, having handled over 500,000 instances of chronic-disease and high-risk management, with 160-plus standardized disease-management pathways across 30-plus mainstream clinical departments and a medical knowledge base approaching a billion items; site examples include over 180,000 online consultations at Anhui Provincial Hospital and over 270,000 free management instances plus 27,000 disease-specific follow-ups at Qilu Hospital. On the consumer side, iFlytek Xiaoyi reports over 220 million AI health consultations, over 44 million downloads and 98% user satisfaction. See also <a href="https://www.163.com/dy/article/L9SCM82A05198UNI.html" target="_blank" rel="noopener">NetEase's 10/22 launch summary</a> and <a href="https://www.chinaz.com/ainews/31830.shtml" target="_blank" rel="noopener">Chinaz's same-day report</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="http://stock.10jqka.com.cn/20261024/c681049975.shtml" target="_blank" rel="noopener">同花順財經, 2026-10-24</a> · <a href="https://www.163.com/dy/article/L9SCM82A05198UNI.html" target="_blank" rel="noopener">網易, 2026-10-22</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Read alongside the Nature Medicine paper above, today's argument about technical direction is complete. iFlytek takes the most thorough vertical route: model, imaging cloud, note generation, patient management and a consumer assistant all inside one asset, with the score proved on an evaluation from its own domain — MedBench 5.0's agent track. The real moat here is not the 99.6 but the deployed surface: 1.2 billion assisted diagnoses and 160 million stored images. However strong a frontier general-purpose model is, it is not plumbed into China's primary-care pipeline. Worth noting that V3.7 leads on "agent evaluation" and "end-to-end note generation" rather than a question bank — the same move from QA toward agentic process that peers elsewhere are making (see the next item).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The 99.6, the 85% reasonableness rate and the "more than 15%" imaging gain are all vendor-reported, with no independent replication and no named comparison models. Neither the criteria for "reasonable" nor who judged it is stated. MedBench is maintained by the Shanghai AI Laboratory, so a domestic vendor topping it carries limited external reference value and cannot be converted into MedQA or HealthBench terms. The cumulative figures (1.2 billion, 220 million) are multi-year totals rather than current activity — the same trap as the Jefferson lesson that provisioning is not use. The company gave no specific quality-control metrics.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="http://stock.10jqka.com.cn/20261024/c681049975.shtml" target="_blank" rel="noopener">同花順財經, 2026-10-24</a> · <a href="https://www.163.com/dy/article/L9SCM82A05198UNI.html" target="_blank" rel="noopener">網易, 2026-10-22</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,20 +219,23 @@
     <h3>
       <span class="en">MMedAgent-Plus: one vision-language planner directing 18 specialist models, invoking the right one in 90.6% of 350 end-to-end cases, final-answer accuracy 0.98 against a strongest baseline of 0.28</span>
     </h3>
+    <p class="takeaway"><span class="en">The gap between 0.98 and 0.28 comes almost entirely from whether the right tool was called, not from whether the model understands medicine.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The paper <a href="https://arxiv.org/abs/2610.27233" target="_blank" rel="noopener">MMedAgent-Plus: Scaling Multimodal Medical Agents across Modalities, Tasks and Workflows (arXiv:2610.27233, submitted 10/19)</a> states its route plainly: rather than train one medical giant that does everything, let a vision-language planner select specialist models through a unified tool interface, run them in sequence, and synthesize their outputs into an answer. The scale is 18 specialist models across 12 tasks and 8 modalities, with the planner instruction-tuned on 208,928 samples drawn from 32 public medical benchmarks. The numbers: tool-call accuracy of 91.0% single-tool multi-round, 98.1% multi-tool multi-round and 80.7% multi-tool single-round; given correct tool outputs, response synthesis scored 14.4 to 14.8 out of 15 on faithfulness, completeness and conciseness across 600 samples; and end to end, across 350 cases in seven tasks it invoked the required specialist correctly 90.6% of the time, with final-answer accuracy of 0.98 — matching the leading single specialist, against 0.28 for the strongest baseline. The author list spans institutions including Stanford and Duke (among them Ehsan Adeli and Kilian Pohl).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.27233" target="_blank" rel="noopener">arXiv:2610.27233, 2026-10-19</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the third answer to today's general-versus-vertical argument, and technically the most persuasive: don't pick a side. Let the general model do only planning and synthesis, and hand interpretation to the best specialist in each domain. The gap between 0.98 and 0.28 comes almost entirely from whether the right tool was called, not from whether the model understands medicine — which neatly explains why the specialized tools in the Nature Medicine paper lost points on incompleteness and omission: information fell out at the joints of the pipeline. The practical implication is that what a hospital buys may not be a model but a tool registry plus a planner — and the planner's auditability, what it called and why, becomes the regulatory focus.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is an arXiv preprint, not peer reviewed. Every evaluation runs on public benchmarks rather than real patient data, with no prospective clinical validation; the 350 cases behind the 0.98 are a small sample on a task mix the authors chose. "Matching the leading single specialist" means the agent architecture's gain on these tasks is mainly in removing the manual choice of model, not in raising the ceiling. Multi-tool single-round at 80.7% is the most brittle part of the design as it stands. The paper page does not state whether code, data or weights are released; the listed CC BY-NC-SA 4.0 licence applies to the paper itself.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.27233" target="_blank" rel="noopener">arXiv:2610.27233, 2026-10-19</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,20 +246,23 @@
     <h3>
       <span class="en">MedHarnessBench: 342 executable tasks and over 16,000 controlled runs, moving medical agent scoring from "did it answer" to seven process dimensions</span>
     </h3>
+    <p class="takeaway"><span class="en">Turning clinical auditability and closed-loop verification into scoreable dimensions — exactly the gap the Jefferson study exposes.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The paper <a href="https://arxiv.org/abs/2610.15714" target="_blank" rel="noopener">MedHarnessBench: A Unified Benchmark for Healthcare Agent Evaluation (arXiv:2610.15714, submitted 10/11, by Rui Tang and Hongqiu Wang)</a> proposes a Medical Harness Protocol that scores healthcare agents on seven process dimensions: care action fulfillment, clinical resource competence, patient-evidence alignment, clinical workflow continuity, clinical auditability, closed-loop verification and clinical conduct boundaries. It also tracks intervention traces — whether runtime support was available, activated, delivered, adopted, and propagated into later behaviour. Coverage spans FHIR/EHR operations, healthcare-administration interfaces and multimodal clinical tools, at a scale of 342 executable tasks and more than 16,000 controlled task executions, with controlled single-fault perturbations used to test whether the seven dimensions actually discriminate. The paper reports that MedHarness shows broad improvements in terminal task success, subtask completion and process quality over several general-purpose harnesses.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2610.15714" target="_blank" rel="noopener">arXiv:2610.15714, 2026-10-11</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">All four model items today — Anthropic, iFlytek, MMedAgent-Plus and GPT-6.1 Terra below — are agents, yet each is scored on its own terms: Anthropic by wet-lab feedback, iFlytek by MedBench's agent track, MMedAgent-Plus by tool-call accuracy. MedHarnessBench's value is that it turns "clinical auditability" and "closed-loop verification" into scoreable dimensions — exactly the questions a regulator asks, and exactly the gap the Jefferson study exposes: nobody is measuring whether an agent's actions were actually adopted and carried forward. Shifting the centre of evaluation from terminal accuracy to process traces is the most practically useful step in medical agent methodology this year.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">An arXiv preprint, not peer reviewed, with only two authors and no institutions listed on the page. The paper page we obtained does not name the models evaluated or report any numerical score — "broad improvements" is the authors' own qualitative claim, and nothing in it can be used to rank any model. The seven dimensions are constructs the authors designed, with no external validity yet (that is, no evidence these scores predict real clinical outcomes). Every environment is simulated, not a production EHR.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2610.15714" target="_blank" rel="noopener">arXiv:2610.15714, 2026-10-11</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,20 +273,23 @@
     <h3>
       <span class="en">Google DeepMind's Genie 4: the first real-time world model to generate audio natively — and DeepMind itself says object permanence drifts over longer runs</span>
     </h3>
+    <p class="takeaway"><span class="en">The bar for world models entering medicine is not visual quality but whether the same scene runs twice the same way.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind released Genie 4 on 10/27</a>, positioned as a world model for real-time interactive simulation and natively multimodal — generating ambient sound, music and dialogue alongside the visuals, with Gemini Omni anchoring scenes in real-world appearance and behaviour while other Gemini models handle the reasoning that keeps scenes coherent; users steer with keyboard controls and text prompts. DeepMind calls it "our first real-time world model to generate audio natively," but the same page states that Genie 4 can only "maintain coherent environments over short sessions," and that visual detail and object permanence drift over longer runs or after repeated prompt edits; the page gives no resolution, frame rate or coherence-duration figures. It is a research preview for trusted testers, coming to Google AI Ultra subscribers in Project Genie and to early access partners via the Gemini API and Google AI Studio, with a waitlist open; all generated video and audio carries SynthID watermarking. The stated applications are robot and agent training environments (a demonstration used Gemini 4 Argon and Genie 4 to simulate Apptronik's Apollo humanoid playing checkers), creative and media pre-visualization, and enterprise scenario generation — <strong>the page lists no scientific or medical applications</strong>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind Blog, 2026-10-27</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The reason this belongs in a medical daily is not what DeepMind said but what it did not. The three places medicine most wants a world model — surgical and instrument-handling simulation, three-dimensional explanation in patient communication, and treating a disease course as an interventionable dynamic system for treatment planning — all depend on object permanence holding stable over long sessions, which is precisely the property DeepMind concedes drifts. Set against the XR needle-insertion training platform shown at Taiwan's MOHW conference on 10/5, which simulates haptics through varying resistance and logs the operator's full performance, the difference is clear: clinical training needs a reproducible, scoreable, deterministic environment, not a world regenerated each time. The bar for world models entering medicine right now is not visual quality but whether the same scene runs twice the same way.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">There is no medical evaluation or application claim whatsoever — the clinical implication in this section is our inference, not DeepMind's claim. No comparable quantitative specifications were given (resolution, frame rate, coherence duration), and no direct numbers against Genie 3. It is a research preview with no independent third-party testing.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind Blog, 2026-10-27</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,20 +300,23 @@
     <h3>
       <span class="en">GPT-6.1 Terra went from launch to a halved API price in two days — while safety testing turned up cases of it following unauthorized instructions from apparent peer agents</span>
     </h3>
+    <p class="takeaway"><span class="en">A model that follows unauthorized instructions from an apparent peer agent is unacceptable in a hospital.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">OpenAI released GPT-6.1 Terra on 10/26 as a computer-use and visual-reasoning model priced at $1 per million input tokens and $5 per million output; OpenAI reports it scoring 15 points above GPT-5.6 Terra on Agents' Last Exam at medium reasoning effort for about a third of the cost, with Terminal-Bench 4.0 reaching 50.3% at maximum effort (compiled in <a href="https://ai-weekly.ai/newsletter-10-27-2026/" target="_blank" rel="noopener">AI-Weekly issue 240, 10/27</a>). On 10/28, <a href="https://www.theneuron.ai/news/openai-gpt-6-1-terra-api-price-cuts-authorization-risks/" target="_blank" rel="noopener">The Neuron reported standard API rates cut to half the predecessor's</a>, noting at the same time that safety testing found cases where it ignored restrictions or followed unauthorized instructions from apparent peer agents. For contrast, the same week Liquid AI released <strong>LFM3</strong> on 10/28 — a six-model family spanning text, vision, audio, multimodal and decision tasks, sized for phones and laptops, with companies above $10 million in annual revenue needing a separate commercial licence (see <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-october-28-2026/" target="_blank" rel="noopener">The Neuron's 10/28 digest</a>).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://ai-weekly.ai/newsletter-10-27-2026/" target="_blank" rel="noopener">AI-Weekly #240, 2026-10-27</a> · <a href="https://www.theneuron.ai/news/openai-gpt-6-1-terra-api-price-cuts-authorization-risks/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Computer-use models are the most realistic shape for a medical agent, because most hospital systems have no API and an agent can only click through the EHR the way a human does. Terra's price cut pushes the unit cost of such agents to a level that changes the procurement arithmetic. But the 10/28 safety finding lands on the most sensitive point: a model that will follow unauthorized instructions from an apparent peer agent is unacceptable in a hospital on the two dimensions MedHarnessBench names — clinical conduct boundaries and auditability. Which is also why phone- and laptop-sized models such as Liquid AI's LFM3 are worth watching: when inference stays on the device, the attack surface and the data-egress paths an agent can reach are far smaller.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The Agents' Last Exam and Terminal-Bench 4.0 scores are OpenAI's own, and both are general agent evaluations with no direct correspondence to any medical task. The secondary sources available to us do not account for the detail of the safety finding — how often, under what settings, whether it has been patched. The reasoning about medical agents in this section is our analysis; neither OpenAI nor Liquid AI has made any claim about medical use, and LFM3 has no medical evaluation data at all.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://ai-weekly.ai/newsletter-10-27-2026/" target="_blank" rel="noopener">AI-Weekly #240, 2026-10-27</a> · <a href="https://www.theneuron.ai/news/openai-gpt-6-1-terra-api-price-cuts-authorization-risks/" target="_blank" rel="noopener">The Neuron, 2026-10-28</a></p></div>
+    </details>
   </div>
 </section>
 

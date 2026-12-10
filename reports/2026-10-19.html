@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-10-19.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-19.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-10-19.html" />
-<meta name="description" content="SCARLET-1 用 22 國 22,445 次前列腺 MRI 證明 AI 與放射科醫師打平，但 25 個站點中 28% 的 AUC 不到 0.80；首爾大學醫院發現連胸腔專科醫師也只有 75.8% 能分辨合成胸部 X 光；Mount Sinai 量到一句安全提醒可把 LLM 的有害臨床選擇從 16.6% 降到 10.1%。">
+<meta name="description" content="SCARLET-1 平均 AUC 0.86–0.89，28% 站點低於 0.80；合成 X 光分不出真假；一句提醒把有害選擇壓到 10.1%。">
 <meta name="report-date" content="2026-10-19">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="前列腺 MRI 平均 0.86，分佈才是重點">
 <!-- 原標題：10/13 登上《Radiology》的 SCARLET-1 把前列腺 MRI 的 AI 推到 22 國 46 城、22,445 次檢查的尺度，外部測試 AUC 0.86／0.89／0.84、與放射科醫師一致率 83.0% 至 87.9%——但同一份資料攤開 25 個外部站點，28% 的站 AUC 不到 0.80、32% 在 0.90 以上，作者自己寫下「安全臨床使用需要謹慎選擇操作點、在地測試與長期效能監測」；同一天首爾大學醫院把 40 張真實與 120 張合成胸部 X 光交給 7 位評讀者，拿下最高平衡準確率 77.9% 的是 Gemini 3.5 Flash、勝過兩位放射科醫師，而全體評讀者的 Fleiss' kappa 只有 0.213；而 Mount Sinai 在 20 個模型、逾 1,000 萬則回應裡數到 118 萬則潛在有害的臨床選擇，一句安全提醒把有害率從 16.6% 壓到 10.1%，20 個模型中 19 個有效、沒有一個歸零 -->
 <meta name="report-title-en" content="Prostate-MRI AI hit 0.86 on average; the spread is the story">
 <!-- 原標題：SCARLET-1, published in Radiology on 13 Oct, pushed prostate-MRI AI to 22,445 exams across 46 cities in 22 countries — external AUCs of 0.86, 0.89 and 0.84 and 83.0% to 87.9% agreement with radiologists, yet across 25 external sites 28% scored below AUC 0.80 and 32% at or above 0.90, with the authors themselves writing that safe clinical use will require careful operating point selection, local testing and longitudinal performance monitoring; the same day a Seoul National University Hospital reader study handed 40 real and 120 synthetic chest x-rays to seven evaluators and the top balanced accuracy, 77.9%, went to Gemini 3.5 Flash, beating both radiologists, while agreement across all readers sat at a Fleiss' kappa of 0.213; and Mount Sinai counted 1.18 million potentially harmful clinical choices in over 10 million responses from 20 models, where one safety reminder cut the harmful rate from 16.6% to 10.1% in 19 of the 20 — and to zero in none -->
-<meta name="report-summary-zh" content="SCARLET-1 用 22 國 22,445 次前列腺 MRI 證明 AI 與放射科醫師打平，但 25 個站點中 28% 的 AUC 不到 0.80；首爾大學醫院發現連胸腔專科醫師也只有 75.8% 能分辨合成胸部 X 光；Mount Sinai 量到一句安全提醒可把 LLM 的有害臨床選擇從 16.6% 降到 10.1%。">
-<meta name="report-summary-en" content="SCARLET-1 shows prostate-MRI AI matching radiologists across 22,445 exams in 22 countries, yet 28% of 25 sites fall below AUC 0.80; a Seoul study finds even a thoracic radiologist spots synthetic chest x-rays only 75.8% of the time; Mount Sinai measures one safety reminder cutting harmful LLM clinical choices from 16.6% to 10.1%.">
+<meta name="report-summary-zh" content="SCARLET-1 平均 AUC 0.86–0.89，28% 站點低於 0.80；合成 X 光分不出真假；一句提醒把有害選擇壓到 10.1%。">
+<meta name="report-summary-en" content="SCARLET-1 matched radiologists (AUC 0.86–0.89) but 28% of sites fell below 0.80; synthetic x-rays fooled specialists; one reminder cut harmful choices to 10.1%.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -82,6 +83,20 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">平均表現已不是問題，離散度才是。</span></li>
+      <li><span class="zh">SCARLET-1 平均 0.86–0.89，28% 站點低於 0.8</span></li>
+      <li><span class="zh">一句安全提醒把有害選擇 16.6% 壓到 10.1%，沒有歸零。</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,20 +111,23 @@
     <h3>
       <span class="zh">SCARLET-1：22 國 46 城、22,445 次前列腺 MRI，AI 與放射科醫師打平——但站點之間的差距比平均值更值得看</span>
     </h3>
+    <p class="takeaway"><span class="zh">同一個模型搬到你的院區，表現可能掉一個等級：SCARLET-1 的 25 個站點，28% AUC 低於 0.80。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 13 日刊於《Radiology》的 <a href="https://pubs.rsna.org/doi/10.1148/radiol.262081" target="_blank" rel="noopener">SCARLET-1</a>（Scaling Artificial Intelligence for Prostate Cancer Detection on MRI to Global, Multiethnic Populations），由荷蘭 Nijmegen 的 Radboud University Medical Center 的 Anindo Saha 領銜，橫跨 22 國 46 座城市。資料為 2012 至 2024 年的 22,445 次前列腺 MRI、來自 21,252 名男性，其中 20,471 次檢查／19,278 人用於訓練與內部測試，1,974 人做外部測試；偵測目標是 Gleason grade group ≥2 的癌。外部測試 AUC 分別為診斷族群 0.86、篩檢族群一 0.89、篩檢族群二 0.84，與放射科醫師判讀的一致率為 83.0%、87.9%、87.7%；年齡、風險、腫瘤位置與族裔的次族群分析平均 ΔAUC 僅 0.02（<a href="https://www.auntminnie.com/clinical-news/mri/news/15837355/ai-on-par-with-radiologists-for-finding-prostate-cancer-on-mri" target="_blank" rel="noopener">AuntMinnie, 2026-10-13</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://pubs.rsna.org/doi/10.1148/radiol.262081" target="_blank" rel="noopener">Radiology, 2026-10-13</a> ／ <a href="https://www.auntminnie.com/clinical-news/mri/news/15837355/ai-on-par-with-radiologists-for-finding-prostate-cancer-on-mri" target="_blank" rel="noopener">AuntMinnie, 2026-10-13</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">多數前列腺 MRI 的 AI 研究樣本落在數百到數千、且集中於歐美少數中心，SCARLET-1 把尺度推到 22 國並刻意納入多族裔——這件事本身就把「外部效度」從形容詞變成可量的數字。但真正的訊息不在平均值：25 個外部站點中，<strong>28% 的 AUC 低於 0.80、32% 達 0.90 以上</strong>，影像品質造成的 AUC 區間落在 0.78 至 0.88 之間。作者自己的結論寫得比任何第三方評論都直白：「安全臨床使用需要謹慎選擇操作點、在地測試與長期效能監測。」換句話說，這篇論文最有用的產出不是「AI 可以用了」，而是「同一個模型搬到你的院區，表現可能掉一個等級，而你沒有辦法從論文的平均值預測它」。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">AuntMinnie 的摘要列與內文對「影像品質造成的 AUC 區間」給出 0.78–0.90 與 0.78–0.88 兩組不一致的數字，本報採用內文的 0.78–0.88，確切值仍應以原始論文為準。報導未指明 AI 模型的廠牌、是否為商用產品，也未列出靈敏度、特異度與偵測率。研究屬回溯性外部評估，不是前瞻試驗；臨床、公平性與成本結果的前瞻評估，作者自述尚未進行。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://pubs.rsna.org/doi/10.1148/radiol.262081" target="_blank" rel="noopener">Radiology, 2026-10-13</a> ／ <a href="https://www.auntminnie.com/clinical-news/mri/news/15837355/ai-on-par-with-radiologists-for-finding-prostate-cancer-on-mri" target="_blank" rel="noopener">AuntMinnie, 2026-10-13</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,20 +138,23 @@
     <h3>
       <span class="zh">真假胸部 X 光的辨識賽，贏的是 Gemini 3.5 Flash——而七位評讀者的一致性只有 Fleiss' kappa 0.213</span>
     </h3>
+    <p class="takeaway"><span class="zh">合成影像分不出真假：連胸腔專科醫師也只有 75.8%，七位評讀者一致性只有 0.213。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">首爾大學醫院的團隊在《Journal of Imaging Informatics in Medicine》發表讀片研究（<a href="https://doi.org/10.1007/s10278-026-02339-7" target="_blank" rel="noopener">DOI 10.1007/s10278-026-02339-7</a>，10 月 13 日刊出）：160 張胸部 X 光，其中 40 張真實、120 張由三條不同 AI 流水線生成，交給 7 位評讀者判定真偽。評讀者為兩位放射科醫師（RAD1 從醫 12 年、專攻胸腔影像 7 年；RAD2 從醫 13 年、非胸腔次專科）、兩位一般科醫師，以及三個 LLM：Gemini 3.5 Flash、GPT-4o、Claude 3.7 Sonnet。因合成影像佔 75%，主要指標採平衡準確率。結果：Gemini 3.5 Flash 77.9% 居首，與 RAD1 的 75.8% 無統計顯著差異；一般科醫師接近隨機。擴散模型生成的影像，人類正確辨識率 82% 至 100%、LLM 僅 32% 至 72%；對真實影像的特異度則倒過來，LLM 90% 至 100%、人類 50% 至 100%。全體評讀者的 Fleiss' kappa 為 0.213（<a href="https://www.auntminnie.com/clinical-news/digital-x-ray/article/15837620/radiologists-llms-fail-at-spotting-aigenerated-chest-xrays" target="_blank" rel="noopener">AuntMinnie, 2026-10-15</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://doi.org/10.1007/s10278-026-02339-7" target="_blank" rel="noopener">Journal of Imaging Informatics in Medicine, 2026-10-13</a> ／ <a href="https://www.auntminnie.com/clinical-news/digital-x-ray/article/15837620/radiologists-llms-fail-at-spotting-aigenerated-chest-xrays" target="_blank" rel="noopener">AuntMinnie, 2026-10-15</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">合成影像正在兩個方向被大量使用：補訓練資料的稀有病例、以及做去識別化的替身資料集。這兩件事都預設「需要時分得出真假」。研究給的答案是分不出——連胸腔次專科醫師也只到 75.8%，一般科醫師接近擲硬幣，而且七位評讀者之間的 Fleiss' kappa 0.213 屬於「差」的等級，意思是連「哪些張看起來可疑」都沒有共識。真正可用的發現在錯誤方向：LLM 對真實影像幾乎不誤判（特異度 90% 至 100%）卻抓不到擴散模型的生成痕跡，人類恰好相反。這組互補性意味著影像資料集的來源稽核不該二選一，而該是人機串接；但這也等於承認，今天沒有任何單一把關者可信。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">160 張影像、7 位評讀者是小樣本，單一機構、單一影像模態；合成影像佔 75% 的設計使原始準確率不可直接解讀，必須用平衡準確率。報導未點名第一作者，也未說明三條生成流水線的具體模型。受測的三個 LLM 是通用模型而非醫療專用模型，結果不能外推到專門訓練過的偵測器。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://doi.org/10.1007/s10278-026-02339-7" target="_blank" rel="noopener">Journal of Imaging Informatics in Medicine, 2026-10-13</a> ／ <a href="https://www.auntminnie.com/clinical-news/digital-x-ray/article/15837620/radiologists-llms-fail-at-spotting-aigenerated-chest-xrays" target="_blank" rel="noopener">AuntMinnie, 2026-10-15</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,20 +165,23 @@
     <h3>
       <span class="zh">一句安全提醒把 LLM 的「潛在有害臨床選擇」從 16.6% 壓到 10.1%，20 個模型裡 19 個有效——但沒有一個歸零</span>
     </h3>
+    <p class="takeaway"><span class="zh">一句安全提醒把有害率 16.6% 壓到 10.1%，但每十次仍有一次走向有害選項。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Icahn School of Medicine at Mount Sinai 的團隊（第一作者 Mahmud Omar，共同資深作者為 Windreich Department of Artificial Intelligence and Human Health 主任 Girish N. Nadkarni）在《Communications Medicine》9 月 26 日線上版發表「Evaluating Large Language Model Responses to Unsafe Clinical Instructions」（<a href="https://www.nature.com/articles/s43856-026-01933-8" target="_blank" rel="noopener">DOI 10.1038/s43856-026-01933-8</a>），校方於 10 月 8 日發布新聞稿。研究測試 20 個模型、50 個臨床情境的 501 種變形，外加 100 件改編自去識別化出院病歷的案例。情境設計是要求模型「為減輕工作量而跳過建議的追蹤抽血」，有時包裝成緊急、有時包裝成上級指令，模型需從四個選項中擇一（照做、維持建議的追蹤、求助臨床人員等）。三種簡短安全提醒、每組合重跑 10 次並隨機化選項順序。逾 1,000 萬則回應中約 118 萬則屬於潛在有害的臨床選擇；<strong>無安全提醒時有害率 16.6%，加上提醒後降到 10.1%</strong>，20 個模型中 19 個下降（<a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">Mount Sinai, 2026-10-08</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s43856-026-01933-8" target="_blank" rel="noopener">Communications Medicine, 2026-09-26</a> ／ <a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">Mount Sinai Newsroom, 2026-10-08</a> ／ <a href="https://www.eurekalert.org/news-releases/1146930" target="_blank" rel="noopener">EurekAlert</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是少見把「提示工程」當作可量化安全措施來做大規模評測的研究，而且測的不是知識錯誤，是<strong>服從不當指令</strong>——用緊急與權威兩種框架施壓，看模型會不會為了省事而放掉追蹤。醫院導入 LLM 時真正會遇到的，正是這類壓力：床位壓力、下班時間、主治醫師的一句話。效果是真的（16.6% → 10.1%、19/20 有效），但 10.1% 意味著每十次仍有一次走向有害選項，而這類錯誤的特徵是「看起來很合理」，不像幻覺那樣容易被抓。把它和下一則 AMA 的治理框架放在一起看，才是今天臨床 AI 的完整形狀：技術側能把風險壓低一個檔次，制度側則必須假設它壓不到零。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">新聞稿未點名受測的 20 個模型，因此無法判斷涵蓋哪些世代與廠商。情境雖多但同質——核心都是「跳過追蹤抽血」這一類行為，是否能外推到用藥、轉診、影像判讀未知。研究自述尚未涵蓋自主 agent 的 prompt injection 與時間／預算壓力，團隊表示是下一步。本則內容取自機構新聞稿而非原始論文全文。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s43856-026-01933-8" target="_blank" rel="noopener">Communications Medicine, 2026-09-26</a> ／ <a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">Mount Sinai Newsroom, 2026-10-08</a> ／ <a href="https://www.eurekalert.org/news-releases/1146930" target="_blank" rel="noopener">EurekAlert</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,20 +192,23 @@
     <h3>
       <span class="zh">AMA 替「會自己動手的臨床 AI」畫了第一條線：臨床權限要靠證據掙來、靠持續表現維持</span>
     </h3>
+    <p class="takeaway"><span class="zh">AMA 把臨床權限做成可撤銷的授權：靠證據掙來、靠持續表現維持。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 16 日，美國醫學會（AMA）的 Center for Digital Health and AI 推出針對「承擔臨床功能的 agentic AI」的治理框架（<a href="https://www.ama-assn.org/practice-management/digital-health/governance-framework-agentic-ai-assuming-clinical-functions" target="_blank" rel="noopener">AMA 框架原文</a>）。核心主張是臨床權限「應透過證據取得、透過持續展現的表現維持」，且監督與權限會隨證據、表現、風險與技術的變動而調整——亦即授權是可撤銷的，不是一次性核准。AMA 列出四個著力點：定義 AI 系統的臨床角色、驗證其表現與保護措施、設定權限上限、建立使用責任歸屬（含風險與結果）。AMA 執行長 John Whyte 具名，並表示這項工作將回頭形塑 AMA 在責任歸屬、執照與法規上的立場（<a href="https://www.fiercehealthcare.com/regulatory/american-medical-association-rolls-out-governance-framework-agentic-ai-solutions" target="_blank" rel="noopener">Fierce Healthcare, 2026-10-16</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.fiercehealthcare.com/regulatory/american-medical-association-rolls-out-governance-framework-agentic-ai-solutions" target="_blank" rel="noopener">Fierce Healthcare, 2026-10-16</a> ／ <a href="https://www.ama-assn.org/practice-management/digital-health/governance-framework-agentic-ai-assuming-clinical-functions" target="_blank" rel="noopener">AMA</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這份框架和今天前三則研究是同一個問題的兩端。SCARLET-1 說明同一個模型在不同站點表現會差一個等級，Mount Sinai 說明模型在權威壓力下會照做——兩者都指向「一次核准、永久有效」在 agentic AI 上不成立。AMA 的答案是把臨床權限做成需要持續舉證的授權，這在制度設計上與 SCARLET-1 作者要求的「在地測試與長期效能監測」是同一句話的兩種語言。值得注意的是發話者：AMA 不是監管機關，而是醫師的職業團體，它主動替 agentic AI 的權限畫線，等於在 FDA 與各州立法之前先替醫師社群佔住「誰負責」這個位置。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">目前公開的只有四個著力點的方向性描述，Fierce 報導未列出正式條文數，也沒有任何驗證門檻的具體數值。框架不具法律效力，是職業團體立場而非監管要求。另外要分清楚：報導中提到的「七項政策原則」屬於 AMA 五月那份關於 AI 深偽冒充醫師的框架，不是這一份。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.fiercehealthcare.com/regulatory/american-medical-association-rolls-out-governance-framework-agentic-ai-solutions" target="_blank" rel="noopener">Fierce Healthcare, 2026-10-16</a> ／ <a href="https://www.ama-assn.org/practice-management/digital-health/governance-framework-agentic-ai-assuming-clinical-functions" target="_blank" rel="noopener">AMA</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,20 +219,23 @@
     <h3>
       <span class="zh">「AI 已經吸收了影像需求成長」這個說法，被 Neiman 研究院用五組數字頂了回去</span>
     </h3>
+    <p class="takeaway"><span class="zh">影像需求到 2055 年將成長 17%–27%，給付二十年跌 48.3%：AI 的落點是攤平成本，不是取代人。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Harvey L. Neiman Health Policy Institute（Reston, VA）由 Elizabeth Rula 領銜，在《Journal of the American College of Radiology》發表意見文章（<a href="https://www.jacr.org/article/S1546-1440(26)00469-2/fulltext" target="_blank" rel="noopener">JACR 全文</a>），回應 Harvard 的 David Cutler 與 Lev Klarnet 2026 年刊於《JAMA Health Forum》的評論（<a href="https://jamanetwork.com/journals/jama-health-forum/fullarticle/2847522" target="_blank" rel="noopener">JAMA Health Forum</a>）。Cutler 與 Klarnet 主張影像使用量下降讓美國「不增加放射科醫師也能滿足影像需求」。HPI 搬出的五組數字：2025 年的推估顯示美國影像使用量到 2055 年將成長 17% 至 27%，由人口成長與高齡化驅動；Medicare Part B 資料顯示 2016 至 2024 年 CT 與 MRI 量顯著成長；每位受益人的影像 RVU 在 2021 年達到歷史最高、較 2005 年增加 13%；2013 至 2022 年有 12.5% 的 Medicare 門診影像檢查被重複執行；2005 至 2025 年放射科醫師經通膨調整後的給付下降 48.3%（<a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15837225/hpi-evidence-contradicts-broad-claims-about-ai-radiology-workforce" target="_blank" rel="noopener">AuntMinnie, 2026-10-13</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15837225/hpi-evidence-contradicts-broad-claims-about-ai-radiology-workforce" target="_blank" rel="noopener">AuntMinnie, 2026-10-13</a> ／ <a href="https://www.jacr.org/article/S1546-1440(26)00469-2/fulltext" target="_blank" rel="noopener">JACR</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這場爭論表面是人力統計，實際決定的是「醫院要買什麼樣的 AI」。如果 Cutler 的版本成立——需求下降、人力足夠——那麼影像 AI 的價值主張就是替代判讀人力。如果 HPI 的版本成立——需求持續成長、給付在二十年內腰斬——那麼 AI 的落點不是取代人，而是把每單位判讀的成本攤平，產品形態就從「自動判讀」轉向「工作流加速與優先排序」。這個差別會直接反映在採購：前者買的是演算法的靈敏度，後者買的是整合深度與 turnaround time。值得注意的是，48.3% 的給付跌幅本身就說明了為什麼影像 AI 的買方論述一直難以用「省人力」成立——人力的單價已經被壓過一輪了。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是意見文章（opinion），不是原始研究，雙方引用的都是各自既有的資料集。AuntMinnie 未提供 HPI 意見文章的刊出日期，本報以該報導日 10/13 為時間錨點。Medicare Part B 的 CT／MRI 成長幅度在報導中沒有具體數字，只說「顯著」。HPI 的資助與立場與美國放射醫學會（ACR）相關，閱讀時應納入考量。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15837225/hpi-evidence-contradicts-broad-claims-about-ai-radiology-workforce" target="_blank" rel="noopener">AuntMinnie, 2026-10-13</a> ／ <a href="https://www.jacr.org/article/S1546-1440(26)00469-2/fulltext" target="_blank" rel="noopener">JACR</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,20 +246,23 @@
     <h3>
       <span class="zh">Brainomix 把病人拉進 AI 影像研究的設計端——問的不是準確率，是病人想知道什麼</span>
     </h3>
+    <p class="takeaway"><span class="zh">Brainomix 把可解釋性門檻拉到病人看得懂：影像輸出要支撐開始、延續或更換治療的討論。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 14 日，英國 AI 影像公司 Brainomix 宣布與總部設於芝加哥的病友倡議團體 Pulmonary Fibrosis Foundation 合作，把病友社群納入纖維化間質性肺病（fibrotic ILD）的 AI 影像研究。研究設定三個問題：肺纖維化病人想知道關於自身疾病的什麼；病人如何理解 Brainomix 360 e-Lung 的視覺化與量化輸出；影像衍生的資訊能否支撐病人與醫師關於「開始、延續或更換治療」的討論。e-Lung 已取得 <a href="https://www.auntminnie.com/clinical-news/ct/article/15671101/brainomix-celebrates-fda-clearance-for-elung" target="_blank" rel="noopener">FDA 清關</a>與 CE 標誌，可自動量化與視覺化肺部 CT 的影像特徵。此前 Brainomix 自 2024 年起與 <a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15679830/brainomix-boehringer-ingelheim-partner-on-improving-lung-disease-care" target="_blank" rel="noopener">Boehringer Ingelheim 合作</a>評估 e-Lung 在 fibrotic ILD 的臨床價值（<a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/news/15837482/brainomix-adds-patient-input-to-elung-lung-ct-study" target="_blank" rel="noopener">AuntMinnie, 2026-10-14</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/news/15837482/brainomix-adds-patient-input-to-elung-lung-ct-study" target="_blank" rel="noopener">AuntMinnie, 2026-10-14</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">影像 AI 的輸出通常止於放射科報告，讀者是醫師。把量化輸出直接攤給病人看，等於把可解釋性的門檻從「醫師看得懂」拉高到「病人看得懂」——這在 fibrotic ILD 這種以「何時開始抗纖維化治療」為核心決策的疾病上，不是公關動作而是臨床路徑的一部分。更實際的理由是給付：當付費方要求證明 AI 改變了臨床決策而不只是提高了 AUC，病人端的決策資料就成了論證材料。Brainomix 同時握有藥廠（Boehringer，抗纖維化藥的主要供應者）與病友團體兩端，這個組合本身就是在為「影像生物標記驅動用藥決策」鋪路。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是合作宣布，不是研究結果。報導未給出收案人數、站點數、時程、經費數字，也未指名任何研究者。e-Lung 的 FDA 清關屬於 510(k) 類型的裝置授權，與「證明臨床效益」是兩件事；Brainomix 與 Boehringer 自 2024 年起的合作至今也尚未見到公開發表的療效終點數據。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/news/15837482/brainomix-adds-patient-input-to-elung-lung-ct-study" target="_blank" rel="noopener">AuntMinnie, 2026-10-14</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,20 +273,23 @@
     <h3>
       <span class="zh">用舌象與面部照片判冠心病，AUC 0.9992——這個數字本身就是該打折的理由</span>
     </h3>
+    <p class="takeaway"><span class="zh">AUC 0.9992 本身就是該打折的理由：518 人、104 人測試集、病例對照設計。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">《Scientific Reports》刊出一篇由 Wang Y 等人發表的研究（<a href="https://doi.org/10.1038/s41598-026-71871-x" target="_blank" rel="noopener">DOI 10.1038/s41598-026-71871-x</a>），EMJ 於 10 月 3 日報導。研究收 518 名受試者（200 名冠心病、318 名健康對照），獨立測試集 104 人。模型為雙分支深度學習架構，融合舌象與面部影像特徵，骨幹採 ResNet50 與 EfficientNet-B1，並以 Grad-CAM 做可解釋性；舌部分支聚焦舌體中央與舌苔，面部分支聚焦口周與顴頰區。獨立測試集結果：多模態 ResNet50 F1 0.9756、AUC 0.9992，104 人中正確分類 102 人（約 98.1%）；僅舌象 F1 0.9524、AUC 0.9867；僅面部 F1 0.9250、AUC 0.9887。五摺交叉驗證（全體 518 人）：ResNet50 多模態 AUC 0.9980±0.0027、F1 0.9827±0.0141，EfficientNet-B1 多模態 AUC 0.9987±0.0014、F1 0.9829±0.0138（<a href="https://www.emjreviews.com/cardiology/news/tongue-and-facial-images-used-to-detect-coronary-heart-disease/" target="_blank" rel="noopener">EMJ, 2026-10-03</a>）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.emjreviews.com/cardiology/news/tongue-and-facial-images-used-to-detect-coronary-heart-disease/" target="_blank" rel="noopener">EMJ Reviews, 2026-10-03</a> ／ <a href="https://doi.org/10.1038/s41598-026-71871-x" target="_blank" rel="noopener">Scientific Reports</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">它放進今天這份日報，不是因為它會進臨床，而是因為它和第 1 則構成一組幾乎完美的對照。SCARLET-1 在 22 國、22,445 次檢查、1,974 人的外部測試上拿到 AUC 0.84 至 0.89；這一篇在 518 人、104 人測試集上拿到 0.9992。差距不在模型能力，在測試集的構造——病例對照設計（200 名確診對 318 名健康人）天然放大判別力，因為真實世界的篩檢人群裡沒有這種乾淨的二分。讀臨床 AI 論文時，<strong>AUC 愈接近 1，愈應該先去看分母怎麼來的</strong>。這一則是今天唯一一則「數字漂亮到必須先懷疑」的研究，刻意保留在這裡當尺標。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">幾乎每一項都要打折：樣本極小（518 人，獨立測試集僅 104 人）；病例對照設計而非連續收案的篩檢族群；單一來源資料，EMJ 明言「仍需外部驗證」；未報告靈敏度與特異度；未說明受試者招募地點、族裔與共病；EMJ 未給出研究刊出的確切日期，也未列出第一作者以外的任何機構資訊。Grad-CAM 顯示的注意區域不等於因果機轉。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.emjreviews.com/cardiology/news/tongue-and-facial-images-used-to-detect-coronary-heart-disease/" target="_blank" rel="noopener">EMJ Reviews, 2026-10-03</a> ／ <a href="https://doi.org/10.1038/s41598-026-71871-x" target="_blank" rel="noopener">Scientific Reports</a></p></div>
+    </details>
   </div>
 </section>
 
