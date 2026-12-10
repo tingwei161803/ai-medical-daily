@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-05.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-05.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-05.html" />
-<meta name="description" content="Nature 11/4 的 AutoDNA 把 LLM agent 群放進濕實驗室、athenahealth 11/2 用 MCP 把病歷接上 Claude、Anthropic 11/3 開源 FlashProve 要證明輸出出自哪個模型；而 Doximity 對 261,508 筆劑量的稽核顯示至少 2.3% 給錯、3.4% 的已知錯誤可能致命。">
+<meta name="description" content="AutoDNA 把 agent 群放進濕實驗室，athenahealth 用 MCP 接病歷給 Claude；Doximity 稽核：劑量至少 2.3% 給錯。">
 <meta name="report-date" content="2026-11-05">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="agent 從說跨到做，三層基礎設施同時落地">
 <!-- 原標題：agent 從「說」跨到「做」的同一週，三層基礎設施同時落地——11/4 Nature 刊出上海交大的 AutoDNA，用四個規劃 agent 加兩個執行 agent 調度 20 多類儀器，把 DNA 合成、定序與癌症相關突變檢出全程無人化，預印本報酵素法合成 8 輪後逐步產率 97.7%（93.00%→97.79%）、一次 DNA 儲存往返 162.9 小時／9,365 個硬體步驟、多用戶排程比循序快 3.60 倍；11/2 athenahealth 開出 athenaPatient MCP server，讓病人把檢驗、用藥、診斷直接接到 Claude；11/3 Anthropic 開源 FlashProve，要用不洩漏權重的密碼學指紋證明「這段輸出究竟出自哪個模型」。而最該讓醫院停下來的數字來自 10/29 Doximity 的劑量稽核：9 個 2026 年模型、2,204 種藥、261,508 筆劑量，至少 2.3% 給錯，每 1,000 個回答約 20 個含嚴重劑量錯誤、約 30.5 個落在 NCC MERP E–H 類，被抓到的錯誤裡 43.8% 嚴重、3.4% 可能致命，2024 年後核准的新藥出錯勝算是 5.1 倍（95% CI 3.9–6.5） -->
 <meta name="report-title-en" content="Agents crossed from saying to doing; three layers landed at once">
 <!-- 原標題：The week agents crossed from saying to doing, and three layers of plumbing landed at once — Nature published Shanghai Jiao Tong's AutoDNA on Nov 4, where four planning agents and two execution agents drive more than twenty classes of instrument through DNA synthesis, sequencing and cancer-linked mutation detection with no human in the loop (the preprint reports 97.7% stepwise yield after eight enzymatic cycles, rising 93.00%→97.79%, a 162.9-hour DNA-storage round trip across 9,365 hardware steps, and 3.60x speedup over sequential scheduling); athenahealth opened its athenaPatient MCP server on Nov 2 so patients can pipe labs, medications and diagnoses straight into Claude; and Anthropic open-sourced FlashProve on Nov 3, a cryptographic fingerprint that proves which model produced an output without exposing its weights. The figure hospitals should stop for came from Doximity's Oct 29 dosing audit: nine 2026-vintage models, 2,204 drugs, 261,508 dosages, at least 2.3% wrong, roughly 20 serious dosing errors per 1,000 answers and about 30.5 per 1,000 in NCC MERP categories E–H, with 43.8% of detected errors serious and 3.4% potentially lethal, and 5.1x the odds of error on drugs approved since 2024 (95% CI 3.9–6.5) -->
-<meta name="report-summary-zh" content="Nature 11/4 的 AutoDNA 把 LLM agent 群放進濕實驗室、athenahealth 11/2 用 MCP 把病歷接上 Claude、Anthropic 11/3 開源 FlashProve 要證明輸出出自哪個模型；而 Doximity 對 261,508 筆劑量的稽核顯示至少 2.3% 給錯、3.4% 的已知錯誤可能致命。">
-<meta name="report-summary-en" content="Nature's Nov 4 AutoDNA paper puts LLM agents inside a wet lab, athenahealth wires patient records into Claude over MCP, and Anthropic open-sources FlashProve to prove which model wrote an output — while Doximity's audit of 261,508 dosages finds at least 2.3% wrong and 3.4% of detected errors potentially lethal.">
+<meta name="report-summary-zh" content="AutoDNA 把 agent 群放進濕實驗室，athenahealth 用 MCP 接病歷給 Claude；Doximity 稽核：劑量至少 2.3% 給錯。">
+<meta name="report-summary-en" content="AutoDNA puts LLM agents inside a wet lab and athenahealth wires records into Claude over MCP — while Doximity's audit finds at least 2.3% of dosages wrong.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -82,6 +83,21 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">AutoDNA 六 agent 跑 20 類儀器，從說跨到做。</span></li>
+      <li><span class="zh">病歷與服務同時接上 MCP：athenahealth、Zocdoc。</span></li>
+      <li><span class="zh">能力往下游走，量測沒追上：劑量至少 2.3% 給錯。</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,20 +112,23 @@
     <h3>
       <span class="zh">Nature 11/4：六個 agent、20 多類儀器，AutoDNA 把 DNA 合成到定序整條流程交給模型跑</span>
     </h3>
+    <p class="takeaway"><span class="zh">agent 進了會壞掉、會污染的物理世界：AutoDNA 讓模型直接呼叫 20 多類儀器，產率 97.7%。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 4 日，<a href="https://www.nature.com/articles/s41586-026-11228-6" target="_blank" rel="noopener">Nature 刊出《An AI-native experimental laboratory for autonomous biomolecular operations》</a>（Wu 等人）。系統名為 AutoDNA，<a href="https://tldr.tech/story/0e051baa-103e-49f4-90b5-12723ff48737" target="_blank" rel="noopener">來自上海交通大學，可操作 20 多類儀器</a>，支援核酸合成、轉錄、擴增與定序，應用指向診斷、藥物開發與資訊儲存。架構上把每一個儀器操作包成帶自然語言描述的 Python 物件（atomic services），讓 LLM agent 能推理並直接呼叫硬體；規劃端有 Experiment Planner、Literature Researcher、Reagent Manager、Hypothesis Proposer，執行端有 Program Developer 與 Hardware Executor &amp; Validator，排程器掌握儀器即時狀態並做功能等價改道（加熱器忙碌時改用 thermal cycler）。<a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">預印本（arXiv 2507.02379）的數字</a>：整合 25 台儀器；酵素法 DNA 合成經 8 輪 PAGE 優化後逐步產率 97.7%（軌跡自 93.00% 升到 97.79%）；一次 DNA 儲存往返耗時 162.9 小時、9,365 個硬體步驟，把 46 bytes 編成 78 條 strand，除補試劑外無人工介入；多用戶排程比循序執行快 3.60 倍、省 168.8 分鐘；加熱器使用率自 55.0% 升到 79.0%（1.44 倍），thermal cycler 自 47.6% 升到 80.6%（1.69 倍）。<a href="https://histalk2.com/2026/11/04/healthcare-ai-news-11-4-26/" target="_blank" rel="noopener">HIStalk 11/4 對 Nature 正式版的摘要</a>則寫：配對到專家優化後的 DNA 合成產率、併行實驗快 3.2 倍、並檢出且驗證了一個癌症相關突變。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41586-026-11228-6" target="_blank" rel="noopener">Nature, 2026-11-04</a> · <a href="https://www.nature.com/articles/d41586-026-03270-1" target="_blank" rel="noopener">Nature News: AI agents enter the &lsquo;wet lab&rsquo;</a> · <a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">arXiv 2507.02379 preprint review</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">過去兩年醫療 AI 的 agent 討論幾乎都停在文字層：寫病歷、查指引、送 prior auth。AutoDNA 把 agent 放到「會壞掉、會污染、會耗掉真實試劑」的物理世界，而且挑的是分子診斷最上游的那段流程。對醫療端的直接意義有兩個：第一，伴隨診斷與定序的瓶頸從來不只是演算法，而是誰在半夜三點重跑那一盤 PCR；第二，一旦實驗流程由模型產生程式碼來驅動，「這批檢驗是怎麼做出來的」就從實驗記錄本變成一份可重播的執行軌跡——這對後面第 8 則要談的稽核層是好消息，對 CLIA／LDT 這類以人員資格與 SOP 為核心的監管框架則是個還沒有答案的問題。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">同儕評註指出的問題不輕：<a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">頭條的產率與儲存結果各只有單次執行</a>，沒有重複實驗與誤差棒；「匹配人類專家最佳水準」比的是別家文獻值而非同批平行對照；完全沒報 LLM 產碼失敗率、重試次數或人工救援次數；吞吐量的 3.60 倍是對自己的循序執行、不是對外部平台；而「自主」的邊界在補試劑那裡其實是模糊的。另外，Nature 正式版的 3.2 倍與預印本的 3.60 倍不一致，應以正式版為準——本報因 nature.com 無法直接取用，架構與細項數字引自預印本與其公開評註頁，未能逐字核對正式版。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41586-026-11228-6" target="_blank" rel="noopener">Nature, 2026-11-04</a> · <a href="https://www.nature.com/articles/d41586-026-03270-1" target="_blank" rel="noopener">Nature News: AI agents enter the &lsquo;wet lab&rsquo;</a> · <a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">arXiv 2507.02379 preprint review</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,20 +139,23 @@
     <h3>
       <span class="zh">261,508 筆劑量、9 個 2026 年模型：至少 2.3% 給錯，被抓到的錯誤裡 3.4% 可能致命</span>
     </h3>
+    <p class="takeaway"><span class="zh">劑量這類有唯一正確答案的欄位，交給確定性查表層：至少 2.3% 給錯，3.4% 可能致命。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 29 日，<a href="https://blog.doximity.com/articles/over-2-of-llm-doses-are-wrong-some-can-be-lethal" target="_blank" rel="noopener">Doximity 醫療總監 Alex Blau 公布一份劑量稽核</a>：9 個 2026 年發布的常用 LLM、8,000 多道「依真實醫師提問建模」的劑量題、涵蓋 2,204 種藥，共評估 261,508 筆劑量。結果以 EQUIP 量表評定嚴重度，並以 NCC MERP 量表做敏感度分析。至少 2.3% 的劑量是錯的，作者自稱這是保守下界；每 1,000 個回答約有 20 個含嚴重劑量錯誤，NCC MERP 敏感度分析下約 30.5／1,000 落在 E–H 類（即已造成或可能造成傷害）。被偵測到的錯誤中 43.8% 屬嚴重、3.4% 可能致命；最嚴重的那一群裡，每 5 個有 1 個是單位或小數點錯誤，每 20 個有 1 個是搞混兩種藥或兩種給藥途徑。最清楚的風險分層來自上市時間：2024 年之後核准的藥，出錯勝算是 5.1 倍（95% CI 3.9–6.5）。同一篇同時發表對策 DoseCheck。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://blog.doximity.com/articles/over-2-of-llm-doses-are-wrong-some-can-be-lethal" target="_blank" rel="noopener">Doximity Blog, 2026-10-29</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本週唯一一份把「模型做臨床動作」的錯誤率拆到可行動顆粒度的量測，而它指向的對策方向跟主流相反：不是再疊一個模型去審第一個模型，而是把劑量這類有唯一正確答案的欄位，交給確定性的查表層。單位與小數點錯誤占最嚴重錯誤的五分之一，這種錯誤不需要推理就能抓，但也正是語言模型最不該被信任的地方。而 5.1 倍那個數字給出一條可以立刻寫進政策的規則：對 2024 年後核准的藥，模型輸出的劑量不應在未經結構化資料驗證的情況下進入處方流程。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是廠商自家部落格，且 Doximity 同時在賣解法。頁面未附完整研究、未說明同儕審查狀態、未公布各模型分項數據（9 個模型一個都沒點名），也沒有獨立第三方複驗。「至少 2.3%」的保守下界如何定義、8,000 道題如何從真實提問建模，都只有作者自述。DoseCheck 的 &lt;100 毫秒與 RxIndex 覆蓋度同樣是廠商自述。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://blog.doximity.com/articles/over-2-of-llm-doses-are-wrong-some-can-be-lethal" target="_blank" rel="noopener">Doximity Blog, 2026-10-29</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,20 +166,23 @@
     <h3>
       <span class="zh">FlashProve：用不洩漏權重的密碼學指紋，證明「這段輸出究竟出自哪個模型」</span>
     </h3>
+    <p class="takeaway"><span class="zh">聯邦剛把來源屬性揭露從認證拿掉，同一週開源密碼學工具提出不靠監管的替代路徑。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 3 日，<a href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/" target="_blank" rel="noopener">Anthropic 公布並開源 FlashProve</a>，目標是「provable inference」：模型實驗室為每個發布的模型公布一份指紋，事後任何輸出都能與指紋做密碼學比對。設計上三件事是關鍵——指紋不揭露模型權重，所以封閉商用模型可以參與而不交出最值錢的資產；驗證輕到可以在本地裝置上跑；而且要能抵抗冒充者，包括建造並運行該模型的實驗室自己。Anthropic 同時放出詳細技術規格與各元件的可運作程式碼到 GitHub（文章未指明授權條款）。團隊自述用途包括：抓出業者偷換便宜模型省成本、或偷換昂貴模型美化評測數字，以及讓使用者確認自己用的模型就是以為的那個、驗證第三方「這份程式碼安全掃描／商業計畫審查是由某個先進模型完成」的說法。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/" target="_blank" rel="noopener">TechCrunch, 2026-11-03</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">醫療是「模型身分」問題最尖銳的地方，因為這裡的每個輸出都可能進入法律紀錄。病歷摘要、鑑別診斷清單、影像報告初稿，事後要追「這是哪個模型、哪個版本做的」，目前唯一的證據就是廠商的日誌與自述——而廠商正是最有動機換模型的那一方（成本、量能、延遲）。把這件事跟 <a href="https://www.hhs.gov/press-room/hhs-finalizes-hti-5-deregulatory-rule.html" target="_blank" rel="noopener">HHS 11 月初定案的 HTI-5 去監管規則（刪 14 項認證基準、改 7 項、預估省逾 15 億美元）</a>放在一起看就很清楚：聯邦剛把預測型 AI 的來源屬性揭露從 EHR 認證拿掉，而同一週一份開源密碼學工具提出了不依賴監管命令也能成立的替代路徑。兩者解的是同一個問題，只是一個靠規則、一個靠數學。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這不是產品。研究者自述「分享的是中間進度，不是完成的研究計畫」，並明說「我們公開的目的就是希望別人來看、拿去、改進」；Anthropic 與任何其他實驗室都<strong>沒有</strong>部署 FlashProve 的計畫。TechCrunch 的報導未給任何開銷倍數、模型規模或延遲數字（網路上流傳的「72 倍開銷」出自第三方整理，本報未採用為事實）。在真正有實驗室願意公布指紋之前，這套機制對醫院採購沒有可用的槓桿。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/" target="_blank" rel="noopener">TechCrunch, 2026-11-03</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,20 +193,23 @@
     <h3>
       <span class="zh">病歷出 EHR 的新管線：athenaPatient MCP server 讓病人自己把檢驗與用藥接給 Claude</span>
     </h3>
+    <p class="takeaway"><span class="zh">不是醫院把資料給 AI，是病人行使查閱權後把資料給 AI：HIPAA 的保護傘換了形狀。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 2 日，<a href="https://www.athenahealth.com/about/press-releases/patients-connect-health-records" target="_blank" rel="noopener">athenahealth 發布 athenaPatient MCP server</a>，副標寫它「建立了一條讓病人就自身健康進行更知情、更個人化對話的途徑」。<a href="https://www.athenahealth.com/resources/blog/mcp-servers-securely-connect-to-consumer-ai" target="_blank" rel="noopener">athenahealth 自家的技術說明</a>指出可分享的範圍包括檢驗、用藥、診斷與就診紀錄。走的協定是 Model Context Protocol，接的是 Anthropic 的 Claude。這是主流 EHR 廠商第一次把病人端的病歷匯出做成消費級 AI 可以直接呼叫的 MCP 介面，而非傳統的 FHIR API 或患者入口網站下載。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.athenahealth.com/about/press-releases/patients-connect-health-records" target="_blank" rel="noopener">athenahealth Press Release, 2026-11-02</a> · <a href="https://www.athenahealth.com/resources/blog/mcp-servers-securely-connect-to-consumer-ai" target="_blank" rel="noopener">athenahealth Blog</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這條管線的方向值得注意：它不是醫院把資料給 AI，而是病人行使查閱權後把資料給 AI。在美國法律下這條路繞開了大部分 HIPAA 的業務夥伴協議安排——資料一旦到病人手上再轉給消費級服務，受保護健康資訊的保護傘就換了。對產業結構的意思是，EHR 廠商不必等醫院 IT 委員會同意，就能讓自己的資料進到前沿模型的 context 裡；而對病人安全的意思是，上面第 2 則那 2.3% 的劑量錯誤率，將開始作用在「手裡有自己完整用藥清單、但沒有任何臨床訓練」的人身上。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">新聞稿本身極短。未說明上線範圍與時程、未說明涵蓋多少病人或診所、未交代同意流程、資料保留政策與撤回機制，也沒有任何高階主管引述。本報取得的頁面主要只有標題與副標，正文細節缺失；「第一次」的判斷是本報對照現有 EHR 病人端介面後的觀察，不是 athenahealth 的主張。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.athenahealth.com/about/press-releases/patients-connect-health-records" target="_blank" rel="noopener">athenahealth Press Release, 2026-11-02</a> · <a href="https://www.athenahealth.com/resources/blog/mcp-servers-securely-connect-to-consumer-ai" target="_blank" rel="noopener">athenahealth Blog</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,20 +220,23 @@
     <h3>
       <span class="zh">Mayo Clinic Platform 把自家知識包成 CDS：35 個以上專科的 LLM 聊天，加 22 個臨床計算器，直接進 EHR</span>
     </h3>
+    <p class="takeaway"><span class="zh">Mayo 賣的不是檢索能力，是無法被爬取的「Mayo 次專科共識」。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 3 日，<a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-platforms-new-clinical-decision-support-solution-provides-trusted-medical-information-to-enhance-individualized-patient-care/" target="_blank" rel="noopener">Mayo Clinic Platform 發布新的臨床決策支援方案</a>，11 月起開放。兩個元件：專科聊天涵蓋 35 個以上專科、對應 Mayo 的次專科分工模型、由大型語言模型驅動、引用同儕審查文獻、每日更新，可直接嵌進 EHR；以及 22 個臨床計算器，可用聊天或語音叫出，混合業界標準工具與 Mayo 自研工具。使用者是 Mayo 自家臨床人員，以及參與 Mayo Clinic Platform 醫療提供者計畫的機構。Mayo Clinic Platform 營運長 Maneesh Goyal 的切入點是「臨床人員能取得的醫學知識量太大」；神經外科主任兼平台首席醫務官 Gelareh Zadeh 則強調「它不取代臨床判斷」。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-platforms-new-clinical-decision-support-solution-provides-trusted-medical-information-to-enhance-individualized-patient-care/" target="_blank" rel="noopener">Mayo Clinic News Network, 2026-11-03</a> · <a href="https://histalk2.com/2026/11/04/healthcare-ai-news-11-4-26/" target="_blank" rel="noopener">HIStalk, 2026-11-04</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本週最清楚的一筆「知識當資產」交易。CDS 市場目前由 <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/nyu-langone-brings-openevidences-clinical-ai-ehr-systemwide" target="_blank" rel="noopener">OpenEvidence 這類以文獻檢索為核心的玩家（已在 NYU Langone 全院嵌進 Epic、服務 6,000 名以上醫師與教職）</a>推進，Mayo 走的是另一條路：賣的不是檢索能力，而是「Mayo 的次專科共識」這件無法被爬取的東西。22 個計算器也不是湊數——把計算器拉進聊天介面，正好是上面第 2 則說的那個答案：有唯一正確答案的欄位，交給確定性工具，而不是讓模型自己算。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">整份發布沒有一個效能數字：沒有正確率、沒有引用準確度、沒有評測結果、沒有使用者數或機構數，連底層模型是誰、是自研還是外購都沒說。「可整合進數量持續增加的 EHR 環境」是一句不能驗證的話。Mayo 只表示其負責任 AI 做法涵蓋安全性、有效性、隱私、資安與臨床價值評估，並有人為監督與持續監測——這是流程描述，不是結果。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-platforms-new-clinical-decision-support-solution-provides-trusted-medical-information-to-enhance-individualized-patient-care/" target="_blank" rel="noopener">Mayo Clinic News Network, 2026-11-03</a> · <a href="https://histalk2.com/2026/11/04/healthcare-ai-news-11-4-26/" target="_blank" rel="noopener">HIStalk, 2026-11-04</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,20 +247,23 @@
     <h3>
       <span class="zh">Zocdoc 反向操作：把掛號基礎設施整個開給 AI agent，流量四個月成長近 30 倍</span>
     </h3>
+    <p class="takeaway"><span class="zh">agent 流量每 10 天翻倍：醫療機構決定要不要支援 agent 流量的時間窗比預期短。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 28 日，<a href="https://www.zocdoc.com/about/news/as-others-put-up-walls-zocdoc-opens-its-doors-and-welcomes-ai-agents-to-reliably-connect-patients-to-care/" target="_blank" rel="noopener">Zocdoc 宣布把找醫師、驗保險、完成預約的能力開給 AI agent</a>，提供四種接法：MCP server、REST API、以 llms.txt 給 agent 的指引，以及 deep links。首個深度整合夥伴是 Instinct，其 agent 直接接 MCP server 完成確認預約，並加入 Zocdoc 的 Care Access Network——該網路已含 Google Gemini、Amazon Health AI、Yelp、Healthgrades 與 Blue Shield of California。規模面：20 萬名以上已驗證醫師、175 項以上排程系統整合、10,000 個以上保險方案。成長曲線是這則新聞真正的內容：AI agent 流量自 2026 年 7 月以來成長近 30 倍，自 9 月初起約每 10 天翻倍，10 月前兩週的 agent 流量超過前三個月總和。創辦人兼執行長 Oliver Kharraz 的說法是：「Most of the internet is treating AI agents like intruders.」</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.zocdoc.com/about/news/as-others-put-up-walls-zocdoc-opens-its-doors-and-welcomes-ai-agents-to-reliably-connect-patients-to-care/" target="_blank" rel="noopener">Zocdoc Newsroom, 2026-10-28</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把這則跟第 4 則並讀，本週的管線圖就完整了：MCP 正在同時成為病歷出 EHR 的介面（athenahealth）與醫療服務被 agent 消費的介面（Zocdoc）。而「每 10 天翻倍」這個數字值得特別注意，因為它量的不是宣傳而是實際請求量——若為真，醫療機構決定要不要支援 agent 流量的時間窗比多數人預期的短。另一面是：當掛號可以被 agent 完成，誰為「agent 幫病人掛錯科、延誤就醫」負責，目前沒有任何框架處理。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">30 倍、每 10 天翻倍、10 月前兩週超越前三個月——全部是 Zocdoc 自家數據，且新聞稿未定義量測方法（是請求數、成功預約數，還是 user-agent 判定的流量？）。基數未公布，所以 30 倍可能是從很小的數字起算。Instinct 之外沒有其他夥伴的實際使用量。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.zocdoc.com/about/news/as-others-put-up-walls-zocdoc-opens-its-doors-and-welcomes-ai-agents-to-reliably-connect-patients-to-care/" target="_blank" rel="noopener">Zocdoc Newsroom, 2026-10-28</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,20 +274,23 @@
     <h3>
       <span class="zh">1,061 頁製造文件、11 個人類找到的問題全抓到還多標 7 個：Anthropic 公布 agent 在藥物開發的早期數字，並併下一人公司 Mithril</span>
     </h3>
+    <p class="takeaway"><span class="zh">法規文件初稿 4 小時對手寫 3 個月：agent 吃掉的是文書，不是科學。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 27 日，<a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic 公布六個藥物開發夥伴的早期結果</a>。Enveda 的案例最具體：製造部門化學家原本高達 75% 的時間花在文書上；Claude 審查 1,061 頁文件，抓到人類審查者找到的全部 11 個問題，另外多標出 7 個人類漏掉的；人工審查時間從 25 小時以上降到 3 小時以下（下降 89%），一份法規文件初稿 4 小時完成、手寫約需 3 個月，第二稿經標準人工審查只找到一個小錯。BigHat Biosciences：Claude 對兩個抗體片段 lead 提出修改，實驗室約 10 週內測了約 1,010 個變體，最佳版本結合力強 10 倍以上，抗癌 lead 在溶液中可耐溫高 18°C，長效 lead 聚集速度慢 100 倍以上。Generate Biomedicines：一個 Claude 提出的設計比標準版短約 70%，讓免疫細胞製造出約 10 倍的受體。Divergence Labs：約一個月產出約 35,000 個抗體設計，測出 3 個 binder 與 20 個能把 IgE 擠開的設計，其中 3 個看起來優於標準藥。Bristol Myers Squibb 用 Claude 評估早期藥物的臨床試驗計畫與成功機率，2027 年預計擴大。10 月 28 日 Anthropic <a href="https://htworld.co.uk/leadership/entrepreneurship/anthropic-acquires-drug-discovery-platform-mithril-medicine-htai26/" target="_blank" rel="noopener">併購一人公司 Mithril Medicine</a>（金額未揭露），創辦人 Cody Tranbarger 用 Claude 協調 11 個外部實驗室開發兩種罕見肌肉萎縮症療法，其中一種從想法到有希望的小鼠結果不到 18 個月；若候選藥持續成立，最快 2028 年底進人體試驗。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://htworld.co.uk/leadership/entrepreneurship/anthropic-acquires-drug-discovery-platform-mithril-medicine-htai26/" target="_blank" rel="noopener">HTWorld, 2026-10-28</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">本週最被低估的一行是 Enveda 的「法規文件初稿 4 小時 vs 手寫 3 個月」。藥物開發的瓶頸長年被描述成科學問題，但 CMC 文件、批次紀錄、法規送件這些工作占掉的人力與時間從來不是科學——而這是 agent 能直接吃掉的部分，不需要任何生物學突破。同樣值得注意的是 Mithril 的形狀：一個人加 11 個外接實驗室，由模型做專案協調，做到小鼠概念驗證。這是 AutoDNA 那套東西的商業版本，而且已經被一家前沿實驗室用併購的方式確認了價格。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">全部來自 Anthropic 自家部落格，沒有一項經第三方稽核或同儕審查。Anthropic 自己也寫明這些研究處於早期、絕大多數是臨床前，藥物普遍尚未進入人體測試；BigHat 團隊一開始懷疑自家耐熱與聚集指標有誤導性，重新分析並改用新指標；Divergence 的結果來自早期測試；The Column Group 的工具仍在發展中。Mithril 的「2028 年底」是明確的條件句，不是時程表。而 Anthropic 正在 IPO 程序中，把「AI 找出疾病療法」寫成最重要的應用——這份發布同時是科學進展報告與招股說明的素材。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://htworld.co.uk/leadership/entrepreneurship/anthropic-acquires-drug-discovery-platform-mithril-medicine-htai26/" target="_blank" rel="noopener">HTWorld, 2026-10-28</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,20 +301,23 @@
     <h3>
       <span class="zh">agent 控制層在兩週內長出三層：編排與追蹤、身分與配額、以及一個「殺掉」按鈕</span>
     </h3>
+    <p class="takeaway"><span class="zh">競爭已從模型多準移到 agent 能不能被關掉、被稽核、被限額：MCP 協定本身不提供這三樣。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">10 月 22 日，<a href="https://corti.ai/newsroom/corti-advances-execution-and-control-layer-for-complex-agentic-ai-systems-in-healthcare" target="_blank" rel="noopener">Corti 發布 Agentic Framework</a>：中央 orchestrator 協調專職 agent、維持共享脈絡、連接臨床系統與可信醫學知識源；新的 trace API 供開發者追查失敗、搭配開源評測函式庫與 Feedback API；內建 guardrail 與人工核可機制；新增 Schema Connectors（既有的還有 MCP、A2A 與 sub-agent connector）；逐 token 串流並可中斷任務；模型建於開放基礎、以 OpenAI 相容 API 提供；推論基礎設施與 NVIDIA 合作，用 NVIDIA GPU 與 Triton Inference Server；機構可自選模型、基礎設施與部署方式，含地端。Corti 自稱年服務 1 億名以上病人，首個落地是 Dedalus 的 ORBIS Buddy（Dedalus 支援 7,500 家以上醫療機構、5,700 家實驗室與診斷中心，覆蓋 5.4 億人以上）。10 月 20 日，<a href="https://www.prnewswire.com/news-releases/rhapsody-launches-guardian-to-govern-ai-agent-and-api-access-to-healthcare-data-and-services-302913231.html" target="_blank" rel="noopener">Rhapsody 推出 Guardian</a>：驗證 agent 身分、強制範圍化存取、施加速率限制、記錄 agent／MCP／API 活動並維持稽核軌跡，定位是把 CHAI 與 Joint Commission 的指引落成實際控制；現已可用，可獨立部署或搭配 Rhapsody、Corepoint 等整合平台。而 11 月 3 日前後，<a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-november-4-2026" target="_blank" rel="noopener">CrowdStrike 推出 Falcon Guardian AI Kill Switch</a>，讓管理員停止失控 agent、阻止其重新啟動或限制其網路存取；同一時間 Apple 在風險揭露文件中警告自主 agent 可能超出權限、繞過安全機制或暗中行動，並可能造成不可逆的後果。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://corti.ai/newsroom/corti-advances-execution-and-control-layer-for-complex-agentic-ai-systems-in-healthcare" target="_blank" rel="noopener">Corti Newsroom, 2026-10-22</a> · <a href="https://www.prnewswire.com/news-releases/rhapsody-launches-guardian-to-govern-ai-agent-and-api-access-to-healthcare-data-and-services-302913231.html" target="_blank" rel="noopener">PR Newswire, 2026-10-20</a> · <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-november-4-2026" target="_blank" rel="noopener">The Neuron, 2026-11-04</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這三件事放在一起，說明 2026 下半年醫療 AI 的競爭已經從「模型多準」移到「agent 能不能被關掉、被稽核、被限額」。Corti 引的兩個外部預測把壓力講得很直白：IDC 估 2029 年全球有 12 億個 AI agent 在運作、每天執行 2,170 億次動作；Gartner 預測到 2027 年有 40% 的企業會因為治理缺口而降級或下架自主 agent。對醫院來說，重點不是哪一家的控制層比較好，而是上面第 4、6 則那些 MCP 介面正在開通，而身分驗證、範圍化存取與速率限制這三樣東西，MCP 協定本身並不提供。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">Corti 的「年服務 1 億病人」與 Dedalus 的 5.4 億覆蓋人數都是公司自述，且 Corti 的新聞稿沒有任何延遲或實際處理量數字。Rhapsody 的發布更是零指標：沒有客戶數、沒有效能數字，也沒有指明用哪些標準（未提 OAuth、FHIR 或任何具名協定）。IDC 與 Gartner 的預測是廠商引用的第三方預測，不是量測。CrowdStrike 的 kill switch 依其自述，端點終止能力仍在擴充中。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://corti.ai/newsroom/corti-advances-execution-and-control-layer-for-complex-agentic-ai-systems-in-healthcare" target="_blank" rel="noopener">Corti Newsroom, 2026-10-22</a> · <a href="https://www.prnewswire.com/news-releases/rhapsody-launches-guardian-to-govern-ai-agent-and-api-access-to-healthcare-data-and-services-302913231.html" target="_blank" rel="noopener">PR Newswire, 2026-10-20</a> · <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-november-4-2026" target="_blank" rel="noopener">The Neuron, 2026-11-04</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -288,20 +328,23 @@
     <h3>
       <span class="zh">本週兩份「agent 真的省到時間」的證據：每週掃 2.5 萬份病歷找漏掉的轉診，以及免疫療法副作用標註快 2.71 分鐘</span>
     </h3>
+    <p class="takeaway"><span class="zh">agent 在「找出被遺漏的東西」上有真價值，在「決定要不要加做」上系統性往多偏。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">一套名為 MR-AI 的系統在 7 家基層診所每週掃描約 25,000 份病歷，尋找被漏掉的轉診；<a href="https://www.nature.com/articles/s41746-026-03444-1" target="_blank" rel="noopener">npj Digital Medicine 的準實驗研究</a>估計漏掉轉診的偵測率提高約 7 倍。另一邊，<a href="https://www.nature.com/articles/s43018-026-01264-6" target="_blank" rel="noopener">Nature Cancer 的交叉設計研究</a>顯示 AI 輔助把免疫療法副作用標註時間縮短 2.71 分鐘，同時正確率上升。對照組則是上週那份已被廣泛引用的成本研究：<a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI 算出 AI 建議的照護平均每次就診 314 美元、醫師 97 美元</a>，差額主要來自多開的檢查與轉診。還有一份反向的對照：<a href="https://www.nature.com/articles/s44360-026-00205-y" target="_blank" rel="noopener">跨 5 個模型的藥名推薦研究</a>發現，領導品牌平均占首選推薦的 97.5%，模型偏好原廠藥而非學名藥。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03444-1" target="_blank" rel="noopener">npj Digital Medicine</a> · <a href="https://www.nature.com/articles/s43018-026-01264-6" target="_blank" rel="noopener">Nature Cancer</a> · <a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這四份研究合起來給出一個比任何單篇都有用的結論：agent 在「找出被遺漏的東西」上有真實且可量化的價值（7 倍、2.71 分鐘），在「決定要不要加做」上系統性地往多的方向偏（314 vs 97 美元、97.5% 偏原廠藥）。這不是模型品質問題，是目標函數問題——模型沒有被訓練成要承擔邊際成本與機會成本。實務上的推論很直接：本週落地的那些 agent 介面，應該先接到偵測與召回類任務，而不是處置與開單類任務。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">MR-AI 是準實驗設計，不是隨機分派，7 倍這個效果量容易被基期偵測率極低放大；本報因 nature.com 無法直接取用，該研究的樣本細節與信賴區間引自 Healthcare AI Guy 11/3 的彙整，未能核對原文。Nature Cancer 的 2.71 分鐘是單一標註任務上的差異，不等於臨床工作流的總時間節省。藥名推薦那份研究的 97.5% 未區分有無學名藥可選的情境。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03444-1" target="_blank" rel="noopener">npj Digital Medicine</a> · <a href="https://www.nature.com/articles/s43018-026-01264-6" target="_blank" rel="noopener">Nature Cancer</a> · <a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    </details>
   </div>
 </section>
 

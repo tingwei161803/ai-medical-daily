@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-26.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-26.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-26.html" />
-<meta name="description" content="螞蟻以 MIT 授權開源 560B 醫療模型的同一週，它共同推出的 InclusionMed 評測說最強的模型只有 49.1 分；KMed-31B、John Snow Labs 的決策模型、GPT-6 的蛋白質設計與 Clinical3D-Bench，把「醫療 AI 要多大才夠」推向四個互相矛盾的答案。">
+<meta name="description" content="螞蟻開源 560B 醫療模型同一週，InclusionMed 說最強模型只有 49.1 分；KMed-31B、24 毫秒決策模型與蛋白質設計各給一個答案。">
 <meta name="report-date" content="2026-11-26">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="開放權重進醫療，最強模型僅 49.1 分">
 <!-- 原標題：開放權重這一週真的進了醫療，而同一批人發的評測說最強的模型只有 49.1 分——11/23 螞蟻把 LingSante-3.1-flash（560B 總參數、每 token 活化約 25B、100 萬 token 上下文）與 LingSante-3.1-air-VL（124B／5.5B 活化、256K 上下文）以 MIT 授權放上 Hugging Face 的 inclusionAI，兩張模型卡都明寫研究與評估用、非醫療器材、不得獨立做診斷處方或檢傷；flash 自報 InclusionMed 綜合 45.064、23 個模型設定中第五，而 InclusionMed 這份 11/16 上 arXiv 的評測由螞蟻與史丹佛、哈佛、北京協和等 29 個機構的研究者共同推出，22 個模型的指數落在 17.5 到 49.1 之間、第一名是 Gemini 4 Argon 的 49.1，五個 benchmark 只覆蓋九宮格裡的三格、1,034 個任務有 964 個是英文、338 個可判定國別的任務裡 318 個是美國，而且沒有一個主要評估對病人與公眾的協助。同一週另外三份報告把尺度推向兩端：NAVER 與 KT 的 KMed-31B 用多教師 on-policy 差量蒸餾（MOPD²）把 Gemma-4-31B-IT 的 HealthBench Hard 從 23.80 推到 51.48，但長度校正後只剩 25.25、GPT-5.6-sol 是 41.21；John Snow Labs 11/23 推出醫療決策模型，Small 在九類任務平均 0.917、每筆病歷約 40 毫秒、百萬筆 GPU 成本約 13–15.6 美元，約 300 萬參數的 PHI Guard v0.7 在單一 CPU 執行緒上 1.8 小時掃完百萬筆；OpenAI 11/24 說 GPT-6 用通用推理與程式碼設計蛋白質，322 個 de novo minibinder 在 Onava 的濕實驗室裡 35 個（10.9%）結合到目標，但自己註明這一輪仍靠 Boltz-2、OpenDDE、ESMFold2 篩選、由序列預測結構的 TM-score 只有 0.26 而 ESMFold2 是 0.93。而 11/24 上 arXiv 的 Clinical3D-Bench 把問題問回醫院走廊：3,368 題病房空間推理，最好的閉源模型 53.6%、最好的開源 45.7%、答案先驗基線 40.8%，五位醫師在 400 題子集上 79.0%。 -->
 <meta name="report-title-en" content="Open weights reach medicine; the best model scores 49.1">
 <!-- 原標題：Open weights really did arrive in medicine this week, and the benchmark published alongside them says the best model in the world scores 49.1 out of 100 — on Nov 23 Ant put LingSante-3.1-flash (560B total parameters, about 25B active per token, a 1M-token context) and LingSante-3.1-air-VL (124B total, 5.5B active, 256K context) on Hugging Face under inclusionAI with MIT licences, both model cards stating plainly that these are research models, not medical devices, and must not independently diagnose, prescribe or triage; flash self-reports an InclusionMed composite of 45.064, fifth of 23 model configurations, and InclusionMed itself — posted to arXiv on Nov 16 by Ant with researchers from 29 institutions including Stanford, Harvard and Peking Union Medical College — puts 22 model releases between 17.5 and 49.1, with Gemini 4 Argon top at 49.1, its five benchmarks covering three of nine role-capability cells, 964 of 1,034 tasks in English, 318 of the 338 country-attributable tasks American, and not one of them primarily measuring help for patients and the public. Three more reports the same week pushed scale to both extremes: NAVER and KT's KMed-31B used multi-teacher on-policy delta distillation (MOPD²) to lift Gemma-4-31B-IT on HealthBench Hard from 23.80 to 51.48, but length-adjusted it falls to 25.25 against GPT-5.6-sol's 41.21; John Snow Labs shipped medical decision models on Nov 23, with Small averaging 0.917 across nine clinical task areas at roughly 40 ms per note and $13.00–15.60 of GPU compute per million notes, and a roughly 3-million-parameter PHI Guard v0.7 screening a million notes in about 1.8 hours on one CPU thread; and OpenAI said on Nov 24 that GPT-6 designs proteins with general reasoning and code, 35 of 322 de novo minibinders (10.9%) binding their targets in partner Onava's wet lab — while noting the campaign still leaned on Boltz-2, OpenDDE and ESMFold2 to filter, and that its sequence-to-structure TM-score is 0.26 against ESMFold2's 0.93. Clinical3D-Bench, posted to arXiv on Nov 24, took the question back into the hospital corridor: on 3,368 ward spatial-reasoning items the best proprietary model scores 53.6%, the best open model 45.7%, an answer-prior baseline 40.8%, and five physicians 79.0% on a 400-item subset. -->
-<meta name="report-summary-zh" content="螞蟻以 MIT 授權開源 560B 醫療模型的同一週，它共同推出的 InclusionMed 評測說最強的模型只有 49.1 分；KMed-31B、John Snow Labs 的決策模型、GPT-6 的蛋白質設計與 Clinical3D-Bench，把「醫療 AI 要多大才夠」推向四個互相矛盾的答案。">
-<meta name="report-summary-en" content="In the same week Ant open-sourced a 560B medical model under MIT, the InclusionMed benchmark it co-published put the best model in the world at 49.1 out of 100 — while KMed-31B, John Snow Labs' decision models, GPT-6's protein design and Clinical3D-Bench pushed the question of how big a medical model needs to be towards four contradictory answers.">
+<meta name="report-summary-zh" content="螞蟻開源 560B 醫療模型同一週，InclusionMed 說最強模型只有 49.1 分；KMed-31B、24 毫秒決策模型與蛋白質設計各給一個答案。">
+<meta name="report-summary-en" content="Ant open-sourced a 560B model; InclusionMed put the best at 49.1 of 100, while KMed-31B, 24-ms decision models and GPT-6 protein design gave four answers.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">同時拉開：560B 開源、31B 蒸餾、24 毫秒決策、蛋白質設計。</span></li>
+      <li><span class="zh">每個方向都附一把自己的尺，最大的那把說最強只有 49.1 分。</span></li>
+      <li><span class="zh">22 個模型落在 17.5 到 49.1 分：最前面那個離滿分還一半。</span></li>
+    </ul>
+  </div>
+</section>
 
 <!-- ============ 01 重點新聞 ============ -->
 <section id="top">
@@ -96,10 +111,14 @@
     <h3>
       <span class="zh">螞蟻把 560B 的醫療模型以 MIT 授權放上 Hugging Face，模型卡自己寫「不得獨立做診斷、處方或檢傷」</span>
     </h3>
+    <p class="takeaway"><span class="zh">螞蟻以 MIT 授權開源 560B 醫療模型，但模型卡自己寫「不得獨立做診斷、處方或檢傷」。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 23 日，螞蟻集團宣布百靈醫療健康大模型開源，同日把兩款權重放上 Hugging Face 的 inclusionAI 組織：<a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" target="_blank" rel="noopener">LingSante-3.1-flash</a> 是純文字的深度推理模型，560B 總參數、每 token 活化約 25B、上下文 100 萬 token，架構沿用 Ling-3.1-flash 的 hybrid-linear MoE（63 層 KDA 加 9 層 Gated MLA、512 個 routed expert 中每 token 活化 8 個）；<a href="https://huggingface.co/inclusionAI/LingSante-3.1-air-VL" target="_blank" rel="noopener">LingSante-3.1-air-VL</a> 是原生多模態，124B 總參數、5.5B 活化、256K 上下文，建在 Ling-3.0-flash-VL 之上。兩者<a href="https://technode.global/2026/11/24/ant-group-open-weight-lingsante-medical-ai-models/" target="_blank" rel="noopener">皆為 MIT 授權</a>。<a href="https://www.21jingji.com/article/20261123/herald/2aa126e4459353215c25576a5e8ad1d8.html" target="_blank" rel="noopener">21 世紀經濟報導說這個家族還有三款會分階段釋出</a>：能預測六年內 150 多種疾病風險的 LingSante Pulse、辨識安全與倫理風險的 MedGuard，以及同時處理語音與視覺的即時代理人 LingSante Live。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://technode.global/2026/11/24/ant-group-open-weight-lingsante-medical-ai-models/" target="_blank" rel="noopener">TechNode Global, 2026-11-24</a> · <a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" target="_blank" rel="noopener">Hugging Face: inclusionAI/LingSante-3.1-flash</a> · <a href="https://www.21jingji.com/article/20261123/herald/2aa126e4459353215c25576a5e8ad1d8.html" target="_blank" rel="noopener">21 世紀經濟報導, 2026-11-23</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">在這之前，醫療領域能下載的最強開放權重大致以 Google 的 MedGemma 為代表——<a href="https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/" target="_blank" rel="noopener">今年 1 月 13 日的 MedGemma 1.5 是 4B，刻意做成離線可跑</a>。560B 是另一個量級的東西：它不是給單機跑的，而是把「前沿級醫療模型」這件事從 API 後面搬到任何人都能自架、自己微調、自己審計的位置。MIT 授權尤其關鍵，因為它不限制商業使用、不要求回饋修改，也沒有 Llama 式的使用者數上限。</span>
@@ -108,8 +127,7 @@
       <p class="val">
         <span class="zh">兩張模型卡都把界線寫得比新聞稿清楚：<a href="https://huggingface.co/inclusionAI/LingSante-3.1-air-VL" target="_blank" rel="noopener">這是研究與評估用的模型、不是醫療器材，不得獨立做診斷、處方、治療決定或檢傷，benchmark 與模擬結果不構成臨床有效性的證據</a>。detail 的 benchmark 表在模型卡上是圖片而非文字，所以表內數字無法逐項核對。螞蟻自報的使用規模——<a href="https://technode.global/2026/11/24/ant-group-open-weight-lingsante-medical-ai-models/" target="_blank" rel="noopener">阿福（原 AQ）約 1.5 億使用者、每天近 2,000 萬次諮詢</a>——是公司自己的數字，沒有第三方稽核。而「開源」也不等於「跑得起來」：<a href="https://www.unite.ai/ant-group-begins-open-weight-release-of-lingsante-medical-ai-models/" target="_blank" rel="noopener">unite.ai 整理的服務需求是 air-VL 要四張 141GB 級 GPU 或八張 H100／H800、flash 要八張 H200</a>（該站標示其文章由 AI 生成、經編輯審閱）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://technode.global/2026/11/24/ant-group-open-weight-lingsante-medical-ai-models/" target="_blank" rel="noopener">TechNode Global, 2026-11-24</a> · <a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" target="_blank" rel="noopener">Hugging Face: inclusionAI/LingSante-3.1-flash</a> · <a href="https://www.21jingji.com/article/20261123/herald/2aa126e4459353215c25576a5e8ad1d8.html" target="_blank" rel="noopener">21 世紀經濟報導, 2026-11-23</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,10 +138,14 @@
     <h3>
       <span class="zh">同一週的那把尺：22 個模型落在 17.5 到 49.1 分，第一名是 Gemini 4 Argon，而五個 benchmark 只覆蓋九宮格裡的三格</span>
     </h3>
+    <p class="takeaway"><span class="zh">InclusionMed 的尺：22 個模型落在 17.5 到 49.1 分，第一名 Gemini 4 Argon 49.1。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 16 日上 arXiv 的 <a href="https://www.alphaxiv.org/abs/2611.21218" target="_blank" rel="noopener">InclusionMed: Benchmarking AI for Inclusive Healthcare</a> 由「InclusionMed Collaboration」署名，<a href="https://www.unite.ai/ant-group-begins-open-weight-release-of-lingsante-medical-ai-models/" target="_blank" rel="noopener">unite.ai 說它由螞蟻集團與史丹佛、哈佛、北京協和等 29 個機構的研究者共同推出</a>。它把評測排成「三種醫療角色 × 三種 AI 能力」的九宮格（稱為 Atlas），首發從 388 個候選 benchmark 中經稽核與獨立重現挑出四個公開評測——HealthBench Professional、PhysicianBench、ALE-CLI v1.0: Health and Medicine、CHI-Bench——再加上私有的診斷推理評測 InclusionMed-DxFiles，五者各佔 20%。<a href="https://www.alphaxiv.org/abs/2611.21218" target="_blank" rel="noopener">22 個模型版本的指數落在 17.5 到 49.1（滿分 100）之間：Gemini 4 Argon 49.1 居首、Kimi K3 37.9、GPT-5.6 Luna 36.9</a>；分項上 Claude Opus 5.5 以 55.6 居醫療專業人員類之首、GPT-6 Astra 居推理類之首、Claude Fable 5.1 以 46.1 居代理人類之首。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.alphaxiv.org/abs/2611.21218" target="_blank" rel="noopener">InclusionMed, arXiv:2611.21218, 2026-11-16</a> · <a href="https://arxiv.org/pdf/2611.21218v1" target="_blank" rel="noopener">arXiv PDF</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這份論文最有用的結論不是排名，而是排名會動：<a href="https://www.alphaxiv.org/abs/2611.21218" target="_blank" rel="noopener">換一個醫療角色或一種能力，名次就重排，而前十名的模型在「病人溝通」上的分數全部高於「臨床決策」</a>。它也直接否定了「一個分數決定採購」的做法——指數相近的模型，推估的推論成本差很多。對照本報過去兩天看到的廠商自述數字，這是今年少見的、把方法學和排除標準都寫出來的醫療評測。</span>
@@ -132,8 +154,7 @@
       <p class="val">
         <span class="zh">作者自己列的限制比多數人的批評更嚴厲：<a href="https://www.alphaxiv.org/abs/2611.21218" target="_blank" rel="noopener">五個 benchmark 只覆蓋九宮格裡的三格，沒有一個主要評估「對病人與公眾的協助」；1,034 個任務裡 964 個是英文，338 個可判定國別的任務裡 318 個屬於美國；成本估算排除失敗重跑與評分者、搜尋、工具、沙箱與平台費用；指數是等權平均，不預測臨床成功；也沒有跟 HELM 或 MedHELM 這類既有套件對照過</a>。還有一個結構性問題：螞蟻同時是這份評測的共同推出者與被評測者，而 <a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" target="_blank" rel="noopener">LingSante-3.1-flash 的模型卡自報 InclusionMed 綜合 45.064、23 個模型設定中排第五</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.alphaxiv.org/abs/2611.21218" target="_blank" rel="noopener">InclusionMed, arXiv:2611.21218, 2026-11-16</a> · <a href="https://arxiv.org/pdf/2611.21218v1" target="_blank" rel="noopener">arXiv PDF</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,10 +165,14 @@
     <h3>
       <span class="zh">NAVER 與 KT 用多教師差量蒸餾把 31B 推到 HealthBench Hard 51.48，而論文自己做了長度校正，分數掉回 25.25</span>
     </h3>
+    <p class="takeaway"><span class="zh">KMed-31B 用蒸餾把 HealthBench Hard 推到 51.48，但長度校正後分數掉回 25.25、排名翻轉。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 21 日上 arXiv 的 <a href="https://www.alphaxiv.org/abs/2611.28719" target="_blank" rel="noopener">KMed-31B Technical Report</a>（署名 KMed Team at NAVER，頁面同時出現 NAVER 與 KT 的標誌）提出 MOPD²：多教師 on-policy 差量蒸餾。做法是把醫療訓練切成四類任務、每類訓一個專家模型，然後讓單一學生模型自己生成回答，由各個凍結的專家相對於一個預訓練參考模型提供 token 級回饋；推論時只用學生。基礎模型是開放權重的 Gemma-4-31B-IT。結果是<a href="https://aiweekly.co/alerts/navers-kmed-31b-tops-healthbench-hard-among-tested-models" target="_blank" rel="noopener">HealthBench Hard 非思考模式 22.95 → 41.87、思考模式 23.80 → 51.48；HealthBench Professional 非思考 37.92 → 50.20、思考 41.97 → 59.18</a>。同一套配方換到 Qwen3.8-27B 上也抬升了兩個 HealthBench 分數。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.alphaxiv.org/abs/2611.28719" target="_blank" rel="noopener">KMed-31B Technical Report, arXiv:2611.28719, 2026-11-21</a> · <a href="https://arxiv.org/pdf/2611.28719" target="_blank" rel="noopener">arXiv PDF</a> · <a href="https://aiweekly.co/alerts/navers-kmed-31b-tops-healthbench-hard-among-tested-models" target="_blank" rel="noopener">AI Weekly, 2026-11-25</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本週唯一一份把「為什麼要自己養模型」寫成技術理由而非商業理由的報告：<a href="https://www.alphaxiv.org/abs/2611.28719" target="_blank" rel="noopener">論文寫的動機是院內自建部署</a>，而 31B 是真的能在一家醫院的機房裡跑的尺寸。方法上也值得注意——螞蟻的 <a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" target="_blank" rel="noopener">LingSante-3.1-flash 最後一個訓練階段同樣是多教師 on-policy 蒸餾</a>。兩個團隊在同一週、以相隔十幾倍的參數量，收斂到同一種把多個專家壓進單一模型的技術。</span>
@@ -156,8 +181,7 @@
       <p class="val">
         <span class="zh">這份報告最誠實的一段是自己拆自己的台：<a href="https://www.alphaxiv.org/abs/2611.28719" target="_blank" rel="noopener">未校正的 rubric 分數傾向偏好較長的回答，做長度校正後 HealthBench Hard 非思考模式的 KMed-31B 只有 25.25，而 GPT-5.6-sol 是 41.21、Claude-Opus-5 是 31.97——排名整個翻轉</a>。其他限制也寫得清楚：評分者與 HealthBench 原始報告用的不同；與內部 Mix-RL 基線的比較不是乾淨的因果檢定（兩次訓練起點不同、步數 200 對 100）；思考模式下四個選擇題 benchmark 的變化只在 −0.16 到 +0.26 之間；而「院內部署」這個動機本身並沒有在真實部署中驗證過。權重是否釋出、採什麼授權，頁面沒寫。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.alphaxiv.org/abs/2611.28719" target="_blank" rel="noopener">KMed-31B Technical Report, arXiv:2611.28719, 2026-11-21</a> · <a href="https://arxiv.org/pdf/2611.28719" target="_blank" rel="noopener">arXiv PDF</a> · <a href="https://aiweekly.co/alerts/navers-kmed-31b-tops-healthbench-hard-among-tested-models" target="_blank" rel="noopener">AI Weekly, 2026-11-25</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,10 +192,14 @@
     <h3>
       <span class="zh">把生成拿掉：John Snow Labs 推出醫療「決策模型」，24 毫秒一筆病歷、九類任務平均 0.901，約 300 萬參數的 PHI 檢查器跑在一條 CPU 執行緒上</span>
     </h3>
+    <p class="takeaway"><span class="zh">John Snow Labs 的決策模型不生成文字：Nano 每筆病歷約 24 毫秒，九類任務平均 0.901。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 23 日，John Snow Labs <a href="https://www.globenewswire.com/news-release/2026/11/23/3408483/0/en/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare.html" target="_blank" rel="noopener">發表它稱為首批商用的醫療決策模型（Medical Decision Models）</a>。這類模型不生成文字：給它一份文件和一個有固定答案集的問題，它回傳一個帶機率的型別化答案——是／否、清單中的一項，或量尺上的一級。公司自報的數字是 Medical DM Small 在九類臨床任務上綜合平均 0.917（族群識別 0.958）、Nano 平均 0.901（藥物不良事件 0.972）；Small 在單張 24GB GPU 上約 40 毫秒一筆、百萬筆 10–12 小時、GPU 成本約 13.00–15.60 美元，Nano 約 24 毫秒一筆、6–7 小時、約 7.85–9.42 美元（以每 GPU 小時 1.30 美元計）。另外釋出的 PHI Guard v0.7 用於去識別化品管，主測試集 PR-AUC 0.986、判斷原始病歷是否含 PHI 達 0.9992，約 300 萬參數、在單一 CPU 執行緒上約 1.8 小時掃完百萬筆。執行長 David Talby 的說法是「不該期待一個大模型什麼都做」。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.globenewswire.com/news-release/2026/11/23/3408483/0/en/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare.html" target="_blank" rel="noopener">GlobeNewswire, 2026-11-23</a> · <a href="https://hitconsultant.net/2026/11/23/john-snow-labs-launches-first-commercial-decision-models-healthcare/" target="_blank" rel="noopener">HIT Consultant, 2026-11-23</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本週 560B 那一端最直接的反命題，而且它瞄準的正是醫療 AI 真正的工作量所在：<a href="https://www.globenewswire.com/news-release/2026/11/23/3408483/0/en/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare.html" target="_blank" rel="noopener">癌症登記摘錄、編碼與事前審查、族群識別、藥物不良事件審閱、品質指標審查、臨床試驗資格篩選、去識別化資料品管</a>——這些是重複、結構化、要跑幾百萬筆的判斷，不是需要推理的疑難雜症。固定答案集帶來兩個操作上的好處：不確定的案例可以直接路由給人審，而改判準只要改問題、不必重訓。對照本報 11 月 24 日記的 <a href="https://ai-medical-daily.peteraim.com/reports/2026-11-24.html" target="_blank" rel="noopener">CB Insights Digital Health 50 裡有 26 家做的是減少行政工作</a>，這一塊的單位成本才是生意。</span>
@@ -180,8 +208,7 @@
       <p class="val">
         <span class="zh">所有數字都是廠商自報，沒有第三方稽核，也<a href="https://www.globenewswire.com/news-release/2026/11/23/3408483/0/en/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare.html" target="_blank" rel="noopener">沒有具名客戶</a>。「與五個通用決策模型在八類任務上比較、Small 平均 0.930 最高」這句話裡的五個對照模型沒有一個被點名，所以這個比較無法重現；而最差的分項分數也沒有公布。公告也沒有列價，只給了 GPU 運算成本的估算——那不是客戶付的錢。而 0.917 這種綜合平均會掩蓋分項的差異：公告給了最好的兩個分項（0.958、0.972），沒給最差的。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.globenewswire.com/news-release/2026/11/23/3408483/0/en/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare.html" target="_blank" rel="noopener">GlobeNewswire, 2026-11-23</a> · <a href="https://hitconsultant.net/2026/11/23/john-snow-labs-launches-first-commercial-decision-models-healthcare/" target="_blank" rel="noopener">HIT Consultant, 2026-11-23</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,10 +219,14 @@
     <h3>
       <span class="zh">OpenAI 說 GPT-6 用推理與程式碼就能設計蛋白質：322 個 minibinder 有 35 個（10.9%）在濕實驗室結合到目標，而由序列預測結構的 TM-score 只有 0.26</span>
     </h3>
+    <p class="takeaway"><span class="zh">GPT-6 設計的 322 個 minibinder 有 35 個（10.9%）在濕實驗室結合到目標，但結構預測 TM-score 只有 0.26。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 24 日，OpenAI <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener">發表預印本《GPT-6 as a Universal Foundation Model for Protein Biology: Beyond Specialized Models》</a>，主張 GPT-6 家族能用推理與通用程式碼設計蛋白質結構與胺基酸序列，設計這一步不呼叫專用生物模型。合作夥伴 Onava 負責製造與測試。兩組濕實驗室結果：de novo minibinder 322 個中 35 個（10.9%）結合到目標（VEGF-A 8 個、IL-17A 18 個、PD-L1 5 個、IL-7Rα 3 個、TrkA 1 個）；為既有結構設計新序列的成功率則高得多——MDM2 75/88（85%）、VEGF-A 26/42（62%）、PD-1 8/59（14%）。抗體方向，針對 IL-4Rα 的 VHH loop 182 個中 128 個（70%）顯示結合，五種治療性抗體片段 272 個中 179 個（66%）。計算 benchmark 上，內部研究模型在 30 項 MotifBench 任務上 43.7% 對 RFdiffusion 的 27.8%，PoseBusters 小分子對接 96% 對 DiffDock-L 的 50%。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener">OpenAI, 2026-11-24</a> · <a href="https://aiweekly.co/alerts/openais-gpt-62-hits-109-wet-lab-rate-on-new-minibinders" target="_blank" rel="noopener">AI Weekly, 2026-11-25</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">如果通用模型真的能在專用模型的地盤上做出可用的設計，那麼「每個生醫問題都需要一個領域模型」這個前提就鬆動了——而這正好是本週另外三則消息（LingSante、KMed-31B、Medical DM）全都建立在其上的前提。對照本報記過的 <a href="https://investor.nvidia.com/news/press-release-details/2026/Healthcare-and-Life-Sciences-Leaders-Build-on-NVIDIA-to-Advance-Drug-Discovery-and-Expand-Patient-Care/default.aspx" target="_blank" rel="noopener">NVIDIA 與 UW 蛋白質設計研究所在 10 月 21 日推出的 RFD4-Proteina</a>，兩條路線現在正面撞上。</span>
@@ -204,8 +235,7 @@
       <p class="val">
         <span class="zh">OpenAI 自己把反證寫進公告，而且寫得比標題清楚：<a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener">這一輪仍然靠 Boltz-2、OpenDDE、ESMFold2 來篩選候選，所以並沒有證明端到端、零樣本、不靠專用模型的 de novo 設計；由序列預測完整結構仍是重大弱點，內部模型 TM-score 平均 0.38、GPT-6.2 是 0.26，而 ESMFold2 是 0.93；部分 benchmark 結果可能反映記憶或訓練資料樣態，公開的抗體—標的結構可能在訓練中見過；命中率高度取決於篩選方式與「結合」的定義；而結合只是最早的一步，專一性、穩定性、生物活性、安全性與療效都還沒建立</a>。RFdiffusion 原始研究自報的命中率更高，OpenAI 的計算設計分數也略低於它。此外公告也提到生物安全風險由其 Preparedness Framework 處理，但未說明這批設計的具體審查結果。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener">OpenAI, 2026-11-24</a> · <a href="https://aiweekly.co/alerts/openais-gpt-62-hits-109-wet-lab-rate-on-new-minibinders" target="_blank" rel="noopener">AI Weekly, 2026-11-25</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,10 +246,14 @@
     <h3>
       <span class="zh">把問題問回醫院走廊：3,368 題病房空間推理，最好的閉源模型 53.6%、答案先驗基線 40.8%、五位醫師 79.0%</span>
     </h3>
+    <p class="takeaway"><span class="zh">病房空間推理最好的閉源模型 53.6%，只比猜答案分布的基線 40.8% 好 12.8 個百分點。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 24 日上 arXiv 的 <a href="https://www.alphaxiv.org/abs/2611.32094" target="_blank" rel="noopener">Clinical3D-Bench</a>（Yang Bai、Yingzhi Xia、Ling Lin、Jun Cheng、Lin Fu、Huazhu Fu，隸屬 A*STAR、中國科大與溫州醫科大學）測的不是看片，而是從第一人稱走動影片理解醫院空間：3,368 題、八種題型，取自 16 類病房家族、373 種佈局的 569 段十秒影片，另附 44,750 題的 Clinical3D-45K 訓練集。題型包括物件計數與再識別、燈具歸屬與相似儀器指認、以病人為基準的左右方向、朝向與路線，以及寬度受限通道的通行性（急救車 0.9 公尺、推床 1.2 公尺）。評測 35 個多模態 LLM 的結果：<a href="https://www.alphaxiv.org/abs/2611.32094" target="_blank" rel="noopener">最好的閉源模型 53.6%、最好的開源 45.7%、只猜答案分布的先驗基線 40.8%；32 個開源模型裡有 27 個在「以病人為基準的左右二分」上低於 40%</a>。五位醫師在另取的 400 題子集（每型 50 題）上 79.0%。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.alphaxiv.org/abs/2611.32094" target="_blank" rel="noopener">Clinical3D-Bench, arXiv:2611.32094, 2026-11-24</a> · <a href="https://arxiv.org/abs/2611.32094" target="_blank" rel="noopener">arXiv abstract</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">「最好的閉源 53.6%、先驗基線 40.8%」這組對照是本週最有訊息量的一個數字：差距只有 12.8 個百分點，意思是這些模型對病房空間的理解，比純粹猜答案分布好得不多。而這正是醫療 AI 下一步要去的地方——護理機器人、手術室導航、院內物流、以及任何需要「病人的左邊」而不是「畫面的左邊」的代理人。論文另一個發現更尖銳：<a href="https://www.alphaxiv.org/abs/2611.32094" target="_blank" rel="noopener">「shuffle twins」測試顯示微調後的模型其實大致忽略 3D 地圖輸入——把另一段影片的地圖換進去，準確率幾乎不變</a>。也就是說，它們的進步可能不是學會了空間，而是學會了題型。</span>
@@ -228,8 +262,7 @@
       <p class="val">
         <span class="zh">作者把限制寫得很完整：<a href="https://www.alphaxiv.org/abs/2611.32094" target="_blank" rel="noopener">所有場景都是合成的、靜態的、無人的；訓練集與測試集共用產生器、素材與模板；提出的 GeoJeV 方法（75.7%）依賴估計出來的幾何（VGGT 深度與姿態、偵測、追蹤）；真實影片的評測留待未來；論文未報端到端延遲，而額外的重建與基元計算會增加成本；而這些提升都只是 benchmark 上的提升，沒有臨床驗證</a>。醫師的 79.0% 來自另一個 400 題子集，作者自己提醒不能與全集分數直接比較。微調後的 73.9%／75.7% 看起來超越閉源模型 20 個百分點，但那是在與訓練集同源的測試集上取得的。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.alphaxiv.org/abs/2611.32094" target="_blank" rel="noopener">Clinical3D-Bench, arXiv:2611.32094, 2026-11-24</a> · <a href="https://arxiv.org/abs/2611.32094" target="_blank" rel="noopener">arXiv abstract</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,10 +273,14 @@
     <h3>
       <span class="zh">Phylo 把 1,000 個生醫代理人排成一支隊伍：500 個做 100 種罕病的知識圖譜，50 個把 CYP 抑制預測誤差降 10.2%</span>
     </h3>
+    <p class="takeaway"><span class="zh">Phylo 把 1,000 個生醫代理人排成隊伍：50 個代理人把 CYP 抑制預測誤差降 10.2%。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 25 日，Phylo 在它的 Biomni Lab（公司稱為「Integrated Biology Environment」）上<a href="https://emergent.sh/news/phylo-biomni-swarm-launches-1-000-parallel-ai" target="_blank" rel="noopener">推出 Biomni Swarm</a>：科學家用自然語言給一個領導代理人一個研究目標，它把工作拆成子任務、分派給代理人、監看執行並彙整結果。代理池上限 1,000 個、同時執行 10 個。公司示範了兩件事：500 個代理人建出涵蓋 10 個器官系統、100 種罕見疾病的知識圖譜；一支 50 個代理人的隊伍跑了五輪模型訓練，把 CYP 抑制預測的誤差相對單一代理人基線降低 10.2%。Swarm 目前對 Biomni Lab Pro 與 Team 方案開放 beta。公司另稱每個任務都會記錄所用工具、程式碼、資料來源與執行軌跡。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://emergent.sh/news/phylo-biomni-swarm-launches-1-000-parallel-ai" target="_blank" rel="noopener">Emergent, 2026-11-25</a> · <a href="https://www.prnewswire.com/news-releases/phylos-biomni-lab-to-expand-the-use-of-ai-agents-in-scientific-research-at-bayer-302917080.html" target="_blank" rel="noopener">PR Newswire: Phylo × Bayer, 2026-10-22</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">本週的四種技術路線都在談「模型」，只有這一則談的是「要幾個模型、怎麼排班」。這是代理人這條線在生醫領域從單一助手走向編排層的一步，而編排層能不能算一種技術突破，關鍵在那個 10.2%——如果多代理人只是把同一個模型跑很多次，那它賣的是運算量，不是方法。Phylo 自己提的可追溯紀錄（工具、程式碼、資料來源、執行軌跡）比吞吐量更值得注意：生醫研究的瓶頸從來不是跑得快，而是跑完之後能不能重現。它的客戶名單也已經不只是示範——<a href="https://www.prnewswire.com/news-releases/phylos-biomni-lab-to-expand-the-use-of-ai-agents-in-scientific-research-at-bayer-302917080.html" target="_blank" rel="noopener">10 月 22 日宣布與拜耳的合作，讓拜耳科學家全面使用 Biomni Lab 做文獻綜整與 omics 證據流程</a>。</span>
@@ -252,8 +289,7 @@
       <p class="val">
         <span class="zh">10.2% 與 100 種罕病圖譜都是 Phylo 自己的示範，<a href="https://emergent.sh/news/phylo-biomni-swarm-launches-1-000-parallel-ai" target="_blank" rel="noopener">沒有獨立 benchmark、第三方稽核、同儕審查結果或外部評估者</a>。而且公告沒說 10.2% 是相對還是絕對的降幅——在誤差指標上這兩者差距可以很大。「上限 1,000 個代理人、同時 10 個」也值得算一下：以同時 10 個的併發度跑 500 個代理人，是 50 輪的序列化工作，和「500 個同時思考」是兩回事。拜耳的合作被描述為合作關係，但公告沒有提供任何成果數據。價格也沒公布。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://emergent.sh/news/phylo-biomni-swarm-launches-1-000-parallel-ai" target="_blank" rel="noopener">Emergent, 2026-11-25</a> · <a href="https://www.prnewswire.com/news-releases/phylos-biomni-lab-to-expand-the-use-of-ai-agents-in-scientific-research-at-bayer-302917080.html" target="_blank" rel="noopener">PR Newswire: Phylo × Bayer, 2026-10-22</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,10 +300,14 @@
     <h3>
       <span class="zh">合成影像能不能頂替真病人？PNAS 一篇用計算拓樸學做的統計工具，正在跟 FDA 談上市前後的評估用途</span>
     </h3>
+    <p class="takeaway"><span class="zh">PNAS 的統計工具要回答合成影像能不能頂替真病人，團隊正在跟 FDA 談評估用途。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 23 日，《PNAS》刊出維吉尼亞理工、馬里蘭大學巴爾的摩郡分校、德州理工與普林斯頓合作的研究（DOI 10.1073/pnas.2622414123），提出一套判斷「AI 生成的資料能否頂替病人資料進臨床試驗」的統計方法，結合計算拓樸學與統計學來量測並比較複雜影像資料。團隊的驗證方式是拿合成乳房攝影與真實病人資料對照，看乳癌對不同輻射劑量的反應，以評估合成影像作為人體資料替代品的忠實程度。維吉尼亞理工統計學教授 Yulia R. Gel 與研究生 Jaidev Goel 是作者之一。<a href="https://www.news-medical.net/news/20261124/AI-generated-data-could-accelerate-medical-imaging-trials-with-new-validation-tool.aspx" target="_blank" rel="noopener">News-Medical 11 月 24 日的報導說，團隊正在與 FDA 討論把這個模型客製化用於上市前與上市後的評估</a>。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.news-medical.net/news/20261124/AI-generated-data-could-accelerate-medical-imaging-trials-with-new-validation-tool.aspx" target="_blank" rel="noopener">News-Medical, 2026-11-24（原文：PNAS, 2026-11-23, DOI 10.1073/pnas.2622414123）</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這一週前面七則消息全都在造模型、量模型，只有這一則在處理一個更上游的問題：那些餵給模型、也用來驗證模型的合成資料，憑什麼算數。Clinical3D-Bench 的 3,368 題全部來自合成場景、44,750 題訓練集也是，而作者自己把「場景全是合成、靜態、無人」列為第一條限制——如果有一把尺能說合成資料在哪些統計性質上忠實、在哪些上不忠實，那條限制就從「只能承認」變成「可以量化」。這也是少數在本週出現、而且是同儕審查的技術消息。</span>
@@ -276,8 +316,7 @@
       <p class="val">
         <span class="zh"><a href="https://www.news-medical.net/news/20261124/AI-generated-data-could-accelerate-medical-imaging-trials-with-new-validation-tool.aspx" target="_blank" rel="noopener">News-Medical 的報導沒有給這套方法一個名字，也沒有報任何數值結果</a>——本報沒有取得 PNAS 原文的內容，所以這一則的具體效能無法在此核對，只能照報導寫下方法與驗證方式。報導也沒有限制章節。「與 FDA 討論中」不等於 FDA 接受或採用；本報 11 月 25 日記過 <a href="https://ai-medical-daily.peteraim.com/reports/2026-11-25.html" target="_blank" rel="noopener">FDA 自 11/16 起把公開文件裡的 AI 改寫成 SI、同時明寫不替送件者新增任何義務</a>，所以任何「正在與 FDA 談」的說法，目前都還只是一方的敘述。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.news-medical.net/news/20261124/AI-generated-data-could-accelerate-medical-imaging-trials-with-new-validation-tool.aspx" target="_blank" rel="noopener">News-Medical, 2026-11-24（原文：PNAS, 2026-11-23, DOI 10.1073/pnas.2622414123）</a></p></div>
+    </details>
   </div>
 </section>
 

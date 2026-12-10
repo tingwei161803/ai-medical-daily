@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-02.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-02.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-02.html" />
-<meta name="description" content="A week of clinical evidence: EVLF-FM points its reasoning at the pixel, NEJM AI prices AI's care plans at 3.2x the physician's, and a lung-screening meta-analysis states flatly that the evidence does not support autonomous AI diagnosis.">
+<meta name="description" content="EVLF-FM pins diagnosis to the pixel, NEJM AI prices AI care at 3.2x the physician's, and a lung-screening meta-analysis rejects autonomous AI diagnosis.">
 <meta name="report-date" content="2026-11-02">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="AI 愈來愈會「看」，但完全不會「節制」">
@@ -19,7 +19,7 @@
 <meta name="report-title-en" content="AI is getting better at seeing, and no better at restraint">
 <!-- 原標題：AI is getting better at seeing and no better at restraint — Nature Medicine published Duke-NUS's EVLF-FM on 29 Oct: 1,326,315 training samples, 11 imaging modalities, mean diagnostic accuracy 0.858 / F1 0.797 across 12 internal datasets, mean pixel-level grounding mIOU 0.743 across nine modalities, and 0.954 accuracy on the external HRCTCov19 CT set against MedGemma 27B's 0.874 — yet only 0.481 on RetinalOCT and 0.526 on the US3M ultrasound set in that same external run. Meanwhile a NEJM AI study paired 24 AI systems' assessment-and-plan notes against the treating physician's, case by case: AI ordered $314 of care per visit against the physician's $97, a $216 gap (95% CI 177–257) and roughly 3.2x; in the 133 encounters where physicians ordered no testing at all, the AI systems added tests in 45–79% of them; cost-conscious prompting lowered the ratio in 19 systems but cut diagnostic agreement with physicians in 17 -->
 <meta name="report-summary-zh" content="臨床證據週：EVLF-FM 把診斷證據指到像素，NEJM AI 算出 AI 開的單比醫師貴 3.2 倍，肺癌篩檢統合分析直接寫下「不支持自主 AI 診斷」。">
-<meta name="report-summary-en" content="A week of clinical evidence: EVLF-FM points its reasoning at the pixel, NEJM AI prices AI's care plans at 3.2x the physician's, and a lung-screening meta-analysis states flatly that the evidence does not support autonomous AI diagnosis.">
+<meta name="report-summary-en" content="EVLF-FM pins diagnosis to the pixel, NEJM AI prices AI care at 3.2x the physician's, and a lung-screening meta-analysis rejects autonomous AI diagnosis.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Sharper sight: EVLF-FM pins its diagnosis to the pixel.</span></li>
+      <li><span class="en">A bigger bill: AI plans averaged $314 per visit against the physician's $97.</span></li>
+      <li><span class="en">Lung screening meta-analysis: no support for autonomous AI diagnosis.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,20 +110,23 @@
     <h3>
       <span class="en">EVLF-FM: eleven imaging modalities, one model, and the evidence pinned to the pixel</span>
     </h3>
+    <p class="takeaway"><span class="en">What regulators want is not accuracy but 'which pixels said so' — EVLF-FM trains on grounding, yet external zero-shot results are wildly uneven.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en"><a href="https://www.nature.com/articles/s41591-026-04655-5" target="_blank" rel="noopener">Nature Medicine published</a> "A clinical multimodal vision language foundation model with fine-grain explainability" on 29 October, first-authored by Yang Bai with Daniel Shu Wei Ting of Duke-NUS and the Singapore National Eye Centre as senior author, 43 authors in all. The <a href="https://arxiv.org/abs/2509.24231" target="_blank" rel="noopener">arXiv preprint</a> puts the training set at 1,326,315 samples — 554,391 diagnostic, 415,378 grounding, 208,230 visual question answering — drawn from 23 datasets across 11 imaging modalities (CT, MRI, X-ray, ultrasound, PET, histopathology, dermatoscopy, colour fundus, OCT, endoscopy among them) and six specialties: dermatology, hepatology, ophthalmology, pathology, pulmonology and radiology. Mean diagnostic accuracy across 12 internal datasets is 0.858 with F1 0.797, ahead of DINO (0.813 / 0.730), ViT (0.807 / 0.712), InternVL 8B (0.766 / 0.648) and LLaVA v1.5 13B (0.759 / 0.624). Pixel-level grounding averages mIOU 0.743 and Acc@0.5 0.837 across nine modalities, reaching 0.934 on X-ray, 0.866 on dermatoscopy and 0.821 on ultrasound. External validation ran on 8,884 independent samples from 10 further datasets in five modalities. The <a href="https://github.com/baiyang4/EVLF" target="_blank" rel="noopener">code is on GitHub</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04655-5" target="_blank" rel="noopener">Nature Medicine, 2026-10-29</a> · <a href="https://arxiv.org/pdf/2509.24231v1" target="_blank" rel="noopener">arXiv:2509.24231</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42957777/" target="_blank" rel="noopener">PubMed 42957777</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Medical imaging AI has two chronic weaknesses: one model reads one kind of scan, and it cannot say why. EVLF-FM runs a disease-level vision encoder alongside a pixel-level one, each feeding the language model's embedding space through its own learnable connector. Training comes in two stages — supervised fine-tuning with LoRA, then GRPO reinforcement learning rewarding a correct diagnosis (+1), localisation by IoU and open-ended answers by F1 — and the RL stage used only about 1% of the SFT data volume. The point is that "show me where the lesion is" becomes a training signal rather than a heat map bolted on afterwards. That matters because what regulators and clinicians have always wanted is not accuracy alone but which part of the image the claim rests on.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The external zero-shot results are wildly uneven. On HRCTCov19 (CT) it reaches 0.954 accuracy / 0.949 F1 against MedGemma 27B's 0.874 / 0.854 — but RetinalOCT comes in at 0.481 / 0.338, the US3M ultrasound set at 0.526 / 0.497, and the ATPOS fundus set at F1 0.325, with US3M and ATPOS both losing to MedGemma 27B (0.613 / 0.501 and 0.759 / 0.440). External grounding on Med-GRIT-270K averages mIOU 0.362 zero-shot, below the specialist BiRD model's 0.539, and only draws level at 0.541 few-shot. Model size can be inferred as the 8B class from the comparisons; the paper does not name the underlying vision or language backbone. Several arXiv table values conflict with the narrative text (the body reports mean mIOU 0.626 vs 0.577 where the table says 0.743 vs 0.656, and the VQA column labels appear transposed); this report uses the table values. Above all: these are retrospective benchmarks. There is no prospective clinical validation.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04655-5" target="_blank" rel="noopener">Nature Medicine, 2026-10-29</a> · <a href="https://arxiv.org/pdf/2509.24231v1" target="_blank" rel="noopener">arXiv:2509.24231</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42957777/" target="_blank" rel="noopener">PubMed 42957777</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,20 +137,23 @@
     <h3>
       <span class="en">Same chart, same visit: the AI orders $314, the physician $97</span>
     </h3>
+    <p class="takeaway"><span class="en">'The AI won't miss anything' and 'the AI orders everything' are the same behaviour: $314 against the physician's $97, about 3.2x.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en"><a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">"Comparative Cost of Care Recommended by Large Language Models versus Treating Physicians"</a> (Aran D, Goldhaber-Fiebert JD, Many I, Nguyen A, Yang D, Shelly S; online 15 October, in the November 2026 issue, 3(11)) took 200 de-identified outpatient and emergency department notes, cut each one before the physician's assessment, let every AI system write its own assessment and plan from the identical presentation, then compared it against the paired physician plan. Tests and referrals were priced at 2026 Medicare schedules; newly prescribed medications were counted but not priced. The AI plans averaged $314 per visit against the physicians' $97 — a mean difference of <a href="https://www.2minutemedicine.com/care-recommendations-by-large-language-models-were-associated-with-higher-healthcare-costs/" target="_blank" rel="noopener">$216 (95% CI 177–257)</a>, about 3.2x — with diagnostic testing contributing $105 and specialist referrals $111. New medications averaged 1.14 per AI plan against 0.59 per physician plan. In the 133 encounters where the physician ordered no diagnostic testing whatsoever, the AI systems added testing in 45–79% of cases. <a href="https://www.techtarget.com/healthtechanalytics/news/366652874/AIs-recommendations-cost-3x-more-than-physician-care-plans" target="_blank" rel="noopener">TechTarget's 27 October write-up</a> adds another cut: diagnostic testing alone ran $176 per visit against $71, per-system averages spanned $209 to $599, and close to a fifth of the AI plans did catch guideline-concordant tests or orders the physician had left out.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI, 2026-10-15 (Nov 2026 issue)</a> · <a href="https://www.techtarget.com/healthtechanalytics/news/366652874/AIs-recommendations-cost-3x-more-than-physician-care-plans" target="_blank" rel="noopener">TechTarget, 2026-10-27</a> · <a href="https://www.2minutemedicine.com/care-recommendations-by-large-language-models-were-associated-with-higher-healthcare-costs/" target="_blank" rel="noopener">2 Minute Medicine, 2026-10-29</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Studies that make the economic consequence of an AI recommendation the primary endpoint — and use real physician plans as the comparator — are still rare. The finding has an uncomfortable shape: the value proposition easiest to sell into a hospital ("the AI won't miss anything") and the consequence hardest to sell to a payer ("the AI orders everything") are two faces of the same behaviour. The intervention result is worse news still. Cost-conscious prompting did lower the cost ratio in 19 systems, but 17 of those showed reduced diagnostic agreement with the physician. No prompt on offer yet buys restraint and accuracy at the same time.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The notes come from a public de-identified corpus of the MTSamples kind, not continuous real-world care records, and the AI never sees the context the physician holds — how the patient looks, where the labs are trending, what was agreed last visit. Counting tests and referrals but not pricing medications understates the drug-cost side of the gap. Watch the inconsistencies in secondary coverage: <a href="https://www.techtarget.com/healthtechanalytics/news/366652874/AIs-recommendations-cost-3x-more-than-physician-care-plans" target="_blank" rel="noopener">TechTarget says "20 general-purpose LLMs" and that physicians ordered no tests in 66.5% of cases</a>, while <a href="https://www.2minutemedicine.com/care-recommendations-by-large-language-models-were-associated-with-higher-healthcare-costs/" target="_blank" rel="noopener">2minutemedicine says 24 systems (20 general-purpose plus 4 medical-specific) and 133 no-test encounters</a> — 133/200 is exactly 66.5%, so the denominators agree and only the system count differs. Neither names the models tested, so there is no way to tell which generation these figures describe; this report uses the 24-system figure and flags the discrepancy. Finally, the prices are Medicare's, and do not transfer to any other payment system, Taiwan's NHI included.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI, 2026-10-15 (Nov 2026 issue)</a> · <a href="https://www.techtarget.com/healthtechanalytics/news/366652874/AIs-recommendations-cost-3x-more-than-physician-care-plans" target="_blank" rel="noopener">TechTarget, 2026-10-27</a> · <a href="https://www.2minutemedicine.com/care-recommendations-by-large-language-models-were-associated-with-higher-healthcare-costs/" target="_blank" rel="noopener">2 Minute Medicine, 2026-10-29</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,20 +164,23 @@
     <h3>
       <span class="en">LLMs mostly hold the Choosing Wisely line — and break exactly where the societies disagree: thyroid ultrasound, 42.8%</span>
     </h3>
+    <p class="takeaway"><span class="en">Where guidance is clean, LLM restraint is decent; cost explodes in grey zones with no consensus — thyroid ultrasound at 42.8%.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Dean Ariel and colleagues at Clalit Health Services in Israel published in the Annals of Internal Medicine on 19 October, expanding 15 Choosing Wisely "don't do this" recommendations into 225 scenarios, prompting six commercial LLMs from a clinician's perspective and collecting 4,050 responses. Overall the models recommended unnecessary care in only <a href="https://www.auntminnie.com/home/article/15837911/llms-mostly-avoid-unnecessary-care-in-choosing-wisely-tests" target="_blank" rel="noopener">5.4% of cases</a>, with 8 of the 15 recommendations drawing no overuse at all. The breaches cluster in two places: dedicated ultrasound for incidental sub-centimetre thyroid nodules at 42.8%, and routine electrocardiography in low-risk adults at 28.3%, with the remaining five between 0.6% and 3.3%. Undertreatment ran the other way at just 0.6% overall, absent for 11 recommendations, highest for PSA screening at 3.3%.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/home/article/15837911/llms-mostly-avoid-unnecessary-care-in-choosing-wisely-tests" target="_blank" rel="noopener">AuntMinnie, 2026-10-19 (Annals of Internal Medicine)</a> · <a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">Mount Sinai Newsroom, 2026-10-08</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The 42.8% is not a model going rogue; it is a model faithfully reproducing a human disagreement. Of the 15 recommendations, this is the only one where the societies publicly contradict each other: the American Thyroid Association advises dedicated ultrasound for incidental small nodules, while the American College of Radiology advises no further workup below 1.0–1.5 cm depending on age. The authors put it precisely: "What divides them, and what the models confronted, is precisely whether to image." Read alongside the 3.2x in the previous story, the conclusion is fairly clear. Where guidance is clean and consistent, LLM restraint is actually decent; the cost explodes in the grey zones with no consensus — and grey zones are most of clinical work. It also echoes a separate set of numbers from the Mount Sinai team published in Communications Medicine in late September: 20 models, 501 variations of 50 clinical scenarios, over 10 million responses, with potentially harmful clinical choices at <a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">16.6% of responses without a safety reminder and 10.1% with one</a>, improving in 19 of 20 models. Prompts help. The remaining 10.1% is not a prompting problem.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The scenarios are synthesised from the recommendations rather than drawn from real patients, and they carry none of the patient preference, anxiety or prior-imaging history that in a real clinic is often what actually drives the extra test. The six models are unnamed and unversioned, so none of this maps to a product on sale. The prompt took a clinician's perspective; asked directly by a patient, the numbers could look entirely different — adjacent literature repeatedly finds the patient frame easier to steer. These figures are taken from <a href="https://www.auntminnie.com/home/article/15837911/llms-mostly-avoid-unnecessary-care-in-choosing-wisely-tests" target="_blank" rel="noopener">AuntMinnie's coverage</a>; the Annals of Internal Medicine paper itself sits behind a paywall and this report draws only on the publicly visible title, lede and that secondary account.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/home/article/15837911/llms-mostly-avoid-unnecessary-care-in-choosing-wisely-tests" target="_blank" rel="noopener">AuntMinnie, 2026-10-19 (Annals of Internal Medicine)</a> · <a href="https://www.mountsinai.org/about/newsroom/2026/mount-sinai-study-finds-safety-prompts-can-help-ai-models-make-safer-clinical-choices" target="_blank" rel="noopener">Mount Sinai Newsroom, 2026-10-08</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,20 +191,23 @@
     <h3>
       <span class="en">Pooled sensitivity 85.4% for AI lung screening — and 11 of 11 studies at high risk of bias on flow and timing</span>
     </h3>
+    <p class="takeaway"><span class="en">The evidence does not support autonomous AI diagnosis — but a negative likelihood ratio of 0.18 does support AI for prescreening and triage.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A systematic review and meta-analysis in Diagnostic and Prognostic Research 10(1), article 21 (DOI 10.1186/s41512-026-00235-w) was reported on 29 October. It searched MEDLINE, Embase and Web of Science from January 2010 to December 2025, screened 2,207 records, assessed 56 full texts and included 11 studies (published 2019–2025; 8 retrospective, 3 prospective, 7 multicentre) — but only 5 had data sufficient for quantitative pooling, covering 2,220 participants (232 cases, 1,988 non-cases), individual studies ranging from 100 to 1,139 people. The results: <a href="https://bioengineer.org/ai-lung-cancer-screening-shows-promise-but-falls-short-of-clinical-autonomy/" target="_blank" rel="noopener">pooled sensitivity 85.4% and specificity 83.5%</a>, with per-study sensitivity 75.0–95.5% and specificity 64.0–92.7%, a positive likelihood ratio of 5.17, a negative likelihood ratio of 0.18 and a diagnostic odds ratio of 29.53; 10 of the 11 reported AUCs, spanning roughly 0.76 to 0.99.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://bioengineer.org/ai-lung-cancer-screening-shows-promise-but-falls-short-of-clinical-autonomy/" target="_blank" rel="noopener">Bioengineer, 2026-10-29 (Diagnostic and Prognostic Research 10:21)</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The authors' phrasing is worth reading literally: the evidence "does not support autonomous AI diagnosis or AI-triggered invasive management," AI should not replace radiologist interpretation, and it should not serve as a stand-alone rule-in test — but a negative likelihood ratio of 0.18 does support rule-out uses, meaning prescreening and triage. That is close to the common shape of all clinical AI evidence today: ruling out is more reliable than ruling in, and the workload hospitals most want to shed sits precisely on the ruling-out end. The background numbers are worth keeping too: 96.4% of positive screens in NLST were false positives, and lung cancer accounted for an estimated 2.5 million cases and 1.8 million deaths worldwide in 2022, so even a triage-only improvement moves large absolute numbers.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The most valuable part of this paper is its bias assessment, and that page reads badly: QUADAS-2 rated patient selection at high risk of bias in 8 of 11 studies, the index test in 7, and flow and timing in 11 of 11, with the reference standard unclear in 8. Reporting quality is poor too — only 3 of 11 reported explainability methods, 4 reported model availability, and none reported regulatory status. Deeks' funnel plot asymmetry test came in at p = 0.368 but underpowered, so publication bias cannot be excluded. The quantitative pool is 5 studies and 2,220 people, very small by screening standards, and the included studies span 2019–2025 across wildly different model generations, which is itself a reason to discount a single pooled figure. Taken from <a href="https://bioengineer.org/ai-lung-cancer-screening-shows-promise-but-falls-short-of-clinical-autonomy/" target="_blank" rel="noopener">Bioengineer's coverage</a>; the full text was not obtained.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://bioengineer.org/ai-lung-cancer-screening-shows-promise-but-falls-short-of-clinical-autonomy/" target="_blank" rel="noopener">Bioengineer, 2026-10-29 (Diagnostic and Prognostic Research 10:21)</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,20 +218,23 @@
     <h3>
       <span class="en">AMIE completed 98 real patients: zero forced stops, one hallucination — and clinicians' plans preferred 27% to 6%</span>
     </h3>
+    <p class="takeaway"><span class="en">AMIE fits as a 'don't miss this' list, not a 'this is it' conclusion: first-ranked diagnosis correct 56%, top 7 at 90%.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The Lancet published the first prospective evaluation of a patient-facing conversational diagnostic AI inside a real clinic on 8 October (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0140673626015357" target="_blank" rel="noopener">ScienceDirect</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/42849491/" target="_blank" rel="noopener">PubMed 42849491</a>). Adam Rodman of Harvard Medical School and Beth Israel Deaconess is corresponding author, with Peter Brodeur and Jacob Koshy as co-first authors and 44 further authors including Google researchers; the work was <a href="https://hms.harvard.edu/news/real-world-study-patient-facing-ai-primary-care" target="_blank" rel="noopener">funded by Alphabet</a> and ran from April to November 2025 at BIDMC's Healthcare Associates. The system was Google DeepMind's AMIE, built on Gemini 2.5 Pro with no domain-specific fine-tuning and switched mid-study to Gemini 2.5 Flash to cut latency. Patients chatted from home after booking an urgent primary care appointment; AMIE gathered symptoms and history, offered possible diagnoses to raise with the doctor, and generated a clinician summary, with <a href="https://ascoai.org/articles/2026/10/conversational-ai-system-evaluated-for-safety-in-first-real-world-primary-care-test/" target="_blank" rel="noopener">a board-certified internist monitoring every conversation live and able to intervene</a>. Across 1,452 urgent visits in the window, 114 patients started an encounter, 100 finished (88%) and 98 also completed the appointment. Results: zero supervisor-forced conversation stops, one hallucination (a past surgery date stated as future) and five cases of supervisor-supplied clinical information. On diagnosis, the reference diagnosis appeared in the top 7 differentials 90% of the time, the top 3 75%, and ranked first 56%. On management plans, 48% were rated equal in quality, with the clinician's plan preferred 27% of the time against AMIE's 6%. Rated favourable or very favourable: safety 93% for AMIE against 95% for clinicians, appropriateness 83% against 94%, cost-effectiveness 85% against 97%, practicality 94% against 100%. Of the 44 clinicians who previewed the transcript, 75% said it helped them prepare and 57% said it may have shaped their clinical approach.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://hms.harvard.edu/news/real-world-study-patient-facing-ai-primary-care" target="_blank" rel="noopener">Harvard Medical School, 2026-10-13</a> · <a href="https://ascoai.org/articles/2026/10/conversational-ai-system-evaluated-for-safety-in-first-real-world-primary-care-test/" target="_blank" rel="noopener">ASCO AI, 2026-10-28</a> · <a href="https://www.sciencedirect.com/science/article/abs/pii/S0140673626015357" target="_blank" rel="noopener">The Lancet, 2026-10-08</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Until now, every striking number about conversational diagnostic AI came from simulated patients or exam questions. This study put it in front of real ones, and honestly set its primary endpoints at safety and feasibility rather than effectiveness. Its most useful output is the set of nearly-equal-but-not-quite gaps: 93% against 95% on safety looks close, but 83% against 94% on appropriateness and 85% against 97% on cost-effectiveness are hard to wave away — and that last pair points at the same defect as the 3.2x above. Note too the shape of the diagnostic result: top-ranked diagnosis correct only 56%, but the right answer inside the top 7 differentials 90% of the time. That is a system suited to being a "don't miss this" list, not a "this is it" conclusion.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Single-arm, no comparator, single centre, n = 98; patients could receive up to $50 each, which together with novelty effects likely inflated ratings. Participants skewed younger than the overall urgent care population, known pregnancy and mental health complaints were excluded, AMIE had no chart access, and no mobile interface was offered. Clinician survey completion was only 61% (patients 90–92%), and 27% of clinician surveys said there had been no chance to review the AMIE record before the visit — so the "75% found it helpful" denominator is 44 people. One interaction was rated somewhat harmful (lymphoma listed as a possible diagnosis, distressing the patient), three cases raised concern about premature diagnostic closure, and clinicians rated AMIE poorly on eliciting family history; patients were markedly less confident that their information would stay confidential or that AI is honest and trustworthy. The decisive caveat is in the commentary: Omar and Nadkarni note that the staffing model here — a specialist watching every single conversation in real time — simply cannot be sustained at scale, which means the safety this study demonstrates was obtained under supervision conditions that cannot be reproduced. Publication date was 8 October, slightly before this edition's window; late October was the peak of commentary and secondary coverage, not a new paper.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://hms.harvard.edu/news/real-world-study-patient-facing-ai-primary-care" target="_blank" rel="noopener">Harvard Medical School, 2026-10-13</a> · <a href="https://ascoai.org/articles/2026/10/conversational-ai-system-evaluated-for-safety-in-first-real-world-primary-care-test/" target="_blank" rel="noopener">ASCO AI, 2026-10-28</a> · <a href="https://www.sciencedirect.com/science/article/abs/pii/S0140673626015357" target="_blank" rel="noopener">The Lancet, 2026-10-08</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,20 +245,23 @@
     <h3>
       <span class="en">218 million immune cells, one digital twin, and a recommendation of aspirin plus lansoprazole to delay preterm labour</span>
     </h3>
+    <p class="takeaway"><span class="en">218 million immune cells narrowed 80 conditions to two drug candidates: AI's most defensible use here is designing the trial, not scoring risk.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Science Advances published "Single-cell-level digital twins for preterm birth prevention strategies" on 21 October (<a href="https://www.science.org/doi/10.1126/sciadv.aed2741" target="_blank" rel="noopener">DOI 10.1126/sciadv.aed2741</a>), first-authored by Jakob Einhaus with Brice Gaudillière of Stanford Medicine as expert contact. The SIMCO framework (Simulated Immunome Modeling of Clinical Outcomes) took blood cells from 19 donors (<a href="https://www.eurekalert.org/news-releases/1148250" target="_blank" rel="noopener">11 pregnant, 8 non-pregnant controls</a>), treated them in vitro across 80 drug, cytokine and combination conditions, and profiled more than 50 markers per cell by mass cytometry — <a href="https://www.techtimes.com/articles/329774/20261030/preterm-birth-prevention-ai-finds-aspirin-antacid-combo-15-times-better-aspirin-alone.htm" target="_blank" rel="noopener">218 million immune cells in all</a>. Untreated samples were then used to link gestational age at delivery to immune activity, and the two datasets combined so the twins could replicate how each drug shifts labour-related immune signalling. Of nine FDA-approved low-risk drugs tested, two showed potential to delay labour onset: 5-methyltetrahydrofolate, and aspirin combined with lansoprazole (SALPZ); the other seven accelerated labour onset before slowing it. The validation cohort was 63 pregnant patients including 5 who delivered preterm, with a Pearson R of 0.64 against actual gestational age at delivery and an RMSE of 24.1 days. Nature Medicine <a href="https://www.nature.com/articles/d41591-026-00056-w" target="_blank" rel="noopener">picked it up as a research highlight on 29 October</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.eurekalert.org/news-releases/1148250" target="_blank" rel="noopener">EurekAlert / AAAS, 2026-10-21</a> · <a href="https://www.science.org/doi/10.1126/sciadv.aed2741" target="_blank" rel="noopener">Science Advances</a> · <a href="https://www.nature.com/articles/d41591-026-00056-w" target="_blank" rel="noopener">Nature Medicine Research Highlight, 2026-10-29</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is a clean example of AI used not to read images but to design the trial. The output is not a risk score but a candidate list you can take straight to registration — SALPZ has already entered a registered trial (<a href="https://www.techtimes.com/articles/329774/20261030/preterm-birth-prevention-ai-finds-aspirin-antacid-combo-15-times-better-aspirin-alone.htm" target="_blank" rel="noopener">NCT07337655</a>). Preterm birth is a field that has gone decades without a good drug: roughly 10% of US pregnancies deliver preterm, more than 15 million newborns are affected worldwide each year, and preterm birth rates among Black women run about 50% higher than among white women. For a problem with tangled mechanisms, few testable drugs and brutally hard trials, narrowing 80 conditions to 2 in simulation before spending real money on a prospective study is one of the more defensible uses of AI on the research side of medicine.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Every effect size here is simulated; there are no patient outcomes. The headline "15x" is arrived at this way: SALPZ showed a median delay of 17.3 days among simulated responders and classified 87.3% of simulated patients as responders, while aspirin alone gave about 1.1 days at the same threshold — a ratio of two simulated numbers, not a clinical effect. Simulated delays for single agents: 24.7 days for 5-methyltetrahydrofolate, 18.8 days for maprotiline. The samples are tiny: 19 donors in vitro (11 pregnant, 8 not), and only 5 preterm deliveries among the 63 in validation, too few events to support subgroup analysis of a preterm prediction. The EurekAlert release is itself slightly inconsistent on which two drugs won (one passage lists tetrahydrofolate alongside salicylic acid and lansoprazole). Some details here are taken from Tech Times (30 Oct) and EurekAlert (21 Oct); the Science Advances full text was not obtained, and Stanford's own news page was blocked by robots rules at fetch time.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.eurekalert.org/news-releases/1148250" target="_blank" rel="noopener">EurekAlert / AAAS, 2026-10-21</a> · <a href="https://www.science.org/doi/10.1126/sciadv.aed2741" target="_blank" rel="noopener">Science Advances</a> · <a href="https://www.nature.com/articles/d41591-026-00056-w" target="_blank" rel="noopener">Nature Medicine Research Highlight, 2026-10-29</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,20 +272,23 @@
     <h3>
       <span class="en">Finding pancreatic cancer on CTs read as normal: 73% sensitivity against radiologists' 39%, a median 475 days early</span>
     </h3>
+    <p class="takeaway"><span class="en">Pancreatic cancer found on CTs read as normal: 73% sensitivity against radiologists' 39%, a median 475 days early.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Mayo Clinic's REDMOD (Radiomics-based Early Detection MODel) returned to the news cycle in late October. The study took abdominal CTs from 219 patients later diagnosed with pancreatic cancer (87 scanned 3–12 months before diagnosis, 76 at 12–24 months, 56 beyond 24 months) against 1,243 controls free of pancreatic cancer for up to three years, matched on age, sex and scan date, plus a 539-patient multi-institution independent test set and the 80-patient NIH-PCT dataset. Every one of those scans <strong>had originally been read as normal</strong>. The results: <a href="https://www.sciencedaily.com/releases/2026/10/261024222031.htm" target="_blank" rel="noopener">a median 475 days (about 1.3 years) ahead of clinical diagnosis, 73% sensitivity against 39% for experienced radiologists reading the same images unaided</a>, with the gap widening to 68% against 23% on scans more than two years pre-diagnosis. Correct cancer-free classification was just over 81% in the independent set and 87.5% on NIH-PCT, with 90–92% agreement across repeat scans months apart in the same patient. <a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/" target="_blank" rel="noopener">Mayo's own account</a> adds that the model is built to analyse CTs already taken for other reasons, aimed especially at high-risk groups such as new-onset diabetes, flagging risk before any mass is visible; the prospective AI-PACED study will assess early detection, false positives and clinical outcomes. It was also named to <a href="https://time.com/collection/best-inventions/2026/mayo-clinic-radiomics-based-early-detection-model/" target="_blank" rel="noopener">TIME's Best Inventions of 2026</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.sciencedaily.com/releases/2026/10/261024222031.htm" target="_blank" rel="noopener">ScienceDaily / BMJ Group, 2026-10-26</a> · <a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/" target="_blank" rel="noopener">Mayo Clinic News Network, 2026-04-29</a> · <a href="https://time.com/collection/best-inventions/2026/mayo-clinic-radiomics-based-early-detection-model/" target="_blank" rel="noopener">TIME Best Inventions 2026</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Pancreatic cancer is close to a synonym for found-too-late, and this model's angle is a shrewd one: it asks for no additional scan, and instead squeezes a second reading out of images the health system already holds and already called normal. What makes 73% against 39% matter is not that the AI beats the doctor; it is that what the model finds is not yet a lesion by any human definition — the radiologist who wrote "normal" was correct at the time. This is also the only study in this edition where the AI sees something a human in principle cannot, which puts it in a different category from the agreement-with-clinicians studies above.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en"><strong>The dates need stating plainly:</strong> this Gut paper went online on 22 April 2026, with Mayo's press release on 29 April (<a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/" target="_blank" rel="noopener">source</a>). The 24–27 October wave (<a href="https://www.sciencedaily.com/releases/2026/10/261024222031.htm" target="_blank" rel="noopener">ScienceDaily, 26 Oct</a> among others) is secondary coverage driven partly by the TIME listing — <strong>not a new paper</strong>. It is included here because it speaks directly to this edition's theme, not because it published this week. The substantive reservation: Mayo's release reports no specificity and no false-positive rate, which is the single most important number for a tool that finds cancer on scans read as normal — a slightly high false-positive rate inverts the cost-effectiveness of the whole strategy, which is precisely what AI-PACED is meant to answer. The headline "up to three years" is the maximum; the median lead time is about 16 months. Controls were matched on age, sex and scan date, but a retrospective design cannot exclude selection effects such as being scanned because of symptoms. There are no prospective results and no clinical outcome (survival) data yet.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.sciencedaily.com/releases/2026/10/261024222031.htm" target="_blank" rel="noopener">ScienceDaily / BMJ Group, 2026-10-26</a> · <a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/" target="_blank" rel="noopener">Mayo Clinic News Network, 2026-04-29</a> · <a href="https://time.com/collection/best-inventions/2026/mayo-clinic-radiomics-based-early-detection-model/" target="_blank" rel="noopener">TIME Best Inventions 2026</a></p></div>
+    </details>
   </div>
 </section>
 

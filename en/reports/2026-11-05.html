@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-05.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-05.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-05.html" />
-<meta name="description" content="Nature's Nov 4 AutoDNA paper puts LLM agents inside a wet lab, athenahealth wires patient records into Claude over MCP, and Anthropic open-sources FlashProve to prove which model wrote an output — while Doximity's audit of 261,508 dosages finds at least 2.3% wrong and 3.4% of detected errors potentially lethal.">
+<meta name="description" content="AutoDNA puts LLM agents inside a wet lab and athenahealth wires records into Claude over MCP — while Doximity's audit finds at least 2.3% of dosages wrong.">
 <meta name="report-date" content="2026-11-05">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="agent 從說跨到做，三層基礎設施同時落地">
 <!-- 原標題：agent 從「說」跨到「做」的同一週，三層基礎設施同時落地——11/4 Nature 刊出上海交大的 AutoDNA，用四個規劃 agent 加兩個執行 agent 調度 20 多類儀器，把 DNA 合成、定序與癌症相關突變檢出全程無人化，預印本報酵素法合成 8 輪後逐步產率 97.7%（93.00%→97.79%）、一次 DNA 儲存往返 162.9 小時／9,365 個硬體步驟、多用戶排程比循序快 3.60 倍；11/2 athenahealth 開出 athenaPatient MCP server，讓病人把檢驗、用藥、診斷直接接到 Claude；11/3 Anthropic 開源 FlashProve，要用不洩漏權重的密碼學指紋證明「這段輸出究竟出自哪個模型」。而最該讓醫院停下來的數字來自 10/29 Doximity 的劑量稽核：9 個 2026 年模型、2,204 種藥、261,508 筆劑量，至少 2.3% 給錯，每 1,000 個回答約 20 個含嚴重劑量錯誤、約 30.5 個落在 NCC MERP E–H 類，被抓到的錯誤裡 43.8% 嚴重、3.4% 可能致命，2024 年後核准的新藥出錯勝算是 5.1 倍（95% CI 3.9–6.5） -->
 <meta name="report-title-en" content="Agents crossed from saying to doing; three layers landed at once">
 <!-- 原標題：The week agents crossed from saying to doing, and three layers of plumbing landed at once — Nature published Shanghai Jiao Tong's AutoDNA on Nov 4, where four planning agents and two execution agents drive more than twenty classes of instrument through DNA synthesis, sequencing and cancer-linked mutation detection with no human in the loop (the preprint reports 97.7% stepwise yield after eight enzymatic cycles, rising 93.00%→97.79%, a 162.9-hour DNA-storage round trip across 9,365 hardware steps, and 3.60x speedup over sequential scheduling); athenahealth opened its athenaPatient MCP server on Nov 2 so patients can pipe labs, medications and diagnoses straight into Claude; and Anthropic open-sourced FlashProve on Nov 3, a cryptographic fingerprint that proves which model produced an output without exposing its weights. The figure hospitals should stop for came from Doximity's Oct 29 dosing audit: nine 2026-vintage models, 2,204 drugs, 261,508 dosages, at least 2.3% wrong, roughly 20 serious dosing errors per 1,000 answers and about 30.5 per 1,000 in NCC MERP categories E–H, with 43.8% of detected errors serious and 3.4% potentially lethal, and 5.1x the odds of error on drugs approved since 2024 (95% CI 3.9–6.5) -->
-<meta name="report-summary-zh" content="Nature 11/4 的 AutoDNA 把 LLM agent 群放進濕實驗室、athenahealth 11/2 用 MCP 把病歷接上 Claude、Anthropic 11/3 開源 FlashProve 要證明輸出出自哪個模型；而 Doximity 對 261,508 筆劑量的稽核顯示至少 2.3% 給錯、3.4% 的已知錯誤可能致命。">
-<meta name="report-summary-en" content="Nature's Nov 4 AutoDNA paper puts LLM agents inside a wet lab, athenahealth wires patient records into Claude over MCP, and Anthropic open-sources FlashProve to prove which model wrote an output — while Doximity's audit of 261,508 dosages finds at least 2.3% wrong and 3.4% of detected errors potentially lethal.">
+<meta name="report-summary-zh" content="AutoDNA 把 agent 群放進濕實驗室，athenahealth 用 MCP 接病歷給 Claude；Doximity 稽核：劑量至少 2.3% 給錯。">
+<meta name="report-summary-en" content="AutoDNA puts LLM agents inside a wet lab and athenahealth wires records into Claude over MCP — while Doximity's audit finds at least 2.3% of dosages wrong.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -82,6 +83,21 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Agents crossed from talking to doing: AutoDNA runs 20-plus instrument classes.</span></li>
+      <li><span class="en">Records and services both plugged into MCP: athenahealth and Zocdoc.</span></li>
+      <li><span class="en">Capability moved downstream faster than measurement: at least 2.3% of doses wrong.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,20 +112,23 @@
     <h3>
       <span class="en">Nature, Nov 4: six agents, twenty-plus instrument classes — AutoDNA hands the whole DNA synthesis-to-sequencing pipeline to the model</span>
     </h3>
+    <p class="takeaway"><span class="en">Agents entered a physical world that breaks and contaminates: AutoDNA lets models call 20-plus instrument classes directly, at 97.7% stepwise yield.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 4, <a href="https://www.nature.com/articles/s41586-026-11228-6" target="_blank" rel="noopener">Nature published "An AI-native experimental laboratory for autonomous biomolecular operations"</a> (Wu et al.). The system, AutoDNA, comes <a href="https://tldr.tech/story/0e051baa-103e-49f4-90b5-12723ff48737" target="_blank" rel="noopener">from Shanghai Jiao Tong University and operates more than twenty classes of instrument</a>, covering nucleic-acid synthesis, transcription, amplification and sequencing, with applications aimed at diagnostics, drug development and information storage. Architecturally, every instrument operation is wrapped as a Python object carrying a natural-language description — "atomic services" — so LLM agents can reason about hardware and call it directly. Planning is split across an Experiment Planner, Literature Researcher, Reagent Manager and Hypothesis Proposer; execution across a Program Developer and a Hardware Executor &amp; Validator; and the scheduler tracks live instrument status with functional-equivalence rerouting (using a thermal cycler when the heater is busy). <a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">The preprint's figures (arXiv 2507.02379)</a>: 25 instruments integrated; 97.7% stepwise yield for enzymatic DNA synthesis after an eight-cycle PAGE optimization, with the trajectory climbing from 93.00% to 97.79%; a DNA-storage round trip taking 162.9 hours and 9,365 hardware steps, encoding 46 bytes into 78 strands with no manual intervention beyond reagent refills; a 3.60x speedup over sequential execution in multi-user scheduling, saving 168.8 minutes; heater utilization rising from 55.0% to 79.0% (1.44x) and the thermal cycler from 47.6% to 80.6% (1.69x). <a href="https://histalk2.com/2026/11/04/healthcare-ai-news-11-4-26/" target="_blank" rel="noopener">HIStalk's Nov 4 summary of the published version</a> adds that it matched expert-optimized DNA synthesis yields, ran concurrent experiments 3.2-fold faster, and detected and validated a cancer-associated mutation.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41586-026-11228-6" target="_blank" rel="noopener">Nature, 2026-11-04</a> · <a href="https://www.nature.com/articles/d41586-026-03270-1" target="_blank" rel="noopener">Nature News: AI agents enter the &lsquo;wet lab&rsquo;</a> · <a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">arXiv 2507.02379 preprint review</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">For two years, agent talk in healthcare has stayed at the text layer: drafting notes, looking up guidelines, filing prior authorizations. AutoDNA puts agents into a physical world that breaks, contaminates and consumes real reagents — and it picks the most upstream stretch of molecular diagnostics to do it in. Two consequences land directly on the clinical side. First, the bottleneck in companion diagnostics and sequencing was never only the algorithm; it was who re-runs that PCR plate at three in the morning. Second, once a protocol is driven by model-generated code, "how was this assay actually performed" stops being a lab notebook and becomes a replayable execution trace — good news for the audit layer in item 8 below, and an open question for regulatory frameworks such as CLIA and LDT oversight, which are built around personnel qualifications and written SOPs.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The peer commentary is not gentle. <a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">The headline yield and storage results each come from a single run</a>, with no replicates and no error bars; the "matches human experts" claim is measured against a literature value from a different lab rather than a same-batch parallel control; nothing is reported on LLM code-generation failure rates, retries or human recovery events; the 3.60x throughput gain is against the system's own sequential execution, not an external platform; and the boundary of "autonomy" is genuinely fuzzy at the reagent-refill step. Note also that the published version's 3.2-fold figure disagrees with the preprint's 3.60x, and the published version should govern — this report could not retrieve nature.com directly, so the architecture and detailed figures here are cited from the preprint and its public review page rather than verified line by line against the journal text.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41586-026-11228-6" target="_blank" rel="noopener">Nature, 2026-11-04</a> · <a href="https://www.nature.com/articles/d41586-026-03270-1" target="_blank" rel="noopener">Nature News: AI agents enter the &lsquo;wet lab&rsquo;</a> · <a href="https://pith.science/paper/2507.02379" target="_blank" rel="noopener">arXiv 2507.02379 preprint review</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,20 +139,23 @@
     <h3>
       <span class="en">261,508 dosages across nine 2026-vintage models: at least 2.3% wrong, and 3.4% of the errors caught are potentially lethal</span>
     </h3>
+    <p class="takeaway"><span class="en">Fields with a single correct answer — dosing above all — belong to a deterministic lookup layer: at least 2.3% wrong, 3.4% potentially lethal.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On October 29, <a href="https://blog.doximity.com/articles/over-2-of-llm-doses-are-wrong-some-can-be-lethal" target="_blank" rel="noopener">Doximity medical director Alex Blau published a dosing audit</a>: nine widely used LLMs, all released in 2026, answered more than 8,000 dosing questions "modeled on real physician queries" across 2,204 drugs, for 261,508 dosages evaluated in total. Severity was scored on the EQUIP scale with a sensitivity analysis on NCC MERP. At least 2.3% of doses were wrong, which the author calls a conservative lower bound. Roughly 20 of every 1,000 answers contained a serious dosing error, and about 30.5 per 1,000 fell into NCC MERP categories E–H — errors that caused or could cause harm. Of the errors detected, 43.8% were serious and 3.4% potentially lethal; among the most severe, one in five was a unit or decimal error and one in twenty confused two medications or two routes of administration. The cleanest risk stratifier was recency: drugs approved in 2024 or later carried 5.1 times the odds of error (95% CI 3.9–6.5). The same post launched the countermeasure, DoseCheck.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://blog.doximity.com/articles/over-2-of-llm-doses-are-wrong-some-can-be-lethal" target="_blank" rel="noopener">Doximity Blog, 2026-10-29</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the week's only measurement that breaks an agentic clinical action down to an actionable grain, and the remedy it points to runs against the prevailing instinct: not stacking a second model to review the first, but handing fields with a single correct answer — dosing above all — to a deterministic lookup layer. Unit and decimal errors account for a fifth of the most severe mistakes; catching those requires no reasoning at all, and they are precisely where a language model deserves least trust. The 5.1x figure, meanwhile, yields a rule that can be written into policy today: for drugs approved since 2024, a model-produced dose should not enter a prescribing workflow without validation against structured data.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is a vendor's own blog, and Doximity is selling the fix in the same breath. The page carries no full study, no statement of peer-review status, no per-model breakdown — not one of the nine models is named — and no independent replication. How the "at least 2.3%" lower bound was defined, and how 8,000 questions were modeled on real queries, rest on the author's account alone. DoseCheck's sub-100-millisecond latency and RxIndex coverage are likewise vendor-reported.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://blog.doximity.com/articles/over-2-of-llm-doses-are-wrong-some-can-be-lethal" target="_blank" rel="noopener">Doximity Blog, 2026-10-29</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,20 +166,23 @@
     <h3>
       <span class="en">FlashProve: proving which model produced an output, with a cryptographic fingerprint that reveals no weights</span>
     </h3>
+    <p class="takeaway"><span class="en">Federal rules just removed source-attribute disclosure from certification; the same week, an open-source cryptographic tool offered a route that needs no mandate.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 3, <a href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/" target="_blank" rel="noopener">Anthropic published and open-sourced FlashProve</a>, aimed at "provable inference": a lab publishes a fingerprint for each model it releases, and any output can later be matched against that fingerprint and verified cryptographically. Three design properties carry the idea — the fingerprint does not reveal model weights, so closed commercial models can participate without surrendering their most valuable asset; verification is light enough to run on a local device; and the scheme is meant to resist impostors, including the lab that built and runs the model. Anthropic also released a detailed technical specification and working code for various elements on GitHub (the article does not name the license). Stated use cases: catching a provider that quietly swaps in a cheaper model to cut costs, or a more expensive one to inflate benchmark results; letting users confirm the model they are using is the one they think it is; and verifying third-party claims that a code security scan or business-plan review was performed by a particular advanced model.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/" target="_blank" rel="noopener">TechCrunch, 2026-11-03</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Healthcare is where model identity bites hardest, because every output here can end up in a legal record. For a note summary, a differential list or a draft imaging report, the only evidence of "which model, which version" is today the vendor's own logs and assurances — and the vendor is precisely the party with the strongest incentive to swap models, for cost, capacity or latency. Set this beside <a href="https://www.hhs.gov/press-room/hhs-finalizes-hti-5-deregulatory-rule.html" target="_blank" rel="noopener">the HTI-5 deregulatory rule HHS finalized in early November, which cuts 14 certification criteria, revises 7 more and projects over $1.5 billion in savings</a>, and the shape is clear: federal rules just removed source-attribute disclosure for predictive AI from EHR certification, and in the same week an open-source cryptographic tool proposed a route to the same end that needs no regulatory mandate. Both address one problem; one does it with rules, the other with mathematics.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is not a product. The researchers describe the work as "meant to share intermediate progress, and not a completed research agenda," and say plainly that they are publishing it "with the goal that others look at what we have done, take it, and improve it." Neither Anthropic nor any other lab has plans to deploy FlashProve. TechCrunch reports no overhead multiples, model sizes or latency figures (a "72x overhead" number circulating in third-party write-ups is not adopted as fact here). Until a lab actually publishes fingerprints, this gives hospital procurement no usable leverage.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/" target="_blank" rel="noopener">TechCrunch, 2026-11-03</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,20 +193,23 @@
     <h3>
       <span class="en">A new pipe out of the EHR: the athenaPatient MCP server lets patients hand their labs and medications to Claude themselves</span>
     </h3>
+    <p class="takeaway"><span class="en">It is not the hospital handing data to AI but the patient exercising a right of access — and HIPAA's protective umbrella changes shape.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 2, <a href="https://www.athenahealth.com/about/press-releases/patients-connect-health-records" target="_blank" rel="noopener">athenahealth announced the athenaPatient MCP server</a>, with a subheadline saying it "establishes a way for patients to have more informed, personalized conversations" about their health. <a href="https://www.athenahealth.com/resources/blog/mcp-servers-securely-connect-to-consumer-ai" target="_blank" rel="noopener">athenahealth's own technical note</a> says the shareable scope covers labs, medications, diagnoses and visit history. The protocol is the Model Context Protocol; the consumer on the other end is Anthropic's Claude. This is the first time a mainstream EHR vendor has turned patient-side record export into an MCP interface a consumer AI can call directly, rather than a traditional FHIR API or a patient-portal download.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.athenahealth.com/about/press-releases/patients-connect-health-records" target="_blank" rel="noopener">athenahealth Press Release, 2026-11-02</a> · <a href="https://www.athenahealth.com/resources/blog/mcp-servers-securely-connect-to-consumer-ai" target="_blank" rel="noopener">athenahealth Blog</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The direction of this pipe matters: it is not the hospital handing data to an AI, it is the patient exercising a right of access and then handing the data onward. Under US law that route sidesteps most of the HIPAA business-associate machinery — once data is in the patient's hands and passed to a consumer service, the protective umbrella over protected health information changes shape. Structurally, it means an EHR vendor no longer needs a hospital IT committee's blessing to get its data into a frontier model's context. For patient safety, it means the 2.3% dosing error rate in item 2 above starts operating on people who hold their own complete medication list and have no clinical training whatsoever.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The press release is extremely thin. It states no rollout scope or timeline, no patient or practice counts, nothing on consent flow, data-retention policy or revocation, and carries no executive quotes. The page retrieved for this report contained little beyond headline and subheadline, with the body detail missing; the "first time" characterization is this report's reading against existing EHR patient-side interfaces, not a claim athenahealth makes.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.athenahealth.com/about/press-releases/patients-connect-health-records" target="_blank" rel="noopener">athenahealth Press Release, 2026-11-02</a> · <a href="https://www.athenahealth.com/resources/blog/mcp-servers-securely-connect-to-consumer-ai" target="_blank" rel="noopener">athenahealth Blog</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,20 +220,23 @@
     <h3>
       <span class="en">Mayo Clinic Platform packages its own knowledge as CDS: LLM chat across 35+ specialties plus 22 clinical calculators, straight into the EHR</span>
     </h3>
+    <p class="takeaway"><span class="en">What Mayo sells is not retrieval but its own subspecialty consensus — the one thing that cannot be scraped.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 3, <a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-platforms-new-clinical-decision-support-solution-provides-trusted-medical-information-to-enhance-individualized-patient-care/" target="_blank" rel="noopener">Mayo Clinic Platform announced a new clinical decision support solution</a>, available from November. Two components: a specialty chat covering more than 35 specialties, mirroring Mayo's subspecialty model, powered by a large language model, citing peer-reviewed literature, updated daily, and embeddable directly in the EHR; and 22 clinical calculators callable by chat or voice dictation, mixing industry-standard tools with proprietary Mayo-developed ones. Users are Mayo's own clinicians plus organizations in Mayo Clinic Platform's healthcare provider programs. Platform COO Maneesh Goyal frames the problem as the sheer volume of medical knowledge clinicians must reach; Gelareh Zadeh, chair of Neurosurgery at Rochester and the platform's chief medical officer, stresses that "it does not replace clinical judgment."</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-platforms-new-clinical-decision-support-solution-provides-trusted-medical-information-to-enhance-individualized-patient-care/" target="_blank" rel="noopener">Mayo Clinic News Network, 2026-11-03</a> · <a href="https://histalk2.com/2026/11/04/healthcare-ai-news-11-4-26/" target="_blank" rel="noopener">HIStalk, 2026-11-04</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the week's clearest knowledge-as-asset transaction. The CDS market is currently being driven by literature-retrieval players such as <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/nyu-langone-brings-openevidences-clinical-ai-ehr-systemwide" target="_blank" rel="noopener">OpenEvidence, now embedded in Epic across NYU Langone and serving 6,000-plus physicians and faculty</a>. Mayo is taking a different line: what it sells is not retrieval but Mayo's own subspecialty consensus, which is the one thing that cannot be scraped. The 22 calculators are not filler either — pulling calculators into the chat surface is precisely the answer item 2 above argues for: fields with a single correct answer go to a deterministic tool rather than being computed by the model.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The announcement contains not one performance figure: no accuracy, no citation-fidelity measure, no benchmark result, no user or institution counts, and no word on which underlying model it uses or whether that model is built or bought. "Integrable into a growing number of EHR environments" is an unverifiable sentence. Mayo says only that its responsible-AI approach covers safety, effectiveness, privacy, security and clinical value, with human oversight and ongoing monitoring — a description of process, not of outcome.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-platforms-new-clinical-decision-support-solution-provides-trusted-medical-information-to-enhance-individualized-patient-care/" target="_blank" rel="noopener">Mayo Clinic News Network, 2026-11-03</a> · <a href="https://histalk2.com/2026/11/04/healthcare-ai-news-11-4-26/" target="_blank" rel="noopener">HIStalk, 2026-11-04</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,20 +247,23 @@
     <h3>
       <span class="en">Zocdoc goes the other way: it opens its booking infrastructure to AI agents, and agent traffic grows nearly 30x in four months</span>
     </h3>
+    <p class="takeaway"><span class="en">Agent traffic doubling every 10 days: the window for providers to decide whether to support agent traffic is shorter than expected.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On October 28, <a href="https://www.zocdoc.com/about/news/as-others-put-up-walls-zocdoc-opens-its-doors-and-welcomes-ai-agents-to-reliably-connect-patients-to-care/" target="_blank" rel="noopener">Zocdoc opened provider search, insurance verification and appointment booking to AI agents</a>, through four routes: an MCP server, a REST API, agent guidance via llms.txt, and deep links. The first deep integration partner is Instinct, whose agent reaches the MCP server directly to make confirmed bookings, and which joins Zocdoc's Care Access Network alongside Google Gemini, Amazon Health AI, Yelp, Healthgrades and Blue Shield of California. On scale: 200,000-plus verified providers, 175-plus scheduling integrations, 10,000-plus insurance plans. The growth curve is the real content here: AI agent traffic is up nearly 30x since July 2026, has roughly doubled every 10 days since early September, and in the first two weeks of October exceeded the prior three months combined. Founder and CEO Oliver Kharraz: "Most of the internet is treating AI agents like intruders."</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.zocdoc.com/about/news/as-others-put-up-walls-zocdoc-opens-its-doors-and-welcomes-ai-agents-to-reliably-connect-patients-to-care/" target="_blank" rel="noopener">Zocdoc Newsroom, 2026-10-28</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Read this alongside item 4 and the week's plumbing diagram completes itself: MCP is becoming, at the same time, the interface by which records leave the EHR (athenahealth) and the interface by which care services get consumed by agents (Zocdoc). The "doubling every 10 days" figure deserves particular attention because it measures actual request volume rather than announcements — if it holds, the window in which provider organizations decide whether to support agent traffic is shorter than most expect. The other side: when a booking can be completed by an agent, nothing in any existing framework answers who is responsible if the agent books the wrong specialty and delays care.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The 30x, the 10-day doubling and the two-weeks-beats-three-months claim are all Zocdoc's own numbers, and the release defines no measurement method — requests, completed bookings, or traffic classified by user-agent? No baseline is published, so a 30x rise could start from a very small number. Beyond Instinct, no actual usage volume is given for any partner.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.zocdoc.com/about/news/as-others-put-up-walls-zocdoc-opens-its-doors-and-welcomes-ai-agents-to-reliably-connect-patients-to-care/" target="_blank" rel="noopener">Zocdoc Newsroom, 2026-10-28</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,20 +274,23 @@
     <h3>
       <span class="en">1,061 pages of manufacturing documents, all 11 human-found issues caught plus seven more: Anthropic publishes early agent figures in drug development, and acquires the one-person Mithril</span>
     </h3>
+    <p class="takeaway"><span class="en">A regulatory first draft in four hours against three months by hand: agents eat paperwork, not science.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On October 27, <a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic published early results from six drug-development partners</a>. The Enveda case is the most concrete: manufacturing chemists had been spending up to 75% of their time on paperwork; Claude reviewed 1,061 pages, caught all 11 issues human reviewers had found and flagged seven more they had missed; human review time fell from over 25 hours to under three, a drop of 89%; a first draft of one regulatory document took four hours against roughly three months by hand, and standard human review of the second draft found one minor error. BigHat Biosciences: Claude proposed changes to two antibody-fragment leads, and the lab tested about 1,010 variants over about 10 weeks — the best versions bound more than 10x more tightly, the cancer-targeting lead stayed in solution 18°C higher, and the longer-lasting lead clumped more than 100x more slowly. Generate Biomedicines: one Claude-proposed design was about 70% shorter than the standard version and let immune cells make roughly 10x as many receptors. Divergence Labs: about 35,000 antibody designs in about a month, yielding three binders and 20 designs that could dislodge IgE, three of which appeared to outperform the standard medication. Bristol Myers Squibb uses Claude to assess clinical trial plans for an early-stage drug and estimate their chance of success, with expansion planned for 2027. On October 28 Anthropic <a href="https://htworld.co.uk/leadership/entrepreneurship/anthropic-acquires-drug-discovery-platform-mithril-medicine-htai26/" target="_blank" rel="noopener">acquired the one-person company Mithril Medicine</a> (terms undisclosed); founder Cody Tranbarger had used Claude to coordinate work across 11 external labs on treatments for two rare forms of muscular dystrophy, one of which went from idea to promising mouse results in under 18 months. If the candidates keep holding up, a drug could reach human trials as soon as late 2028.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://htworld.co.uk/leadership/entrepreneurship/anthropic-acquires-drug-discovery-platform-mithril-medicine-htai26/" target="_blank" rel="noopener">HTWorld, 2026-10-28</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The week's most underrated line is Enveda's four hours versus three months for a regulatory first draft. The bottleneck in drug development is habitually described as scientific, but CMC documentation, batch records and regulatory filings consume person-years that have nothing to do with science — and that is exactly the part an agent can eat without any biological breakthrough at all. The shape of Mithril deserves equal attention: one person plus 11 contract labs, with the model doing project coordination, reaching mouse proof-of-concept. That is the commercial version of what AutoDNA demonstrates in hardware, and a frontier lab has now put a price on it by acquisition.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">All of it comes from Anthropic's own blog, with no third-party audit or peer review. Anthropic itself states the research is early-stage and largely preclinical, with the drugs generally untested in humans; BigHat's team initially suspected its own heat-stability and aggregation metrics were misleading and reanalyzed with new ones; Divergence's results are from early tests; The Column Group's tooling is still being built. Mithril's "late 2028" is an explicit conditional, not a schedule. And Anthropic is mid-IPO process, having named AI's potential to find cures as its foremost application — so this post is simultaneously a science progress report and prospectus material.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic Research, 2026-10-27</a> · <a href="https://htworld.co.uk/leadership/entrepreneurship/anthropic-acquires-drug-discovery-platform-mithril-medicine-htai26/" target="_blank" rel="noopener">HTWorld, 2026-10-28</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,20 +301,23 @@
     <h3>
       <span class="en">The agent control plane grew three layers in two weeks: orchestration and tracing, identity and quotas, and a kill switch</span>
     </h3>
+    <p class="takeaway"><span class="en">Competition has moved from model accuracy to whether an agent can be switched off, audited and rate-limited — none of which MCP itself provides.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On October 22, <a href="https://corti.ai/newsroom/corti-advances-execution-and-control-layer-for-complex-agentic-ai-systems-in-healthcare" target="_blank" rel="noopener">Corti released its Agentic Framework</a>: a central orchestrator coordinating specialized agents, holding shared context and connecting to clinical systems and trusted medical knowledge sources; new trace APIs for investigating failures, with an open-source evaluation library and a Feedback API; built-in guardrails and human approval mechanisms; new Schema Connectors alongside existing MCP, A2A and sub-agent connectors; token-by-token streaming with interruptible tasks; models built on open foundations and served through an OpenAI-compatible API; and inference infrastructure developed with NVIDIA on NVIDIA GPUs and Triton Inference Server, with organizations free to choose models, infrastructure and deployment, including on-premises. Corti says it serves over 100 million patients annually; the first deployment is Dedalus's ORBIS Buddy (Dedalus supports more than 7,500 healthcare organizations and 5,700 labs and diagnostic centers, covering more than 540 million people). On October 20, <a href="https://www.prnewswire.com/news-releases/rhapsody-launches-guardian-to-govern-ai-agent-and-api-access-to-healthcare-data-and-services-302913231.html" target="_blank" rel="noopener">Rhapsody launched Guardian</a>: it authenticates AI agents, enforces scoped access, applies rate limits, records agent, MCP and API activity and maintains an audit trail, positioned as turning CHAI and Joint Commission guidance into actual controls; available now, deployable standalone or alongside Rhapsody, Corepoint or another integration platform. And around November 3, <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-november-4-2026" target="_blank" rel="noopener">CrowdStrike shipped Falcon Guardian AI Kill Switch</a>, letting administrators stop a rogue agent, block its relaunch or restrict its network access — while Apple warned in a risk filing that autonomous agents could exceed permissions, circumvent security or act covertly, with potentially irreversible effects.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://corti.ai/newsroom/corti-advances-execution-and-control-layer-for-complex-agentic-ai-systems-in-healthcare" target="_blank" rel="noopener">Corti Newsroom, 2026-10-22</a> · <a href="https://www.prnewswire.com/news-releases/rhapsody-launches-guardian-to-govern-ai-agent-and-api-access-to-healthcare-data-and-services-302913231.html" target="_blank" rel="noopener">PR Newswire, 2026-10-20</a> · <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-november-4-2026" target="_blank" rel="noopener">The Neuron, 2026-11-04</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Taken together, these three show that competition in healthcare AI in late 2026 has moved from how accurate the model is to whether the agent can be switched off, audited and rate-limited. The two external forecasts Corti cites state the pressure plainly: IDC estimates 1.2 billion AI agents operating globally by 2029, performing 217 billion actions daily; Gartner predicts that by 2027, 40% of enterprises will demote or decommission autonomous agents over governance gaps. For a hospital the point is not whose control plane is better but that the MCP interfaces in items 4 and 6 are opening now, and the three things that matter — identity, scoped access, rate limits — are not provided by the MCP protocol itself.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Corti's "over 100 million patients annually" and Dedalus's 540-million coverage figure are both company-stated, and Corti's release carries no latency or actual throughput numbers at all. Rhapsody's announcement has zero metrics: no customer count, no performance figures, and no named standards (it mentions neither OAuth, nor FHIR, nor any specific protocol). The IDC and Gartner numbers are third-party forecasts quoted by a vendor, not measurements. CrowdStrike's kill switch, by its own account, still has endpoint termination rolling out.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://corti.ai/newsroom/corti-advances-execution-and-control-layer-for-complex-agentic-ai-systems-in-healthcare" target="_blank" rel="noopener">Corti Newsroom, 2026-10-22</a> · <a href="https://www.prnewswire.com/news-releases/rhapsody-launches-guardian-to-govern-ai-agent-and-api-access-to-healthcare-data-and-services-302913231.html" target="_blank" rel="noopener">PR Newswire, 2026-10-20</a> · <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-wednesday-november-4-2026" target="_blank" rel="noopener">The Neuron, 2026-11-04</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -288,20 +328,23 @@
     <h3>
       <span class="en">Two pieces of evidence that agents actually save time: 25,000 notes scanned weekly for missed referrals, and 2.71 minutes saved annotating immunotherapy side effects</span>
     </h3>
+    <p class="takeaway"><span class="en">Agents show real value in finding what was missed, and a systematic bias toward more when deciding what to add.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A system called MR-AI scanned roughly 25,000 notes weekly across seven primary care clinics looking for missed referrals; <a href="https://www.nature.com/articles/s41746-026-03444-1" target="_blank" rel="noopener">a quasi-experimental study in npj Digital Medicine</a> estimates about a sevenfold increase in missed-referral detection. Separately, <a href="https://www.nature.com/articles/s43018-026-01264-6" target="_blank" rel="noopener">a crossover study in Nature Cancer</a> found AI assistance cut immunotherapy side-effect annotation time by 2.71 minutes while improving accuracy. The counterweight is last week's much-quoted cost study: <a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI calculated AI-recommended care at $314 per visit against $97 for physicians</a>, the gap coming mostly from extra tests and referrals. And one more in the other direction: <a href="https://www.nature.com/articles/s44360-026-00205-y" target="_blank" rel="noopener">a study across five models of drug-name recommendations</a> found leading brands averaged 97.5% of first-choice recommendations, with models favoring brands over generics.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03444-1" target="_blank" rel="noopener">npj Digital Medicine</a> · <a href="https://www.nature.com/articles/s43018-026-01264-6" target="_blank" rel="noopener">Nature Cancer</a> · <a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Together these four give a conclusion more useful than any one of them alone: agents have real, quantifiable value at finding what was missed (sevenfold, 2.71 minutes), and they skew systematically toward more at deciding what to add ($314 versus $97, 97.5% brand preference). That is not a model-quality problem but an objective-function one — these models were never trained to carry marginal cost or opportunity cost. The practical inference is direct: the agent interfaces landing this week should be wired first to detection and recall tasks, not to ordering and treatment-selection tasks.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">MR-AI is quasi-experimental rather than randomized, and a sevenfold effect size is easily inflated by a very low baseline detection rate; because nature.com could not be retrieved directly, that study's sample details and confidence intervals here are cited from Healthcare AI Guy's November 3 roundup rather than checked against the paper. Nature Cancer's 2.71 minutes is a difference on one annotation task, not total workflow time saved. The 97.5% in the drug-name study does not separate cases where a generic was available from those where none was.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03444-1" target="_blank" rel="noopener">npj Digital Medicine</a> · <a href="https://www.nature.com/articles/s43018-026-01264-6" target="_blank" rel="noopener">Nature Cancer</a> · <a href="https://ai.nejm.org/doi/full/10.1056/AIoa2600537" target="_blank" rel="noopener">NEJM AI</a> · <a href="https://www.healthcareaiguy.com/p/healthcare-ai-guy-weekly-11-3" target="_blank" rel="noopener">Healthcare AI Guy Weekly, 2026-11-03</a></p></div>
+    </details>
   </div>
 </section>
 

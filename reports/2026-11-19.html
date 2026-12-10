@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-19.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-19.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-19.html" />
-<meta name="description" content="MedJev-4B 把自迴歸生成整個拆掉、以 Apache 2.0 開源，四個 benchmark 平均 69.06%、快 6.04 倍卻零臨床驗證；Isomorphic Labs 的 50 億美元 C 輪沒有估值、沒有 program 數、沒有試驗時程；Synaptiq 把頭頸輪廓從 97 分鐘壓到 2.7 分鐘，對照卻用別人 80 人的舊資料集。本週唯一同儕審查的數字是 65.4% 比 79.6%——AI 寫的胸片報告仍輸給放射科醫師，而把這件事排進議程的是 RSNA 自己。">
+<meta name="description" content="MedJev 快 6.04 倍卻零臨床驗證；Isomorphic 的 50 億美元沒有試驗時程；唯一同儕審查的數字是反向的。">
 <meta name="report-date" content="2026-11-19">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="把秒數量到小數點，把臨床效益整格留空">
 <!-- 原標題：這一週的技術突破把秒數量到小數點，把臨床效益整格留空——11/17 一篇 arXiv 論文把醫療視覺語言模型的自迴歸生成整個拆掉、改成單次前向運算直接給答案，MedJev-4B 以 Apache 2.0 開源權重上架 Hugging Face，四個 benchmark 平均準確率 69.06%、較 Qwen3.5-4B 骨幹高 7.93 個百分點、端到端快 6.04 倍，而單張 H20、batch size 1 的平均延遲 113.4 毫秒是實驗室條件下量的，臨床驗證一筆沒有，HAM10000 只到 68.39%、MedThinkVQA 只到 51.94%；同一天 Isomorphic Labs 宣布 50 億美元 C 輪、由 Greenoaks 與 Sequoia 共同領投、a16z 新進、Alphabet 加碼，錢要拿去養 IsoDDE 藥物設計引擎與基礎生物學模型，而公告裡沒有估值、沒有 program 數、沒有任何臨床試驗時程，只寫 preclinical 結果「為臨床進入鋪路」；11/18 羅馬尼亞的 Synaptiq 把腫瘤與危急器官輪廓描繪合進同一套流程，250 多個 OAR 與淋巴結區域、每位病人初次處理約 30 秒、頭頸部平均從 97 分鐘降到 2.7 分鐘、92.1% 的輪廓不需修改，拿到 MDR Class IIa CE 標誌，而對照組用的是 2023 年一篇 Frontiers 研究的 80 人資料集、那篇研究裡並沒有 Synaptiq，腫瘤控制與存活數據一個都沒有。本週唯一經過同儕審查的數字指向反方向：11/6 刊在 Current Problems in Diagnostic Radiology 的回顧裡，2025 年 ACR 年會盲測中只有 65.4% 的 AI 胸部 X 光報告被主治醫師判為臨床可接受，放射科醫師自己寫的是 79.6%，而 CT-Chat、Merlin、BrainGPT、Mammo-FM 全被列為臨床驗證有限。而把這件事寫進議程的是 RSNA 自己——11/29 至 12/3 芝加哥的年會排了「廠商自述指標不保證良好臨床表現」、「AI 不一定降低放射科醫師的認知負荷，有時還增加」、「AI 只是移轉診斷風險而非消除」三場 -->
 <meta name="report-title-en" content="Seconds measured to the decimal, clinical benefit left blank">
 <!-- 原標題：This week's technical breakthroughs measured seconds to the decimal and left clinical benefit blank — on 11/17 an arXiv paper tore the autoregressive generation out of medical vision-language models and replaced it with a single forward pass straight to an answer; MedJev-4B shipped on Hugging Face under Apache 2.0 at 69.06% average accuracy across four benchmarks, 7.93 points above its Qwen3.5-4B backbone and 6.04x faster end to end — but the 113.4 ms mean latency was measured on one H20 at batch size 1, there is no clinical validation at all, and HAM10000 reaches only 68.39% and MedThinkVQA only 51.94%. The same day Isomorphic Labs announced a $5 billion Series C co-led by Greenoaks and Sequoia, with a16z new and Alphabet adding, to feed its IsoDDE drug design engine and foundational biology models — with no valuation, no programme count and no trial timing in the release, only preclinical results said to be 'setting the stage for clinical entry'. On 11/18 Romania's Synaptiq folded tumour and organ-at-risk contouring into one workflow: 250-plus OAR and lymph node regions, about 30 seconds of initial processing per patient, head and neck down from an average 97 minutes to 2.7, and 92.1% of contours accepted unedited, under an MDR Class IIa CE mark — while the comparison runs against the 80-patient dataset of a 2023 Frontiers study that did not include Synaptiq, and there is no tumour control or survival data. The week's one peer-reviewed number points the other way: in a review published 11/6 in Current Problems in Diagnostic Radiology, blinded attending radiologists at the 2025 ACR meeting judged just 65.4% of AI-written chest radiograph reports clinically acceptable against 79.6% for radiologists' own, and CT-Chat, Merlin, BrainGPT and Mammo-FM are all listed as having limited clinical validation. The body that put this on the record is RSNA itself: its 11/29-12/3 Chicago meeting has scheduled sessions on vendor metrics not guaranteeing clinical performance, on AI not always reducing cognitive burden, and on AI shifting diagnostic risk rather than removing it -->
-<meta name="report-summary-zh" content="MedJev-4B 把自迴歸生成整個拆掉、以 Apache 2.0 開源，四個 benchmark 平均 69.06%、快 6.04 倍卻零臨床驗證；Isomorphic Labs 的 50 億美元 C 輪沒有估值、沒有 program 數、沒有試驗時程；Synaptiq 把頭頸輪廓從 97 分鐘壓到 2.7 分鐘，對照卻用別人 80 人的舊資料集。本週唯一同儕審查的數字是 65.4% 比 79.6%——AI 寫的胸片報告仍輸給放射科醫師，而把這件事排進議程的是 RSNA 自己。">
-<meta name="report-summary-en" content="MedJev-4B strips autoregressive generation out entirely and ships under Apache 2.0 at 69.06% average accuracy and 6.04x faster, with zero clinical validation; Isomorphic Labs' $5B Series C carries no valuation, no programme count and no trial timing; Synaptiq compresses head-and-neck contouring from 97 minutes to 2.7, benchmarked against someone else's 80-patient dataset. The week's only peer-reviewed figure runs the other way — 65.4% against 79.6% — and the body that put it on the programme is RSNA itself.">
+<meta name="report-summary-zh" content="MedJev 快 6.04 倍卻零臨床驗證；Isomorphic 的 50 億美元沒有試驗時程；唯一同儕審查的數字是反向的。">
+<meta name="report-summary-en" content="MedJev is 6.04x faster with zero clinical validation; Isomorphic's $5B has no trial timing; the only peer-reviewed figure runs the other way.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">延遲量到毫秒、省時量到小數點，臨床效益那格空著。</span></li>
+      <li><span class="zh">MedJev快6.04倍，Synaptiq 97分鐘壓到2.7分。</span></li>
+      <li><span class="zh">唯一同儕審查的數字反向：AI 胸片報告 65.4% 比 79.6%。</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,24 +110,27 @@
     <h3>
       <span class="zh">把生成整個拆掉：MedJev 用單次前向運算回答醫療影像問題，開源權重快 6.04 倍</span>
     </h3>
+    <p class="takeaway"><span class="zh">本週唯一「東西可以下載、數字可以重跑」的技術消息：4B 規模跑得動單張院內 GPU，不必把病人影像送出院外。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 17 日，一篇由 Fan Zhang、Hao Wu、Jinyang Wu、Hongyu Qu、Zheng Lian、Dongfu Yin、Qingsong Wen 與 Pheng-Ann Heng 等人掛名的論文上線 arXiv（<a href="https://arxiv.org/abs/2611.20992" target="_blank" rel="noopener">arXiv:2611.20992</a>），把醫療視覺語言模型的做法反過來寫。現行模型是自迴歸逐字生成推理與答案，推論成本隨回答長度增長，而且答案還要從自由文字裡解析出來；MedJev 直接把醫療影像、問題與所有候選答案一起吃進去，在<strong>單一次多模態前向運算</strong>裡替每個候選答案打分，完全不生成文字。做法是砍掉語言模型上層與生成輸出路徑、保留完整視覺路徑與所有視覺 token，再接一個用預訓練 query-key 匹配打分的決策頭，外加一層輕量 MLP 殘差做任務專屬的非線性區辨（<a href="https://arxivsignals.io/papers/2611.20992" target="_blank" rel="noopener">ArXivSignals 的論文摘要頁</a>）。主模型 MedJev-4B 建在 Qwen3.5-4B 上，<a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">Hugging Face 的模型卡</a>寫明以 Apache 2.0 釋出、訓練張量合計 25,768,961 個參數（其中決策頭 1,966,593 個），在 HAM10000、PneumoniaMNIST、MedThinkVQA 與 PMC-VQA 四個 benchmark 的訓練切分共 174,360 筆資料上跑了一個 epoch。<a href="https://github.com/zfkarl/MedJev" target="_blank" rel="noopener">程式碼在 GitHub 上公開</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">數字</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.20992" target="_blank" rel="noopener">MedJev: A System One Vision-Language Decision Model, arXiv:2611.20992, 2026-11-17</a> · <a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">Karl28/MedJev-4B, Hugging Face</a> · <a href="https://github.com/zfkarl/MedJev" target="_blank" rel="noopener">zfkarl/MedJev, GitHub</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">數字</span></div>
       <p class="val">
         <span class="zh">依<a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">模型卡上唯一那張評測表</a>，準確率分別是 PneumoniaMNIST 94.23%、HAM10000 68.39%、PMC-VQA 61.68%、MedThinkVQA 51.94%，平均 69.06%；單張 H20、batch size 1 的平均延遲分別為 64.8、73.3、65.0 與 250.7 毫秒，三個單張影像 benchmark 平均 113.4 毫秒。作者自述較骨幹模型平均準確率高 7.93 個百分點、端到端快 6.04 倍，並聲稱在 4B–9B 級別的 20 個通用與醫療視覺語言模型比較中同時拿下準確率與推論速度的 state of the art。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本週唯一一則「東西可以下載、數字可以重跑」的技術消息。Apache 2.0 加上 4B 規模意味著它跑得動單張消費級或院內 GPU，不需要把病人影像送出院外——對無法把資料送雲端的醫院來說，架構層的取捨比準確率小數點更重要。更值得注意的是它的方法論立場：把推理生成視為可砍的成本而非必要能力，直接挑戰過去兩年「讓模型把思路寫出來才可信」的主流路線。若這條路線成立，醫療影像問答的部署成本結構會整個換一遍。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">四個 benchmark 的訓練切分模型自己訓過，所以這不是零樣本成績；平均 69.06% 被 PneumoniaMNIST 的 94.23% 拉高，而 MedThinkVQA 的 51.94% 在四選一任務上離隨機猜測沒有很遠。延遲是單張 H20、batch size 1 的實驗室條件，不是臨床系統的端到端反應時間。全部評測都是多選題打分，而真實的影像判讀不會附上候選答案。最關鍵的是：臨床驗證一筆沒有，沒有任何前瞻性研究、沒有讀者實驗、沒有任何監管申請。這是一篇 arXiv 預印本，尚未經同儕審查，「20 個模型比較」與「state of the art」都是作者自述。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.20992" target="_blank" rel="noopener">MedJev: A System One Vision-Language Decision Model, arXiv:2611.20992, 2026-11-17</a> · <a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">Karl28/MedJev-4B, Hugging Face</a> · <a href="https://github.com/zfkarl/MedJev" target="_blank" rel="noopener">zfkarl/MedJev, GitHub</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -123,24 +141,27 @@
     <h3>
       <span class="zh">50 億美元買一個還沒進臨床的藥物設計引擎：Isomorphic Labs 的 C 輪沒有估值、沒有 program 數、沒有試驗時程</span>
     </h3>
+    <p class="takeaway"><span class="zh">50 億美元是一間尚未有任何藥物進入臨床試驗的公司單輪募資額：買的是藥物設計能在幾年內收斂的命題。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 17 日倫敦時間上午，DeepMind 分拆出來的 Isomorphic Labs <a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">宣布完成 50 億美元 C 輪</a>，自述超額認購，由 Greenoaks 與 Sequoia Capital 共同領投，Andreessen Horowitz 與其他數家新投資人加入，Alphabet 再次大幅加碼，既有投資人 Thrive Capital、MGX、GV、CapitalG、Temasek 與英國主權 AI 基金跟投。<a href="https://www.bloomberg.com/news/articles/2026-11-17/sequoia-greenoaks-lead-isomorphic-lab-s-5-billion-funding-round" target="_blank" rel="noopener">彭博同日報導</a>了同一輪。公司 2021 年成立，總部倫敦，另有麻州劍橋與瑞士洛桑辦公室，由 Demis Hassabis 任執行長、Max Jaderberg 任總裁，<a href="https://siliconangle.com/2026/11/17/alphabets-isomorphic-labs-raises-5b-to-accelerate-drug-discovery-with-ai/" target="_blank" rel="noopener">SiliconANGLE 指出</a>這是繼 21 億美元 B 輪之後的一輪。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">技術標的</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">Isomorphic Labs announces $5 Billion Series C funding, PR Newswire, 2026-11-17</a> · <a href="https://siliconangle.com/2026/11/17/alphabets-isomorphic-labs-raises-5b-to-accelerate-drug-discovery-with-ai/" target="_blank" rel="noopener">SiliconANGLE, 2026-11-17</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">技術標的</span></div>
       <p class="val">
         <span class="zh">公告列了四項用途：讓藥物設計引擎 <strong>IsoDDE</strong> 成熟並建立基礎生物學模型；圍繞疾病生物學建立合作夥伴生態；建置 AI 主導生物工程的全球基礎設施；以及為候選藥物推進臨床而建的「AI 優先」轉譯與臨床開發基礎設施。IsoDDE 被描述為一套跨多個治療領域與藥物劑型的基礎模擬 AI 模型，加上自有 AI 代理人。值得注意的是：<a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">公告全文沒有提到 AlphaFold 3</a>——這家公司過去最常被引用的技術招牌，在它最大一輪募資的說明裡沒有出現。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">50 億美元是一間尚未有任何藥物進入臨床試驗的公司單輪募資額，而且它上一輪才 21 億。這個數字的意義不在藥，在算力與時間的賭注規模：投資人買的是「把藥物設計變成可重複的最佳化問題」這個命題能在幾年內收斂。Greenoaks 的 Neil Mehta 說新藥開發是「幾乎無限尺度的最佳化挑戰」，這句話同時是論點也是風險告知。對照同一週 MedJev 用 174,360 筆資料與一張 H20 做出可下載的成果，兩者之間的距離就是今天醫療 AI 的資本結構。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">公告沒有估值、沒有 program 數、沒有具名的藥廠合作夥伴、沒有任何臨床試驗時程，也沒有員工人數。對 preclinical 成果的描述是「在腫瘤學與免疫學的內部與合作 program 取得正向結果」、「為臨床進入鋪路」——沒有一個數字、沒有任何第三方驗證、沒有指出是哪些適應症。Hassabis 說引擎「正在以前所未有的精確度與速度產生分子」，Jaderberg 說「我們每週都在做出可重複的科學進展」；這兩句都是公司自述，沒有可查證的對照。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">Isomorphic Labs announces $5 Billion Series C funding, PR Newswire, 2026-11-17</a> · <a href="https://siliconangle.com/2026/11/17/alphabets-isomorphic-labs-raises-5b-to-accelerate-drug-discovery-with-ai/" target="_blank" rel="noopener">SiliconANGLE, 2026-11-17</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -151,24 +172,27 @@
     <h3>
       <span class="zh">頭頸輪廓從 97 分鐘到 2.7 分鐘：Synaptiq 拿到 CE Class IIa，對照組用的是別人 2023 年的 80 人資料集</span>
     </h3>
+    <p class="takeaway"><span class="zh">92.1% 無需修改比省時百分比更有意義：它量的是臨床醫師實際接受程度，而非幾何相似度。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 18 日，<a href="https://www.unite.ai/synaptiq-ai-tumor-organ-contouring-radiotherapy-planning/" target="_blank" rel="noopener">羅馬尼亞健康科技公司 Synaptiq 宣布</a>把腫瘤描繪與危急器官（OAR）輪廓合進 Mediq RT 平台的同一套放射治療規劃流程，臨床醫師保留輪廓核准權。技術路徑是「自動分割後接互動式修正」，公司稱之為 Active Intelligence：醫師只畫一張 gross tumor volume 切面，AI 把輪廓延伸到整個體積，在某一張切面上的修正會引導其他切面一併修改。平台支援跨解剖癌症部位的 250 多個 OAR 與淋巴結區域，每位病人初次輪廓處理約 30 秒，互動提示的反應約 1 到 2 秒；輸入是成人具放射治療適應症的 3D CT 影像，使用者設定為受訓過的放射腫瘤科醫師與醫學物理師，透過 DICOM 接既有治療規劃系統與 PACS，可雲端或院內部署。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">數字</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.unite.ai/synaptiq-ai-tumor-organ-contouring-radiotherapy-planning/" target="_blank" rel="noopener">Synaptiq Combines AI Tumor and Organ Contouring to Speed Radiotherapy Planning, Unite.AI, 2026-11-18</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">數字</span></div>
       <p class="val">
         <span class="zh">公司自報 CT 輪廓描繪時間相較人工平均減少 92.6%（含醫師審閱與修正，不只 AI 推論本身），頭頸部平均從 97 分鐘降到 2.7 分鐘，為 97.2% 的減少。評估涵蓋頭頸、胸、腹、骨盆 CT 案例；全部 CT 評估中 92.1% 的 AI 輪廓未經修改即被接受、7.6% 需要小幅修正、不到 0.3% 需要大幅修正。對照方面，Synaptiq 把自家結果比到 2023 年一篇 Frontiers 研究的 80 人資料集上，自報頭頸部修正時間 2.7 分鐘對次快系統的 4.4 分鐘。監管狀態是腫瘤輪廓描繪取得歐盟 MDR 下的 Class IIa CE 標誌，美國市場計畫以 FDA 510(k) 送件、尚未取得核准。公司 2021 年於 Cluj-Napoca 成立，自稱客戶分布 11 國、真實世界已處理超過 63,000 位病人。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">輪廓描繪是放射治療規劃最耗人力的一段，而且它是少數「省下的時間可以直接換算成病人等待天數」的環節——頭頸部病例一個醫師畫 97 分鐘，排程瓶頸就在那裡。92.1% 無需修改這個數字比單純的省時百分比更有意義，因為它量的是臨床醫師實際接受程度，而非演算法與標準答案的幾何相似度。它也是本週唯一一則拿到歐盟醫療器材認證、且把對照系統具名比較的技術消息。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">全部效率與接受率數字都是公司自家量的，沒有第三方稽核。對照方式有結構問題：Synaptiq 把自家結果套到 2023 年那篇 Frontiers 研究的 80 人資料集上，而那篇研究評的是另外五家廠商、裡面並沒有 Synaptiq——這是事後把自己放進別人的比較表，不是同期盲測。最關鍵的是終點選擇：這些數字量的是輪廓效率與臨床可接受度，沒有一個顯示總治療等待時間縮短、腫瘤控制改善或存活獲益。CE Class IIa 只涵蓋腫瘤輪廓描繪，美國尚未核准。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.unite.ai/synaptiq-ai-tumor-organ-contouring-radiotherapy-planning/" target="_blank" rel="noopener">Synaptiq Combines AI Tumor and Organ Contouring to Speed Radiotherapy Planning, Unite.AI, 2026-11-18</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -179,20 +203,23 @@
     <h3>
       <span class="zh">本週唯一同儕審查的數字指向反方向：65.4% 比 79.6%，AI 寫的胸片報告仍輸給放射科醫師</span>
     </h3>
+    <p class="takeaway"><span class="zh">65.4% 作為「需要人審的草稿起點」是可用的，作為「可替代放射科醫師」則不是——兩種解讀在廠商簡報裡經常被混用。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 6 日刊於 Current Problems in Diagnostic Radiology 的一篇回顧，由華盛頓大學的 Yee Seng Ng 與 Elise Dunning 執筆，檢視 foundation model 作為放射科報告草稿助手的現況；<a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">AuntMinnie 於 11 月 12 日報導</a>。文中引述 2025 年美國放射學會年會一場 AI 挑戰賽的盲測結果：主治放射科醫師判定 <strong>65.4%</strong> 的 AI 生成胸部 X 光報告臨床可接受，而放射科醫師自己寫的報告可接受率為 <strong>79.6%</strong>。回顧同時點名了幾個目前臨床驗證有限的模型：CT 領域的 CT-Chat、Merlin 與 BrainGPT，乳房攝影領域的 Mammo-FM；評估工具則列出 CheXbert、GREEN 與 CheXprompt。訓練側常用的 MIMIC-CXR 胸部 X 光資料集含超過 370,000 組影像與報告配對。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">Foundation models show promise in radiology as drafting assistants, AuntMinnie, 2026-11-12</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把這 14.2 個百分點的落差跟今天前三則對齊看，就是本期的主線：MedJev 量延遲、Synaptiq 量省時、Isomorphic 量募資額，而唯一量了「醫師願不願意用」的數字是 65.4%——而且是輸的那一邊。這個落差也解釋了為什麼草稿助手的敘事能同時成立與失敗：65.4% 作為「需要人審的草稿起點」是可用的，作為「可替代放射科醫師」則不是，而這兩種解讀在廠商簡報裡經常被混用。回顧本身的價值在於它把一批被頻繁引用的 foundation model 標為臨床驗證有限——包括那些出現在今年多場會議議程上的模型。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是一篇回顧，不是原始研究，沒有新的試驗設計。<a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">報導中未公布那場盲測的報告份數與讀者人數</a>，所以 65.4% 與 79.6% 的樣本規模不明，兩者之間的差異是否具統計意義無法判斷。報導也沒有給任何準確率、敏感度、特異度或一致性統計，挑戰賽的題目難度與案例組成未說明。此外該挑戰賽辦在 2025 年，一年內模型已多次迭代，這個數字對 2026 年底的模型不一定成立——但也沒有更新的同等盲測可以替代它，這本身就是問題。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">Foundation models show promise in radiology as drafting assistants, AuntMinnie, 2026-11-12</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -203,24 +230,27 @@
     <h3>
       <span class="zh">把「廠商數字不保證臨床表現」排進議程的是 RSNA 自己：11/29–12/3 芝加哥，三場講 AI 的反面</span>
     </h3>
+    <p class="takeaway"><span class="zh">議程是一個領域對自己的評價：RSNA 把「廠商數字不保證臨床表現」排進正式議程，意味著這已是領域內部的研究題目。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh"><a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">AuntMinnie 於 11 月 11 日發布的 RSNA 2026 AI 議程預覽</a>（作者 Erik L. Ridley，11 月 13 日最後修訂）顯示，年會在芝加哥 McCormick Place 舉行，所列場次從 11 月 29 日星期日排到 12 月 3 日星期四。議程裡有三場直接處理 AI 的反面：12 月 1 日一場講「廠商自述的效能指標不保證良好的臨床表現」；11 月 30 日一場講「AI 不一定降低放射科醫師的認知負荷，有時還增加」，同日另有一場討論用 AI 輔助報告工具的使用記錄來量測認知負荷；12 月 2 日一場主張「AI 在放射科裡移轉診斷風險，而非消除風險」。同一天的議程還包括一份報告指出在綜合中風中心導入 AI 並未可測量地改善病人結果，以及一份腦內微出血研究發現 AI 標出的微出血遠多於放射科醫師、但誤報也更多。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">另外幾場值得先記住</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">Road to RSNA 2026: AI Preview, AuntMinnie, 2026-11-11</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">另外幾場值得先記住</span></div>
       <p class="val">
         <span class="zh">同一份預覽裡，11 月 30 日有一套開源 AI 系統自稱在常規 CT 上於臨床診斷前將近一年就偵測到胰臟癌；同日另有研究指出常規胸部 X 光上的深度學習模型預測心血管風險的準確度約與美國心臟協會的 PREVENT 風險分數相當。12 月 3 日有一組研究者描述在三家醫院部署 11 套檢傷 AI 演算法的經驗。11 月 29 日則有甲狀腺超音波 AI 的大規模真實世界部署結果，自述與放射科醫師高度一致。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">議程是一個領域對自己的評價，而且它比任何單篇論文更難被公關改寫。北美放射學會把「廠商數字不保證臨床表現」「AI 增加認知負荷」「AI 只是移轉風險」排進正式議程，意味著這些不再是評論者的意見而是領域內部的研究題目。對照本期前三則都是廠商或作者自述的數字，RSNA 的議程提供了一個時間表：今天讀到的那些效能數字，兩週後在芝加哥會被同一群人放到讀者實驗與部署現場裡檢查。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這些全是尚未發表的會議摘要，不是經同儕審查的論文。<a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">預覽本身未列出任何機構名稱，也沒有任何研究的樣本數</a>——除了「近一年」的胰臟癌提前偵測與「三家醫院、11 套演算法」兩處，其餘量化細節缺乏，微出血那則只有定性描述。會議摘要與最終論文的結論常有差距，部分場次最後可能撤回或改寫。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">Road to RSNA 2026: AI Preview, AuntMinnie, 2026-11-11</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -231,24 +261,27 @@
     <h3>
       <span class="zh">Ambience 把住院照護交給代理人協調：1,100 多次住院多抓出 59% 診斷，而這是一份付費新聞稿</span>
     </h3>
+    <p class="takeaway"><span class="zh">59% 更多診斷與 6.5% 更高的 case mix index 指向的不是診斷正確性，而是醫院向付費方申報的嚴重度。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 17 日太平洋時間上午 8 點，<a href="https://finance.yahoo.com/healthcare/articles/ambience-healthcare-launches-care-orchestration-160000435.html" target="_blank" rel="noopener">Ambience Healthcare 透過 Business Wire 宣布</a>為其住院 AI 套件推出照護協調（care orchestration）功能，點名兩個元件：Rounding Assistant 把隔夜事件、病情變化、住院過程與一份動態的建議臨床任務清單合在一起，協助臨床醫師安排每個班次的優先順序；Discharge Readiness 持續彙整病人狀態，在住院較早期就把臨床、營運與社會面的出院障礙浮上來。公司表示其平台 Ambience Chorus 支援門診、急診與住院場域超過 200 個專科的文件、編碼、決策支援與照護協調流程，並稱已有兩年住院 AI 開發與部署經驗。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">數字</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://finance.yahoo.com/healthcare/articles/ambience-healthcare-launches-care-orchestration-160000435.html" target="_blank" rel="noopener">Ambience Healthcare Launches Care Orchestration for Inpatient Teams, Business Wire via Yahoo Finance, 2026-11-17</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">數字</span></div>
       <p class="val">
         <span class="zh">公告列出的數字：某醫療系統分析超過 1,100 次住院後，入院病歷多擷取到 59% 用於 Vizient 品質量測的診斷；臨床醫師使用率自述 80%（文末樣板寫為「臨床醫師在 80% 的病人就診使用 Ambience」）；St. Luke's Health System 的問卷中 88% 受訪住院臨床醫師回報省時、60% 回報認知負荷降低；Onvida Health 使用 Ambience 的出院案例，case mix index 較前一年配對期間高 6.5%，該院財務長表示約 1.5% 的 CMI 增幅即為投資門檻、初期結果為門檻的四倍以上，並稱財務團隊獨立驗證了這些發現；客戶自述可透過編碼準確度與效率達到 3 倍投資報酬，收費與結果連動。平台客戶名單列出 Cleveland Clinic、Mayo Clinic、Providence、Houston Methodist 與 Memorial Hermann。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本期唯一一則把代理人放進住院照護決策順序的消息，而且它的經濟學講得比技術清楚：59% 更多診斷與 6.5% 更高的 case mix index 指向的不是診斷正確性，而是醫院向付費方申報的嚴重度。這個機制值得注意——同一套系統若把編碼完整度當成主要價值主張，它優化的方向就會是申報而非照護。11 月 17 日那期日報記錄過 Ambience 作為 OpenAI computer-use 代理人的部署對象之一；這次是它自己的產品線往住院端推進。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是一份付費新聞稿，全部效能主張來自廠商與其客戶，唯一提到的第三方檢視是 Onvida 自家的財務團隊——那是客戶內部而非獨立稽核。公告沒有架構、整合或資料處理細節，沒有模型名稱。募資金額與部署數（醫院數、床數、臨床醫師數）一概未公布，所以「80% 使用率」的分母不明。問卷結果是自我回報的主觀感受，不是量測到的省時或負荷。59% 這個數字只有一家醫療系統、一份自家分析支撐，沒有對照組設計說明。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://finance.yahoo.com/healthcare/articles/ambience-healthcare-launches-care-orchestration-160000435.html" target="_blank" rel="noopener">Ambience Healthcare Launches Care Orchestration for Inpatient Teams, Business Wire via Yahoo Finance, 2026-11-17</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -259,24 +292,27 @@
     <h3>
       <span class="zh">把病人變成一個會更新的數學狀態：Aevius 帶 2,200 萬美元從 Mass General Brigham 分拆出來</span>
     </h3>
+    <p class="takeaway"><span class="zh">今天最清楚的一次架構路線分歧：先建一個持續更新的病人狀態表徵，再讓多個應用從同一個表徵取值。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 17 日，<a href="https://hitconsultant.net/2026/11/17/aevius-raises-22-million-insight-partners-make-medicine-computable/" target="_blank" rel="noopener">HIT Consultant 報導</a>波士頓的臨床智慧公司 Aevius 以 Insight Partners 領投的 2,200 萬美元啟動，為 Mass General Brigham 的分拆公司。技術路線是在結構化 EHR 欄位、非結構化臨床病歷，以及病理、影像、基因體等專科資料上訓練多模態模型，建立能學習病人完整病史縱向關係的基礎模型，輸出一個「可重新整理的多模態病人表徵」——報導描述為病人病情與軌跡的活體、可計算的數學狀態，隨新的就診、檢查與治療而更新。報導把這與純文字 LLM 對比：後者每次只能就一個問題重建病人脈絡。應用面列出結果預測、臨床相似性搜尋、縱向疾病進程追蹤、候選生物標記發現，以及臨床試驗的自動化病人世代識別。<a href="https://www.mobihealthnews.com/news/aevius-launches-22m-clinical-ai" target="_blank" rel="noopener">MobiHealthNews 同日亦有報導</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">誰在做</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://hitconsultant.net/2026/11/17/aevius-raises-22-million-insight-partners-make-medicine-computable/" target="_blank" rel="noopener">Mass General Brigham Spinout Aevius Raises $22M to Make Medicine Computable, HIT Consultant, 2026-11-17</a> · <a href="https://www.mobihealthnews.com/news/aevius-launches-22m-clinical-ai" target="_blank" rel="noopener">MobiHealthNews, 2026-11-17</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">誰在做</span></div>
       <p class="val">
         <span class="zh">創辦團隊為執行長 Rowland Pettit（MD, PhD）、技術長 Ming Yang (Max) Lu（PhD）、Faisal Mahmood（PhD）與 Long Phi Le。報導指出這群人先前建立的 Modella AI 已被 AstraZeneca 收購，而 Eric Topol 擔任 Aevius 科學顧問委員會主席。目標客戶為醫院網路、健康計畫與生技製藥企業。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是今天最清楚的一次架構路線分歧。過去兩年醫療 AI 的主流是把病歷餵進語言模型、一次回答一個問題；Aevius 主張的是反過來——先建一個持續更新的病人狀態表徵，再讓多個應用從同一個表徵取值。若這條路走得通，預測、世代識別與生物標記發現就不再各建一套模型。而這也正是它與 MedJev 的共同點：兩者都在質疑「把答案生成出來」是不是必要的中間步驟。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是一則啟動公告，技術主張全部來自公司。沒有任何模型效能數字、沒有 benchmark、沒有已發表論文被引用、沒有具名客戶。「可計算的病人狀態」目前是一個產品敘事而非可驗證的規格——報導自己也指出文中並未正式定義「computable medicine」。2,200 萬美元在今天的尺度上是小額，與同一天 Isomorphic 的 50 億相差 227 倍，而兩者都還沒有可查證的臨床結果。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://hitconsultant.net/2026/11/17/aevius-raises-22-million-insight-partners-make-medicine-computable/" target="_blank" rel="noopener">Mass General Brigham Spinout Aevius Raises $22M to Make Medicine Computable, HIT Consultant, 2026-11-17</a> · <a href="https://www.mobihealthnews.com/news/aevius-launches-22m-clinical-ai" target="_blank" rel="noopener">MobiHealthNews, 2026-11-17</a></p></div>
+    </details>
   </div>
 </section>
 

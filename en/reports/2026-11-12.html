@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-12.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-12.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-12.html" />
-<meta name="description" content="On 11/10 Google sold a healthcare agent platform on connectors, governance and model routing while publishing no benchmarks at all. The same week three papers showed a 3D foundation model can hand back voxel masks as evidence, an LLM can hand-write a working classifier without seeing data, and black-box access audits a model as well as reading its weights — and that ten models fall from 0.99 to 0.18 the moment evidence has to be applied to a real patient.">
+<meta name="description" content="Google sold a healthcare agent platform with no benchmarks at all; three papers advanced auditability — and ten models fall from 0.99 to 0.18 on real patients.">
 <meta name="report-date" content="2026-11-12">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="四種突破互相否證，推的是可稽核性">
 <!-- 原標題：同一週的四種「技術突破」互相否證——11/10 Google Cloud 把 Gemini for healthcare 推上美國預覽，用 open.epic 與 Oracle Health Ignite FHIR API 接進 Epic 與 Oracle Health 但只讀不寫、用 smart routing 把高量行政任務丟給便宜模型、模型可選 Google／Anthropic／OpenAI，七家首發客戶包含 HCA、Northwell、Optum 與史丹佛醫學院，而整份新聞稿沒有一個 benchmark 數字、沒有一項模型規格、沒有一個價格；11/4 arXiv 的 HoloCT 用 195,921 份 CT、620 萬筆指令對話、280 萬組 CT-mask 配對把判讀與分割合成一個 3D 基礎模型，346 個任務、五院 11,455 例外部驗證贏競爭模型 18.2 與 15.3 分，甲狀腺與大腸病灶篩檢 85.1% 勝過參與閱片的四位放射科醫師；反方向同一週把地基挖開——11/9 Charité 團隊讓 Claude Opus 5.5 與 GPT-6 Astra 不看任何影像、直接手寫 CNN 權重，六個 MedMNIST 任務平均 AUC 0.719 與 0.711、以少於萬分之一的參數量贏 MedSigLIP 五項，卻輸給只用 256 張標註影像訓練的 Adam 基線 0.828，Astra 在骨盆 MRI 掉到 0.136 低於隨機；11/10 的 Med Evidence Bench 用 1,536 題讓十個模型的 Evidence Trace Score 從指引知識 0.975–0.997 崩到真實檢驗情境 0.182–0.447，其中「證據比對」0.165、「給出建議」0.160 -->
 <meta name="report-title-en" content="Four breakthroughs undercut each other; what advanced was auditability">
 <!-- 原標題：Four claims of a technical breakthrough in one week, each undercutting the next. On 11/10 Google Cloud put Gemini for healthcare into US preview, reading Epic and Oracle Health through open.epic and Ignite FHIR APIs but never writing back, routing high-volume administrative work to cheap models, and letting customers pick Google, Anthropic or OpenAI weights, with HCA, Northwell, Optum and Stanford School of Medicine among seven launch customers — and not one benchmark figure, model specification or price in the release. On 11/4 HoloCT fused interpretation and segmentation into a single 3D foundation model on 195,921 CT scans, 6.2 million instruction dialogues and 2.8 million CT-mask pairs, beating competing models by 18.2 and 15.3 points across 346 tasks and an 11,455-scan five-hospital validation, and reaching 85.1% on thyroid and colon lesion screening, above all four radiologists in its reader study. The same week dug under the foundations: on 11/9 a Charite-led team had Claude Opus 5.5 and GPT-6 Astra write CNN weights by hand without seeing a single image, averaging 0.719 and 0.711 AUC on six MedMNIST tasks and beating MedSigLIP on five with ten thousand times fewer parameters, yet losing to an Adam baseline trained on 256 labelled images at 0.828, with Astra collapsing to 0.136 on pelvic MRI. On 11/10 Med Evidence Bench used 1,536 physician-written items to drop ten models from 0.975-0.997 on guideline knowledge to 0.182-0.447 on real-world laboratory scenarios, with 0.165 for matching evidence and 0.160 for formulating recommendations -->
-<meta name="report-summary-zh" content="Google 在 11/10 用連接器、治理與模型路由賣「醫療 agent 平台」卻不交出任何 benchmark，而同一週三篇論文分別證明：3D 基礎模型能用體素遮罩當證據、LLM 能不看資料手寫可用的分類器權重、黑箱存取稽核模型跟看權重一樣有效——以及十個模型一旦要把證據套到真實病人身上，分數從 0.99 掉到 0.18。">
-<meta name="report-summary-en" content="On 11/10 Google sold a healthcare agent platform on connectors, governance and model routing while publishing no benchmarks at all. The same week three papers showed a 3D foundation model can hand back voxel masks as evidence, an LLM can hand-write a working classifier without seeing data, and black-box access audits a model as well as reading its weights — and that ten models fall from 0.99 to 0.18 the moment evidence has to be applied to a real patient.">
+<meta name="report-summary-zh" content="Google 賣醫療 agent 平台卻零 benchmark；三篇論文證明可稽核性，十個模型套到真實病人從 0.99 掉到 0.18。">
+<meta name="report-summary-en" content="Google sold a healthcare agent platform with no benchmarks at all; three papers advanced auditability — and ten models fall from 0.99 to 0.18 on real patients.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">The product sells governance, not models: Gemini shipped with zero benchmarks.</span></li>
+      <li><span class="en">The research dissects evidence: HoloCT hands back 3D masks; black-box audit matches white-box.</span></li>
+      <li><span class="en">Evidence applied to a real patient: ten models fall from 0.99 to 0.18.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,20 +110,23 @@
     <h3>
       <span class="en">Gemini for healthcare enters US preview: read-only into Epic and Oracle Health, three vendors' weights to choose from, administrative work routed to cheap models — and zero benchmarks in the release</span>
     </h3>
+    <p class="takeaway"><span class="en">The model layer is deliberately commoditised — three vendors to choose from, with automatic routing by cost — and differentiation sits in connectors, permissions and audit logs.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Announced on November 10 in Sunnyvale, California. The <a href="https://www.googlecloudpresscorner.com/2026-11-10-Google-Cloud-Launches-Gemini-for-Healthcare" target="_blank" rel="noopener">official release</a> describes a healthcare-specific solution built on the universal Gemini agent, in preview, open to Gemini Enterprise Standard and Plus customers. Packaged skills cover medical records synthesis, pre-appointment preparation, coverage and policy review and payer benefit determination, and customers can build their own. EHR connectivity runs through Epic's open.epic APIs and Oracle Health's Ignite APIs for FHIR, retrieving active conditions, medications and recent labs — <strong>with no write-back to the EHR</strong>; NextGen Healthcare connectivity is still in development, slated for "the coming months". Around that sit InterSystems FHIR Server, Keragon with its reach into over 400 healthcare applications, and Verato for patient identity resolution; a lookup layer of CMS Coverage Data, the NPI Registry, RxNorm, ICD-10 and IMO Health's Knowledge Graph; an evidence layer of Optum EvidenceVue, ASCO guidelines and BMJ Digital Health; and a workflow layer of Suki, UiPath, Alteryx and Synthpop. Governance is access control, audit logging and verifiable citations; models can be chosen across Google, Anthropic and OpenAI, with smart routing sending high-volume administrative tasks to fast, low-cost models and reserving high-reasoning models for complex analysis. Seven launch customers: <a href="https://www.healthcareitnews.com/news/google-cloud-intros-new-ai-offering-gemini-healthcare" target="_blank" rel="noopener">Blue Cross Blue Shield of Massachusetts, Hartford HealthCare, HCA Healthcare, Highmark Health, Northwell Health, Optum and Stanford School of Medicine</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.googlecloudpresscorner.com/2026-11-10-Google-Cloud-Launches-Gemini-for-Healthcare" target="_blank" rel="noopener">Google Cloud Press Corner, 2026-11-10</a> ／ <a href="https://www.healthcareitnews.com/news/google-cloud-intros-new-ai-offering-gemini-healthcare" target="_blank" rel="noopener">Healthcare IT News</a> ／ <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/google-cloud-rolls-out-gemini-healthcare" target="_blank" rel="noopener">Fierce Healthcare</a> ／ <a href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare" target="_blank" rel="noopener">Google Cloud Blog</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The technical bet is orchestration, not weights. The model layer is deliberately commoditised — three vendors to choose from, with automatic routing by cost — and the differentiation sits in the connector list, identity and permissions, audit logs, and the claim that a citation goes back to a source. That also explains the read-only design: writing back to the EHR turns a suggestion into an order, and this platform is sold on governance rather than clinical judgement. The three figures the release leans on — clinicians losing nearly 28 hours a week to documentation and administration (a Harris Poll and Google Cloud study), 41.9% of physicians reporting burnout (<a href="https://www.fiercehealthcare.com/ai-and-machine-learning/google-cloud-rolls-out-gemini-healthcare" target="_blank" rel="noopener">a 2025 AMA report</a>), administrative costs at an estimated 25%–35% of US health spending (the American Hospital Association) — size the problem, not the product's effect on it.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The release contains no benchmark results and no model-level technical specifications; pricing is described only as per-user seat subscriptions or pay-as-you-go, with no dollar figures. Optum's network eligibility and coordination of benefits is in limited release and testing, and NextGen connectivity does not exist yet. <a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk's write-up</a> confirms the Epic and Oracle connections are read-only. A preview customer list signals procurement intent, not validated clinical or financial benefit.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.googlecloudpresscorner.com/2026-11-10-Google-Cloud-Launches-Gemini-for-Healthcare" target="_blank" rel="noopener">Google Cloud Press Corner, 2026-11-10</a> ／ <a href="https://www.healthcareitnews.com/news/google-cloud-intros-new-ai-offering-gemini-healthcare" target="_blank" rel="noopener">Healthcare IT News</a> ／ <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/google-cloud-rolls-out-gemini-healthcare" target="_blank" rel="noopener">Fierce Healthcare</a> ／ <a href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare" target="_blank" rel="noopener">Google Cloud Blog</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,20 +137,23 @@
     <h3>
       <span class="en">HoloCT: interpretation and segmentation fused into one 3D model, 346 tasks, an 11,455-scan five-hospital validation, and 85.1% screening accuracy above all four radiologists</span>
     </h3>
+    <p class="takeaway"><span class="en">Forcing a model to point at its evidence is a supervision signal, not a tax on performance: interpretation improved once masks were added.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Submitted to arXiv on November 4 (<a href="https://arxiv.org/abs/2611.06471" target="_blank" rel="noopener">arXiv:2611.06471</a>, Yulu Xie and 16 co-authors). The premise: a radiologist reading a CT judges what a finding is and where it sits in 3D anatomy at the same time, while existing models handle interpretation and segmentation separately. HoloCT fuses both into one 3D foundation model and <strong>emits 3D masks as the evidence for its output</strong>. The training set, HoloDATA, draws on 73 public datasets and six clinical cohorts: 195,921 CT scans, 6.2 million instruction dialogues and 2.8 million CT-mask pairs. Evaluation spans 346 tasks (segmentation, lesion screening, visual question answering, report generation) across 61 internal and 12 external datasets. In a multicentre validation of 11,455 scans from five hospitals it beat competing models by 18.2 points on lesion segmentation and 15.3 on report generation; it reached 85.1% mean accuracy screening thyroid tumours and colon lesions, above all four radiologists in a retrospective reader study; and language-guided segmentation of unseen structures and diffuse findings beat the leading approach by 22.1 points. The authors also report that making the model produce 3D masks alongside text <em>improved the interpretation itself</em>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.06471" target="_blank" rel="noopener">A 3D foundation model unifying CT interpretation and segmentation, arXiv:2611.06471, 2026-11-04</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the only one of today's four stories that builds auditability into the model's output rather than around it. An AI-written CT report could previously only be checked by reading it against the images; here every claim comes with a voxel-level mask, so a reviewer can point and ask where the finding is. The result that adding masks improved interpretation matters more than the accuracy number — it suggests that forcing a model to point at its evidence is a supervision signal rather than a tax on performance, which cuts directly against the familiar claim that explainability has to be paid for in accuracy.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is a preprint, not peer-reviewed. The reader study used four radiologists and was retrospective, not a prospective comparison; the abstract does not say what metric the "18.2 points" are points of. The abstract page does not state whether the weights are open, so it should not be treated as a downloadable open model until that is confirmed. Institutional affiliations are not listed on the arXiv abstract page.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.06471" target="_blank" rel="noopener">A 3D foundation model unifying CT interpretation and segmentation, arXiv:2611.06471, 2026-11-04</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,20 +164,23 @@
     <h3>
       <span class="en">Writing the weights by hand, having seen no images: LLM-authored medical image classifiers beat MedSigLIP on five of six tasks with ten thousand times fewer parameters — and lose to a baseline trained on 256 labelled images</span>
     </h3>
+    <p class="takeaway"><span class="en">How many labelled images is the medical knowledge inside a model worth? Fewer than 256.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en"><a href="https://arxiv.org/abs/2611.12066" target="_blank" rel="noopener">arXiv:2611.12066</a>, submitted November 9 (Maximilian Lindholz and 14 co-authors, titled with the blunt question of whether training data is still needed), tests something extreme: can an LLM, from medical knowledge alone, write out every weight and bias of a small LeNet-style CNN in a single reply — <strong>with no optimisation, no tool use and no access to images</strong>? The authors call this weight-space programming (WSP). The subjects were Claude Opus 5.5 and GPT-6 Astra, against zero-shot MedSigLIP and the same architecture trained with Adam. Seven tasks across four modalities: chest X-ray, breast ultrasound and abdominal CT from MedMNIST (six tasks) plus pelvic MRI from SynthUterus. Mean test AUC on the six MedMNIST tasks: Opus 0.719, Astra 0.711, both beating MedSigLIP on five of six while using more than ten thousand times fewer parameters. But the same architecture trained with Adam on just <strong>256</strong> labelled images reached a mean AUC of 0.828, higher on every MedMNIST task. On SynthUterus, Opus scored 0.764 while Astra fell to 0.136 — below chance — from a systematic error. The protocol, logs and every generated weight set are on GitHub.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.12066" target="_blank" rel="noopener">Weight-Space Programming for Medical Imaging: Do We Still Need Training Data?, arXiv:2611.12066, 2026-11-09</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The paper converts a usually hand-waved question into a price: how many labelled images is the medical knowledge inside a model worth? Fewer than 256. That is not a dismissal of WSP — read the other way, in rare disease, a novel indication, or any setting where labels simply cannot be assembled, an AUC of 0.72 from zero data is something from nothing, and it can serve as a prior to initialise training. But it also draws a clear floor under medical AI: as long as a couple of hundred labels can be obtained, conventional training still wins outright, and the claim that a strong enough model removes the need for data does not survive this experiment.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The networks are toy-scale LeNets and MedMNIST is low-resolution; both sit a long way from clinical imaging, and the protocol allows a single reply with no iterative correction. Astra's 0.136 on pelvic MRI shows the method carries no reliability guarantee at all — within one paper the same approach both beats a vision-language model and falls below chance. This is a preprint.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.12066" target="_blank" rel="noopener">Weight-Space Programming for Medical Imaging: Do We Still Need Training Data?, arXiv:2611.12066, 2026-11-09</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,20 +191,23 @@
     <h3>
       <span class="en">For auditing a clinical prediction model, black-box access works as well as reading the weights — and a well-written ordinary script matched the LLM</span>
     </h3>
+    <p class="takeaway"><span class="en">An audit regime need not demand the weights — only a re-runnable calculation interface.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en"><a href="https://arxiv.org/abs/2611.07847" target="_blank" rel="noopener">arXiv:2611.07847</a> (Zhiyu Liu, Xinyu Yang), submitted November 5 and revised November 6, separates two things earlier demonstrations had blended: when people showed an LLM auditing a clinical prediction model from its weight file, they mixed reading the weights with running code. This paper splits them in pre-specified simulation experiments. GPT-6 Astra and four other GPT models were pointed at small tanh networks, 105 to 38,401 weights, trained on simulated subarachnoid haemorrhage cohorts. Three conditions: weights in the prompt with no tools; a calculation-only tool with white-box weight access; the same tool with black-box access to predictions only. <strong>With no tools</strong>, Astra recovered the planted relationship in 353-weight networks but became unreliable at 3,457, and under the default system instruction declined 17 of 21 audit and repair tasks as unidentifiable — refusals that an explicit instruction removed entirely. <strong>With the tool</strong>, it recovered the planted relationship in all 39 runs on networks up to 38,401 weights, raised no false alarms across 21 null-network runs, and found the biased subgroup in 6 of 6 runs. Black-box access performed as well as white-box. Separately, a well-designed conventional script matched the comparator models on the audit and the best LLM repair. Code, simulated networks, prompts and replies are published on GitHub.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.07847" target="_blank" rel="noopener">Computation, not weight access: large language models as auditors of clinical prediction networks, arXiv:2611.07847, 2026-11-05</a> ／ <a href="https://arxiv.org/abs/2611.05341" target="_blank" rel="noopener">相關前作 arXiv:2611.05341</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The policy implication outruns the technical one. Whether model weights must be disclosed has run through regulatory debate on both sides of the Atlantic for a year; if black-box access to predictions alone is enough to surface a planted relationship and a biased subgroup, an audit regime can ask for a re-runnable calculation interface instead of the weights. The other half of the finding is just as important and less often said aloud: since an ordinary script matched the models, what the LLM supplies here is convenience rather than new capability — and the refusal behaviour swings sharply on how the system instruction is worded, which is a reproducibility risk for any regime that writes an LLM into the audit loop.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">All data were simulated; no real patient records were used. The largest target network had 38,401 weights, orders of magnitude below real clinical models and further still below foundation models, so the conclusion does not extrapolate directly. This is a preprint, and the pre-specification is the authors' own account.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.07847" target="_blank" rel="noopener">Computation, not weight access: large language models as auditors of clinical prediction networks, arXiv:2611.07847, 2026-11-05</a> ／ <a href="https://arxiv.org/abs/2611.05341" target="_blank" rel="noopener">相關前作 arXiv:2611.05341</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,20 +218,23 @@
     <h3>
       <span class="en">1,536 items drop ten models from 0.99 to 0.18: near-perfect on guideline recall, 0.165 once the evidence has to fit this patient</span>
     </h3>
+    <p class="takeaway"><span class="en">Producing a citation is not the same as producing the right one: matching evidence scored 0.165, formulating recommendations 0.160.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en"><a href="https://arxiv.org/abs/2611.13562" target="_blank" rel="noopener">arXiv:2611.13562</a>, submitted November 10 (Zhiqun Zhao, Xiaodong Yang, Bruce Gu and 13 co-authors), argues that a medical LLM score cannot be interpreted when its grading criteria cannot be traced to clinical evidence. Their answer is Med Evidence Bench (MEB): 1,536 physician-written items at three levels — guideline knowledge, standardised clinical scenarios, and real-world laboratory scenarios — where <strong>every criterion stating a medical claim links back to a versioned span of source text</strong>. Ten LLMs were scored with an Evidence Trace Score (ETS), and the result is a cliff: 0.975–0.997 on guideline knowledge, 0.292–0.658 on standardised scenarios, 0.182–0.447 on real-world laboratory scenarios. The real-world subscores locate the failure: identifying clinical information averaged 0.770, matching evidence 0.165, formulating recommendations 0.160. Automated grading agreed with a three-physician majority vote at macro-F1 0.930 (95% CI 0.915–0.945) across 1,296 criterion-level judgements, though the authors note agreement was lower precisely on evidence application.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.13562" target="_blank" rel="noopener">An evidence-traceable benchmark of clinical reasoning in large language models, arXiv:2611.13562, 2026-11-10</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Read MEB against today's first story and the week's message resolves. Gemini for healthcare is sold on verifiable citations as a governance feature; MEB measures that a model can recall a guideline at 0.99 and pull the clinical information out of a record at 0.77, but falls to 0.165 the moment it has to judge whether a given piece of evidence applies to this patient. Producing a citation is not the same as producing the right one. That also explains why the week's other three papers circle evidence and auditing rather than chasing a higher single-point accuracy.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The authors themselves flag three things: all materials are in Chinese, the study does not establish clinical effectiveness, and recalling a guideline guarantees nothing about patient-level evidence use. The arXiv abstract page does not name the ten models tested, so no vendor comparison is possible. This is a preprint. And the automated grader agreed least well on evidence application, which means the 0.165 figures themselves carry wider measurement uncertainty than the rest.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.13562" target="_blank" rel="noopener">An evidence-traceable benchmark of clinical reasoning in large language models, arXiv:2611.13562, 2026-11-10</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,20 +245,23 @@
     <h3>
       <span class="en">PREVIA: a four-layer pipeline on open-source models with no fine-tuning at all, predicting PTSD a month out from one ED question — all 30 cases caught, but only half its positive predictions correct</span>
     </h3>
+    <p class="takeaway"><span class="en">The 100% recall was bought with a large number of false positives: only about half its positive predictions were correct.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Published online in <em>Nature Communications</em> on November 9, with <a href="https://www.eurekalert.org/news-releases/1150072" target="_blank" rel="noopener">a same-day release from NYU Langone Health</a>. PREVIA is an ensemble of large language models whose only input is a patient's spontaneous answer to the routine emergency-department question of what brought them in, recorded and transcribed. The pipeline is layered: one layer scans for symptoms during the trauma and early in the ED, another weighs risk and protective factors, a third summarises those assessments, and a final layer combines the summary with demographics, trauma type and PTSD prevalence rates. The technical point is that <strong>the whole thing is built on open-source models with no training or fine-tuning</strong>; the authors compared simpler configurations, and the three-layer design did better on most metrics. Narratives from 145 ED patients were analysed and validated against CAPS-5 interviews, the diagnostic gold standard: it correctly identified more than 95.4% of at-risk patients. Among the 30 who went on to develop PTSD, PREVIA flagged 100%, against 89% for an ED clinician specialising in PTSD. Funding came from the US NIMH (R01 MH129856); the senior author is Katharina Schultebraucks.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.eurekalert.org/news-releases/1150072" target="_blank" rel="noopener">NYU Langone Health via EurekAlert, 2026-11-09</a> ／ <a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk Healthcare AI News, 2026-11-11</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the week's cleanest case of architecture-as-product: no proprietary data, no fine-tuning, no new weights, with the clinical signal coming entirely from the layered design and the prompt structure — and it out-recalled a specialist clinician. For a resource-constrained hospital, the significance is that this route does not wait on a labelled dataset. It also shows exactly where the route stops, which is the next row.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The sample is 145 patients with 30 PTSD cases, and the head-to-head comparison was run on those 30; the release gives no sensitivity or specificity. <a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk's write-up</a> supplies the missing half: only about half of its positive predictions were correct. The 100% recall is bought with a large number of false positives, and in an emergency department a false positive is follow-up capacity spent. The release also describes no external validation at other hospitals, presenting that as future work.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.eurekalert.org/news-releases/1150072" target="_blank" rel="noopener">NYU Langone Health via EurekAlert, 2026-11-09</a> ／ <a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk Healthcare AI News, 2026-11-11</a></p></div>
+    </details>
   </div>
 </section>
 

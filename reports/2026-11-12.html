@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-12.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-12.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-12.html" />
-<meta name="description" content="Google 在 11/10 用連接器、治理與模型路由賣「醫療 agent 平台」卻不交出任何 benchmark，而同一週三篇論文分別證明：3D 基礎模型能用體素遮罩當證據、LLM 能不看資料手寫可用的分類器權重、黑箱存取稽核模型跟看權重一樣有效——以及十個模型一旦要把證據套到真實病人身上，分數從 0.99 掉到 0.18。">
+<meta name="description" content="Google 賣醫療 agent 平台卻零 benchmark；三篇論文證明可稽核性，十個模型套到真實病人從 0.99 掉到 0.18。">
 <meta name="report-date" content="2026-11-12">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="四種突破互相否證，推的是可稽核性">
 <!-- 原標題：同一週的四種「技術突破」互相否證——11/10 Google Cloud 把 Gemini for healthcare 推上美國預覽，用 open.epic 與 Oracle Health Ignite FHIR API 接進 Epic 與 Oracle Health 但只讀不寫、用 smart routing 把高量行政任務丟給便宜模型、模型可選 Google／Anthropic／OpenAI，七家首發客戶包含 HCA、Northwell、Optum 與史丹佛醫學院，而整份新聞稿沒有一個 benchmark 數字、沒有一項模型規格、沒有一個價格；11/4 arXiv 的 HoloCT 用 195,921 份 CT、620 萬筆指令對話、280 萬組 CT-mask 配對把判讀與分割合成一個 3D 基礎模型，346 個任務、五院 11,455 例外部驗證贏競爭模型 18.2 與 15.3 分，甲狀腺與大腸病灶篩檢 85.1% 勝過參與閱片的四位放射科醫師；反方向同一週把地基挖開——11/9 Charité 團隊讓 Claude Opus 5.5 與 GPT-6 Astra 不看任何影像、直接手寫 CNN 權重，六個 MedMNIST 任務平均 AUC 0.719 與 0.711、以少於萬分之一的參數量贏 MedSigLIP 五項，卻輸給只用 256 張標註影像訓練的 Adam 基線 0.828，Astra 在骨盆 MRI 掉到 0.136 低於隨機；11/10 的 Med Evidence Bench 用 1,536 題讓十個模型的 Evidence Trace Score 從指引知識 0.975–0.997 崩到真實檢驗情境 0.182–0.447，其中「證據比對」0.165、「給出建議」0.160 -->
 <meta name="report-title-en" content="Four breakthroughs undercut each other; what advanced was auditability">
 <!-- 原標題：Four claims of a technical breakthrough in one week, each undercutting the next. On 11/10 Google Cloud put Gemini for healthcare into US preview, reading Epic and Oracle Health through open.epic and Ignite FHIR APIs but never writing back, routing high-volume administrative work to cheap models, and letting customers pick Google, Anthropic or OpenAI weights, with HCA, Northwell, Optum and Stanford School of Medicine among seven launch customers — and not one benchmark figure, model specification or price in the release. On 11/4 HoloCT fused interpretation and segmentation into a single 3D foundation model on 195,921 CT scans, 6.2 million instruction dialogues and 2.8 million CT-mask pairs, beating competing models by 18.2 and 15.3 points across 346 tasks and an 11,455-scan five-hospital validation, and reaching 85.1% on thyroid and colon lesion screening, above all four radiologists in its reader study. The same week dug under the foundations: on 11/9 a Charite-led team had Claude Opus 5.5 and GPT-6 Astra write CNN weights by hand without seeing a single image, averaging 0.719 and 0.711 AUC on six MedMNIST tasks and beating MedSigLIP on five with ten thousand times fewer parameters, yet losing to an Adam baseline trained on 256 labelled images at 0.828, with Astra collapsing to 0.136 on pelvic MRI. On 11/10 Med Evidence Bench used 1,536 physician-written items to drop ten models from 0.975-0.997 on guideline knowledge to 0.182-0.447 on real-world laboratory scenarios, with 0.165 for matching evidence and 0.160 for formulating recommendations -->
-<meta name="report-summary-zh" content="Google 在 11/10 用連接器、治理與模型路由賣「醫療 agent 平台」卻不交出任何 benchmark，而同一週三篇論文分別證明：3D 基礎模型能用體素遮罩當證據、LLM 能不看資料手寫可用的分類器權重、黑箱存取稽核模型跟看權重一樣有效——以及十個模型一旦要把證據套到真實病人身上，分數從 0.99 掉到 0.18。">
-<meta name="report-summary-en" content="On 11/10 Google sold a healthcare agent platform on connectors, governance and model routing while publishing no benchmarks at all. The same week three papers showed a 3D foundation model can hand back voxel masks as evidence, an LLM can hand-write a working classifier without seeing data, and black-box access audits a model as well as reading its weights — and that ten models fall from 0.99 to 0.18 the moment evidence has to be applied to a real patient.">
+<meta name="report-summary-zh" content="Google 賣醫療 agent 平台卻零 benchmark；三篇論文證明可稽核性，十個模型套到真實病人從 0.99 掉到 0.18。">
+<meta name="report-summary-en" content="Google sold a healthcare agent platform with no benchmarks at all; three papers advanced auditability — and ten models fall from 0.99 to 0.18 on real patients.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">產品賣治理不賣模型：Gemini 零 benchmark。</span></li>
+      <li><span class="zh">研究拆證據：HoloCT 交 3D 遮罩，黑箱稽核等同白箱。</span></li>
+      <li><span class="zh">證據套到真實病人：十個模型從 0.99 掉到 0.18。</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,20 +110,23 @@
     <h3>
       <span class="zh">Gemini for healthcare 進入美國預覽：唯讀接 Epic 與 Oracle Health、模型可選三家、行政任務走便宜模型——全文零 benchmark</span>
     </h3>
+    <p class="takeaway"><span class="zh">模型層被刻意商品化：三家可選、還自動按成本分流——差異化放在連接器、權限與審計日誌。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 10 日於加州 Sunnyvale 發布，<a href="https://www.googlecloudpresscorner.com/2026-11-10-Google-Cloud-Launches-Gemini-for-Healthcare" target="_blank" rel="noopener">官方新聞稿</a>說明這是建在通用 Gemini agent 之上的醫療專用方案，初期為預覽，開放給 Gemini Enterprise Standard 與 Plus 客戶。內建技能包括病歷彙整、就診前準備、保險範圍與政策審查、給付方權益判定，客戶也可自建技能。EHR 連接走 Epic 的 open.epic API 與 Oracle Health 的 Ignite FHIR API，取得現行診斷、用藥、近期檢驗值，<strong>但不寫回 EHR</strong>；NextGen Healthcare 的介接仍在開發，官方說法是「未來幾個月」。周邊接了 InterSystems FHIR Server、介接 400 多個醫療應用的 Keragon、做病人身分比對的 Verato；查詢層接 CMS Coverage Data、NPI Registry、RxNorm、ICD-10 與 IMO Health 的知識圖譜；證據層接 Optum EvidenceVue、ASCO 指引與 BMJ Digital Health；工作流層接 Suki、UiPath、Alteryx、Synthpop。治理面給的是存取控制、審計日誌與可驗證引用，模型則可在 Google、Anthropic、OpenAI 之間選，並由 smart routing 把高量行政任務送往快而便宜的模型、把高推理需求留給貴的模型。首發客戶七家：<a href="https://www.healthcareitnews.com/news/google-cloud-intros-new-ai-offering-gemini-healthcare" target="_blank" rel="noopener">Blue Cross Blue Shield of Massachusetts、Hartford HealthCare、HCA Healthcare、Highmark Health、Northwell Health、Optum 與史丹佛醫學院</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.googlecloudpresscorner.com/2026-11-10-Google-Cloud-Launches-Gemini-for-Healthcare" target="_blank" rel="noopener">Google Cloud Press Corner, 2026-11-10</a> ／ <a href="https://www.healthcareitnews.com/news/google-cloud-intros-new-ai-offering-gemini-healthcare" target="_blank" rel="noopener">Healthcare IT News</a> ／ <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/google-cloud-rolls-out-gemini-healthcare" target="_blank" rel="noopener">Fierce Healthcare</a> ／ <a href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare" target="_blank" rel="noopener">Google Cloud Blog</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">技術上押的注不是權重而是編排。模型層被刻意商品化——三家可選、還自動按成本分流——真正的差異化放在連接器清單、身分與權限、審計日誌，以及「引用得回得去原文」這件事。這也解釋了為什麼唯讀：寫回 EHR 會把責任從「建議」變成「處置」，而這個平台的賣點是治理，不是臨床判斷。官方引用的三個數字——臨床人員每週花近 28 小時在文件與行政（Harris Poll 與 Google Cloud 研究）、41.9% 醫師經歷 burnout（<a href="https://www.fiercehealthcare.com/ai-and-machine-learning/google-cloud-rolls-out-gemini-healthcare" target="_blank" rel="noopener">2025 年 AMA 報告</a>）、行政成本佔美國醫療總支出約 25%–35%（美國醫院協會）——描述的是待解的問題規模，不是這個產品解掉了多少。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">新聞稿裡沒有任何 benchmark 結果，也沒有模型層級的技術規格；定價只說「每席訂閱或按量計費」，沒有金額。Optum 的網路資格查核與給付協調只在限定釋出與測試階段，NextGen 介接還沒有。<a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk 的整理</a>也確認 Epic 與 Oracle 的連線是唯讀。預覽階段的客戶名單代表採購意向，不代表已驗證的臨床或財務效益。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.googlecloudpresscorner.com/2026-11-10-Google-Cloud-Launches-Gemini-for-Healthcare" target="_blank" rel="noopener">Google Cloud Press Corner, 2026-11-10</a> ／ <a href="https://www.healthcareitnews.com/news/google-cloud-intros-new-ai-offering-gemini-healthcare" target="_blank" rel="noopener">Healthcare IT News</a> ／ <a href="https://www.fiercehealthcare.com/ai-and-machine-learning/google-cloud-rolls-out-gemini-healthcare" target="_blank" rel="noopener">Fierce Healthcare</a> ／ <a href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare" target="_blank" rel="noopener">Google Cloud Blog</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,20 +137,23 @@
     <h3>
       <span class="zh">HoloCT：把 CT 判讀與分割合成一個 3D 模型，346 個任務、五院 11,455 例外部驗證，篩檢 85.1% 勝過四位放射科醫師</span>
     </h3>
+    <p class="takeaway"><span class="zh">強迫模型指認證據不是對效能的稅，而是一種監督訊號：加上遮罩之後判讀變好。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 4 日投到 arXiv（<a href="https://arxiv.org/abs/2611.06471" target="_blank" rel="noopener">arXiv:2611.06471</a>，Yulu Xie 等 17 位作者）。論文的出發點是：放射科醫師讀 CT 時同時在判斷「是什麼」與「在 3D 解剖的哪裡」，但現有模型把判讀與分割分開做。HoloCT 把兩者合成一個 3D 基礎模型，並且<strong>把 3D 遮罩當成輸出的證據</strong>。訓練集 HoloDATA 來自 73 個公開資料集與 6 個臨床世代，共 195,921 份 CT、620 萬筆指令對話、280 萬組 CT–mask 配對。評估涵蓋 346 個任務（分割、病灶篩檢、視覺問答、報告生成），用 61 個內部與 12 個外部資料集。五家醫院、11,455 次掃描的多中心驗證中，病灶分割與報告生成分別勝過競爭模型 18.2 與 15.3 分；甲狀腺腫瘤與大腸病灶篩檢平均準確率 85.1%，在回溯閱片研究中高於四位參與的放射科醫師；對未見過結構與瀰漫性病變的語言引導分割勝出領先方法 22.1 分。作者另外報告：要求模型在產出文字的同時產出 3D 遮罩，<em>判讀本身也變好了</em>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.06471" target="_blank" rel="noopener">A 3D foundation model unifying CT interpretation and segmentation, arXiv:2611.06471, 2026-11-04</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是今天四則新聞裡唯一把「可稽核性」直接做進模型輸出的一則。一份 AI 生成的 CT 報告過去只能用文字跟原始影像對照，現在每個說法都附一塊體素層級的遮罩，複核者可以指著問「你說的病灶在哪」。而「加上遮罩之後判讀變好」這個結果比準確率更值得注意——它意味著強迫模型指認證據不是對效能的稅，而是一種監督訊號。這一點正好反駁了業界常見的那句「可解釋性要用準確率換」。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是 preprint，尚未同儕審查。閱片研究只有四位放射科醫師、且為回溯設計，不是前瞻比較；「勝過 18.2 分」在摘要裡沒有說明是哪一種指標的百分點。摘要頁也沒有說明權重是否開放，所以在確認之前不要把它當成可下載的開源模型。作者名單與機構在 arXiv 摘要頁上沒有完整列出機構歸屬。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.06471" target="_blank" rel="noopener">A 3D foundation model unifying CT interpretation and segmentation, arXiv:2611.06471, 2026-11-04</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,20 +164,23 @@
     <h3>
       <span class="zh">不看任何影像、直接手寫權重：LLM 寫出的醫療影像分類器以萬分之一參數量贏 MedSigLIP 五項，卻輸給 256 張標註圖訓出來的基線</span>
     </h3>
+    <p class="takeaway"><span class="zh">模型裡的醫學知識，值多少張標註影像？答案是少於 256 張。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 9 日投稿的 <a href="https://arxiv.org/abs/2611.12066" target="_blank" rel="noopener">arXiv:2611.12066</a>（Maximilian Lindholz 等 15 位作者，標題直接問「我們還需要訓練資料嗎」）測試一件極端的事：讓 LLM 單憑醫學知識，在一次回覆裡寫完一個 LeNet 風格小型 CNN 的全部權重與偏值，<strong>不做任何最佳化、不呼叫工具、也不給看影像</strong>。作者稱此為 weight-space programming（WSP）。受測者是 Claude Opus 5.5 與 GPT-6 Astra，對照組為零樣本 MedSigLIP 與同架構用 Adam 訓練的網路。任務共 7 項、4 種模態：MedMNIST 的胸部 X 光、乳房超音波、腹部 CT（6 項）加上 SynthUterus 的骨盆 MRI（1 項）。六項 MedMNIST 任務平均測試 AUC：Opus 0.719、Astra 0.711，兩者都在 6 項中的 5 項勝過 MedSigLIP，而參數量少了一萬倍以上。但只用 <strong>256 張</strong>標註影像以 Adam 訓練的同架構網路平均 AUC 0.828，在每一項 MedMNIST 任務上都更高。SynthUterus 上 Opus 拿 0.764，Astra 因系統性錯誤掉到 0.136——低於隨機。協定、紀錄與所有生成的權重都放上 GitHub。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.12066" target="_blank" rel="noopener">Weight-Space Programming for Medical Imaging: Do We Still Need Training Data?, arXiv:2611.12066, 2026-11-09</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這篇把一個通常只能定性討論的問題換算成了價格：模型裡的醫學知識，值多少張標註影像？答案是「少於 256 張」。這不是在貶低 WSP——反過來看，在罕病、新興適應症、或任何根本湊不到標註的場景裡，一個 AUC 0.72 的零資料起點是從無到有；它也可以當成訓練的初始化先驗。但它同時替醫療 AI 畫出一條清楚的下限：只要還能拿到兩百多張標註，傳統訓練依然完勝，而「我們用了最強的模型所以不需要資料」這種說法在這組實驗裡站不住。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">網路是玩具規模的 LeNet，MedMNIST 也是低解析度資料集，兩者都離臨床影像很遠；流程限定單次回覆、不允許迭代修正。Astra 在骨盆 MRI 的 0.136 說明這個方法目前沒有任何可靠性保證——同一個方法在同一篇論文裡既能贏過視覺語言模型，也能低於隨機。這是 preprint。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.12066" target="_blank" rel="noopener">Weight-Space Programming for Medical Imaging: Do We Still Need Training Data?, arXiv:2611.12066, 2026-11-09</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,20 +191,23 @@
     <h3>
       <span class="zh">稽核臨床預測模型，黑箱存取跟看權重一樣有效——而一支寫得好的普通腳本就打平了 LLM</span>
     </h3>
+    <p class="takeaway"><span class="zh">稽核制度可以不必要求廠商交出權重，只要求一個可以重跑的計算介面。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 5 日投稿、6 日改版的 <a href="https://arxiv.org/abs/2611.07847" target="_blank" rel="noopener">arXiv:2611.07847</a>（Zhiyu Liu、Xinyu Yang）處理一個此前被混在一起的問題：前人展示「LLM 能從權重檔稽核臨床預測模型」時，同時混用了讀權重與執行程式碼兩種能力。這篇把兩者分開做預先登錄的模擬實驗。受測模型為 GPT-6 Astra 與另外四個 GPT 模型，標的是在模擬蜘蛛網膜下腔出血世代上訓練的 tanh 小網路，參數量 105 到 38,401。三種條件：權重直接放進提示而沒有工具；給一個只能算數的工具並開放權重（白箱）；同樣的工具但只給預測（黑箱）。結果：<strong>沒有工具</strong>時，Astra 在 353 個權重的網路上還能還原被植入的關係，到 3,457 個權重就不可靠了，而在預設系統指令下有 21 項稽核與修復任務中的 17 項被它以「無法識別」為由拒答，改用明確指令後拒答消失。<strong>有工具</strong>時，在最多 38,401 個權重的網路上 39 次執行全部還原了植入關係，21 次空網路執行零誤報，6 次中 6 次找出被低估死亡數的偏誤子群。黑箱表現與白箱相同。另外，一支設計良好的傳統腳本就打平了對照模型的稽核結果與 LLM 最好的修復結果。程式碼、模擬網路、提示與回覆都公開在 GitHub。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.07847" target="_blank" rel="noopener">Computation, not weight access: large language models as auditors of clinical prediction networks, arXiv:2611.07847, 2026-11-05</a> ／ <a href="https://arxiv.org/abs/2611.05341" target="_blank" rel="noopener">相關前作 arXiv:2611.05341</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這篇的政策含意比技術含意大。過去一年「要不要強制揭露模型權重」在歐美監管辯論裡反覆出現；如果只給預測的黑箱存取就能查出植入的關係與偏誤子群，那麼稽核制度可以不必要求廠商交出權重，只要求一個可以重跑的計算介面。另一半的結論同樣重要且較少被說出口：既然一支普通腳本就能打平，LLM 在這裡提供的是方便性而不是新能力——而拒答行為會隨系統指令的措辭大幅擺動，這對任何想把 LLM 寫進稽核流程的制度都是一個可重現性風險。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">全部資料都是模擬的，沒有用到任何真實病歷。標的網路最大也只有 38,401 個權重，與真實臨床模型（更不用說基礎模型）差了好幾個數量級，結論不能直接外推。這是 preprint，而「預先登錄」是作者自述。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.07847" target="_blank" rel="noopener">Computation, not weight access: large language models as auditors of clinical prediction networks, arXiv:2611.07847, 2026-11-05</a> ／ <a href="https://arxiv.org/abs/2611.05341" target="_blank" rel="noopener">相關前作 arXiv:2611.05341</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,20 +218,23 @@
     <h3>
       <span class="zh">1,536 題把十個模型從 0.99 打到 0.18：背指引接近滿分，要把證據套到這個病人身上就剩 0.165</span>
     </h3>
+    <p class="takeaway"><span class="zh">引用得出來，不等於引用得對：比對證據 0.165、提出建議 0.160。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 10 日投稿的 <a href="https://arxiv.org/abs/2611.13562" target="_blank" rel="noopener">arXiv:2611.13562</a>（Zhiqun Zhao、Xiaodong Yang、Bruce Gu 等 16 位作者）主張：當醫療 LLM 的評分標準無法追溯到臨床證據，分數就無法解讀。他們做了 Med Evidence Bench（MEB）：1,536 題由醫師撰寫，分三個難度層——指引知識、標準化臨床情境、真實檢驗情境；<strong>每一條涉及醫學主張的評分準則都連回一段有版本的原文片段</strong>。十個 LLM 以 Evidence Trace Score（ETS）計分，結果是一條陡坡：指引知識 0.975–0.997、標準化情境 0.292–0.658、真實檢驗情境 0.182–0.447。真實情境的三個子分最說明問題——辨識臨床資訊平均 0.770，比對證據 0.165，提出建議 0.160。自動評分與三位醫師多數決在 1,296 個準則層級判斷上的 macro-F1 為 0.930（95% CI 0.915–0.945），但作者註明在「證據應用」這一項上一致性較低。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.13562" target="_blank" rel="noopener">An evidence-traceable benchmark of clinical reasoning in large language models, arXiv:2611.13562, 2026-11-10</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">把 MEB 和今天的第一則放在一起看，這一週的訊息就很清楚了。Gemini for healthcare 的治理賣點是「可驗證引用」，而 MEB 量到的是：模型能把指引背到 0.99，能從病歷裡挑出臨床資訊到 0.77，但一旦要判斷「這段證據適用於這個病人嗎」就掉到 0.165——引用得出來，不等於引用得對。這也解釋了為什麼本週另外三則研究都圍著證據與稽核在轉，而不是在追更高的單點準確率。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">作者自己註明三件事：全部材料為中文、研究不建立臨床有效性、以及背得出指引不保證能做到病人層級的證據應用。arXiv 摘要頁沒有列出受測的十個模型是哪些，所以無法比較廠牌。這是 preprint。自動評分器在最關鍵的「證據應用」上一致性較低，意味著那組 0.165 的數字本身也帶著較大的量測不確定性。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.13562" target="_blank" rel="noopener">An evidence-traceable benchmark of clinical reasoning in large language models, arXiv:2611.13562, 2026-11-10</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,20 +245,23 @@
     <h3>
       <span class="zh">PREVIA：完全不微調、只靠開源模型堆出四層流程，從急診一句「你為什麼來」預測一個月後的 PTSD——30 例全中，但正向預測只有一半是對的</span>
     </h3>
+    <p class="takeaway"><span class="zh">100% 召回是用大量偽陽性換來的：正向預測只有約一半是對的。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11 月 9 日在《Nature Communications》線上發表，<a href="https://www.eurekalert.org/news-releases/1150072" target="_blank" rel="noopener">NYU Langone Health 同日發布新聞稿</a>。PREVIA 是一組大型語言模型的集成，輸入只有病人在急診被例行問到「你為什麼來急診」時的自發回答（錄音後轉文字）。管線分層：一層掃創傷當時與急診早期的症狀，一層權衡風險與保護因子，第三層把這些評估摘要起來，最後一層把摘要與人口學、創傷類型、PTSD 盛行率合併。關鍵的技術細節是——<strong>整套建在開源模型上，沒有做任何訓練或微調</strong>；作者比較了幾種較簡單的配置，三層設計在多數指標上更好。145 位急診病人的敘述被分析，結果以 CAPS-5 臨床會談（診斷金標準）驗證：正確辨識出超過 95.4% 的高風險病人。在其中 30 位後來真的發展出 PTSD 的個案上，PREVIA 標出 100%，而一位專攻 PTSD 的急診臨床醫師為 89%。經費來自美國 NIMH（R01 MH129856），資深作者為 Katharina Schultebraucks。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.eurekalert.org/news-releases/1150072" target="_blank" rel="noopener">NYU Langone Health via EurekAlert, 2026-11-09</a> ／ <a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk Healthcare AI News, 2026-11-11</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是本週「架構即產品」最乾淨的一個例子：沒有專屬資料、沒有微調、沒有新權重，臨床訊號全部來自分層設計與提示結構，而它在召回率上打贏了一位專科醫師。對資源有限的醫院，這條路線的意義在於不需要等到有標註資料集才能開始。但它同時展示了這條路線的邊界在哪裡——下一列。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">樣本只有 145 人、其中 PTSD 個案 30 例，頭對頭比較是在這 30 例上做的；新聞稿沒有給敏感度與特異度。<a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk 的整理</a>補上了最關鍵的那一半：它的正向預測只有約一半是對的。換句話說 100% 召回是用大量偽陽性換來的，在急診這種場景裡，偽陽性意味著後續追蹤資源的消耗。新聞稿也沒有描述在其他醫院的外部驗證，而是把它放在未來工作。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.eurekalert.org/news-releases/1150072" target="_blank" rel="noopener">NYU Langone Health via EurekAlert, 2026-11-09</a> ／ <a href="https://histalk2.com/2026/11/11/healthcare-ai-news-11-11-26/" target="_blank" rel="noopener">HIStalk Healthcare AI News, 2026-11-11</a></p></div>
+    </details>
   </div>
 </section>
 

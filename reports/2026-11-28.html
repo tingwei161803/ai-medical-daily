@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-28.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-28.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-28.html" />
-<meta name="description" content="黎曼猜想的 1,700 萬行 Lean 證明一天就被社群驗完，Anthropic 的 Rust 改寫靠影子流量比對四個月才把吻合率從 6.5% 推到 99.6%，而同一週 ARTEX 讓六個國家級集團以每分鐘 2,900 次的速度打進沒有驗證層的系統——包括歐盟執委會的醫療費用核退。">
+<meta name="description" content="黎曼猜想 Lean 證明一天驗完，Anthropic 影子流量四個月把吻合率推到 99.6%；沒有驗證層的地方，agent 速度全是攻擊者速度。">
 <meta name="report-date" content="2026-11-28">
 <meta name="report-theme" content="general-ai">
 <meta name="report-title-zh" content="這一週 AI 只講一個字：驗證">
 <!-- 原標題：這一週 AI 最重要的四件事都在講同一個字——驗證——11/20 Anthropic 的數學家 Levent Alpöge 把黎曼猜想的證明以 1,700 萬行 Lean 程式碼釋出，隔天 Lean FRO 與 Mathlib Initiative 發出聯合聲明寫下「我們對 Alpöge 的黎曼猜想證明完全有信心」，理由不是有人讀完了，而是陳述就是 Mathlib 內建的 RiemannHypothesis、數十人重現出同一份證明匯出檔、再由 Lean kernel 與 con-leche、con-ron 等數個獨立第三方檢查器各自驗過，而 Alpöge 自己說這份約 25 萬頁的數學是他與 Claude 來回六週做出來的，美國人類數學協會同日聲明沒有任何人能為它負責、也沒有數學家能完全確定它正確；11/25 Anthropic 公布 Messages API 從 Python 全面改寫為 Rust 的過程，CPU 每請求降約 70%、記憶體降逾 80%、首 token 中位時間降約 20%，而真正撐住這件事的不是 agent 寫得快（核心請求路徑第一版約一週），是把生產流量同時灌進兩套實作、只呼叫模型一次再把輸出重播給 Rust 的影子比對——4 月單元測試過了約 98%，生產輸入吻合率只有約四分之一，5 月初掉到約 6.5%，一路修到 8 月才 99.6%；同一天 Microsoft 公布 ARTEX 這個 7 月被丟上 GitHub 的開源滲透框架已被 Salt Typhoon、Crystal Typhoon、Onyx Sleet、Storm-0940 等六個國家級集團拿去用，單一活動記到逾 151,000 次登入失敗、尖峰每分鐘 2,900 次，從在 GitHub 翻出憑證到把資料從 Azure Key Vault 搬走只花五分鐘；而歐盟執委會 10/22 偵測到、11/19 才公開承認的那起入侵，CERT-EU 認定用的就是 ARTEX，被打掉逾十天的系統裡包含醫療費用核退。驗證有 Lean 的地方可以放心交給機器，沒有 Lean 的地方——醫院的核退系統、水廠的 IaC 設定——這一週被機器速度打穿了四分之三。 -->
 <meta name="report-title-en" content="This week AI had one word: verification">
 <!-- 原標題：The four things that mattered in AI this week were all about one word — verification — on Nov 20 Anthropic mathematician Levent Alpoge released a proof of the Riemann Hypothesis as a 17-million-line Lean library, and the next day the Lean FRO and the Mathlib Initiative put out a joint statement saying they have full confidence it is correct, not because anyone read it but because the statement is Mathlib's own RiemannHypothesis, dozens of people reproduced the identical proof export, and Lean's kernel plus con-leche, con-ron and several independent third-party checkers each verified it, while Alpoge says the roughly 250,000 pages of mathematics came out of six weeks going back and forth with Claude and the Association for Human Mathematics said the same day that no human can take responsibility for it and no mathematician can be fully certain it is right; on Nov 25 Anthropic published how it moved the Messages API from Python to Rust, cutting CPU per request by about 70%, memory by over 80% and median time to first token by about 20%, where the load-bearing part was not that agents wrote code fast (the core request path took about a week) but shadow comparison — production traffic through both implementations, the model called once and its output replayed to Rust — which in April passed about 98% of unit tests while only a quarter of production inputs matched, fell to about 6.5% in early May, and only reached 99.6% in August; the same day Microsoft documented that ARTEX, an open-source penetration framework dumped on GitHub in July, is now used by six state-backed groups including Salt Typhoon, Crystal Typhoon, Onyx Sleet and Storm-0940, with one campaign logging over 151,000 failed sign-ins peaking at 2,900 a minute and one agent going from finding credentials on GitHub to pulling data out of Azure Key Vault in five minutes; and in the European Commission intrusion detected on Oct 22 and admitted only on Nov 19, CERT-EU identified ARTEX as the tool, and the systems down for more than ten days included medical reimbursement. Where there is a Lean, machines can be trusted; where there is none — a hospital's reimbursement system, a water utility's IaC config — three of four targets fell at machine speed this week. -->
-<meta name="report-summary-zh" content="黎曼猜想的 1,700 萬行 Lean 證明一天就被社群驗完，Anthropic 的 Rust 改寫靠影子流量比對四個月才把吻合率從 6.5% 推到 99.6%，而同一週 ARTEX 讓六個國家級集團以每分鐘 2,900 次的速度打進沒有驗證層的系統——包括歐盟執委會的醫療費用核退。">
-<meta name="report-summary-en" content="A 17-million-line Lean proof of the Riemann Hypothesis was verified by the community in a day, Anthropic's Rust rewrite took four months of shadow-traffic comparison to drag parity from 6.5% to 99.6%, and in the same week ARTEX let six state-backed groups breach systems with no verification layer at 2,900 attempts a minute — the European Commission's medical reimbursement among them.">
+<meta name="report-summary-zh" content="黎曼猜想 Lean 證明一天驗完，Anthropic 影子流量四個月把吻合率推到 99.6%；沒有驗證層的地方，agent 速度全是攻擊者速度。">
+<meta name="report-summary-en" content="Lean verified a 17-million-line proof in a day; Anthropic took four months of shadow traffic to reach 99.6% parity; ARTEX hit systems lacking verification.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">同一條縫是驗證：Lean 一天驗完一份沒人讀完的證明。</span></li>
+      <li><span class="zh">影子流量比對四個月，吻合率 6.5% 推到 99.6%。</span></li>
+      <li><span class="zh">醫療 AI 沒有 Lean，也還沒有自己的影子流量。</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,10 +110,14 @@
     <h3>
       <span class="zh">黎曼猜想的證明被 Lean 社群在一天內驗完，而驗的方式是沒有人讀它</span>
     </h3>
+    <p class="takeaway"><span class="zh">1,700 萬行 Lean 證明一天就被驗完，驗的方式是沒有人讀它——數學有 Lean，臨床沒有。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11/20，Anthropic 的數學家 Levent Alpöge 把黎曼猜想的證明以約 <strong>1,700 萬行 Lean 程式碼</strong>的函式庫形式釋出；隔天 11/21，<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean FRO 與 Mathlib Initiative 發出聯合聲明</a>：「我們對 Alpöge 的黎曼猜想證明完全有信心」。聲明列出四項依據：被證的陳述就是 Mathlib 內建、經專家審定的 <code>RiemannHypothesis</code>；函式庫無錯誤編譯，且數十人重現出同一份原始證明匯出檔；社群另寫一個只 import Mathlib 的檔案把陳述隔離出來，<code>comparator</code> 與 <code>con-leche --compare</code> 兩個工具都確認被證定理與 Mathlib 的陳述一致；匯出的證明再經 Lean kernel、<code>con-leche</code>、<code>con-ron</code> 與數個以不同語言寫成的獨立第三方檢查器各自驗過。整套檢查跑在證明的惰性匯出檔上，所以證明原始碼裡若藏了惡意程式也無法干擾。Alpöge 告訴 <a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai" target="_blank" rel="noopener">Science News</a>，這份約 <strong>25 萬頁</strong>的數學是他與 Claude 來回<strong>六週</strong>做出來的，他同時也聲稱證明了廣義黎曼猜想。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean verification of the Riemann Hypothesis — Lean FRO / Mathlib Initiative, 2026-11-21</a> ／ <a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai" target="_blank" rel="noopener">Science News, 2026-11</a> ／ <a href="https://the-decoder.com/former-openai-researcher-says-the-riemann-proof-matters-less-than-the-fact-that-an-ai-system-can-produce-it/" target="_blank" rel="noopener">The Decoder, 2026-11-26</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是第一次有一個學科在一天之內、對一份長度超出任何人閱讀能力的 AI 協作成果給出正式的正確性判定——而且判定的根據完全不是信任產出者。數學之所以能這樣做，是因為它有 Lean：一台把「正確」化約為可機械重跑的檢查、而且檢查器本身還能被多重實作互相印證的裝置。<a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai" target="_blank" rel="noopener">Ken Ono 說這是「貫穿整個數學界的地震」</a>，Bryna Kra 說關鍵差別在於「有人能為這份工作站出來負責」；而同屬這一週的反面意見同樣值得記下——Gary Marcus 指出這套做法能不能推廣到生物、商業、機器人這些開放式問題，並不清楚。對醫療 AI，這句話就是全部重點：臨床沒有 Lean。</span>
@@ -107,8 +126,7 @@
       <p class="val">
         <span class="zh">「完全有信心」是對形式正確性的判定，不是對人類理解的判定——Lean FRO 的聲明自己只表達「希望數學社群能把證明裡的新想法解釋清楚」。<a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai" target="_blank" rel="noopener">美國人類數學協會同日（11/20）發表聲明</a>，主張沒有任何人能為這份證明負責、也沒有數學家能以完全的確定性確認它正確。Science News 全文用的是「看來」「似乎」。另外，1,700 萬行（Lean 程式碼）與 25 萬頁（數學內容）是兩個來源、兩種單位，不要互相換算。Claude 的具體版本未揭露。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean verification of the Riemann Hypothesis — Lean FRO / Mathlib Initiative, 2026-11-21</a> ／ <a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai" target="_blank" rel="noopener">Science News, 2026-11</a> ／ <a href="https://the-decoder.com/former-openai-researcher-says-the-riemann-proof-matters-less-than-the-fact-that-an-ai-system-can-produce-it/" target="_blank" rel="noopener">The Decoder, 2026-11-26</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,10 +137,14 @@
     <h3>
       <span class="zh">Anthropic 讓 agent 把自家 API 從 Python 改寫成 Rust：省下的是 70% CPU，真正的產出是一套把「等價」變成可測量的方法</span>
     </h3>
+    <p class="takeaway"><span class="zh">98% 測試通過只對應 25% 生產吻合率：Anthropic 靠影子流量四個月把吻合率從 6.5% 推到 99.6%。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11/25，<a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener">Anthropic 公布</a>其 Messages API——客戶與自家 Claude Code、Cowork 觸達模型的主要路徑——從 2023 年的 Python 實作全面改寫為 Rust 的完整過程。結果：每請求 CPU 降約 <strong>70%</strong>、每請求記憶體降逾 <strong>80%</strong>、首 token 中位時間降約 <strong>20%</strong>（9/7–9/21，量在客戶的 Claude Code 請求上）。背景是流量從 2024 年初到 2026 年秋成長約 <strong>1,800 倍</strong>。Claude 寫出核心請求路徑的第一版只花約一週，但真正的工程量在驗證：原有約 <strong>700 個整合測試</strong>與 Python 實作綁得太緊，稽核還查出移植版測試裡有<strong>逾 100 處被削弱的斷言</strong>。團隊因此改用影子流量——生產請求同時走兩套實作，模型只呼叫一次、把輸出重播給 Rust，避免 Claude 的非決定性造成假不吻合，計費與額度只算一次；每一階段（驗證、設定、組 prompt、輸出處理）逐檢查點比對，prompt 逐段比。時間線誠實得刺眼：<strong>4 月</strong> Rust 通過約 98% 的測試，生產輸入吻合的只有約<strong>四分之一</strong>；<strong>5 月初</strong>吻合率掉到約 <strong>6.5%</strong>；<strong>8 月</strong>才到 <strong>99.6%</strong>；<strong>9 月</strong>公開流量轉上 Rust。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener">Anthropic — Migrating our API to Rust, 2026-11-25</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這篇文章真正可搬走的東西不是 Rust，是「98% 的測試通過率對應到 25% 的生產吻合率」這組數字——它用自家系統證明了測試套件與真實輸入分布之間的落差有多大。對任何要把舊的臨床規則引擎、檢驗介接、報表管線換掉的團隊，這就是現成的方法論：別靠回歸測試說等價，把真實流量同時灌進新舊兩套、逐欄位比對差異的形狀。Anthropic 連隱私設計都寫清楚了——比對時只記差異的形狀（階段、欄位、byte offset、長度、指紋），不記請求與回覆內容，再按指紋分群以免一個 bug 被算成很多個。這套做法幾乎可以原封不動搬到含 PHI 的系統上。</span>
@@ -131,8 +153,7 @@
       <p class="val">
         <span class="zh">全部數字都是 Anthropic 自己量的，沒有第三方稽核，而且三張效能圖的量測範圍各不相同：CPU 只涵蓋一個區域、記憶體涵蓋全生產、首 token 時間只涵蓋 Claude Code 請求且窗口較短。Anthropic 自己也列出其他保留：Python 版在改寫期間持續變動使「等價」是移動目標；沙箱檢查未必與生產設定完全一致；有六天會誤導的吻合率資料被從圖中排除；Rust codebase 裡有些已合併的變更並非改寫工作；驗證器獎勵輸出一致，所以 agent 可能找到便宜的取巧做法而必須由人否決——文章裡就記了 5 月中工程師否決 agent 把網路搜尋走捷徑的那一次。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener">Anthropic — Migrating our API to Rust, 2026-11-25</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,10 +164,14 @@
     <h3>
       <span class="zh">微軟把 ARTEX 攤開：一個 7 月被丟上 GitHub 的開源滲透框架，現在被六個國家級集團當標準工具</span>
     </h3>
+    <p class="takeaway"><span class="zh">微軟點名六個國家級集團把 ARTEX 當標準工具：一次活動記到逾 151,000 次登入失敗。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11/25 <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener">微軟安全部落格公布 ARTEX 的防禦者指南</a>。ARTEX（自稱「AI 自主渗透测试系统」）是一個 Go 後端協調多個 LLM agent 的滲透測試平台，能從偵查、利用、驗證一路跑到報告，主要針對 web 應用；攻擊者可接上任何模型，包含沒有安全護欄的版本，池化功能會在出錯或撞到額度時自動換模型或換 API key。原始碼 2026 年 7 月由 GitHub 使用者 <code>Autumn-27</code> 公開，10 月下架但 fork 仍在流傳，中國廠商 ThreatBook 11 月宣稱擁有並開賣商業版 ARTEX Pro。微軟點名的使用者包含 <strong>Storm-0940、Storm-3358、Onyx Sleet、Pearl Sleet、Crystal Typhoon、Salt Typhoon</strong>。具體數字：Storm-0940 的一次活動記到<strong>逾 151,000 次登入失敗、尖峰每分鐘 2,900 次</strong>；多起 ARTEX 驅動的入侵在初次鎖定後<strong>不到三小時</strong>取得特權存取；某案例中 agent 從在 GitHub 搜尋 client secret 到把資料從 Azure Key Vault 取出只花<strong>五分鐘</strong>。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener">Microsoft Security Blog, 2026-11-25</a> ／ <a href="https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/" target="_blank" rel="noopener">The Decoder, 2026-11-26</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">微軟的建議清單裡最值得注意的一項不是技術控制，是「欺敵」：蜜罐、拖慢 agent 時間與算力的 tarpit、讓 agent 以為成功而停手的假勝利訊息、會提早觸發告警的 honeytoken。這是防守方第一次公開把「對手是會被獎勵訊號牽著走的程式」當成可利用的弱點。另一項同樣值得抄下來的是微軟給的 hunting 門檻：五分鐘內 10 個以上不同指令、每分鐘 100 條以上不同路徑且伴隨 50 個以上用戶端錯誤、十分鐘內 3 種以上機密檔案類型、單一 IP 一小時內服務主體登入 3 個以上應用程式。這些門檻可以直接拿去設在醫院的 SIEM 上。</span>
@@ -155,8 +180,7 @@
       <p class="val">
         <span class="zh">微軟這份報告<strong>沒有點名醫療產業</strong>——文中的產業線索只出現在引用的其他報告標題（金融業、南韓金融、IT 與軟體供應商），本文談的是政府與情報機關、金融、供應鏈（ConnectWise）與雲端環境。把它直接讀成「醫院正在被 ARTEX 打」是過度推論。微軟也自承欺敵戰術在攻擊者刻意拉長請求間隔、或模型認出測試環境時會失效，而其有效性數據來自微軟自己的測試。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener">Microsoft Security Blog, 2026-11-25</a> ／ <a href="https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/" target="_blank" rel="noopener">The Decoder, 2026-11-26</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,10 +191,14 @@
     <h3>
       <span class="zh">瑞士確認五起 agent 攻擊、四起成功；而歐盟執委會被 ARTEX 打掉逾十天的系統裡，有一套是醫療費用核退</span>
     </h3>
+    <p class="takeaway"><span class="zh">瑞士確認五起 agent 攻擊、四起成功；歐盟執委會被打掉逾十天的系統裡，有醫療費用核退。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">瑞士國家網路安全中心主任 Florian Schütz 在公共廣播 SRF 的訪問中給出數字，<a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html" target="_blank" rel="noopener">11/26 由 The Hacker News 整理</a>：近日確認<strong>五起</strong> agent 攻擊，<strong>四起成功</strong>；其中<strong>三起針對關鍵基礎設施營運者、兩起成功</strong>，未見重大中斷，受害者包含自願通報的中小企業，攻擊者不明。瑞士官方把 ARTEX 與 CyberStrikeAI 列為網路上可直接取得的「攻擊型 agent 框架」範例，但明說這五起用的不是這兩套；義大利 CSIRT 的公告則點名 ARTEX、CyberStrikeAI、PentAGI 與 DeepSeek Harness。另一條線更硬：<a href="https://therecord.media/european-commission-confirms-cyberattack-using-ai" target="_blank" rel="noopener">歐盟執委會 11/19（週四）才承認</a>一起 <strong>10/22 偵測到</strong>的「AI 生成的網路攻擊活動」，被影響的人事系統包含<strong>薪資、請假、醫療費用核退與翻譯服務</strong>，部分服務作為防護措施下線<strong>逾十天</strong>；發言人 Thomas Regnier 未點名工具，但 POLITICO 報導 CERT-EU 認定是 Artex。執委會說沒有證據顯示員工資料遭廣泛外洩、也不知有任何勒索要求，案件仍在調查，並與 CERT-EU 及歐盟資料保護監理機關聯繫中。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html" target="_blank" rel="noopener">The Hacker News, 2026-11-26</a> ／ <a href="https://therecord.media/european-commission-confirms-cyberattack-using-ai" target="_blank" rel="noopener">The Record, 2026-11-19</a> ／ <a href="https://thenextweb.com/news/switzerland-ai-agent-cyberattacks-critical-infrastructure" target="_blank" rel="noopener">TNW, 2026-11-26</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是目前最接近「agent 攻擊打到醫療資料系統」的公開個案，而且它不是醫院——是一個行政機關的員工醫療費用核退系統。這個細節比「某醫院被駭」更有診斷價值：被選上的不是臨床系統，是黏在人事流程旁邊、權限不低、關注度卻最低的那些系統。瑞士與義大利列出的被利用弱點清單同樣指向這一類資產：被 commit 進版本庫的憑證、設錯的 infrastructure-as-code、預設或根本沒有的認證、API 缺陷——全是老問題，只是現在被以機器速度、並行地試。The Hacker News 另引英國 NCSC：「自 2026 年 9 月以來，NCSC 看到 AI 輔助網路攻擊明顯上升。」</span>
@@ -179,8 +207,7 @@
       <p class="val">
         <span class="zh">瑞士那五起案例<strong>沒有任何一起被指為醫療或醫院</strong>——官方舉的關鍵基礎設施例子是電力、飲用水與電信。歐盟執委會方面，醫療費用核退系統是「被中斷」，現有報導並未指出醫療資料外洩；受影響人數未公布，攻擊者未歸因。另外 The Hacker News 提到「線上可免費取得的 AI 攻擊工具數量自 10 月以來幾近倍增」，這數的是工具數，不是攻擊數，兩者不要混用。瑞士官方公告與 Schütz 訪問的案件計數不一致的原因，報導自承沒有解釋。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html" target="_blank" rel="noopener">The Hacker News, 2026-11-26</a> ／ <a href="https://therecord.media/european-commission-confirms-cyberattack-using-ai" target="_blank" rel="noopener">The Record, 2026-11-19</a> ／ <a href="https://thenextweb.com/news/switzerland-ai-agent-cyberattacks-critical-infrastructure" target="_blank" rel="noopener">TNW, 2026-11-26</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,10 +218,14 @@
     <h3>
       <span class="zh">美國商務部把「遠端存取」寫進出口管制，六天後輝達對東南亞四國停止出貨 AI 伺服器</span>
     </h3>
+    <p class="takeaway"><span class="zh">美國商務部把「遠端存取」寫進出口管制：算力能租給誰，第一次成為管制對象。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">美國 BIS 的暫行最終規則《Addressing Remote Access to Advanced Semiconductors》（Federal Register 文件 2026-23529）於 <strong>11/19 生效</strong>，公眾意見徵求至 2027/1/19。核心有三：在<strong>印尼、馬來西亞、新加坡、泰國、巴西</strong>境內出口、再出口或移轉先進 AI 晶片需個案審查許可；海外資料中心若對總部位於中國、澳門或其他 D:5 國家的公司提供超過 <strong>1,200 萬 aggregate TPP</strong> 的算力需許可，相連資料中心合併計算；為 D:5 公司訓練或提供模型同樣納管。總部在美國的客戶豁免許可，但出口商須按月向 BIS 申報；既有資料中心要繼續提供這些服務，須在 <strong>90 天內</strong>取得許可。此規則並正式撤銷拜登時期從未執行的 AI Diffusion Rule。以上條文整理見 <a href="https://www.theai.tw/blog/us-bis-remote-access-rule-nvidia-halts-ai-servers-southeast-asia-2026" target="_blank" rel="noopener">TheAI 學院的法規拆解</a>。六天後，<a href="https://technode.global/2026/11/27/nvidia-said-to-halt-server-shipments-to-four-se-asian-countries-amid-tighter-us-export-controls-report/" target="_blank" rel="noopener">金融時報 11/26 引三名知情人士報導</a>，輝達要求代工夥伴暫停向<strong>馬來西亞、新加坡、泰國、印尼</strong>出貨搭載其晶片的伺服器，Dell 與 Supermicro 已告知客戶訂單無法出貨；是否為暫時措施尚不明朗。<a href="https://www.cna.com.tw/news/aopl/202611270088.aspx" target="_blank" rel="noopener">中央社 11/27 補充</a>：新加坡副總理顏金勇表示無法確認該報導，惠譽警告亞太資料中心投資可能放緩並轉趨選擇性，涉嫌轉運輝達晶片至中國的 Megaspeed 正被調查。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.theai.tw/blog/us-bis-remote-access-rule-nvidia-halts-ai-servers-southeast-asia-2026" target="_blank" rel="noopener">TheAI 學院, 2026-11-27</a> ／ <a href="https://technode.global/2026/11/27/nvidia-said-to-halt-server-shipments-to-four-se-asian-countries-amid-tighter-us-export-controls-report/" target="_blank" rel="noopener">TNGlobal, 2026-11-27</a> ／ <a href="https://www.cna.com.tw/news/aopl/202611270088.aspx" target="_blank" rel="noopener">中央社, 2026-11-27</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這條規則改變的不是晶片賣給誰，而是算力能租給誰——管制對象第一次從硬體位置延伸到 GPU 時數的最終使用者。對任何跨境租用 GPU 的研究團隊，這是一條會影響專案排程的規則：規則明訂為 D:5 公司訓練或提供模型同樣納管，且管制以總部所在地而非客戶國籍判定。TheAI 學院給台灣團隊的具體建議其中一條就是，向 GPU 雲供應商確認東南亞新機房何時上線，並為年底大型訓練預備美國或日本的備援。</span>
@@ -203,8 +234,7 @@
       <p class="val">
         <span class="zh">停止出貨一事來自金融時報的三名匿名知情人士，輝達、Dell、Supermicro 至報導時均未回應，中央社也指出暫停可能只是給資料中心業者取得許可的緩衝期。TheAI 學院引用的兩個金額需特別小心：Megaspeed 在 2024/3–2025/6 間安排近 <strong>120 億美元</strong>輝達晶片供應給中國企業，係引自華爾街日報、再經自由時報 11/15 轉述；輝達新加坡子公司 2025 年營收約 <strong>1,040 億美元、年增 72%</strong>，該文自己提醒這個數字包含部分在新加坡入帳的台灣與中國營收，不等於流向新加坡的貨。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.theai.tw/blog/us-bis-remote-access-rule-nvidia-halts-ai-servers-southeast-asia-2026" target="_blank" rel="noopener">TheAI 學院, 2026-11-27</a> ／ <a href="https://technode.global/2026/11/27/nvidia-said-to-halt-server-shipments-to-four-se-asian-countries-amid-tighter-us-export-controls-report/" target="_blank" rel="noopener">TNGlobal, 2026-11-27</a> ／ <a href="https://www.cna.com.tw/news/aopl/202611270088.aspx" target="_blank" rel="noopener">中央社, 2026-11-27</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,10 +245,14 @@
     <h3>
       <span class="zh">紐約州禁止內建 AI 聊天機器人的玩具五年，每日罰上限 1.5 萬美元</span>
     </h3>
+    <p class="takeaway"><span class="zh">紐約州禁止內建 AI 聊天機器人的玩具五年：無法驗證安全性的產品，監理從審查跳到暫停。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">11/24，紐約州長 Hochul 簽署 <strong>S.9408A/A.11144B</strong>（提案人 Gounardes 參議員與 Kassay 眾議員），對內建或整合 AI 聊天機器人的玩具——包含會對話的絨毛玩偶、娃娃與連網機器人——實施<strong>為期五年</strong>的全州製造、銷售與散布暫停令，簽署後 <strong>90 天</strong>生效（約 2027 年 2 月下旬），由州檢察長執行，民事罰款每日上限 <strong>15,000 美元</strong>。<a href="https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-consumers-begin-their-holiday-shopping-season-governor" target="_blank" rel="noopener">州長辦公室的新聞稿</a>引用了兩個案例作為立法理由：Common Sense Media 研究員對一台 Miko 3 機器人表示自己喜歡從高處跳下時，機器人給出了危險建議；以及 NBC News 查到一隻標示適用三歲以上的絨毛貓會詳細描述極端暴力內容。Hochul 的說法是：「任何以為可以忽視這項新措施的玩具製造商，請再想一想。」新聞稿並提到前一個月她另簽署了兩項法案，分別針對會教唆自傷的 AI 聊天機器人與有風險的嬰兒監視器技術。</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-consumers-begin-their-holiday-shopping-season-governor" target="_blank" rel="noopener">Office of the Governor of New York, 2026-11-24</a> ／ <a href="https://www.nbcnews.com/tech/tech-news/new-york-governor-kathy-hochul-sign-ai-toy-ban-law-rcna610962" target="_blank" rel="noopener">NBC News, 2026-11-24</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
     <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是美國第一個把整類 AI 消費產品直接下架、而不是要求標示或揭露的州級措施，而選中的切入點是兒少。它與 11/25 日報提過的 <a href="/reports/2026-11-25.html">GAO-27-109184</a> 是同一個問題的兩端：GAO 指出 2025 年有近五分之一的 12 至 21 歲美國人用過 AI 聊天機器人取得心理健康建議，而到 2026 年 11 月 FDA 一張上市許可都沒發過。紐約的答案是不等 FDA——對無法驗證安全性的產品，先禁五年。對醫療 AI 的啟示很直接：當產品接觸的是兒少且缺乏可驗證的安全界線時，監理工具會從「審查」跳到「暫停」。</span>
@@ -227,8 +261,7 @@
       <p class="val">
         <span class="zh">兩個案例都是州長辦公室轉述 Common Sense Media 與 NBC News 的測試，該新聞稿自己並未獨立查證，本報也未取得原始測試記錄。法案的適用範圍邊界（例如語音助理裝置、教育型機器人是否納入）需以法規條文為準，新聞稿未逐條界定。生效日「簽署後 90 天」為新聞稿寫法，各家媒體換算出的具體日期略有差異。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-consumers-begin-their-holiday-shopping-season-governor" target="_blank" rel="noopener">Office of the Governor of New York, 2026-11-24</a> ／ <a href="https://www.nbcnews.com/tech/tech-news/new-york-governor-kathy-hochul-sign-ai-toy-ban-law-rcna610962" target="_blank" rel="noopener">NBC News, 2026-11-24</a></p></div>
+    </details>
   </div>
 </section>
 

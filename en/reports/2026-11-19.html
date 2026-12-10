@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-11-19.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-19.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-11-19.html" />
-<meta name="description" content="MedJev-4B strips autoregressive generation out entirely and ships under Apache 2.0 at 69.06% average accuracy and 6.04x faster, with zero clinical validation; Isomorphic Labs' $5B Series C carries no valuation, no programme count and no trial timing; Synaptiq compresses head-and-neck contouring from 97 minutes to 2.7, benchmarked against someone else's 80-patient dataset. The week's only peer-reviewed figure runs the other way — 65.4% against 79.6% — and the body that put it on the programme is RSNA itself.">
+<meta name="description" content="MedJev is 6.04x faster with zero clinical validation; Isomorphic's $5B has no trial timing; the only peer-reviewed figure runs the other way.">
 <meta name="report-date" content="2026-11-19">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="把秒數量到小數點，把臨床效益整格留空">
 <!-- 原標題：這一週的技術突破把秒數量到小數點，把臨床效益整格留空——11/17 一篇 arXiv 論文把醫療視覺語言模型的自迴歸生成整個拆掉、改成單次前向運算直接給答案，MedJev-4B 以 Apache 2.0 開源權重上架 Hugging Face，四個 benchmark 平均準確率 69.06%、較 Qwen3.5-4B 骨幹高 7.93 個百分點、端到端快 6.04 倍，而單張 H20、batch size 1 的平均延遲 113.4 毫秒是實驗室條件下量的，臨床驗證一筆沒有，HAM10000 只到 68.39%、MedThinkVQA 只到 51.94%；同一天 Isomorphic Labs 宣布 50 億美元 C 輪、由 Greenoaks 與 Sequoia 共同領投、a16z 新進、Alphabet 加碼，錢要拿去養 IsoDDE 藥物設計引擎與基礎生物學模型，而公告裡沒有估值、沒有 program 數、沒有任何臨床試驗時程，只寫 preclinical 結果「為臨床進入鋪路」；11/18 羅馬尼亞的 Synaptiq 把腫瘤與危急器官輪廓描繪合進同一套流程，250 多個 OAR 與淋巴結區域、每位病人初次處理約 30 秒、頭頸部平均從 97 分鐘降到 2.7 分鐘、92.1% 的輪廓不需修改，拿到 MDR Class IIa CE 標誌，而對照組用的是 2023 年一篇 Frontiers 研究的 80 人資料集、那篇研究裡並沒有 Synaptiq，腫瘤控制與存活數據一個都沒有。本週唯一經過同儕審查的數字指向反方向：11/6 刊在 Current Problems in Diagnostic Radiology 的回顧裡，2025 年 ACR 年會盲測中只有 65.4% 的 AI 胸部 X 光報告被主治醫師判為臨床可接受，放射科醫師自己寫的是 79.6%，而 CT-Chat、Merlin、BrainGPT、Mammo-FM 全被列為臨床驗證有限。而把這件事寫進議程的是 RSNA 自己——11/29 至 12/3 芝加哥的年會排了「廠商自述指標不保證良好臨床表現」、「AI 不一定降低放射科醫師的認知負荷，有時還增加」、「AI 只是移轉診斷風險而非消除」三場 -->
 <meta name="report-title-en" content="Seconds measured to the decimal, clinical benefit left blank">
 <!-- 原標題：This week's technical breakthroughs measured seconds to the decimal and left clinical benefit blank — on 11/17 an arXiv paper tore the autoregressive generation out of medical vision-language models and replaced it with a single forward pass straight to an answer; MedJev-4B shipped on Hugging Face under Apache 2.0 at 69.06% average accuracy across four benchmarks, 7.93 points above its Qwen3.5-4B backbone and 6.04x faster end to end — but the 113.4 ms mean latency was measured on one H20 at batch size 1, there is no clinical validation at all, and HAM10000 reaches only 68.39% and MedThinkVQA only 51.94%. The same day Isomorphic Labs announced a $5 billion Series C co-led by Greenoaks and Sequoia, with a16z new and Alphabet adding, to feed its IsoDDE drug design engine and foundational biology models — with no valuation, no programme count and no trial timing in the release, only preclinical results said to be 'setting the stage for clinical entry'. On 11/18 Romania's Synaptiq folded tumour and organ-at-risk contouring into one workflow: 250-plus OAR and lymph node regions, about 30 seconds of initial processing per patient, head and neck down from an average 97 minutes to 2.7, and 92.1% of contours accepted unedited, under an MDR Class IIa CE mark — while the comparison runs against the 80-patient dataset of a 2023 Frontiers study that did not include Synaptiq, and there is no tumour control or survival data. The week's one peer-reviewed number points the other way: in a review published 11/6 in Current Problems in Diagnostic Radiology, blinded attending radiologists at the 2025 ACR meeting judged just 65.4% of AI-written chest radiograph reports clinically acceptable against 79.6% for radiologists' own, and CT-Chat, Merlin, BrainGPT and Mammo-FM are all listed as having limited clinical validation. The body that put this on the record is RSNA itself: its 11/29-12/3 Chicago meeting has scheduled sessions on vendor metrics not guaranteeing clinical performance, on AI not always reducing cognitive burden, and on AI shifting diagnostic risk rather than removing it -->
-<meta name="report-summary-zh" content="MedJev-4B 把自迴歸生成整個拆掉、以 Apache 2.0 開源，四個 benchmark 平均 69.06%、快 6.04 倍卻零臨床驗證；Isomorphic Labs 的 50 億美元 C 輪沒有估值、沒有 program 數、沒有試驗時程；Synaptiq 把頭頸輪廓從 97 分鐘壓到 2.7 分鐘，對照卻用別人 80 人的舊資料集。本週唯一同儕審查的數字是 65.4% 比 79.6%——AI 寫的胸片報告仍輸給放射科醫師，而把這件事排進議程的是 RSNA 自己。">
-<meta name="report-summary-en" content="MedJev-4B strips autoregressive generation out entirely and ships under Apache 2.0 at 69.06% average accuracy and 6.04x faster, with zero clinical validation; Isomorphic Labs' $5B Series C carries no valuation, no programme count and no trial timing; Synaptiq compresses head-and-neck contouring from 97 minutes to 2.7, benchmarked against someone else's 80-patient dataset. The week's only peer-reviewed figure runs the other way — 65.4% against 79.6% — and the body that put it on the programme is RSNA itself.">
+<meta name="report-summary-zh" content="MedJev 快 6.04 倍卻零臨床驗證；Isomorphic 的 50 億美元沒有試驗時程；唯一同儕審查的數字是反向的。">
+<meta name="report-summary-en" content="MedJev is 6.04x faster with zero clinical validation; Isomorphic's $5B has no trial timing; the only peer-reviewed figure runs the other way.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Latency in milliseconds, time saved to the decimal — the clinical-benefit cell left empty.</span></li>
+      <li><span class="en">MedJev 6.04x faster; Synaptiq cuts head-and-neck contouring from 97 minutes to 2.7.</span></li>
+      <li><span class="en">The only peer-reviewed figure runs the other way: AI chest reports 65.4% against 79.6%.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,24 +110,27 @@
     <h3>
       <span class="en">Generation removed entirely: MedJev answers medical imaging questions in one forward pass, open weights 6.04x faster</span>
     </h3>
+    <p class="takeaway"><span class="en">The week's one technical item where the artefact can be downloaded and the numbers rerun: 4B scale runs on a single on-premise GPU, with no patient images leaving the hospital.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 17 a paper credited to Fan Zhang, Hao Wu, Jinyang Wu, Hongyu Qu, Zheng Lian, Dongfu Yin, Qingsong Wen and Pheng-Ann Heng went up on arXiv (<a href="https://arxiv.org/abs/2611.20992" target="_blank" rel="noopener">arXiv:2611.20992</a>), inverting how medical vision-language models work. Current models generate reasoning and answer tokens autoregressively, so inference cost grows with response length and the answer still has to be parsed out of free text. MedJev takes the image, the question and every candidate answer together and scores each candidate in <strong>a single multimodal forward pass</strong>, generating no text at all. It strips out the upper language layers and the generative output pathway, keeps the full vision pathway and all visual tokens, then adds a decision head that scores candidates by pretrained query-key matching, with a lightweight MLP residual for task-specific nonlinear discrimination (<a href="https://arxivsignals.io/papers/2611.20992" target="_blank" rel="noopener">ArXivSignals' paper page</a>). MedJev-4B is built on Qwen3.5-4B; the <a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">Hugging Face model card</a> states Apache 2.0 release, 25,768,961 trained tensor parameters (1,966,593 of them in the decision head), and one epoch over 174,360 examples from the training splits of four benchmarks: HAM10000, PneumoniaMNIST, MedThinkVQA and PMC-VQA. The <a href="https://github.com/zfkarl/MedJev" target="_blank" rel="noopener">code is public on GitHub</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Numbers</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2611.20992" target="_blank" rel="noopener">MedJev: A System One Vision-Language Decision Model, arXiv:2611.20992, 2026-11-17</a> · <a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">Karl28/MedJev-4B, Hugging Face</a> · <a href="https://github.com/zfkarl/MedJev" target="_blank" rel="noopener">zfkarl/MedJev, GitHub</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Numbers</span></div>
       <p class="val">
         <span class="en">Per the <a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">single evaluation table on the model card</a>: 94.23% on PneumoniaMNIST, 68.39% on HAM10000, 61.68% on PMC-VQA and 51.94% on MedThinkVQA, averaging 69.06%. Mean latency on one H20 at batch size 1 was 64.8, 73.3, 65.0 and 250.7 ms respectively, averaging 113.4 ms across the three single-image benchmarks. The authors report a 7.93-point average accuracy gain over the backbone and a 6.04x end-to-end speedup, and claim state-of-the-art accuracy and inference speed against 20 general and medical VLMs in the 4B–9B range.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the week's one technical item where the artefact can be downloaded and the numbers rerun. Apache 2.0 plus 4B scale means it runs on a single consumer or on-premise GPU, with no need to send patient images outside the hospital — and for institutions that cannot ship data to a cloud, that architectural trade-off matters more than a decimal point of accuracy. More notable is its methodological stance: it treats generated reasoning as a removable cost rather than a necessary capability, which cuts directly against the past two years' orthodoxy that a model must write out its chain of thought to be trustworthy. If the approach holds, the cost structure of deploying medical image QA changes wholesale.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The model trained on the training splits of all four benchmarks, so these are not zero-shot results. The 69.06% average is pulled up by 94.23% on PneumoniaMNIST, while 51.94% on MedThinkVQA is not far from chance on a four-option task. The latency figures come from one H20 at batch size 1 under lab conditions, not end-to-end response time in a clinical system. Every evaluation is multiple-choice scoring, and real image interpretation does not arrive with candidate answers attached. Most important: there is no clinical validation of any kind — no prospective study, no reader study, no regulatory filing. This is an arXiv preprint, not yet peer reviewed, and both the 20-model comparison and the state-of-the-art claim are the authors' own.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2611.20992" target="_blank" rel="noopener">MedJev: A System One Vision-Language Decision Model, arXiv:2611.20992, 2026-11-17</a> · <a href="https://huggingface.co/Karl28/MedJev-4B" target="_blank" rel="noopener">Karl28/MedJev-4B, Hugging Face</a> · <a href="https://github.com/zfkarl/MedJev" target="_blank" rel="noopener">zfkarl/MedJev, GitHub</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -123,24 +141,27 @@
     <h3>
       <span class="en">$5 billion for a drug design engine not yet in the clinic: Isomorphic Labs' Series C carries no valuation, no programme count, no trial timing</span>
     </h3>
+    <p class="takeaway"><span class="en">$5 billion is a single round for a company with no drug yet in clinical trials: what investors bought is the proposition that drug design converges within a few years.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On the morning of November 17 London time, DeepMind spinout Isomorphic Labs <a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">announced a $5 billion Series C</a>, described as oversubscribed, co-led by Greenoaks and Sequoia Capital, with Andreessen Horowitz and several other new investors joining and Alphabet making a significant further investment. Existing backers Thrive Capital, MGX, GV, CapitalG, Temasek and the UK Sovereign AI Fund also took part. <a href="https://www.bloomberg.com/news/articles/2026-11-17/sequoia-greenoaks-lead-isomorphic-lab-s-5-billion-funding-round" target="_blank" rel="noopener">Bloomberg reported the same round</a> that day. Founded in 2021, the company is headquartered in London with offices in Cambridge, Massachusetts and Lausanne, led by CEO Demis Hassabis and President Max Jaderberg; <a href="https://siliconangle.com/2026/11/17/alphabets-isomorphic-labs-raises-5b-to-accelerate-drug-discovery-with-ai/" target="_blank" rel="noopener">SiliconANGLE notes</a> it follows a $2.1 billion Series B.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">What the money buys</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">Isomorphic Labs announces $5 Billion Series C funding, PR Newswire, 2026-11-17</a> · <a href="https://siliconangle.com/2026/11/17/alphabets-isomorphic-labs-raises-5b-to-accelerate-drug-discovery-with-ai/" target="_blank" rel="noopener">SiliconANGLE, 2026-11-17</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">What the money buys</span></div>
       <p class="val">
         <span class="en">The release lists four uses: maturing its drug design engine <strong>IsoDDE</strong> and building foundational biology models; building a partner ecosystem around disease biology; global infrastructure for AI-led bioengineering; and AI-first translational and clinical development infrastructure as candidates advance toward trials. IsoDDE is described as a suite of foundational simulation AI models spanning multiple therapeutic areas and drug modalities, plus proprietary AI agents. Worth noting: <a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">the release never mentions AlphaFold 3</a> — the technical banner this company is most often cited for does not appear in the account of its largest round.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Five billion dollars is a single round for a company with no drug yet in clinical trials, and its previous round was $2.1 billion. The number's significance is not pharmacological but a measure of how large a bet on compute and time investors will take: what they are buying is the proposition that drug design can be made a repeatable optimisation problem, and that it converges within a few years. Greenoaks' Neil Mehta calls new medicine development "an optimization challenge of almost infinite scale" — a claim and a risk disclosure in the same sentence. Set against MedJev the same week, producing a downloadable artefact from 174,360 examples and one H20, the distance between the two is the capital structure of medical AI today.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The release gives no valuation, no programme count, no named pharma partners, no trial timing and no headcount. Preclinical work is described as "positive results" in oncology and immunology across internal and partnered programmes, "setting the stage for clinical entry" — with not one figure, no third-party verification and no indication named. Hassabis says the engine is "generating molecules with unprecedented precision and speed"; Jaderberg says "every week we are making repeatable scientific advancements". Both are company statements with no verifiable comparator attached.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.prnewswire.com/news-releases/isomorphic-labs-announces-5-billion-series-c-funding-302942062.html" target="_blank" rel="noopener">Isomorphic Labs announces $5 Billion Series C funding, PR Newswire, 2026-11-17</a> · <a href="https://siliconangle.com/2026/11/17/alphabets-isomorphic-labs-raises-5b-to-accelerate-drug-discovery-with-ai/" target="_blank" rel="noopener">SiliconANGLE, 2026-11-17</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -151,24 +172,27 @@
     <h3>
       <span class="en">Head and neck from 97 minutes to 2.7: Synaptiq takes a Class IIa CE mark, benchmarked on someone else's 80-patient dataset from 2023</span>
     </h3>
+    <p class="takeaway"><span class="en">The 92.1% accepted-unedited figure means more than the time-saving percentage: it measures what clinicians actually accepted, not geometric similarity.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 18 <a href="https://www.unite.ai/synaptiq-ai-tumor-organ-contouring-radiotherapy-planning/" target="_blank" rel="noopener">Romanian health-tech company Synaptiq announced</a> that it had folded tumour delineation and organ-at-risk (OAR) contouring into a single radiotherapy planning workflow in its Mediq RT platform, with clinicians retaining approval of contours. The approach is automatic segmentation followed by interactive refinement, which the company calls Active Intelligence: a clinician outlines one gross tumour volume slice, the AI extends the contour through the rest of the volume, and corrections on one slice guide revisions elsewhere. The platform supports more than 250 OAR and lymph node regions across anatomical cancer sites; initial contour processing takes about 30 seconds per patient and responses to interactive prompts 1 to 2 seconds. Input is 3D CT of adults with a radiotherapy indication, intended users are trained radiation oncologists and medical physicists, and it connects to existing treatment-planning systems and PACS over DICOM, running in the cloud or on hospital premises.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Numbers</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.unite.ai/synaptiq-ai-tumor-organ-contouring-radiotherapy-planning/" target="_blank" rel="noopener">Synaptiq Combines AI Tumor and Organ Contouring to Speed Radiotherapy Planning, Unite.AI, 2026-11-18</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Numbers</span></div>
       <p class="val">
         <span class="en">The company reports an average 92.6% reduction in CT contouring time versus manual work — including clinician review and correction, not raw AI inference alone — with head and neck falling from an average 97 minutes to 2.7, a 97.2% reduction. The evaluation covered head-and-neck, thorax, abdomen and pelvis CT cases; across it, 92.1% of AI contours were accepted without edits, 7.6% needed minor edits and under 0.3% needed major corrections. For comparison, Synaptiq benchmarked itself against the 80-patient dataset of a 2023 Frontiers study, reporting 2.7 minutes of head-and-neck correction time against 4.4 for the next-fastest system. Regulatory status is a Class IIa CE mark under the EU MDR covering tumour contouring; US entry is planned via an FDA 510(k) submission, with no clearance yet. Founded in Cluj-Napoca in 2021, the company says it serves customers in 11 countries and has processed more than 63,000 patients in real-world use.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Contouring is the most labour-intensive stage of radiotherapy planning, and one of the few where saved time converts directly into patient waiting days — when a clinician spends 97 minutes on a head-and-neck case, that is where the scheduling bottleneck sits. The 92.1% accepted-unedited figure means more than a bare time-saving percentage, because it measures what clinicians actually accepted rather than geometric similarity between algorithm and ground truth. It is also the week's only technical item carrying an EU medical device certification and a named comparison against competing systems.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Every efficiency and acceptance figure is the company's own, with no third-party audit. The comparison has a structural problem: Synaptiq mapped its results onto the 80-patient dataset of that 2023 Frontiers study, which evaluated five other vendors and did not include Synaptiq — placing itself into someone else's comparison table after the fact, not a contemporaneous blinded test. Most important is the choice of endpoint: these figures measure contouring efficiency and clinical acceptability, and none of them shows reduced total treatment waiting time, better tumour control or a survival benefit. The Class IIa CE mark covers tumour contouring only, and there is no US clearance.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.unite.ai/synaptiq-ai-tumor-organ-contouring-radiotherapy-planning/" target="_blank" rel="noopener">Synaptiq Combines AI Tumor and Organ Contouring to Speed Radiotherapy Planning, Unite.AI, 2026-11-18</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -179,20 +203,23 @@
     <h3>
       <span class="en">The week's one peer-reviewed figure runs the other way: 65.4% against 79.6%, AI chest reports still behind radiologists</span>
     </h3>
+    <p class="takeaway"><span class="en">65.4% works as a starting draft for human review, and does not work as a substitute for a radiologist — two readings routinely conflated in vendor decks.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A review published November 6 in <em>Current Problems in Diagnostic Radiology</em>, written by Yee Seng Ng and Elise Dunning of the University of Washington, examines where foundation models stand as drafting assistants for radiology reports; <a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">AuntMinnie covered it on November 12</a>. It cites blinded results from an AI challenge at the 2025 American College of Radiology Annual Meeting: attending radiologists judged <strong>65.4%</strong> of AI-generated chest radiograph reports clinically acceptable, against <strong>79.6%</strong> for reports radiologists wrote themselves. The review names several models with limited clinical validation to date: CT-Chat, Merlin and BrainGPT for CT, and Mammo-FM for mammography; evaluation tools listed include CheXbert, GREEN and CheXprompt. MIMIC-CXR, commonly used on the training side, holds more than 370,000 image-report pairs.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">Foundation models show promise in radiology as drafting assistants, AuntMinnie, 2026-11-12</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Line this 14.2-point gap up against today's first three items and you have the issue's spine: MedJev measures latency, Synaptiq measures time saved, Isomorphic measures the size of a round — and the one figure measuring whether clinicians would accept the output is 65.4%, on the losing side. The gap also explains how the drafting-assistant story can be simultaneously true and false: 65.4% works as a starting draft for human review, and does not work as a substitute for a radiologist, and those two readings are routinely conflated in vendor decks. The review's own value is that it labels a set of frequently cited foundation models as having limited clinical validation — including ones appearing on this year's conference programmes.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is a review, not original research, with no new trial design. <a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">The coverage does not give the number of reports or readers in that blinded test</a>, so the sample behind 65.4% and 79.6% is unknown and whether the difference is statistically meaningful cannot be judged. No accuracy, sensitivity, specificity or agreement statistics are reported, and the challenge's case mix and difficulty are not described. The challenge also ran in 2025, and models have iterated repeatedly since, so the figure may not hold for late-2026 systems — though no more recent equivalent blinded test exists to replace it, which is itself the problem.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/16425308/deephealth-foundation-models-show-promise-in-radiology-as-drafting-assistants" target="_blank" rel="noopener">Foundation models show promise in radiology as drafting assistants, AuntMinnie, 2026-11-12</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -203,24 +230,27 @@
     <h3>
       <span class="en">RSNA itself scheduled the sessions on vendor numbers not guaranteeing performance: Nov 29–Dec 3 in Chicago, three on AI's downside</span>
     </h3>
+    <p class="takeaway"><span class="en">A programme is a field's assessment of itself: RSNA putting vendor numbers not guaranteeing performance on its formal programme makes it a research question inside the field.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The <a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">RSNA 2026 AI programme preview published by AuntMinnie on November 11</a> (by Erik L. Ridley, last modified November 13) places the meeting at McCormick Place in Chicago, with listed sessions running Sunday November 29 through Thursday December 3. Three sessions take AI's downside head on: on December 1, one argues vendor-reported performance metrics do not guarantee good clinical performance; on November 30, one finds AI does not always reduce radiologists' mental workload and sometimes adds to it, with a companion session on using AI-assisted reporting usage logs to measure cognitive load; and on December 2, one holds that AI shifts diagnostic risk in radiology rather than eliminating it. The same day's programme includes a report that implementing AI at a comprehensive stroke centre did not measurably improve patient outcomes, and a cerebral microbleed study finding AI flagged far more microbleeds than a radiologist but also produced more false alarms.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Worth noting in advance</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">Road to RSNA 2026: AI Preview, AuntMinnie, 2026-11-11</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Worth noting in advance</span></div>
       <p class="val">
         <span class="en">In the same preview: on November 30, an open-source AI system is reported to have detected pancreatic cancer on routine CT nearly a year before clinical diagnosis, and a separate study finds deep-learning models on routine chest x-rays predict cardiovascular risk about as accurately as the American Heart Association's PREVENT score. On December 3, a group describes rolling out 11 triage AI algorithms across three hospitals. On November 29, a large real-world deployment of thyroid ultrasound AI reports high agreement with radiologists.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">A programme is a field's assessment of itself, and it is harder for communications teams to rewrite than any single paper. That the Radiological Society of North America has put vendor metrics not guaranteeing performance, AI adding to cognitive burden, and AI shifting rather than removing risk on its formal programme means these are no longer commentators' opinions but research questions inside the field. Against today's first three items — all vendor- or author-reported — the RSNA programme supplies a timetable: the performance figures read today will, in two weeks in Chicago, be put in front of reader studies and deployment sites by the same community.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">These are unpublished conference abstracts, not peer-reviewed papers. <a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">The preview names no institutions and gives no sample size for any study</a> — apart from the "nearly a year" pancreatic lead time and "11 algorithms across three hospitals", quantitative detail is absent, and the microbleed finding is described only qualitatively. Conference abstracts and final papers often diverge, and some sessions may ultimately be withdrawn or rewritten.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.auntminnie.com/resources/conference/rsna/2026/artificial-intelligence-preview/article/16425187/road-to-rsna-2026-ai-preview" target="_blank" rel="noopener">Road to RSNA 2026: AI Preview, AuntMinnie, 2026-11-11</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -231,24 +261,27 @@
     <h3>
       <span class="en">Ambience hands inpatient coordination to agents: 59% more diagnoses across 1,100-plus stays — in a paid press release</span>
     </h3>
+    <p class="takeaway"><span class="en">59% more diagnoses and a 6.5% higher case mix index point not at diagnostic correctness but at the severity a hospital reports to payers.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">At 8:00 am PST on November 17, <a href="https://finance.yahoo.com/healthcare/articles/ambience-healthcare-launches-care-orchestration-160000435.html" target="_blank" rel="noopener">Ambience Healthcare announced via Business Wire</a> care orchestration capabilities for its inpatient AI suite, naming two components. Rounding Assistant combines overnight events, changes in patient condition, the hospital course and a dynamic list of suggested clinical tasks to help clinicians prioritise each shift. Discharge Readiness continuously synthesises patient status and surfaces clinical, operational and social discharge barriers earlier in the stay. The company says its platform, Ambience Chorus, supports documentation, coding, decision support and care coordination workflows across more than 200 specialties in outpatient, emergency and inpatient settings, and cites two years of inpatient AI development and deployment.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Numbers</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://finance.yahoo.com/healthcare/articles/ambience-healthcare-launches-care-orchestration-160000435.html" target="_blank" rel="noopener">Ambience Healthcare Launches Care Orchestration for Inpatient Teams, Business Wire via Yahoo Finance, 2026-11-17</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Numbers</span></div>
       <p class="val">
         <span class="en">Figures in the release: after one health system analysed more than 1,100 stays, admission notes captured 59% more diagnoses used in Vizient quality measurement; clinician utilisation is reported at 80% (the boilerplate states clinicians use Ambience for 80% of patient visits); in a St. Luke's Health System survey, 88% of inpatient clinicians reported time savings and 60% reduced cognitive load; at Onvida Health, case mix index was 6.5% higher on Ambience-supported discharges than a matched prior-year period, with the CFO saying roughly a 1.5% CMI gain was the investment threshold and initial results more than four times that, and the finance team independently validating the findings. Clients reportedly achieve 3x ROI through coding accuracy and efficiency, with fees tied to results. Named clients include Cleveland Clinic, Mayo Clinic, Providence, Houston Methodist and Memorial Hermann.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the issue's only item placing agents inside the ordering of inpatient care decisions, and its economics are stated more clearly than its technology: 59% more diagnoses and a 6.5% higher case mix index point not at diagnostic correctness but at the severity a hospital reports to payers. The mechanism deserves attention — a system whose main value proposition is coding completeness will optimise toward billing rather than care. The November 17 issue recorded Ambience as one of the sites where OpenAI's computer-use agents were deployed; this is its own product line pushing into the inpatient setting.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is a paid press release; every performance claim comes from the vendor and its customers, and the only third-party review mentioned is Onvida's own finance team — internal to the client, not an independent audit. The release gives no architecture, integration or data-handling detail and names no model. Funding amounts and deployment counts (hospitals, beds, clinicians) are all undisclosed, so the denominator behind "80% utilisation" is unknown. The survey results are self-reported perceptions, not measured time or load. The 59% figure rests on one health system's own analysis, with no control design described.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://finance.yahoo.com/healthcare/articles/ambience-healthcare-launches-care-orchestration-160000435.html" target="_blank" rel="noopener">Ambience Healthcare Launches Care Orchestration for Inpatient Teams, Business Wire via Yahoo Finance, 2026-11-17</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -259,24 +292,27 @@
     <h3>
       <span class="en">Turning a patient into a refreshable mathematical state: Aevius spins out of Mass General Brigham with $22 million</span>
     </h3>
+    <p class="takeaway"><span class="en">Today's clearest architectural fork: build a continuously updated patient state representation first, then have many applications read from the same representation.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 17, <a href="https://hitconsultant.net/2026/11/17/aevius-raises-22-million-insight-partners-make-medicine-computable/" target="_blank" rel="noopener">HIT Consultant reported</a> that Boston clinical intelligence company Aevius launched with $22 million led by Insight Partners, as a spinout from Mass General Brigham. Its approach trains multimodal models on structured EHR fields, unstructured clinical notes and specialty data such as pathology, imaging and genomics, building foundation models that learn longitudinal relationships across a patient's full medical history. The output is a "refreshable multimodal patient representation", which the report describes as a living, computable mathematical state of the patient's condition and trajectory, updating as new encounters, diagnostics and treatments occur. The report contrasts this with text-only LLMs, which reconstruct patient context one question at a time. Applications listed: outcome forecasting, clinical similarity search, longitudinal disease progression tracking, candidate biomarker discovery and automated cohort identification for clinical trials. <a href="https://www.mobihealthnews.com/news/aevius-launches-22m-clinical-ai" target="_blank" rel="noopener">MobiHealthNews covered it the same day</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Who is behind it</span></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://hitconsultant.net/2026/11/17/aevius-raises-22-million-insight-partners-make-medicine-computable/" target="_blank" rel="noopener">Mass General Brigham Spinout Aevius Raises $22M to Make Medicine Computable, HIT Consultant, 2026-11-17</a> · <a href="https://www.mobihealthnews.com/news/aevius-launches-22m-clinical-ai" target="_blank" rel="noopener">MobiHealthNews, 2026-11-17</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Who is behind it</span></div>
       <p class="val">
         <span class="en">The founding team is CEO Rowland Pettit (MD, PhD), CTO Ming Yang (Max) Lu (PhD), Faisal Mahmood (PhD) and Long Phi Le. The report notes this group previously built Modella AI, which AstraZeneca acquired, and that Eric Topol chairs Aevius's Scientific Advisory Board. Target customers are hospital networks, health plans and biopharmaceutical enterprises.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is today's clearest architectural fork. For two years the mainstream in medical AI has been to feed records into a language model and answer one question at a time; Aevius proposes the inverse — build a continuously updated patient state representation first, then have many applications read from the same representation. If that works, forecasting, cohort identification and biomarker discovery stop needing a separate model each. It is also what Aevius shares with MedJev: both question whether generating an answer in text is a necessary intermediate step.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is a launch announcement and every technical claim comes from the company. There are no model performance figures, no benchmarks, no published papers cited and no named customers. A "computable patient state" is at present a product narrative rather than a verifiable specification — the report itself notes that it never formally defines "computable medicine". At $22 million this is small by today's standards, 227 times smaller than Isomorphic's $5 billion the same day, and neither has verifiable clinical results yet.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://hitconsultant.net/2026/11/17/aevius-raises-22-million-insight-partners-make-medicine-computable/" target="_blank" rel="noopener">Mass General Brigham Spinout Aevius Raises $22M to Make Medicine Computable, HIT Consultant, 2026-11-17</a> · <a href="https://www.mobihealthnews.com/news/aevius-launches-22m-clinical-ai" target="_blank" rel="noopener">MobiHealthNews, 2026-11-17</a></p></div>
+    </details>
   </div>
 </section>
 
