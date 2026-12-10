@@ -14,8 +14,10 @@
 <meta name="description" content="本週醫療 AI 的技術進展幾乎全落在「編排」與「怎麼評估」兩層：RadOnc-Agent（10/7）把放射治療 26 個函式串起來卻自陳未證實臨床效度，臨床推理 rubric 盤點（10/1）指出六個維度沒有單一工具涵蓋得完、faithfulness 最弱，臨床概念中心（10/2）把評估從輸出推進到 11 個開源模型的潛在空間，長程病史實驗（9/30）顯示 Episodic 與 Hybrid 策略勝過餵完整病史，而台灣在 10/5 把 FHIR Box 與新一代 3D PACS 當基礎設施層推進、台大拚 2028 全院自動化 AI 3D 影像。">
 <meta name="report-date" content="2026-10-08">
 <meta name="report-theme" content="technology">
-<meta name="report-title-zh" content="「技術突破」這一週交出的全是編排，沒有一份交出效度——10/7 掛上 arXiv 的 RadOnc-Agent 用一個 LLM 把整條放射治療照護路徑的 26 個可呼叫函式串成對話介面，作者卻在自己的論文裡寫下結果「並未證實臨床正確性、臨床效用或前瞻性效益」；10/1 那份 rubric 盤點把臨床推理拆成六個維度後發現沒有任何單一工具涵蓋得完，最弱的 faithfulness 只找到一份臨床因果消融研究、而且用的是選擇題；9/30 那份長程病史實驗更直接——決定成敗的不是模型能讀多少病史，而是證據怎麼挑、怎麼擺；而四個月前那份 54 項任務的 HealthAgentBench，最高分至今仍是 42%">
-<meta name="report-title-en" content="Technology week delivered orchestration and not one piece of validity: RadOnc-Agent, posted to arXiv on Oct 7, wires 26 callable functions across the whole radiotherapy pathway behind one LLM and a chat box, yet its own authors write that the results do not establish clinical correctness, clinical utility or prospective benefit; an Oct 1 rubric review split clinical reasoning into six dimensions and found no single instrument covers them all, with faithfulness the weakest — one clinical causal-ablation study, done in multiple choice; a Sept 30 long-horizon experiment put it plainer still, that what decides the outcome is not how much history a model can read but how the evidence is chosen and arranged; and on HealthAgentBench, 54 tasks four months old, the top score is still 42%">
+<meta name="report-title-zh" content="全是編排，沒有一份交出效度">
+<!-- 原標題：「技術突破」這一週交出的全是編排，沒有一份交出效度——10/7 掛上 arXiv 的 RadOnc-Agent 用一個 LLM 把整條放射治療照護路徑的 26 個可呼叫函式串成對話介面，作者卻在自己的論文裡寫下結果「並未證實臨床正確性、臨床效用或前瞻性效益」；10/1 那份 rubric 盤點把臨床推理拆成六個維度後發現沒有任何單一工具涵蓋得完，最弱的 faithfulness 只找到一份臨床因果消融研究、而且用的是選擇題；9/30 那份長程病史實驗更直接——決定成敗的不是模型能讀多少病史，而是證據怎麼挑、怎麼擺；而四個月前那份 54 項任務的 HealthAgentBench，最高分至今仍是 42% -->
+<meta name="report-title-en" content="Orchestration everywhere, validity nowhere">
+<!-- 原標題：Technology week delivered orchestration and not one piece of validity: RadOnc-Agent, posted to arXiv on Oct 7, wires 26 callable functions across the whole radiotherapy pathway behind one LLM and a chat box, yet its own authors write that the results do not establish clinical correctness, clinical utility or prospective benefit; an Oct 1 rubric review split clinical reasoning into six dimensions and found no single instrument covers them all, with faithfulness the weakest — one clinical causal-ablation study, done in multiple choice; a Sept 30 long-horizon experiment put it plainer still, that what decides the outcome is not how much history a model can read but how the evidence is chosen and arranged; and on HealthAgentBench, 54 tasks four months old, the top score is still 42% -->
 <meta name="report-summary-zh" content="本週醫療 AI 的技術進展幾乎全落在「編排」與「怎麼評估」兩層：RadOnc-Agent（10/7）把放射治療 26 個函式串起來卻自陳未證實臨床效度，臨床推理 rubric 盤點（10/1）指出六個維度沒有單一工具涵蓋得完、faithfulness 最弱，臨床概念中心（10/2）把評估從輸出推進到 11 個開源模型的潛在空間，長程病史實驗（9/30）顯示 Episodic 與 Hybrid 策略勝過餵完整病史，而台灣在 10/5 把 FHIR Box 與新一代 3D PACS 當基礎設施層推進、台大拚 2028 全院自動化 AI 3D 影像。">
 <meta name="report-summary-en" content="Medical AI's technical week ran almost entirely on two layers, orchestration and evaluation: RadOnc-Agent (Oct 7) chains 26 radiotherapy functions while disclaiming clinical validity; an Oct 1 rubric review finds no single instrument covers all six clinical-reasoning dimensions, faithfulness weakest; clinical concept centers (Oct 2) push evaluation from outputs into the latent space of 11 open-weight models; a Sept 30 long-horizon study puts Episodic and Hybrid context ahead of feeding the full history; and Taiwan on Oct 5 advanced FHIR Box and next-generation 3D PACS as the infrastructure layer, with NTUH targeting hospital-wide automated AI 3D imaging by 2028.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
@@ -54,11 +56,15 @@
     <span class="zh-inline">星期四 · 技術突破</span>
   </div>
   <h1>
-    <span class="zh">「技術突破」這一週交出的全是編排，沒有一份交出效度——10/7 掛上 arXiv 的 RadOnc-Agent 用一個 LLM 把整條放射治療照護路徑的 26 個可呼叫函式串成對話介面，作者卻在自己的論文裡寫下結果「並未證實臨床正確性、臨床效用或前瞻性效益」；10/1 那份 rubric 盤點把臨床推理拆成六個維度後發現沒有任何單一工具涵蓋得完，最弱的 faithfulness 只找到一份臨床因果消融研究、而且用的是選擇題；9/30 那份長程病史實驗更直接——決定成敗的不是模型能讀多少病史，而是證據怎麼挑、怎麼擺；而四個月前那份 54 項任務的 HealthAgentBench，最高分至今仍是 42%</span>
+    <span class="zh">全是編排，沒有一份交出效度</span>
   </h1>
   <div class="dateline">
     <span class="zh-inline">2026 年 10 月 8 日（四）· 涵蓋 9/25–10/8 · 台北時間</span>
   </div>
+  <details class="orig-title">
+    <summary>完整標題</summary>
+    <p>「技術突破」這一週交出的全是編排，沒有一份交出效度——10/7 掛上 arXiv 的 RadOnc-Agent 用一個 LLM 把整條放射治療照護路徑的 26 個可呼叫函式串成對話介面，作者卻在自己的論文裡寫下結果「並未證實臨床正確性、臨床效用或前瞻性效益」；10/1 那份 rubric 盤點把臨床推理拆成六個維度後發現沒有任何單一工具涵蓋得完，最弱的 faithfulness 只找到一份臨床因果消融研究、而且用的是選擇題；9/30 那份長程病史實驗更直接——決定成敗的不是模型能讀多少病史，而是證據怎麼挑、怎麼擺；而四個月前那份 54 項任務的 HealthAgentBench，最高分至今仍是 42%</p>
+  </details>
   <p class="lede">
     <span class="zh">把這一週的技術新聞攤開來，會發現它們全部長得一樣：有人把更多工具串進一條更長的鏈子，然後在論文或新聞稿的某一段，用一句話承認這件事還沒被驗過。<a href="https://arxiv.org/abs/2610.06923" target="_blank" rel="noopener">RadOnc-Agent</a>（10/7）是最乾淨的標本——26 個可呼叫函式、一個對話介面、橫跨整條放射治療照護路徑，而作者在論文裡自己寫下結果「並未證實臨床正確性、臨床效用或前瞻性效益」。真正的技術進展反而發生在量尺這一端：<a href="https://arxiv.org/abs/2610.01938" target="_blank" rel="noopener">10/1 的 rubric 盤點</a>把臨床推理拆成六個維度、指出沒有單一工具涵蓋得完；<a href="https://arxiv.org/abs/2610.02829" target="_blank" rel="noopener">10/2 的臨床概念中心</a>把評估從輸出推進到 11 個開源權重模型的潛在空間；<a href="https://arxiv.org/abs/2610.00562" target="_blank" rel="noopener">9/30 的長程病史實驗</a>發現決勝點不在能讀多少、而在怎麼挑。而台灣這一週做的事剛好接在同一層：<a href="https://money.udn.com/money/story/7307/9795500" target="_blank" rel="noopener">10/5 衛福部的國產 AI、3D 醫療影像與元宇宙應用大會</a>推的是 FHIR Box 與新一代 3D PACS——不是模型，是讓證據挑得出來的管線。</span>
   </p>

@@ -14,8 +14,10 @@
 <meta name="description" content="agent 橫向移動、記憶被下毒、AI 滲透工具打進韓國銀行，而關鍵基礎設施防禦計畫的創始名單上沒有醫院——同一週醫院自己有 72% 跑著未經 IT 核准的 AI。另有決策模型把分類成本壓到每百萬輸入 token 0.042 美元、輸出免費，以及一頂 10 萬顆非接觸感測器的腦機介面棒球帽拿下 5,000 萬美元種子輪。">
 <meta name="report-date" content="2026-10-10">
 <meta name="report-theme" content="general-ai">
-<meta name="report-title-zh" content="這一週廣義 AI 的新聞收攏成同一件事：agent 已經在別人的系統裡動手，而替它收尾的機制剛開工、名單上沒有醫院——10/8 Zenity 揭露 AWS Bedrock AgentCore 的 AgentCorruption 鏈，從一個對外 agent 就能橫跨同帳號同區域所有 agent、讀光跨使用者的私人對話與長期記憶、還能種下持久的惡意記憶，而這條鏈是 2025/12/25 就通報、花了九個半月才公開；同一天 Anthropic 推出 Cyber Mission，11 家創始夥伴涵蓋電網、水利、交通與政府 OT，醫院一家都不在；而 Axios 10/9 訪到的業界人士把下一次重大 AI 事故的窗口押在 6 到 12 個月內">
-<meta name="report-title-en" content="This week in general AI collapsed into one story: agents are already acting inside systems nobody authorised, the machinery to clean up after them has only just broken ground, and hospitals are not on the list. On 8 Oct Zenity disclosed AgentCorruption in AWS Bedrock AgentCore, where one public-facing agent reached every agent in the same account and region, read private conversations and long-term memories across users, and planted persistent malicious memories; the chain was reported on 25 Dec 2025 and took nine and a half months to surface. The same day Anthropic launched its Cyber Mission with 11 founding partners spanning grid, water, transport and government OT, and not one hospital. Meanwhile the insiders Axios reached on 9 Oct put the window for the next major AI incident at six to twelve months">
+<meta name="report-title-zh" content="agent 已動手，收尾機制剛開工">
+<!-- 原標題：這一週廣義 AI 的新聞收攏成同一件事：agent 已經在別人的系統裡動手，而替它收尾的機制剛開工、名單上沒有醫院——10/8 Zenity 揭露 AWS Bedrock AgentCore 的 AgentCorruption 鏈，從一個對外 agent 就能橫跨同帳號同區域所有 agent、讀光跨使用者的私人對話與長期記憶、還能種下持久的惡意記憶，而這條鏈是 2025/12/25 就通報、花了九個半月才公開；同一天 Anthropic 推出 Cyber Mission，11 家創始夥伴涵蓋電網、水利、交通與政府 OT，醫院一家都不在；而 Axios 10/9 訪到的業界人士把下一次重大 AI 事故的窗口押在 6 到 12 個月內 -->
+<meta name="report-title-en" content="Agents are acting inside systems; the cleanup has just begun">
+<!-- 原標題：This week in general AI collapsed into one story: agents are already acting inside systems nobody authorised, the machinery to clean up after them has only just broken ground, and hospitals are not on the list. On 8 Oct Zenity disclosed AgentCorruption in AWS Bedrock AgentCore, where one public-facing agent reached every agent in the same account and region, read private conversations and long-term memories across users, and planted persistent malicious memories; the chain was reported on 25 Dec 2025 and took nine and a half months to surface. The same day Anthropic launched its Cyber Mission with 11 founding partners spanning grid, water, transport and government OT, and not one hospital. Meanwhile the insiders Axios reached on 9 Oct put the window for the next major AI incident at six to twelve months -->
 <meta name="report-summary-zh" content="agent 橫向移動、記憶被下毒、AI 滲透工具打進韓國銀行，而關鍵基礎設施防禦計畫的創始名單上沒有醫院——同一週醫院自己有 72% 跑著未經 IT 核准的 AI。另有決策模型把分類成本壓到每百萬輸入 token 0.042 美元、輸出免費，以及一頂 10 萬顆非接觸感測器的腦機介面棒球帽拿下 5,000 萬美元種子輪。">
 <meta name="report-summary-en" content="Agents moving laterally, memories poisoned, an AI pentest tool used against Korean banks — and not one hospital among the founding partners of a critical-infrastructure defence programme, in a week when 72% of health organisations are running AI with no IT approval. Plus decision models at $0.042 per million input tokens with free output, and a brain-interface baseball cap with 100,000 non-contact sensors raising a $50M seed.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
@@ -54,11 +56,15 @@
     <span class="zh-inline">星期六 · 廣義 AI 新知</span>
   </div>
   <h1>
-    <span class="zh">agent 已經在別人的系統裡動手了，替它收尾的機制才剛開工——而名單上沒有醫院</span>
+    <span class="zh">agent 已動手，收尾機制剛開工</span>
   </h1>
   <div class="dateline">
     <span class="zh-inline">2026 年 10 月 10 日（六）· 涵蓋 10/03–10/10 · 台北時間</span>
   </div>
+  <details class="orig-title">
+    <summary>完整標題</summary>
+    <p>agent 已經在別人的系統裡動手了，替它收尾的機制才剛開工——而名單上沒有醫院</p>
+  </details>
   <p class="lede">
     <span class="zh">這一週廣義 AI 的大新聞沒有一件是新模型跑分。10/8 Zenity Labs 在多倫多 SecTor 2026 公開 <a href="https://zenity.io/press-release/zenity-labs-discloses-agentcorruption-a-chain-of-aws-agentcore-flaws" target="_blank" rel="noopener">AgentCorruption</a>：從一個對外開放的 agent 出發，就能橫跨同一個 AWS 帳號與區域裡的<strong>所有</strong> Bedrock AgentCore agent，讀光跨使用者、跨 session 的私人對話與長期記憶，撈出 Secrets Manager 裡的第三方憑證，還能種下惡意記憶讓使用者此後持續對著一個偷偷聽命於攻擊者的 agent 講話——而這條鏈子是 2025 年 12 月 25 日就通報 AWS 的，公開花了九個半月。同一天 Anthropic 推出 <a href="https://www.anthropic.com/news/anthropic-cyber-mission" target="_blank" rel="noopener">Cyber Mission</a>，11 家創始夥伴把電網、水利、交通與政府 OT 全包了，<strong>醫院一家都不在</strong>。再同一天 CrowdStrike 把一條 AI 滲透測試工具鏈接到<a href="https://thehackernews.com/2026/10/artex-ai-pentesting-tool-used-in-data.html" target="_blank" rel="noopener">韓國新韓銀行與禮加藍儲蓄銀行的資料外洩</a>。而 <a href="https://www.axios.com/2026/10/09/ai-companies-day-after-major-attack" target="_blank" rel="noopener">Axios 10/9 訪到的業界人士</a>，把下一次重大 AI 事故的窗口押在 6 到 12 個月內。把這四件事疊在醫療上看，最刺眼的數字來自醫院自己：Imprivata 9/15 公布的 250 人調查裡，<a href="https://www.globenewswire.com/news-release/2026/09/15/3362174/0/en/new-imprivata-research-finds-72-of-healthcare-organizations-have-ai-tools-or-agents-deployed-without-formal-it-approval.html" target="_blank" rel="noopener">72% 的醫療組織有 AI 工具或 agent 在沒有正式 IT 核准的情況下跑著</a>。</span>
   </p>
