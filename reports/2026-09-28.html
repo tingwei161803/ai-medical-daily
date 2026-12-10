@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-09-28.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-28.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-09-28.html" />
-<meta name="description" content="急診 LLM 的輸出幾乎全部被評為合格，醫師卻在四週內從 68% 用到 30%；AI 預測出院日只在離出院最遠、最沒用的時候領先；37,000 個 AI 代理設計的肺癌 ADC 被 Merck 獨立做出同一個設計。本期整理八則臨床證據，含一份用瀏覽器開發者工具就抓走 1,000 筆病人對話的紅隊報告。">
+<meta name="description" content="急診 LLM 輸出幾乎全合格，醫師四週內 68%→30%；37,000 個代理設計的 ADC 被 Merck 獨立做出。">
 <meta name="report-date" content="2026-09-28">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="模型準不準已不是瓶頸，醫師用不用才是">
 <!-- 原標題：醫療 AI 的臨床證據這一週全部指向同一件事——模型準不準已經不是瓶頸：Rambam 的急診 LLM 有 99／100 份輸出被評為臨床合適，醫師使用率卻在四週內從 68% 掉到 30%；AI 預測出院日在入院當天贏過個管師、在出院前 24 小時輸掉兩倍；而史丹佛用 37,000 個 AI 代理設計出的 CD276 抗體藥物複合體，被 Merck 獨立做出同一個設計並拿到 FDA 突破性療法認定 -->
 <meta name="report-title-en" content="Accuracy is no longer the bottleneck; adoption is">
 <!-- 原標題：This week's clinical evidence on medical AI all points one way — accuracy is no longer the bottleneck: Rambam's emergency-department LLM had 99 of 100 outputs judged clinically appropriate while physician uptake fell from 68% to 30% in four weeks; AI beat case managers at predicting discharge dates on the day of admission and lost by 2x in the final 24 hours; and a CD276 antibody-drug conjugate designed by 37,000 AI agents at Stanford was independently arrived at by Merck and granted FDA breakthrough designation -->
-<meta name="report-summary-zh" content="急診 LLM 的輸出幾乎全部被評為合格，醫師卻在四週內從 68% 用到 30%；AI 預測出院日只在離出院最遠、最沒用的時候領先；37,000 個 AI 代理設計的肺癌 ADC 被 Merck 獨立做出同一個設計。本期整理八則臨床證據，含一份用瀏覽器開發者工具就抓走 1,000 筆病人對話的紅隊報告。">
-<meta name="report-summary-en" content="An emergency-department LLM had nearly all its outputs judged clinically appropriate, yet physician uptake collapsed from 68% to 30% in four weeks; AI led at predicting discharge dates only when the prediction was least actionable; a lung-cancer ADC designed by 37,000 AI agents was independently arrived at by Merck. Eight clinical-evidence items, including a red-team report that lifted 1,000 patient conversations with nothing but browser developer tools.">
+<meta name="report-summary-zh" content="急診 LLM 輸出幾乎全合格，醫師四週內 68%→30%；37,000 個代理設計的 ADC 被 Merck 獨立做出。">
+<meta name="report-summary-en" content="An ED LLM had nearly all outputs judged appropriate, yet use fell 68%→30% in four weeks; AI led at discharge prediction only when least useful.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">30 秒先看這三句</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">急診 LLM 99 份合格，醫師四週內從 68% 用到 30%。</span></li>
+      <li><span class="zh">AI 預測出院日，贏在最沒用的時候。</span></li>
+      <li><span class="zh">37,000 個代理設計的 ADC，Merck 獨立做出同一個。</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,20 +110,25 @@
     <h3>
       <span class="zh">急診 LLM 的第一個前瞻對照評估：輸出幾乎全部合格，醫師卻在四週內不用了</span>
     </h3>
+    <p class="takeaway"><span class="zh">demo 的準確率再高，也不能替代「第三週還有多少人在用」這個數字。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">以色列 Rambam Health Care Campus（合作單位包括 Technion 與 Mayo Clinic）把一套名為 SHAKED 的 LLM 臨床決策支援系統，放進兩個平行運作的急診區之一，另一區維持標準流程，為期四週、共分析 <strong>1,138 位病人</strong>（584 位分到介入區），並按 <strong>DECIDE-AI stage 1</strong> 的規格報告。結果：專家覆核抽樣的 100 份輸出中 <strong>99 份被評為臨床合適</strong>、未偵測到不良事件；但臨床採用率從 <strong>68% 降到 30%</strong>，主因是工作量造成的脫離（每多一小時班內時數，使用勝算比 <strong>OR = 0.72</strong>）；醫師唯一明顯偏好的用途是放射科會診（<strong>OR = 2.98</strong>）。住院天數兩區都是 <strong>4.9 小時（P = 0.99）</strong>，會診週期縮短 9.4 分鐘但未達顯著（<strong>P = 0.077</strong>）。<a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">Nature Medicine, 2026-08-19</a>／<a href="https://pubmed.ncbi.nlm.nih.gov/42618632/" target="_blank" rel="noopener">PubMed 42618632</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">Nature Medicine, 2026-08-19</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這是醫療 AI 少見的「幾乎所有東西都做對了、結果還是不能上線」案例，而且不能上線的理由不在模型。過去兩年醫療 AI 的論證方式是拿 benchmark 分數推論臨床價值；這份試驗把中間那一段攤開來：即使輸出品質接近滿分，只要臨床工作量一上來，使用率就會塌，而使用率一塌，任何下游指標（住院天數、會診效率）都會被稀釋到測不出來。作者的措辭很直白——瓶頸是持續的臨床參與，而不是演算法準確度。這對採購方的意義是：demo 的準確率再高，也不能替代「第三週還有多少人在用」這個數字。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">單一中心、四週、DECIDE-AI stage 1 本身就是明確標示為早期階段的設計，不是隨機分派的療效試驗；住院天數與會診週期都是次級指標，樣本量不足以偵測小幅效果，「P = 0.99」不等於「確定無效」。99／100 的合適率來自抽樣專家覆核，不是全量稽核。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">Nature Medicine, 2026-08-19</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,20 +139,25 @@
     <h3>
       <span class="zh">37,000 個 AI 代理設計出的肺癌 ADC，Merck 獨立做出同一個設計並拿到 FDA 突破性療法認定</span>
     </h3>
+    <p class="takeaway"><span class="zh">37,000 這個數字本身不是證據，它是算力與編排規模的描述；份量在「Merck 獨立收斂到同一個設計」。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">史丹佛生醫資料科學副教授 James Zou 的團隊把一間製藥公司的組織結構搬進多代理系統：靶點發現、分子設計、臨床試驗各成一個部門，由一個「AI 首席科學官」代理統籌，臨床試驗部門本身就有 <strong>約 37,000 個代理</strong>，底層搭一個叫 Paperclip 的 AI 原生資料平台（團隊稱可把時間與成本壓低「超過一個數量級」）。產出之一是針對 <strong>CD276</strong> 的肺癌<strong>抗體藥物複合體（ADC）</strong>；數個月後 <strong>Merck 獨立開發並驗證了同一個治療設計</strong>，該設計隨後取得 <strong>FDA 突破性療法認定</strong>。團隊另外報告，以單細胞特徵挑出的靶點「上市機率約高出 50%」。<a href="https://med.stanford.edu/news/all-news/2026/09/virtual-biotech-company.html" target="_blank" rel="noopener">Stanford Medicine, 2026-09-17</a>／<a href="https://venturebeat.com/orchestration/stanford-is-running-37-000-ai-agents-as-a-virtual-biotech-and-one-of-its-drug-designs-got-independently-confirmed-by-merck" target="_blank" rel="noopener">VentureBeat</a>／<a href="https://www.nature.com/articles/d41586-026-02954-y" target="_blank" rel="noopener">Nature 新聞特寫</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://singularityhub.com/2026/09/18/virtual-biotech-company-puts-37000-ai-agents-to-work-on-drug-discovery/" target="_blank" rel="noopener">Singularity Hub, 2026-09-18</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">AI 藥物發現最難的不是產生假說，是證明假說不是幻覺。這件事之所以值得單獨拿出來講，全部的份量都押在「Merck 獨立收斂到同一個設計」這一句上——那是一個由人類團隊、用完全不同的流程、在不知道對照組存在的情況下產生的外部驗證，而且後續被監管機關以突破性療法認定背書。相對地，37,000 這個數字本身不是證據，它是算力與編排規模的描述。把這兩件事分開看，才不會把一次收斂讀成一套方法學的普遍效力。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">系統的絕大多數預測<strong>沒有</strong>實驗驗證；Merck 的收斂是回溯性的、n = 1，不能當成命中率。「上市機率高出 50%」是在歷史靶點上的回溯關聯，不是前瞻結果。主要文獻以 <a href="https://www.biorxiv.org/content/10.64898/2026.02.23.707551v1" target="_blank" rel="noopener">bioRxiv 預印本</a>形式流通，<a href="https://www.science.org/doi/10.1126/science.aeg6779" target="_blank" rel="noopener">Science</a> 的版本本報未能直接取得全文，數字以史丹佛官方新聞與二手報導為準。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://singularityhub.com/2026/09/18/virtual-biotech-company-puts-37000-ai-agents-to-work-on-drug-discovery/" target="_blank" rel="noopener">Singularity Hub, 2026-09-18</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,20 +168,25 @@
     <h3>
       <span class="zh">一個病人端 RAG 聊天機器人，用瀏覽器開發者工具就交出後端設定與最近 1,000 筆病人對話</span>
     </h3>
+    <p class="takeaway"><span class="zh">我們在爭論模型的診斷準確度，但很多部署連「病人對話不會被外人讀到」這一層都還沒做到。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Alfredo Madrid-García 與 Miguel Rujas 對一個（匿名處理的）實際上線的病人端醫療聊天機器人做兩階段測試：先用 <strong>Claude Opus 4.6</strong> 做初步探測，再用 <strong>Chrome 開發者工具</strong>人工檢視網路流量與儲存內容。取得的東西包括系統提示、模型與 embedding 設定、檢索參數、後端端點、API schema、知識庫內容，以及<strong>最近 1,000 筆病人與聊天機器人的完整對話紀錄</strong>——<strong>全程不需要任何認證</strong>，與該服務對外的隱私聲明相矛盾。根本原因是敏感設定經由前後端通訊外露，而非限制在伺服器端。這份案例研究本週由 <a href="https://ai.nejm.org/doi/full/10.1056/AIp2600583" target="_blank" rel="noopener">NEJM AI 的評論文章〈When the Chatbot Leaks〉</a>帶進臨床社群，原始報告見 <a href="https://arxiv.org/abs/2605.00796" target="_blank" rel="noopener">arXiv:2605.00796（2026-05-01）</a>，並經 <a href="https://aihealth.duke.edu/ai-health-roundup-september-25-2026/" target="_blank" rel="noopener">Duke AI Health 2026-09-25 週報</a>轉載。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2605.00796" target="_blank" rel="noopener">arXiv:2605.00796, 2026-05-01</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">這不是一個需要資安專家才做得出來的攻擊，作者刻意強調「不需要專業技能」——能被稽核者用瀏覽器做到的事，也能被任何人做到。對正在把 RAG 問答放上官網、LINE 官方帳號或病人 app 的醫療機構，這份報告等於一張當天就能自己跑一遍的檢查清單：系統提示與檢索設定是否在前端可見、對話紀錄的端點是否要認證。而且它戳破了醫療 AI 討論裡一個常見的順序錯誤——我們在爭論模型的診斷準確度，但很多部署連「病人對話不會被外人讀到」這一層都還沒做到。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">單一、匿名化的部署，廠商未具名，因此外界無法查證是否已修補，也無法據此推估同類產品的普遍失效率。NEJM AI 該篇為評論體例而非原始研究，本報未能直接取得該頁全文，技術細節以 arXiv 原始報告為準。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2605.00796" target="_blank" rel="noopener">arXiv:2605.00796, 2026-05-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,20 +197,25 @@
     <h3>
       <span class="zh">I3LUNG：可解釋 AI 把醫師的疾病控制預測從 57% 拉到 65%，但一做外部驗證就掉了，加影像與病理也沒用</span>
     </h3>
+    <p class="takeaway"><span class="zh">便宜的臨床與血液變數已經吃掉大部分訊號，昂貴的影像與病理模態並沒有穩定地再加上去。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Nature Medicine 刊出 I3LUNG 計畫的臨床可用性研究，涵蓋<strong>六個國際中心、2,396 位</strong>接受免疫治療的晚期非小細胞肺癌（NSCLC）病人；<strong>20 位醫師</strong>在 <strong>200 次評估</strong>中使用一個以臨床與血液指標為基礎的可解釋決策支援工具，疾病控制預測準確率從 <strong>57% 提升到 65%</strong>。但研究同時報告兩個負面結果：模型在<strong>外部驗證時表現轉弱</strong>，而<strong>加入影像或病理資料的多模態版本並未穩定複製增益</strong>。<a href="https://www.nature.com/articles/s41591-026-04488-2" target="_blank" rel="noopener">Nature Medicine, 2026-09-13</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04488-2" target="_blank" rel="noopener">Nature Medicine, 2026-09-13</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">八個百分點的絕對提升，發生在「醫師要不要繼續打免疫治療」這種真的會改變處置的問題上，這是少見有臨床意義的人機協作數字。但這篇更值得看的是它敢把兩個負面結果寫進同一篇：多模態不一定更好、外部驗證會掉。過去兩年醫療 AI 的主流敘事是「模態越多越強」，I3LUNG 用同一群病人告訴你，在這個任務上便宜的臨床與血液變數已經吃掉大部分訊號，而昂貴的影像與病理模態並沒有穩定地再加上去。這對正在規劃多模態基礎模型投資的醫院是很實際的成本訊息。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">醫師端是 20 人、200 次評估的可用性研究，不是臨床結果試驗——沒有人證明 8 個百分點的預測改善會轉成病人存活或生活品質的改變。57% 的基線本身接近擲硬幣，起點低使增益容易看起來大。本報未能直接取得該篇全文，數字引自 <a href="https://www.veroscribe.com/blog/healthcare-ai-news-september-2026" target="_blank" rel="noopener">9 月證據彙編</a>與 <a href="https://completeaitraining.com/news/september-2026-healthcare-ai-briefing-separates-evidence/" target="_blank" rel="noopener">同一份彙編的轉述</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04488-2" target="_blank" rel="noopener">Nature Medicine, 2026-09-13</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,20 +226,25 @@
     <h3>
       <span class="zh">AI 預測出院日：入院當天小勝個管師，離出院越近輸得越多</span>
     </h3>
+    <p class="takeaway"><span class="zh">AI 贏在資訊最少、預測最沒有行動價值的時點；人類贏在資訊足夠、預測真的要拿來排床的時點。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">一份單中心品質改善研究比較 AI 工具與個案管理師（case manager）對出院日的預測，涵蓋 <strong>22,349 次住院、17,173 位病人</strong>。平均絕對誤差：<strong>入院當時 AI 4.20 天對個管師 4.27 天</strong>（AI 小勝）；<strong>出院前 48 小時 1.59 對 1.29</strong>（AI 落後）；<strong>出院前 24 小時 1.93 對 0.98</strong>（AI 誤差接近兩倍）。<a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2853623" target="_blank" rel="noopener">JAMA Network Open, 2026-09-03</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2853623" target="_blank" rel="noopener">JAMA Network Open, 2026-09-03</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">出院日預測是床位調度、住院管理、出院準備服務的骨幹，而這份研究的形狀很有啟發性：AI 贏在資訊最少、預測也最沒有行動價值的時點；人類贏在資訊足夠、預測真的要拿來排床的時點。原因不難猜——個管師掌握的是模型看不到的東西（家屬什麼時候能來、長照床位有沒有空、主治醫師的習慣）。這也解釋了為什麼很多「AI 提升營運效率」的專案在導入後找不到效益：它改善的那一段誤差，本來就不是決策瓶頸。要用這類工具，應該把它定位成入院當天的粗估與資源預警，不是出院前的排程依據。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">單中心、品質改善研究設計，不能外推到不同的病種組合與照護流程；個管師的預測本身可能受到自我實現效應影響（他們預測完也參與安排出院）。本報未能直接取得該篇全文，數字引自 <a href="https://completeaitraining.com/news/september-2026-healthcare-ai-briefing-separates-evidence/" target="_blank" rel="noopener">9 月證據彙編的轉述</a>。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2853623" target="_blank" rel="noopener">JAMA Network Open, 2026-09-03</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,20 +255,25 @@
     <h3>
       <span class="zh">胸部 CT 上「順手」量的 AI 骨密度，預測了往後的腦白質病變與認知退化，糖尿病族群尤其明顯</span>
     </h3>
+    <p class="takeaway"><span class="zh">每一張已經存在的胸部 CT 都是一份尚未讀取的腦健康風險資料：掃描已做、輻射已吃、費用已付。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Johns Hopkins 放射科主導的 <em>Radiology</em> 研究，以前瞻世代 <strong>MESA</strong>（Multi-Ethnic Study of Atherosclerosis）做次級分析：用深度學習在<strong>非增強胸部 CT</strong> 上「順手」量出脊椎骨密度（vBMD），再對上後續的認知測驗與腦部 MRI。樣本為 <strong>715 位</strong>（CT 加認知測驗）與 <strong>405 位</strong>（腦部 MRI），中位年齡 <strong>69 歲</strong>。結果：基線 vBMD 每低 <strong>0.1 g/cm³</strong>，年度認知退化快 <strong>0.025 個標準差</strong>；胼胝體的白質高信號（WMH）年增 <strong>12.8%</strong>；內囊前肢的分數異向性年降 <strong>0.0048 個標準差</strong>；<strong>糖尿病</strong>族群的整體 WMH 累積約快 <strong>5%</strong>。<a href="https://www.diagnosticimaging.com/view/study-ai-bmd-assessment-chest-ct-faster-cognitive-decline-white-matter-changes-brain-mri" target="_blank" rel="noopener">Diagnostic Imaging, 2026-09-23</a>（作者訪談見 <a href="https://www.diagnosticimaging.com/view/new-ct-mri-research-may-reveal-bone-loss-diabetes-cognitive-decline" target="_blank" rel="noopener">同站 9/25 專訪</a>）</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.diagnosticimaging.com/view/advances-in-ai-september-2026" target="_blank" rel="noopener">Diagnostic Imaging, Advances in AI — September 2026</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">「順手診斷」（opportunistic screening）是醫療 AI 裡商業模式最乾淨的一類：掃描已經做了、輻射已經吃了、費用已經付了，AI 的邊際成本只是跑一次模型，卻多產出一個風險分層變數。這份研究把這個邏輯延伸到跨器官——胸部的骨頭訊號指向腦部的老化軌跡——如果站得住，它意味著每一張已經存在的胸部 CT 都是一份尚未讀取的腦健康風險資料。這也是少見不需要說服醫師改變行為就能產生價值的 AI 應用，剛好和今天前面幾則「醫師不用就沒效」的結果形成對照。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是關聯，不是因果，而且是在一個並非為此設計的世代研究上做次級分析；絕對效果量很小（0.025 個標準差／年），臨床可用的門檻仍待前瞻驗證。腦部 MRI 子樣本只有 405 人，糖尿病亞群更小，5% 這個差異的信賴區間未在本報引用的二手報導中呈現。本報未能直接取得 <em>Radiology</em> 原文，數字引自 Diagnostic Imaging 的報導。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.diagnosticimaging.com/view/advances-in-ai-september-2026" target="_blank" rel="noopener">Diagnostic Imaging, Advances in AI — September 2026</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,20 +284,25 @@
     <h3>
       <span class="zh">前沿模型在醫療 benchmark 上的分數，經不起最簡單的對抗測試——把關鍵影像拿掉，它照樣答對</span>
     </h3>
+    <p class="takeaway"><span class="zh">要驗一個醫療多模態模型，該做的是消融測試，不是再刷一輪排行榜。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">Microsoft Research Health &amp; Life Sciences（Yu Gu、Jingjing Fu、Xiaodong Liu 等 32 位作者）在 Nature Medicine 上對 <strong>GPT-5、Gemini、Claude 3.5 Sonnet、GPT-4o、DeepSeek-VL2、Qwen3-VL、LLaVA-Med、MedGemma</strong> 做系統性對抗壓力測試，資料集涵蓋 VQA-RAD、OmniMedVQA、MIMIC-CXR-VQA、PathVQA、SLAKE 與 MMMU。核心發現：模型在<strong>關鍵視覺資訊被移除後仍能猜對答案</strong>、<strong>提示詞的微小改動就造成表現下滑</strong>、並會產生<strong>看起來有說服力但推理有誤的解釋鏈</strong>；研究同時指出熱門健康 benchmark 之間「到底在量什麼」差異極大。<a href="https://www.nature.com/articles/s41591-026-04501-8" target="_blank" rel="noopener">Nature Medicine, 2026-06-26</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04501-8" target="_blank" rel="noopener">Nature Medicine, 2026-06-26</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">「拿掉影像還答對」是一個特別難反駁的證據：它直接證明分數的一部分來自題目本身的統計線索，而不是讀影像的能力。這件事在監管上正好落在關鍵時點——FDA 還沒有成形的 AI benchmarking 指引，而市場上已經有大量以 benchmark 分數為主要臨床論據的產品說明書。研究結論很難聽但很有用：benchmark 成功與臨床部署所需的證據之間，落差大到不能互相替代。要驗一個醫療多模態模型，該做的是消融測試（把該看的資訊拿掉，看它還敢不敢答），不是再刷一輪排行榜。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">這是 benchmark 層級的研究，不涉及真實臨床工作流程，因此不能直接推論某個已上市器材的臨床安全性；Microsoft 同時是其中部分受測模型的商業合作方，利益關係應納入閱讀。受測的 Claude 版本為 3.5 Sonnet，已非該系列最新，跨代比較需謹慎。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04501-8" target="_blank" rel="noopener">Nature Medicine, 2026-06-26</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -263,20 +313,25 @@
     <h3>
       <span class="zh">誰有能力驗證 AI，本身正在變成一種基礎建設：北卡州鄉村醫院 AI 評估網路，與全美第一張 Joint Commission AI 認證</span>
     </h3>
+    <p class="takeaway"><span class="zh">治理層在監管明文之外先長出來了：北卡網路補「誰幫你驗」，Joint Commission 認證補「驗過的標準是什麼」。</span></p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div>
       <p class="val">
         <span class="zh">UNC Health、Duke Health 與北卡州合作單位成立全州級網路，協助<strong>鄉村與關鍵取得（critical access）醫療機構</strong>評估並導入 AI 工具，由 The Duke Endowment 資助<strong>三年 440 萬美元</strong>（<a href="https://www.unc.edu/posts/2026/09/22/statewide-network-launches-to-help-rural-and-critical-access-providers-harness-ai-for-better-patient-care/" target="_blank" rel="noopener">UNC, 2026-09-22</a>）。同一週，<strong>Hackensack Meridian Health</strong> 取得全美<strong>第一張 Joint Commission 的 AI 認證</strong>，審查範圍包含 AI 盤點清冊、風險評估、上線後監測與病人資料保護（<a href="https://www.techtarget.com/healthtechanalytics/feature/Inside-Hackensack-Meridians-first-in-nation-Joint-Commission-AI-certification" target="_blank" rel="noopener">TechTarget</a>，經 <a href="https://histalk2.com/2026/09/23/healthcare-ai-news-9-23-26/" target="_blank" rel="noopener">HIStalk 2026-09-23</a> 整理）。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
+      <p class="val"><a href="https://histalk2.com/2026/09/23/healthcare-ai-news-9-23-26/" target="_blank" rel="noopener">HIStalk, Healthcare AI News 9/23/26</a></p></div>
+    <details><summary><span class="zh-inline">為什麼重要 · 要打折的地方 ▾</span></summary>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div>
       <p class="val">
         <span class="zh">今天前面六則研究共同指出一件事：醫療 AI 的價值高度依賴在地部署條件（工作量、流程、人員習慣），因此不可能靠廠商的多中心試驗一次交付。這就產生一個結構性問題——有醫學中心規模的機構可以自己跑 DECIDE-AI 式的前瞻評估，鄉村醫院不行，而它們面對的正是最容易被 AI 話術說服的處境。北卡這個網路和 Joint Commission 的認證，是對同一個缺口的兩種補法：一種補「誰幫你驗」，一種補「驗過的標準是什麼」。值得注意的是，這兩件事都不是 FDA 做的——治理層在監管明文之外先長出來了。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div>
       <p class="val">
         <span class="zh">Joint Commission 的 AI 認證審查的是流程與治理，<strong>不是產品療效</strong>，取得認證不代表該機構使用的任何 AI 工具有臨床效益證據。440 萬美元分三年、覆蓋全州鄉村機構，規模相對於需求很小，目前也沒有公布任何成效指標。</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="zh-inline">來源</span></div>
-      <p class="val"><a href="https://histalk2.com/2026/09/23/healthcare-ai-news-9-23-26/" target="_blank" rel="noopener">HIStalk, Healthcare AI News 9/23/26</a></p></div>
+    </details>
   </div>
 </section>
 

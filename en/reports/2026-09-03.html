@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-09-03.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-03.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-09-03.html" />
-<meta name="description" content="Technology Thursday: OpenAI's Astra reportedly folds part of its reasoning into latent space and becomes the first model to cross its own critical cybersecurity threshold; Google ships Gemini 3.8 Flash and a Cyber variant the same week; and two medRxiv papers put hard numbers on semantic drift in LLM-assisted patient speech and on what an agent-run screen of 200,000 papers actually costs.">
+<meta name="description" content="Astra crossed OpenAI&#39;s critical cyber threshold; Google shipped Gemini 3.8 Flash and Cyber; a medRxiv paper measured 60.3% semantic drift in LLM patient speech.">
 <meta name="report-date" content="2026-09-03">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="推理離開螢幕，代價量得出來">
 <!-- 原標題：推理正在離開螢幕：Astra 把它折進潛在空間，Gemini 把它攤成便宜 token，而一篇 BCI 論文量出了代價——28.4% 的高信心輸出並不忠實 -->
 <meta name="report-title-en" content="Reasoning leaves the screen — and a BCI paper prices the cost">
 <!-- 原標題：Reasoning is leaving the screen: Astra folds it into latent space, Gemini spreads it over cheap tokens, and a BCI paper prices the cost — 28.4% of high-confidence outputs are unfaithful -->
-<meta name="report-summary-zh" content="技術突破日：OpenAI Astra 傳以遞迴深度把部分推理搬進潛在空間、並首度跨過自家「關鍵網路安全門檻」；Google 同週推出 Gemini 3.8 Flash 與資安變體；兩篇 medRxiv 論文則分別量出 LLM 代寫病人訊息的語意漂移，與 agent 篩 20 萬篇文獻的真實成本。">
-<meta name="report-summary-en" content="Technology Thursday: OpenAI's Astra reportedly folds part of its reasoning into latent space and becomes the first model to cross its own critical cybersecurity threshold; Google ships Gemini 3.8 Flash and a Cyber variant the same week; and two medRxiv papers put hard numbers on semantic drift in LLM-assisted patient speech and on what an agent-run screen of 200,000 papers actually costs.">
+<meta name="report-summary-zh" content="Astra 首跨關鍵網路安全門檻；Google 推 Gemini 3.8 Flash 與資安變體；medRxiv 量出 LLM 代寫訊息漂移 60.3%。">
+<meta name="report-summary-en" content="Astra crossed OpenAI&#39;s critical cyber threshold; Google shipped Gemini 3.8 Flash and Cyber; a medRxiv paper measured 60.3% semantic drift in LLM patient speech.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Can humans still see a model reason?</span></li>
+      <li><span class="en">Astra crossed the critical cyber threshold: a perfect ExploitBench score and two zero-days.</span></li>
+      <li><span class="en">Correcting an ALS patient's sentences: 60.3% semantic drift at a 40% decoder error rate.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,10 +110,14 @@
     <h3>
       <span class="en">Astra becomes the first model to cross OpenAI's own "critical cybersecurity threshold" — a perfect ExploitBench score and two self-found zero-days</span>
     </h3>
+    <p class="takeaway"><span class="en">Astra crossed the critical cyber threshold — while OpenAI lists chain-of-thought monitoring as a safety mechanism, even as less reasoning is written out.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">OpenAI says Astra can locate and exploit unknown vulnerabilities in computer systems without human guidance, scoring a perfect result on ExploitBench — an evaluation of LLM hacking ability — and surfacing two previously unknown zero-days in OpenAI's modified version of the test. The company says it plans to make Astra available "soon" while restricting its most advanced cybersecurity capabilities at first, paired with improved abuse detection, jailbreak prevention, risk-tiered account restrictions and chain-of-thought monitoring (<a href="https://techcrunch.com/2026/09/01/open-ais-astra-model-is-on-the-way-and-very-good-at-breaking-into-computer-systems/" target="_blank" rel="noopener">TechCrunch, 2026-09-01</a>). The Astra family was first announced on August 1 and updated on August 6 with solutions to ten long-unsolved mathematical problems, all formalised in Lean at roughly $2,000 of API tokens (<a href="https://the-decoder.com/openai-announces-its-next-major-model-astra-by-dropping-ten-previously-unsolved-math-solutions/" target="_blank" rel="noopener">The Decoder, 2026-08</a>).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://techcrunch.com/2026/09/01/open-ais-astra-model-is-on-the-way-and-very-good-at-breaking-into-computer-systems/" target="_blank" rel="noopener">TechCrunch, 2026-09-01</a> ／ <a href="https://the-decoder.com/openai-announces-its-next-major-model-astra-by-dropping-ten-previously-unsolved-math-solutions/" target="_blank" rel="noopener">The Decoder</a> ／ <a href="https://sebastianraschka.com/blog/2026/openai-astra-looped-transformers.html" target="_blank" rel="noopener">Sebastian Raschka</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Hospitals are among the most poorly defended large organisations on the network, and a model that finds zero-days on its own is a tool for defenders and attackers alike. More pointed: OpenAI itself lists chain-of-thought monitoring among its safeguards — and if the recurrent-depth reports are accurate, there is less chain of thought left to monitor. TechCrunch also notes the safety claims currently lack independent third-party verification.</span>
@@ -107,8 +126,7 @@
       <p class="val">
         <span class="en">"Recurrent depth" so far rests on community readings and secondary coverage; OpenAI has published no checkable technical report. The perfect ExploitBench score and the two zero-days are vendor-reported and not independently audited. Sebastian Raschka's September analysis pushes back on the idea that looping necessarily suppresses visible reasoning, arguing that reusing layers does not by itself hide a chain of thought (<a href="https://sebastianraschka.com/blog/2026/openai-astra-looped-transformers.html" target="_blank" rel="noopener">Raschka, 2026</a>).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://techcrunch.com/2026/09/01/open-ais-astra-model-is-on-the-way-and-very-good-at-breaking-into-computer-systems/" target="_blank" rel="noopener">TechCrunch, 2026-09-01</a> ／ <a href="https://the-decoder.com/openai-announces-its-next-major-model-astra-by-dropping-ten-previously-unsolved-math-solutions/" target="_blank" rel="noopener">The Decoder</a> ／ <a href="https://sebastianraschka.com/blog/2026/openai-astra-looped-transformers.html" target="_blank" rel="noopener">Sebastian Raschka</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,10 +137,14 @@
     <h3>
       <span class="en">Google ships Gemini 3.8 Flash and Flash Cyber on the same day: an intelligence index of 59 at the frontier, priced down to $0.75 per million tokens</span>
     </h3>
+    <p class="takeaway"><span class="en">Gemini 3.8 Flash tied the frontier at intelligence index 59, with reasoning priced at $0.75 per million tokens.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Gemini 3.8 Flash scores 59 on the Artificial Analysis Intelligence Index at high reasoning — three points above 3.7 Flash and level with GPT-5.6 Sol and Grok 4.6 — with a 1M-token context window, text/image/video/speech input and roughly 300 output tokens per second. Pricing is discounted to $0.75/$3.75 per million input/output tokens through the end of 2026, with a standard rate of $1.50/$7.50 and about $0.58 per task. It is Google's fourth Flash model in under four months (<a href="https://artificialanalysis.ai/articles/gemini-3-8-flash" target="_blank" rel="noopener">Artificial Analysis, 2026-09-02</a>). The Flash Cyber variant, launched the same day for security researchers finding vulnerabilities and writing patches, beat Claude Opus 5 and GPT-5.6 Sol on 9 of 16 tests, scoring 73.7% on DeepSWE-1.1 and 86.2% on CyberGym C/C++ vulnerability detection (<a href="https://siliconangle.com/2026/09/02/google-launches-two-gemini-3-8-models-with-cutting-edge-reasoning-capabilities/" target="_blank" rel="noopener">SiliconANGLE, 2026-09-02</a>).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://artificialanalysis.ai/articles/gemini-3-8-flash" target="_blank" rel="noopener">Artificial Analysis, 2026-09-02</a> ／ <a href="https://siliconangle.com/2026/09/02/google-launches-two-gemini-3-8-models-with-cutting-edge-reasoning-capabilities/" target="_blank" rel="noopener">SiliconANGLE, 2026-09-02</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">For health systems, what decides whether AI reaches the whole hospital is usually unit cost rather than peak capability: at the discounted rate, sweeping a 200,000-token inpatient chart costs roughly $0.15 in input tokens. Note also the governance split — Google turned the security capability into a public, purchasable variant while OpenAI restricted access to its own. Google's Tulsee Doshi and Raluca Ada Popa say the model "exhibits greater diligence — executing extra reasoning steps, and calling tools iteratively" on complex tasks.</span>
@@ -131,8 +153,7 @@
       <p class="val">
         <span class="en">The benchmark figures come from Google's own reporting and a third-party index, and none of them are medical tasks; no clinical metrics such as MedQA or image interpretation accompany this release. The discount expires at the end of 2026, so long-run budgeting should assume the $1.50/$7.50 standard rate.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://artificialanalysis.ai/articles/gemini-3-8-flash" target="_blank" rel="noopener">Artificial Analysis, 2026-09-02</a> ／ <a href="https://siliconangle.com/2026/09/02/google-launches-two-gemini-3-8-models-with-cutting-edge-reasoning-capabilities/" target="_blank" rel="noopener">SiliconANGLE, 2026-09-02</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,10 +164,14 @@
     <h3>
       <span class="en">When an LLM "fixes" an ALS patient's sentence: 60.3% semantic drift at a 40% decoder error rate, and 28.4% of high-confidence outputs are unfaithful</span>
     </h3>
+    <p class="takeaway"><span class="en">When a model speaks for a patient it is at its most dangerous: 28.4% of high-confidence outputs are unfaithful, and confidence scores cannot serve as a gate.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A team drawn largely from radiology and informatics (Gorenshtein, Omar, Klang, Barash and colleagues) posted "Intent Drift in LLM-Assisted BCI Communication" on medRxiv, simulating P300-speller decoder corruption to test how faithfully 20 open-weight models repair text for brain–computer interface users. Drift climbed from 2.2% with no decoder error to 60.3% at high corruption; 28.4% of the models' own high-confidence outputs were unfaithful to the intended message; discrimination was moderate (AUROC 0.83) but calibration was poor (expected calibration error 0.32); the best correction policy still produced wrong messages in 18% of cases; clinically critical messages drifted slightly more, not less; and physician review agreed with automated scoring only moderately (kappa 0.41) (<a href="https://www.medrxiv.org/content/10.64898/2026.08.20.26360939v1" target="_blank" rel="noopener">medRxiv, 2026-08-27</a>).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.medrxiv.org/content/10.64898/2026.08.20.26360939v1" target="_blank" rel="noopener">medRxiv 10.64898/2026.08.20.26360939, 2026-08-27</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This puts a number on model confabulation in the one setting where it is least tolerable: the user is a patient who has lost the ability to speak, and the output is taken as their own words. The authors' phrase is "fluent, highly confident lies" — the failure is not an uncorrected typo but a changed intent, asserted with conviction. An ECE of 0.32 means the confidence score is close to useless as a gate, which invalidates an entire class of deployment designs built on confidence thresholds.</span>
@@ -155,8 +180,7 @@
       <p class="val">
         <span class="en">This is an in-silico benchmark: decoder errors were simulated rather than drawn from real BCI users, and it is a preprint that has not been peer reviewed. All 20 models are open-weight, with frontier closed models (Astra, Gemini 3.8, Claude Opus 5) excluded, so the figures cannot be extrapolated directly to the commercial models actually deployed in clinics.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.medrxiv.org/content/10.64898/2026.08.20.26360939v1" target="_blank" rel="noopener">medRxiv 10.64898/2026.08.20.26360939, 2026-08-27</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,10 +191,14 @@
     <h3>
       <span class="en">Screening 200,000 papers for $855.91: agent–human agreement (kappa 0.75) now exceeds human–human agreement (0.64)</span>
     </h3>
+    <p class="takeaway"><span class="en">Screening 200,000 papers cost $855.91, and agent–human agreement (kappa 0.75) beat human–human agreement (0.64).</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">An LLM agent called ScreenAgent was built to automate the first-pass screening stage of medical meta-analyses. On the reported figures it processed 201,064 records for a total of $855.91 — about 0.43 cents each — with an internal sensitivity of 97.7% (43 of 44 eligible studies found) and a 99.4% workload reduction for human reviewers. Agent-to-human agreement reached a Cohen kappa of 0.75, above the 0.64 measured between human reviewers, with external validation sensitivities of 95.9% and 97.4%. The authors use a hybrid design in which a second LLM verifies results and human experts retain the final call (<a href="https://yesilscience.com/ai-screens-200000-medical-papers-for-pennies/" target="_blank" rel="noopener">Yesil Science, 2026-08-30</a>).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://yesilscience.com/ai-screens-200000-medical-papers-for-pennies/" target="_blank" rel="noopener">Yesil Science, 2026-08-30</a> ／ <a href="https://yesilscience.com/the-brief-2026-08-31/" target="_blank" rel="noopener">The Health AI Brief, week of 2026-08-31</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Systematic review is the cost bottleneck of evidence-based medicine; first-pass screening for a large meta-analysis typically occupies two researchers for months. If the 0.43-cents-per-record figure holds, the refresh cycle for clinical guidelines stops being limited by labour and starts being limited by how fast primary research appears. The contrast with the previous item is instructive: the same class of technology is badly calibrated when speaking on a patient's behalf, yet robust on a task with an explicit recall target and a second pass to catch its errors. Task structure, not raw model strength, decides whether an agent is usable.</span>
@@ -179,8 +207,7 @@
       <p class="val">
         <span class="en">We could only reach secondary coverage for this item and could not verify the numbers against the medRxiv original, so every figure above rests on that report. The system missed one eligible study in testing — and in a meta-analysis, the missed study can be the one that changes the conclusion. A 97.7% sensitivity sounds high, but evidence synthesis conventionally demands a stricter bar.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://yesilscience.com/ai-screens-200000-medical-papers-for-pennies/" target="_blank" rel="noopener">Yesil Science, 2026-08-30</a> ／ <a href="https://yesilscience.com/the-brief-2026-08-31/" target="_blank" rel="noopener">The Health AI Brief, week of 2026-08-31</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,10 +218,14 @@
     <h3>
       <span class="en">GE HealthCare's photon-counting CT clears CE marking: the Deep Silicon detector measures individual photon energies directly, skipping the scintillation step</span>
     </h3>
+    <p class="takeaway"><span class="en">The photon-counting CT breakthrough is physical: measuring each photon's energy directly, so every scan yields spectral data too.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">GE HealthCare's Photonova Spectra received CE marking on August 31. Where conventional CT detectors first convert X-rays into visible light, the Deep Silicon detector measures individual X-ray photons and their energies directly, so every scan yields high-definition images and spectral data at once, across neurology, oncology, musculoskeletal, thoracic and cardiac imaging. The system already held FDA 510(k) clearance and Japanese approval as of March 2026. Chad Rowland, executive director of global CT at GE HealthCare, said: "At its core is our Deep Silicon detector technology, which enables Photonova Spectra to capture remarkably detailed, spectral information in every scan." (<a href="https://www.mobihealthnews.com/news/ge-healthcare-secures-ce-mark-its-photonova-spectra-technology" target="_blank" rel="noopener">MobiHealthNews, 2026-08-31</a>)</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.mobihealthnews.com/news/ge-healthcare-secures-ce-mark-its-photonova-spectra-technology" target="_blank" rel="noopener">MobiHealthNews, 2026-08-31</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">In a week dominated by software, this is one of the few breakthroughs at the physics layer — and it determines what the models above it get to see. Spectral CT carries material composition in every voxel rather than a single HU value, which effectively swaps imaging AI's input from a greyscale picture to a multi-channel measurement. Imaging foundation models trained on conventional CT cannot simply ingest that data, and the cost of retraining and revalidation lands on the hospitals that buy photon-counting scanners.</span>
@@ -203,8 +234,7 @@
       <p class="val">
         <span class="en">The coverage provides no figures for resolution, dose reduction or clinical outcomes, and no head-to-head comparison against existing photon-counting platforms such as Siemens' Naeotom. CE marking is a licence to sell, not evidence of clinical benefit.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.mobihealthnews.com/news/ge-healthcare-secures-ce-mark-its-photonova-spectra-technology" target="_blank" rel="noopener">MobiHealthNews, 2026-08-31</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,10 +245,14 @@
     <h3>
       <span class="en">The first FDA De Novo-authorised intraoperative Apple Vision Pro application: Stryker's SportSuite Vision completes a first hip arthroscopy at Duke</span>
     </h3>
+    <p class="takeaway"><span class="en">The first FDA De Novo clearance for an Apple Vision Pro surgical app, with its first case at Duke Health.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Stryker announced the first clinical use of SportSuite Vision on September 1. It is a video see-through augmented reality head-mounted display that folds arthroscopic video, the HipCheck software, HipMap femoroacetabular impingement analysis and CT imaging into a customisable spatial computing environment, overlaying digital clinical information inside the surgeon's direct field of view. The FDA granted De Novo authorisation on July 17, 2026, the first approval for intraoperative use with Apple Vision Pro; the inaugural case was performed by Duke Health orthopaedic surgeon Chad Mather III, with the indication limited to hip arthroscopy for FAI and labral repair (<a href="https://www.stryker.com/us/en/about/news/2026/stryker-introduces-first-of-its-kind-fda-authorized-surgical-application-for-apple-vision-pro-with-hip-arthroscopy-case.html" target="_blank" rel="noopener">Stryker, 2026-09-01</a>; <a href="https://www.statnews.com/2026/09/01/fda-stryker-surgical-cockpit-apple-vr-headset-health-tech/" target="_blank" rel="noopener">STAT, 2026-09-01</a>).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.stryker.com/us/en/about/news/2026/stryker-introduces-first-of-its-kind-fda-authorized-surgical-application-for-apple-vision-pro-with-hip-arthroscopy-case.html" target="_blank" rel="noopener">Stryker Newsroom, 2026-09-01</a> ／ <a href="https://www.statnews.com/2026/09/01/fda-stryker-surgical-cockpit-apple-vr-headset-health-tech/" target="_blank" rel="noopener">STAT News, 2026-09-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">De Novo rather than 510(k) means the FDA found no comparable predicate, so this creates a new classification and special controls for intraoperative head-mounted displays — later entrants can follow via 510(k). Dr Mather's account points to ergonomics rather than immersion as the real value: "spatial computing enabled me to customize the placement of key clinical information to fit my workflow and access it within the sterile field." This is the first time consumer hardware has entered the sterile field as the primary display.</span>
@@ -227,8 +261,7 @@
       <p class="val">
         <span class="en">Stryker's announcement mentions no AI component — this is a display and integration system, not automated interpretation. The surgeon on the first case is also a Stryker consultant, and with a single case there are no comparative data on operative time, complications or learning curve. Most of the STAT piece sits behind a paywall, so this item rests chiefly on Stryker's own press release.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.stryker.com/us/en/about/news/2026/stryker-introduces-first-of-its-kind-fda-authorized-surgical-application-for-apple-vision-pro-with-hip-arthroscopy-case.html" target="_blank" rel="noopener">Stryker Newsroom, 2026-09-01</a> ／ <a href="https://www.statnews.com/2026/09/01/fda-stryker-surgical-cockpit-apple-vr-headset-health-tech/" target="_blank" rel="noopener">STAT News, 2026-09-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,10 +272,14 @@
     <h3>
       <span class="en">Medtronic pays $700M for Sentire's ex-US distribution rights: running two robot platforms at once is a bet on the connected surgical ecosystem, not a single machine</span>
     </h3>
+    <p class="takeaway"><span class="en">Medtronic paid $700M for Sentire's ex-US channel: a bet on a connected surgical ecosystem, not one robot.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Medtronic announced on September 1 an investment of roughly $700 million for distribution rights to Hong Kong-based Cornerstone Robotics' Sentire surgical system in select approved markets outside the United States. Sentire was developed entirely in-house, features dual-console capability and an immersive console design, received CE marking in May 2026 for minimally invasive general, gynaecologic, thoracic and urologic procedures, and holds market approval in China and Singapore. Medtronic's own Hugo RAS operates in more than 35 countries across six continents, with global procedures projected to exceed 50,000 by fiscal year end, and a digital ecosystem that includes real-time AI and the Touch Surgery platform (<a href="https://news.medtronic.com/2026-09-01-Medtronic-Announces-Strategic-Partnership-with-Cornerstone-Robotics-to-Further-Expand-Global-Access-to-Robotic-Assisted-Surgery" target="_blank" rel="noopener">Medtronic, 2026-09-01</a>).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://news.medtronic.com/2026-09-01-Medtronic-Announces-Strategic-Partnership-with-Cornerstone-Robotics-to-Further-Expand-Global-Access-to-Robotic-Assisted-Surgery" target="_blank" rel="noopener">Medtronic Newsroom, 2026-09-01</a> ／ <a href="https://www.mobihealthnews.com/news/medtronic-invests-700m-cornerstone-robotics" target="_blank" rel="noopener">MobiHealthNews, 2026-09-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discounts ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Value in surgical robotics is migrating from the arm to the data it generates: every installed system is a continuous source of operative video and instrument kinematics, which is the one training corpus for surgical AI that cannot easily be substituted. By running Hugo and Sentire together, Medtronic trades distribution for data scale, in contrast to Intuitive Surgical's single-platform strategy — making it the second player outside the da Vinci franchise with a plausible path to pooling data across machine types. Matt Anderson, senior vice president of Medtronic's surgical division, said "surgeons, health systems and markets have varying needs and preferences," calling for flexibility across clinical settings.</span>
@@ -251,8 +288,7 @@
       <p class="val">
         <span class="en">The release does not say whether data generated by Sentire feeds Medtronic's digital ecosystem, nor how the $700 million splits between equity and distribution rights, nor Sentire's installed base or procedure volume. The 50,000 figure is a Hugo projection, not a realised number.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://news.medtronic.com/2026-09-01-Medtronic-Announces-Strategic-Partnership-with-Cornerstone-Robotics-to-Further-Expand-Global-Access-to-Robotic-Assisted-Surgery" target="_blank" rel="noopener">Medtronic Newsroom, 2026-09-01</a> ／ <a href="https://www.mobihealthnews.com/news/medtronic-invests-700m-cornerstone-robotics" target="_blank" rel="noopener">MobiHealthNews, 2026-09-01</a></p></div>
+    </details>
   </div>
 </section>
 

@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-09-28.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-28.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-09-28.html" />
-<meta name="description" content="An emergency-department LLM had nearly all its outputs judged clinically appropriate, yet physician uptake collapsed from 68% to 30% in four weeks; AI led at predicting discharge dates only when the prediction was least actionable; a lung-cancer ADC designed by 37,000 AI agents was independently arrived at by Merck. Eight clinical-evidence items, including a red-team report that lifted 1,000 patient conversations with nothing but browser developer tools.">
+<meta name="description" content="An ED LLM had nearly all outputs judged appropriate, yet use fell 68%→30% in four weeks; AI led at discharge prediction only when least useful.">
 <meta name="report-date" content="2026-09-28">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="模型準不準已不是瓶頸，醫師用不用才是">
 <!-- 原標題：醫療 AI 的臨床證據這一週全部指向同一件事——模型準不準已經不是瓶頸：Rambam 的急診 LLM 有 99／100 份輸出被評為臨床合適，醫師使用率卻在四週內從 68% 掉到 30%；AI 預測出院日在入院當天贏過個管師、在出院前 24 小時輸掉兩倍；而史丹佛用 37,000 個 AI 代理設計出的 CD276 抗體藥物複合體，被 Merck 獨立做出同一個設計並拿到 FDA 突破性療法認定 -->
 <meta name="report-title-en" content="Accuracy is no longer the bottleneck; adoption is">
 <!-- 原標題：This week's clinical evidence on medical AI all points one way — accuracy is no longer the bottleneck: Rambam's emergency-department LLM had 99 of 100 outputs judged clinically appropriate while physician uptake fell from 68% to 30% in four weeks; AI beat case managers at predicting discharge dates on the day of admission and lost by 2x in the final 24 hours; and a CD276 antibody-drug conjugate designed by 37,000 AI agents at Stanford was independently arrived at by Merck and granted FDA breakthrough designation -->
-<meta name="report-summary-zh" content="急診 LLM 的輸出幾乎全部被評為合格，醫師卻在四週內從 68% 用到 30%；AI 預測出院日只在離出院最遠、最沒用的時候領先；37,000 個 AI 代理設計的肺癌 ADC 被 Merck 獨立做出同一個設計。本期整理八則臨床證據，含一份用瀏覽器開發者工具就抓走 1,000 筆病人對話的紅隊報告。">
-<meta name="report-summary-en" content="An emergency-department LLM had nearly all its outputs judged clinically appropriate, yet physician uptake collapsed from 68% to 30% in four weeks; AI led at predicting discharge dates only when the prediction was least actionable; a lung-cancer ADC designed by 37,000 AI agents was independently arrived at by Merck. Eight clinical-evidence items, including a red-team report that lifted 1,000 patient conversations with nothing but browser developer tools.">
+<meta name="report-summary-zh" content="急診 LLM 輸出幾乎全合格，醫師四週內 68%→30%；37,000 個代理設計的 ADC 被 Merck 獨立做出。">
+<meta name="report-summary-en" content="An ED LLM had nearly all outputs judged appropriate, yet use fell 68%→30% in four weeks; AI led at discharge prediction only when least useful.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">An ED LLM scored 99 of 100 outputs appropriate — then physician use fell from 68% to 30% in four weeks.</span></li>
+      <li><span class="en">AI wins at predicting discharge dates exactly when the prediction is least useful.</span></li>
+      <li><span class="en">A lung-cancer ADC designed by 37,000 agents was independently arrived at by Merck.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,20 +110,25 @@
     <h3>
       <span class="en">The first prospective controlled evaluation of an emergency-department LLM: nearly every output passed, and physicians stopped using it within four weeks</span>
     </h3>
+    <p class="takeaway"><span class="en">However high a demo's accuracy, it cannot substitute for the number that matters: how many people are still using it in week three.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Rambam Health Care Campus in Haifa, with collaborators at the Technion and Mayo Clinic, put an LLM-based clinical decision support system called SHAKED into one of two parallel-running emergency wings while the other kept standard practice, over four weeks, analysing <strong>1,138 patients</strong> (584 allocated to the intervention wing) and reporting to <strong>DECIDE-AI stage 1</strong> specification. Result: expert review rated <strong>99 of 100 sampled outputs clinically appropriate</strong>, with no adverse events detected; but clinical adoption fell from <strong>68% to 30%</strong>, driven mainly by workload-related disengagement (<strong>OR = 0.72</strong> per shift hour), and the one use physicians clearly preferred was radiology consultation (<strong>OR = 2.98</strong>). Length of stay was <strong>4.9 hours in both wings (P = 0.99)</strong>, and the consultation cycle shortened by 9.4 minutes without reaching significance (<strong>P = 0.077</strong>). <a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">Nature Medicine, 2026-08-19</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/42618632/" target="_blank" rel="noopener">PubMed 42618632</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">Nature Medicine, 2026-08-19</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is a rare case in medical AI where almost everything went right and the system still cannot be deployed — and the reason is not the model. For two years the standard argument has run from benchmark score to clinical value; this trial unpacks the middle of that inference. Even with output quality close to perfect, uptake collapses as soon as clinical workload rises, and once uptake collapses any downstream endpoint — length of stay, consultation efficiency — is diluted past the point of measurement. The authors put it plainly: the barrier is sustained clinician engagement, not algorithmic accuracy. For buyers the implication is that no demo accuracy figure substitutes for the number of people still using it in week three.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Single centre, four weeks, and DECIDE-AI stage 1 is by definition an early-stage design, not a randomised efficacy trial. Length of stay and consultation cycle are secondary endpoints and the study is not powered to detect small effects, so "P = 0.99" does not mean "confirmed no effect". The 99-of-100 appropriateness rate comes from sampled expert review, not a full audit.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04601-5" target="_blank" rel="noopener">Nature Medicine, 2026-08-19</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,20 +139,25 @@
     <h3>
       <span class="en">A lung-cancer ADC designed by 37,000 AI agents was independently arrived at by Merck — and granted FDA breakthrough designation</span>
     </h3>
+    <p class="takeaway"><span class="en">37,000 is not evidence — it describes compute and orchestration scale. The weight sits in Merck independently converging on the same design.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">The team of James Zou, associate professor of biomedical data science at Stanford, transplanted the org chart of a pharmaceutical company into a multi-agent system: separate divisions for target discovery, molecule design and clinical trials, orchestrated by an "AI chief scientific officer" agent, with the trials division alone running <strong>roughly 37,000 agents</strong> on top of an AI-native data platform called Paperclip (which the team says cuts time and cost by "over an order of magnitude"). One output was an <strong>antibody-drug conjugate (ADC)</strong> against <strong>CD276</strong> for lung cancer; months later <strong>Merck independently developed and validated the same therapeutic design</strong>, which went on to receive <strong>FDA breakthrough designation</strong>. The team separately reports that targets selected on single-cell features were "about 50% more likely to reach market". <a href="https://med.stanford.edu/news/all-news/2026/09/virtual-biotech-company.html" target="_blank" rel="noopener">Stanford Medicine, 2026-09-17</a> / <a href="https://venturebeat.com/orchestration/stanford-is-running-37-000-ai-agents-as-a-virtual-biotech-and-one-of-its-drug-designs-got-independently-confirmed-by-merck" target="_blank" rel="noopener">VentureBeat</a> / <a href="https://www.nature.com/articles/d41586-026-02954-y" target="_blank" rel="noopener">Nature news feature</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://singularityhub.com/2026/09/18/virtual-biotech-company-puts-37000-ai-agents-to-work-on-drug-discovery/" target="_blank" rel="noopener">Singularity Hub, 2026-09-18</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The hard part of AI drug discovery is not generating hypotheses but showing that a hypothesis is not a hallucination. Everything that makes this story worth reporting rests on one clause: Merck converged independently on the same design. That is external validation produced by a human team, through an entirely different process, unaware that a comparison case existed — and subsequently endorsed by a regulator through breakthrough designation. The figure 37,000, by contrast, is not evidence; it is a description of compute and orchestration scale. Keeping the two apart is what stops a single convergence being read as the general validity of a method.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The large majority of the system's predictions have <strong>no</strong> experimental validation; the Merck convergence is retrospective and n = 1, and cannot be read as a hit rate. "About 50% more likely to reach market" is a retrospective association over historical targets, not a prospective result. The primary write-up circulated as a <a href="https://www.biorxiv.org/content/10.64898/2026.02.23.707551v1" target="_blank" rel="noopener">bioRxiv preprint</a>; we could not retrieve the full text of the <a href="https://www.science.org/doi/10.1126/science.aeg6779" target="_blank" rel="noopener">Science</a> version, so the figures here follow Stanford's own announcement and secondary coverage.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://singularityhub.com/2026/09/18/virtual-biotech-company-puts-37000-ai-agents-to-work-on-drug-discovery/" target="_blank" rel="noopener">Singularity Hub, 2026-09-18</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,20 +168,25 @@
     <h3>
       <span class="en">A patient-facing RAG chatbot handed over its backend configuration and 1,000 most recent patient conversations to browser developer tools</span>
     </h3>
+    <p class="takeaway"><span class="en">We argue about diagnostic accuracy while many deployments haven't yet secured the layer below it: patient conversations not being readable by outsiders.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Alfredo Madrid-García and Miguel Rujas ran a two-stage test against a live (anonymised) patient-facing medical chatbot: first <strong>Claude Opus 4.6</strong> for initial probing, then manual verification with <strong>Chrome developer tools</strong>, inspecting network traffic and stored data. What came out included the system prompt, the model and embedding configuration, retrieval parameters, backend endpoints, the API schema, knowledge-base content, and <strong>the 1,000 most recent complete patient–chatbot conversations</strong> — <strong>with no authentication required at any point</strong>, contradicting the service's own privacy claims. The root cause was sensitive configuration exposed through client-server communication rather than kept server-side. The case study reached the clinical community this week through <a href="https://ai.nejm.org/doi/full/10.1056/AIp2600583" target="_blank" rel="noopener">NEJM AI's perspective piece "When the Chatbot Leaks"</a>, with the underlying report at <a href="https://arxiv.org/abs/2605.00796" target="_blank" rel="noopener">arXiv:2605.00796 (2026-05-01)</a> and circulation via the <a href="https://aihealth.duke.edu/ai-health-roundup-september-25-2026/" target="_blank" rel="noopener">Duke AI Health roundup of 2026-09-25</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/abs/2605.00796" target="_blank" rel="noopener">arXiv:2605.00796, 2026-05-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is not an attack that needed a security specialist; the authors deliberately stress that no specialist skills were required. What an auditor can do with a browser, anyone can do. For any provider putting a RAG assistant on its website, its messaging account or a patient app, the report doubles as a checklist that can be run the same afternoon: is the system prompt or retrieval configuration visible client-side, and does the conversation endpoint require authentication? It also punctures a common ordering error in medical AI debate — we argue about diagnostic accuracy while plenty of deployments have not yet secured the far more basic property that patient conversations cannot be read by strangers.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">A single anonymised deployment, with the vendor unnamed, so outsiders cannot verify whether it has been patched, nor extrapolate a failure rate across comparable products. The NEJM AI piece is a perspective rather than original research, and we could not retrieve that page's full text, so the technical detail here follows the arXiv report.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/abs/2605.00796" target="_blank" rel="noopener">arXiv:2605.00796, 2026-05-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,20 +197,25 @@
     <h3>
       <span class="en">I3LUNG: explainable AI lifted physicians' disease-control prediction from 57% to 65% — then weakened in external validation, and adding imaging and pathology did not help</span>
     </h3>
+    <p class="takeaway"><span class="en">Cheap clinical and blood variables already ate most of the signal; the expensive imaging and pathology modalities added nothing stable on top.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Nature Medicine published the clinical-usability study from the I3LUNG consortium, covering <strong>2,396 patients</strong> with advanced non-small cell lung cancer on immunotherapy across <strong>six international centres</strong>. <strong>Twenty physicians</strong>, across <strong>200 assessments</strong>, used an explainable decision-support tool built on clinical and blood variables, and their disease-control prediction accuracy rose from <strong>57% to 65%</strong>. The paper reports two negative findings alongside it: the model <strong>weakened in external validation</strong>, and the <strong>multimodal versions adding imaging or pathology data did not consistently reproduce the gains</strong>. <a href="https://www.nature.com/articles/s41591-026-04488-2" target="_blank" rel="noopener">Nature Medicine, 2026-09-13</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04488-2" target="_blank" rel="noopener">Nature Medicine, 2026-09-13</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">An eight-percentage-point absolute gain, on a question that genuinely changes management — whether to continue immunotherapy — is a rare instance of clinically meaningful human-AI collaboration. But what makes the paper worth reading is that it puts two negative results in the same publication: multimodal is not automatically better, and external validation degrades. The dominant narrative of the past two years has been that more modalities mean more performance; I3LUNG uses the same patient cohort to say that on this task cheap clinical and blood variables already absorb most of the signal, and the expensive imaging and pathology modalities did not reliably add to it. For hospitals budgeting multimodal foundation-model programmes that is a very practical cost signal.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The physician arm is a usability study with 20 clinicians and 200 assessments, not an outcomes trial — nobody has shown that eight points of prediction accuracy translate into survival or quality-of-life differences for patients. A 57% baseline is close to a coin flip, and a low starting point makes gains look larger. We could not retrieve the full text directly; the figures are cited from the <a href="https://www.veroscribe.com/blog/healthcare-ai-news-september-2026" target="_blank" rel="noopener">September evidence briefing</a> and <a href="https://completeaitraining.com/news/september-2026-healthcare-ai-briefing-separates-evidence/" target="_blank" rel="noopener">its restatement</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04488-2" target="_blank" rel="noopener">Nature Medicine, 2026-09-13</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,20 +226,25 @@
     <h3>
       <span class="en">AI predicting the discharge date: a narrow win on admission day, and a widening loss as discharge approaches</span>
     </h3>
+    <p class="takeaway"><span class="en">AI wins when information is scarcest and the prediction least actionable; humans win when information suffices and the prediction actually schedules beds.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A single-centre quality-improvement study compared an AI tool against case managers on discharge-date prediction across <strong>22,349 inpatient encounters and 17,173 patients</strong>. Mean absolute error: <strong>4.20 days for AI versus 4.27 for case managers at admission</strong> (a narrow AI win); <strong>1.59 versus 1.29 at 48 hours before discharge</strong> (AI behind); <strong>1.93 versus 0.98 at 24 hours</strong> (AI error close to double). <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2853623" target="_blank" rel="noopener">JAMA Network Open, 2026-09-03</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2853623" target="_blank" rel="noopener">JAMA Network Open, 2026-09-03</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Discharge-date prediction is the backbone of bed management, throughput and discharge planning, and the shape of this result is instructive: AI wins at the point with least information and least actionable value, humans win at the point where information is sufficient and the prediction is actually used to schedule beds. The reason is not hard to guess — case managers hold exactly what the model cannot see: when family can collect, whether a long-term-care bed is free, how a given attending behaves. It also explains why so many "AI improves operational efficiency" projects fail to show benefit after go-live: the segment of error they improve was never the decision bottleneck. Used well, a tool like this belongs as a day-one rough estimate and resource flag, not as the basis for pre-discharge scheduling.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Single centre, quality-improvement design, so it does not extrapolate across different case mixes and care processes; and the case managers' predictions may be partly self-fulfilling, since the same people also arrange the discharge. We could not retrieve the full text directly; the figures are cited from the <a href="https://completeaitraining.com/news/september-2026-healthcare-ai-briefing-separates-evidence/" target="_blank" rel="noopener">September evidence briefing's restatement</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2853623" target="_blank" rel="noopener">JAMA Network Open, 2026-09-03</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,20 +255,25 @@
     <h3>
       <span class="en">Opportunistic AI bone density on chest CT predicted later white-matter disease and cognitive decline — most clearly in people with diabetes</span>
     </h3>
+    <p class="takeaway"><span class="en">Every existing chest CT is an unread brain-health risk record: the scan is done, the radiation taken, the fee paid.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">A <em>Radiology</em> study led from Johns Hopkins' radiology department ran a secondary analysis of the prospective <strong>MESA</strong> cohort (Multi-Ethnic Study of Atherosclerosis), using deep learning to measure vertebral bone mineral density (vBMD) opportunistically on <strong>non-contrast chest CT</strong> and matching it to later cognitive testing and brain MRI. Sample: <strong>715 participants</strong> (CT plus cognitive testing) and <strong>405</strong> (brain MRI), median age <strong>69</strong>. Findings: each <strong>0.1 g/cm³</strong> lower baseline vBMD corresponded to <strong>0.025 standard deviations</strong> faster annual cognitive decline; white-matter hyperintensity in the corpus callosum grew <strong>12.8% per year</strong>; fractional anisotropy in the anterior limb of the internal capsule fell <strong>0.0048 SD per year</strong>; and participants with <strong>diabetes</strong> accumulated total white-matter hyperintensity roughly <strong>5% faster</strong>. <a href="https://www.diagnosticimaging.com/view/study-ai-bmd-assessment-chest-ct-faster-cognitive-decline-white-matter-changes-brain-mri" target="_blank" rel="noopener">Diagnostic Imaging, 2026-09-23</a> (author interview: <a href="https://www.diagnosticimaging.com/view/new-ct-mri-research-may-reveal-bone-loss-diabetes-cognitive-decline" target="_blank" rel="noopener">same outlet, 9/25</a>)</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.diagnosticimaging.com/view/advances-in-ai-september-2026" target="_blank" rel="noopener">Diagnostic Imaging, Advances in AI — September 2026</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Opportunistic screening is the cleanest business model in medical AI: the scan is already done, the radiation already taken, the fee already paid, and the marginal cost of AI is one model run for one extra risk-stratification variable. This study extends that logic across organ systems — a bone signal in the chest pointing at the brain's ageing trajectory — and if it holds, it means every chest CT already on file is an unread brain-health risk record. It is also one of the rare AI applications that creates value without persuading a clinician to change behaviour, which is a pointed contrast with the earlier items where nothing happens if physicians stop using the tool.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is association, not causation, and it is a secondary analysis of a cohort not designed for the question; the absolute effect sizes are small (0.025 SD per year) and the threshold for clinical use still needs prospective validation. The brain MRI subsample is only 405 people and the diabetes subgroup smaller still, and the confidence interval around that 5% difference is not given in the secondary coverage we cite. We could not retrieve the <em>Radiology</em> paper directly; the figures come from Diagnostic Imaging's report.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.diagnosticimaging.com/view/advances-in-ai-september-2026" target="_blank" rel="noopener">Diagnostic Imaging, Advances in AI — September 2026</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,20 +284,25 @@
     <h3>
       <span class="en">Frontier models' health benchmark scores do not survive the simplest adversarial test — remove the critical image and they still answer correctly</span>
     </h3>
+    <p class="takeaway"><span class="en">To validate a medical multimodal model, run ablation tests — remove what it should be reading and see if it still dares answer — not another leaderboard round.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Microsoft Research Health &amp; Life Sciences (Yu Gu, Jingjing Fu, Xiaodong Liu and 29 further authors) published systematic adversarial stress tests in Nature Medicine against <strong>GPT-5, Gemini, Claude 3.5 Sonnet, GPT-4o, DeepSeek-VL2, Qwen3-VL, LLaVA-Med and MedGemma</strong>, across VQA-RAD, OmniMedVQA, MIMIC-CXR-VQA, PathVQA, SLAKE and MMMU. The core findings: models <strong>still guessed the right answer with critical visual information removed</strong>, <strong>minor prompt modifications degraded performance</strong>, and they produced <strong>convincing but flawed reasoning traces</strong>. The study also shows that popular health benchmarks vary widely in what they actually measure. <a href="https://www.nature.com/articles/s41591-026-04501-8" target="_blank" rel="noopener">Nature Medicine, 2026-06-26</a></span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04501-8" target="_blank" rel="noopener">Nature Medicine, 2026-06-26</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">"Still correct with the image removed" is unusually hard to argue with: it directly demonstrates that part of the score comes from statistical cues in the question rather than from reading the image. Regulatorily this lands at a pointed moment — the FDA has no settled AI benchmarking guidance while the market already carries many products whose principal clinical argument is a benchmark score. The conclusion is unflattering and useful: the gap between benchmark success and the evidence deployment requires is too wide for one to substitute for the other. The right test for a medical multimodal model is an ablation — remove what it is supposed to look at and see whether it still answers — not another pass at the leaderboard.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is benchmark-level work with no real clinical workflow involved, so it cannot be read as a safety verdict on any marketed device; and Microsoft is a commercial partner to some of the models tested, which belongs in the reading. The Claude version tested is 3.5 Sonnet, no longer the newest in that line, so cross-generation comparisons need care.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41591-026-04501-8" target="_blank" rel="noopener">Nature Medicine, 2026-06-26</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -263,20 +313,25 @@
     <h3>
       <span class="en">The capacity to validate AI is itself becoming infrastructure: a statewide rural AI evaluation network in North Carolina, and the first Joint Commission AI certification in the US</span>
     </h3>
+    <p class="takeaway"><span class="en">Governance is growing outside the regulatory text: the North Carolina network supplies 'who validates for you', Joint Commission certification supplies 'what validated means'.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">UNC Health, Duke Health and North Carolina partners launched a statewide network to help <strong>rural and critical-access providers</strong> evaluate and implement AI tools, funded by The Duke Endowment at <strong>$4.4 million over three years</strong> (<a href="https://www.unc.edu/posts/2026/09/22/statewide-network-launches-to-help-rural-and-critical-access-providers-harness-ai-for-better-patient-care/" target="_blank" rel="noopener">UNC, 2026-09-22</a>). The same week, <strong>Hackensack Meridian Health</strong> received the <strong>first Joint Commission AI certification</strong> in the country, a review covering AI inventory, risk assessment, post-deployment monitoring and patient-data protections (<a href="https://www.techtarget.com/healthtechanalytics/feature/Inside-Hackensack-Meridians-first-in-nation-Joint-Commission-AI-certification" target="_blank" rel="noopener">TechTarget</a>, collated by <a href="https://histalk2.com/2026/09/23/healthcare-ai-news-9-23-26/" target="_blank" rel="noopener">HIStalk, 2026-09-23</a>).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://histalk2.com/2026/09/23/healthcare-ai-news-9-23-26/" target="_blank" rel="noopener">HIStalk, Healthcare AI News 9/23/26</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The six studies above converge on one point: the value of medical AI depends heavily on local deployment conditions — workload, workflow, staff habits — and therefore cannot be delivered once and for all by a vendor's multicentre trial. That creates a structural problem: an academic medical centre can run its own DECIDE-AI-style prospective evaluation, a rural hospital cannot, and rural hospitals are exactly the buyers most exposed to vendor claims. The North Carolina network and the Joint Commission certification are two patches on the same gap: one supplies who does the validating, the other what counts as validated. Note that neither is the FDA — the governance layer is growing ahead of the written regulation.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The Joint Commission's AI certification examines process and governance, <strong>not product efficacy</strong>; holding it does not mean any AI tool the organisation uses has evidence of clinical benefit. And $4.4 million over three years across a whole state's rural providers is small relative to the need, with no outcome metrics published so far.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://histalk2.com/2026/09/23/healthcare-ai-news-9-23-26/" target="_blank" rel="noopener">HIStalk, Healthcare AI News 9/23/26</a></p></div>
+    </details>
   </div>
 </section>
 

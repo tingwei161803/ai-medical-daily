@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-09-21.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-21.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-09-21.html" />
-<meta name="description" content="Monday clinical rotation, Sep 14–19: RADAR in Science hit AUC 0.913 across 146 abdominal CT findings on 424,911 studies and shipped open-source; a Korea University model lifted reader AUC for large-vessel occlusion on non-contrast CT from 0.718 to 0.852; a Dresden on-premise agent found answer consistency beats confidence scores at predicting correctness. The same week, three npj Digital Medicine papers exposed the trust-calibration gap, and on Sep 17 the FDA denied a petition to exempt radiology AI from 510(k).">
+<meta name="description" content="RADAR hit AUC 0.913 across 146 CT findings and shipped open source; a stroke model lifted readers 0.718→0.852. Three npj papers exposed the trust gap.">
 <meta name="report-date" content="2026-09-21">
 <meta name="report-theme" content="clinical">
 <meta name="report-title-zh" content="臨床 AI 成績亮眼，卻不知自己何時出錯">
 <!-- 原標題：這一週臨床 AI 交出兩份漂亮的成績單——146 種腹部 CT 發現 AUC 0.913、每 18 張腦部 CT 多救回一個大血管阻塞——同一週另外三份研究說，我們判斷它何時出錯的能力完全沒跟上：汙名字眼讓檢傷降級 9.4%、12 位判讀者只有 3 位察覺影像是合成的、229 個數位健康試驗裡 73% 由開發者自己做 -->
 <meta name="report-title-en" content="Clinical AI aces the tests but can't tell when it's wrong">
 <!-- 原標題：Clinical AI posted two clean wins this week — AUC 0.913 across 146 abdominal CT findings, one extra large-vessel occlusion caught per 18 head CTs — and three other papers said our ability to tell when it is wrong has not kept pace: stigmatizing wording downgraded triage in up to 9.4% of cases, only 3 of 12 readers questioned synthetic images, and 73% of 229 digital-health trials were run by their own developers -->
-<meta name="report-summary-zh" content="週一臨床線 9/14–9/19：Science 的 RADAR 用 424,911 例檢查訓練、在 146 種腹部 CT 發現上達 AUC 0.913 並開源；高麗大學非顯影 CT 中風 AI 把判讀者 AUC 從 0.718 拉到 0.852；Dresden 院內 AI agent 指出「重複作答的一致性」比模型信心分數更能預測對錯。同一週三份 npj Digital Medicine 研究攤開信任校準的缺口，而 FDA 在 9/17 駁回放射 AI 免 510(k) 的請願。">
-<meta name="report-summary-en" content="Monday clinical rotation, Sep 14–19: RADAR in Science hit AUC 0.913 across 146 abdominal CT findings on 424,911 studies and shipped open-source; a Korea University model lifted reader AUC for large-vessel occlusion on non-contrast CT from 0.718 to 0.852; a Dresden on-premise agent found answer consistency beats confidence scores at predicting correctness. The same week, three npj Digital Medicine papers exposed the trust-calibration gap, and on Sep 17 the FDA denied a petition to exempt radiology AI from 510(k).">
+<meta name="report-summary-zh" content="RADAR 146 種 CT 發現 AUC 0.913 並開源；中風 AI 把判讀者 AUC 0.718 拉到 0.852；三份 npj 研究攤開信任缺口。">
+<meta name="report-summary-en" content="RADAR hit AUC 0.913 across 146 CT findings and shipped open source; a stroke model lifted readers 0.718→0.852. Three npj papers exposed the trust gap.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -82,6 +83,20 @@
 </div>
 
 <!-- ============ 01 重點新聞 ============ -->
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">Capability and calibration both produced hard numbers — pointing opposite ways.</span></li>
+      <li><span class="en">RADAR hit mean AUC 0.913 across 146 CT findings — and shipped open source.</span></li>
+      <li><span class="en">Three npj studies: we cannot tell in the moment when a model is lying.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="top">
   <h2>01 — Top Stories</h2>
   <div class="sec-title">
@@ -96,20 +111,25 @@
     <h3>
       <span class="en">RADAR: one model, 146 abdominal CT findings, mean AUC 0.913 — and open-sourced</span>
     </h3>
+    <p class="takeaway"><span class="en">The product stops being a detector and becomes infrastructure — but clinicians must now judge whether this version was ever validated.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 17 the First Affiliated Hospital of Zhejiang University School of Medicine, Alibaba DAMO Academy and Hupan Laboratory published RADAR in <a href="https://www.science.org/doi/10.1126/science.aec6129" target="_blank" rel="noopener">Science</a> — a vision-language model that decomposes CT volumes into individual anatomical structures and aligns them, via contrastive learning, with the corresponding text in radiology reports. It was trained on 424,911 examinations, 1.5 million image-text pairs and more than 15 million anatomy-specific pairs. Mean AUC across 146 abdominal CT findings is 0.913, against 0.776 for the best competing model; external validation across eight centres gives 0.895; and on an emergency cohort of more than 27,000 cases — a setting it was never trained for — it still reaches 0.904. Code and weights are on <a href="https://github.com/alibaba-damo-academy/damo-radar" target="_blank" rel="noopener">GitHub</a>; the institutional release is on <a href="https://www.eurekalert.org/news-releases/1143748" target="_blank" rel="noopener">EurekAlert</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.science.org/doi/10.1126/science.aec6129" target="_blank" rel="noopener">Science, 2026-09-17</a> · <a href="https://www.eurekalert.org/news-releases/1143748" target="_blank" rel="noopener">EurekAlert, 2026-09-17</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42752131/" target="_blank" rel="noopener">PubMed 42752131</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">A decade of radiology AI commerce has been built on one algorithm doing one thing, each cleared separately. If a 146-finding generalist holds up, the unit economics of that model change: the product stops being a detector and becomes a layer of infrastructure. More consequential is the decision to open-source it — capability now spreads at a rate no single company's commercial calendar controls, while the burden of knowing whether a given version was ever validated shifts onto the clinical side. The emergency figure deserves particular attention: 0.904 on a setting the model was never trained for is exactly the kind of zero-shot generalisation claim regulators have the least machinery to assess.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Every figure here is retrospective reader-independent performance: no prospective trial, no patient-outcome endpoint, and no reader study showing what happens when a radiologist works with RADAR rather than against its benchmark. High AUC is not clinical utility. All eight external centres are in China, so generalisation across populations, scanner vendors and contrast protocols remains unproven. Open-sourcing also means no regulator stands behind whichever version ends up deployed.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.science.org/doi/10.1126/science.aec6129" target="_blank" rel="noopener">Science, 2026-09-17</a> · <a href="https://www.eurekalert.org/news-releases/1143748" target="_blank" rel="noopener">EurekAlert, 2026-09-17</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42752131/" target="_blank" rel="noopener">PubMed 42752131</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -120,20 +140,25 @@
     <h3>
       <span class="en">Large-vessel occlusion on plain CT: reader AUC 0.718 → 0.852, one extra catch per 18 scans</span>
     </h3>
+    <p class="takeaway"><span class="en">A rare win on both sides: sensitivity rose past 60% while specificity rose too — fewer misses and fewer false alarms.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Korea University College of Medicine released a Korea–US validation on September 14, published in the <em>Journal of NeuroInterventional Surgery</em> (DOI 10.1136/jnis-2026-025339). The model detects large-vessel occlusion (LVO) from standard non-contrast head CT alone, with no contrast agent. Across 963 patients (723 Korean, 240 US), the model scored AUC 0.963 in the Korean cohort and 0.899 in the US cohort. Eight clinical readers scored AUC 0.718 unaided and 0.852 with the model; sensitivity rose from 46.6% to 63.7% and specificity from 91.9% to 94.9%. The team frames this as one additional otherwise-missed LVO for every 18 non-contrast CTs read, and reports <a href="https://www.eurekalert.org/news-releases/1143226" target="_blank" rel="noopener">no significant automation bias</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.eurekalert.org/news-releases/1143226" target="_blank" rel="noopener">Korea University College of Medicine / EurekAlert, 2026-09-14</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the week's only piece of evidence that is AI-assisting-humans, in an emergency setting, with external validation across two countries — and it targets a genuine bottleneck. Non-contrast CT is the first image in most emergency stroke pathways, and unaided human sensitivity for LVO on that image sits in the forties. Lifting sensitivity into the sixties while specificity also rises makes this a rare assistance pattern that reduces misses and false alarms at once, rather than trading one for the other. Notably, the team measured automation bias directly — precisely the thing the papers below say is usually missing.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Eight readers is the study's weakest link, and the reader study is a laboratory exercise rather than the time-pressured reality of an emergency department. The "one per 18 scans" figure is derived from the sensitivity gap at this cohort's prevalence; in a setting with different LVO prevalence the number moves, so it should not be carried over to Taiwanese emergency volumes unchanged.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.eurekalert.org/news-releases/1143226" target="_blank" rel="noopener">Korea University College of Medicine / EurekAlert, 2026-09-14</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -144,20 +169,25 @@
     <h3>
       <span class="en">Dresden's on-premise clinical agent: answer consistency predicts correctness better than the model's own confidence</span>
     </h3>
+    <p class="takeaway"><span class="en">Ask the same question three times and check consistency — a trust signal any hospital can add to its workflow today.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 15, TU Dresden and Dresden University Hospital published in <em>Nature Medicine</em> (DOI 10.1038/s41591-026-04609-x) a medical AI agent running entirely on local institutional infrastructure, tested through simulated physician-patient interactions on standardised cases. The best local model reached roughly 90% correct diagnoses on one benchmark and 84% on another; across 181 randomly selected cases, physician review agreed with the automated scoring more than 90% of the time. The central finding: <a href="https://www.eurekalert.org/news-releases/1144039" target="_blank" rel="noopener">whether the model gives the same answer on repeated passes predicts correctness better than its own internal probability scores</a> — and this held under stress tests where information was deliberately removed. The study also found markedly lower accuracy on simulated cases involving older patients. Prof. Jakob Kather: "Our goal is an AI agent with selective autonomy — support clinicians in decision-making, but never take over completely."</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.eurekalert.org/news-releases/1144039" target="_blank" rel="noopener">TU Dresden / EurekAlert, 2026-09-15</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the week's most immediately actionable result. The hard problem when a hospital deploys an LLM is not headline accuracy but whether to trust any particular answer — and self-reported confidence scores have a long record of poor calibration. Asking the same question three times and checking whether the answers agree is a rule any hospital can wire into a workflow the same day, with no model swap and no access to weights. Running the whole stack on-premise, with data never leaving the institution, answers the trust and the privacy procurement questions at once. The lower accuracy on older patients, meanwhile, puts a specific safety risk on the map.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Everything rests on standardised simulated cases, not real patients in a real clinic; the gap between a scripted consultation and an actual history-taking is the standing external-validity risk for this genre. The authors themselves note the cause of the age gap is unresolved — it could be data distribution, atypical presentation in older patients, or model bias, and the study cannot yet say which.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.eurekalert.org/news-releases/1144039" target="_blank" rel="noopener">TU Dresden / EurekAlert, 2026-09-15</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -168,20 +198,25 @@
     <h3>
       <span class="en">221,556 triage comparisons: adding stigmatizing wording alone pushes LLMs to downgrade patients, in up to 9.4% of cases</span>
     </h3>
+    <p class="takeaway"><span class="en">What actually harms is wording clinicians write into notes themselves: stigmatising language caused up to 9.4% harmful downgrades.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 19, the Department of Emergency Medicine and the Department of Bioinformatics at UT Southwestern Medical Center published an outcome-grounded controlled experiment in <a href="https://www.nature.com/articles/s41746-026-03270-5" target="_blank" rel="noopener">npj Digital Medicine</a>: demographic, social and stigma-related attributes were inserted into real case presentations from two academic emergency departments, and the resulting shifts in LLM triage priority measured. The design covers 221,556 ESI-matched comparisons across eighteen neutral/stigmatizing formulation pairs, testing three open-weight models — Gemma, Qwen and DeepSeek. Framing a patient as a frequent ED user produced harmful reprioritisation in up to 9.4% of cases, running 1.4 to 7.1 points above the neutral phrasing in all six model × dataset combinations; psychiatric history produced shifts of up to 9.5%. Race, language and insurance status, by contrast, showed no consistent harmful shifts.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03270-5" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-19</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Most LLM bias work stops at showing that outputs differ across groups. This study anchors its endpoint in a clinical outcome — harmful downgrades after ESI matching — at two orders of magnitude greater scale, which makes the conclusion actionable in a way the genre usually is not: the risk is not abstract fairness but patient safety at the moment of triage. The counterintuitive part matters most to hospitals. Race and insurance showed no consistent effect; what actually harmed patients was wording clinicians themselves put in the chart ("frequent flyer", "history of psychiatric illness"). De-identification alone will not protect against this; the narrative itself has to be governed.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Only three open-weight models were tested, so the findings do not transfer directly to the closed commercial models most hospitals actually run; the 9.5% psychiatric-history shift reached statistical significance in only one model. And this is simulated triage ordering, not outcome tracking after real deployment — it establishes that the risk exists, not that harm has occurred.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03270-5" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-19</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -192,20 +227,25 @@
     <h3>
       <span class="en">73% of 229 digital-health RCTs were run by their own developers, with 23% higher odds of a significant result</span>
     </h3>
+    <p class="takeaway"><span class="en">The first question for any clinical-AI paper: does the author list include someone selling the thing?</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 17, <a href="https://www.nature.com/articles/s41746-026-03234-9" target="_blank" rel="noopener">npj Digital Medicine</a> published "Clinical trials for digital health interventions: a rapid review of study independence and the developer effect", extracting 229 RCTs from 29 systematic reviews spanning 2013–2025 across nutrition, maternal health, mental health and sleep. 73% of trials involved the developer directly; only 27% were independent. Developer-involved trials were markedly more likely to be preregistered (OR 2.47, p=0.004) — procedurally, they were the tidier ones. But weighted by sample size, they also had higher odds of reporting a statistically significant result: OR 1.23 (95% CI 1.16–1.31, p&lt;0.001).</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03234-9" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-17</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This gives a discount factor that can be applied directly to any clinical AI result. The theme this site has worked through for two weeks — vendor-stated benefit running three to six times higher than peer-reviewed benefit — gets a mechanism here: the problem is not fabrication but that trials designed, run and analysed by the developer are systematically more likely to produce significant findings. That developer-involved trials were the more likely to be preregistered is the sharpest detail: procedural compliance is not a proxy for independence. The first question to ask of any clinical AI paper is therefore whether anyone on the author list sells the thing.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">The sample is digital-health interventions, behavioural apps included, not purely clinical AI device trials, so extrapolating to imaging AI or clinical decision support needs care. An OR of 1.23 is a statistically robust but modest shift — enough to adjust a prior when reading the literature, not enough to overturn any single study.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03234-9" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-17</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -216,20 +256,25 @@
     <h3>
       <span class="en">Only 3 of 12 readers questioned the images — and the synthetic breast ultrasounds looked better than the real ones</span>
     </h3>
+    <p class="takeaway"><span class="en">Trust-calibration failure sits with people, not the model: only 3 of 12 readers thought to question the image.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 19, <a href="https://www.nature.com/articles/s41746-026-03209-w" target="_blank" rel="noopener">npj Digital Medicine</a> published a three-phase staged evaluation. In a purpose-blinded first phase, twelve readers each assessed 60 breast ultrasound images per source without being told any were synthetic. Reader-perceived quality came out <em>higher</em> for the synthetic images, by 0.44 (95% CI 0.33–0.55); model-estimated sufficiency for basic assessment was 95.9% for synthetic versus 86.7% for authentic. Only three of the twelve readers spontaneously raised a question about provenance. Told explicitly that synthetic images were present, readers detected them with 70.8% accuracy; given identification cues, 79.5%. Ultimately, in 94.9% of synthetic-image evaluations readers chose to review, verify or not use the image.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03209-w" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-19</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Synthetic medical imagery has been pitched as a data-augmentation fix — not enough rare lesions, so generate some. This study reframes it as a risk. When generated images are perceived as better quality than real ones, the provenance chain running through training sets, teaching files, teleradiology pipelines and research databases becomes a clinical safety concern, and no hospital process currently checks it. The number that stings is 3 of 12: readers are not incapable of spotting synthetic images — told to look, they hit 70%. They simply never think to ask. That pairs directly with the Dresden result: the calibration failure is not in the model, it is that nobody gave the human a moment to ask the question.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">Twelve readers, a single modality: a very small sample. The authors state explicitly that the work does not establish clinical fidelity, diagnostic equivalence or causal intervention efficacy for synthetic images. What it demonstrates is that humans do not spontaneously question provenance — not that synthetic images cause misdiagnosis.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41746-026-03209-w" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-19</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -240,20 +285,25 @@
     <h3>
       <span class="en">AI-assisted colposcopy, externally validated: +6.5 points of sensitivity for junior clinicians, biopsies down from 2.48 to 2.02 per case</span>
     </h3>
+    <p class="takeaway"><span class="en">External validation on someone else's public dataset carries different weight: sensitivity rose while biopsies per case fell.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 19, <a href="https://www.nature.com/articles/s41746-026-02961-3" target="_blank" rel="noopener">npj Digital Medicine</a> published an independent external validation on the WHO open-source dataset: 187 patients, 855 colposcopic images, read by 45 colposcopists of varying experience across 12 regions of China. AI alone reached 84.2% sensitivity for CIN2+ (95% CI 74.4–90.7); clinicians unaided scored 84.8% (95% CI 82.7–86.9) and 90.6% with AI (95% CI 88.7–92.1). For low-experience readers, AUC rose from 0.72 to 0.76 (p=0.043), a 6.5-point sensitivity gain. Mean biopsies per case fell from 2.48 to 2.02.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.nature.com/articles/s41746-026-02961-3" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-19</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Two things. First, this is external validation on somebody else's public dataset rather than a vendor's own held-out split — which, in the light of the developer-effect paper above, carries a different evidential weight entirely. Second, it improved two metrics that usually trade against each other: sensitivity up, biopsies down. The standard cost of assistive diagnostic AI is overtesting; here invasive procedures fell instead, which matters most in settings where cervical screening capacity is scarce. And the gain concentrates in junior readers — exactly the workforce profile of those settings.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">187 patients is a small validation set and the CIN2+ confidence interval is wide (74.4–90.7 for AI alone); an AUC move from 0.72 to 0.76 is clinically marginal and p=0.043 sits close to the threshold. All readers were in China, where colposcopy training differs from Taiwan's. Fewer biopsies is welcome, but the study did not track whether any lesions were missed as a result.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.nature.com/articles/s41746-026-02961-3" target="_blank" rel="noopener">npj Digital Medicine, 2026-09-19</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -264,20 +314,25 @@
     <h3>
       <span class="en">FDA denies the radiology-AI 510(k) exemption petition: every clinically meaningful change still needs a new submission</span>
     </h3>
+    <p class="takeaway"><span class="en">Post-market surveillance cannot detect how a model update changes performance — so the gate stays premarket.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 17 the FDA published a final order in the Federal Register (Docket FDA-2025-P-5560) denying a petition filed on October 22, 2025 by Nancy Stade of Rubrum Advising on behalf of Harrison.ai. The petition sought partial exemption from 510(k) for radiology computer-aided detection/diagnosis (CADe/CADx) and computer-aided triage and notification (CADt) software, conditional on the manufacturer holding prior clearances and operating robust post-market surveillance. Applying its four exemption factors — device history, performance characteristics, detectability of changes and classification stability — the agency found none satisfied, stating that "the information presented in the petition does not demonstrate that premarket notification is not necessary," while reaffirming a commitment to "innovative and least burdensome" digital health pathways. <a href="https://www.federalregister.gov/documents/2026/09/17/2026-19074/medical-devices-exemption-from-premarket-notification-radiology-computer-aided-detection-andor" target="_blank" rel="noopener">Full order in the Federal Register</a>; industry read-through at <a href="https://www.pymnts.com/news/artificial-intelligence/2026/fda-keeps-radiology-ai-revenue-tied-to-premarket-clearance/" target="_blank" rel="noopener">PYMNTS</a>.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.federalregister.gov/documents/2026/09/17/2026-19074/medical-devices-exemption-from-premarket-notification-radiology-computer-aided-detection-andor" target="_blank" rel="noopener">Federal Register 91 FR 58817, 2026-09-17</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/fda-keeps-radiology-ai-revenue-tied-to-premarket-clearance/" target="_blank" rel="noopener">PYMNTS, 2026-09-17</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">Set beside the week's other seven items, this one gains weight. In the same week that RADAR open-sourced a 146-finding generalist, the FDA told Harrison.ai — a company with multiple clearances deployed across more than 1,000 facilities — that its next version still has to queue. The agency is answering a narrow, concrete question: can post-market surveillance detect the performance change introduced by a model update? Its answer is no. That is precisely what the two September 19 papers support empirically — humans do not spontaneously question, confidence scores are not trustworthy — so the gate has to stay upstream. The commercial consequence is that revenue is pinned to versions: which build carries clearance has to be traceable.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This denies one petition; it is not a new policy statement, and it does not disturb the existing predetermined change control plan (PCCP) pathway, through which manufacturers can still obtain advance authorisation for a defined envelope of updates. Reading it as a general FDA tightening overstates it. The Federal Register body text could not be retrieved directly in this environment; document identifiers and the quoted language were cross-checked between the register's own page and the PYMNTS report.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.federalregister.gov/documents/2026/09/17/2026-19074/medical-devices-exemption-from-premarket-notification-radiology-computer-aided-detection-andor" target="_blank" rel="noopener">Federal Register 91 FR 58817, 2026-09-17</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/fda-keeps-radiology-ai-revenue-tied-to-premarket-clearance/" target="_blank" rel="noopener">PYMNTS, 2026-09-17</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -288,20 +343,25 @@
     <h3>
       <span class="en">CHOP builds its own cardiac modelling on open-source MONAI: four hours down to seconds, about 200 cases this year</span>
     </h3>
+    <p class="takeaway"><span class="en">Four hours to seconds is not just saved time — it decides whether modelling enters routine pre-op planning at all.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On September 15, <a href="https://blogs.nvidia.com/blog/childrens-hospital-open-source-ai-cardiac-care/" target="_blank" rel="noopener">NVIDIA's blog</a> described the Children's Hospital of Philadelphia's cardiac modelling service: using MONAI, MONAI Label, NVIDIA Auto3DSeg, 3D Slicer and the SlicerHeart extension, it generates anatomically precise heart models from existing CT, MRI and 3D ultrasound for congenital heart surgery planning. Per-case modelling time falls from four hours to seconds. CHOP expects to model roughly 200 cases this year; more than 20 US children's hospitals run modelling programmes, and Boston Children's supports about 500 surgeries a year this way. Congenital heart defects affect roughly 1% of live births. CHOP cardiologist Matthew Jolley: "You've got a one-of-a-kind kid and an off-the-shelf device. Our job is to find what fits."</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
+    
+    
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://blogs.nvidia.com/blog/childrens-hospital-open-source-ai-cardiac-care/" target="_blank" rel="noopener">NVIDIA Blog, 2026-09-15</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
+<div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the week's only case of a hospital building its own tool, running it in its own workflow, with a quantified improvement — and the architecture matches RADAR and Dresden: open-source components, deployed on-premise. Four hours to seconds is not merely time saved; it changes whether modelling can enter routine pre-operative practice at all. At four hours it is worth doing only for the most complex cases; at seconds it can be done for every operation. Note too that this route sidesteps the commercial device clearance cycle entirely, because it is surgical planning support rather than a diagnostic claim.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
+<div class="row"><div class="lab"><span class="en-inline">Discount this</span></div>
       <p class="val">
         <span class="en">This is NVIDIA's own blog, not a peer-reviewed study, and nothing here is independently audited. "Four hours to seconds" is process time, not a clinical outcome — there are no surgical success, complication or mortality figures in the piece. The ~200 cases and ~500 surgeries are institution-reported.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://blogs.nvidia.com/blog/childrens-hospital-open-source-ai-cardiac-care/" target="_blank" rel="noopener">NVIDIA Blog, 2026-09-15</a></p></div>
+    </details>
   </div>
 </section>
 
