@@ -30,8 +30,8 @@ body{
 
 /* ---------- v3 七日粉彩輪替（2026-12-10 定版）----------
    只有 build_index.py 在 <body> 加上 data-ci="0..6" 的新日報才會吃到這組
-   變數；沒有 data-ci 的舊日報（117 篇）完全沿用上面 :root 的舊配色，
-   外觀一個字都不動。深色模式（body.dark）同樣不吃這組，只保留舊深色。 */
+   變數；Batch 2 之後，舊日報也會由批次腳本補上 data-ci。
+   深色粉彩見下方 body.dark[data-ci]（Batch 2 新增）。 */
 body[data-ci="0"]{--bg:#FFF2F5;--surface:#ffffff;--surface-2:#FFE3EA;--border:#F8C6D3;--accent:#AD2E4F;--accent-soft:#FFE3EA;--accent-text:#AD2E4F}
 body[data-ci="1"]{--bg:#FFF4EC;--surface:#ffffff;--surface-2:#FFE9D6;--border:#F9CFAE;--accent:#9C4A12;--accent-soft:#FFE9D6;--accent-text:#9C4A12}
 body[data-ci="2"]{--bg:#FFF9E6;--surface:#ffffff;--surface-2:#FFF0C2;--border:#F5DC90;--accent:#8A5A00;--accent-soft:#FFF0C2;--accent-text:#8A5A00}
@@ -39,6 +39,45 @@ body[data-ci="3"]{--bg:#EEF8F0;--surface:#ffffff;--surface-2:#D9EFDF;--border:#B
 body[data-ci="4"]{--bg:#EFF4FF;--surface:#ffffff;--surface-2:#DEE9FF;--border:#C0D2F7;--accent:#2F5AA8;--accent-soft:#DEE9FF;--accent-text:#2F5AA8}
 body[data-ci="5"]{--bg:#F0F1FF;--surface:#ffffff;--surface-2:#E3E5FF;--border:#C9CFF7;--accent:#4C4C9E;--accent-soft:#E3E5FF;--accent-text:#4C4C9E}
 body[data-ci="6"]{--bg:#F8F0FF;--surface:#ffffff;--surface-2:#EDDFFF;--border:#DCC8F5;--accent:#7A3EA8;--accent-soft:#EDDFFF;--accent-text:#7A3EA8}
+
+/* ---------- v3 深色粉彩（Batch 2 新增，2026-12-10）----------
+   注意：body[data-ci] 在檔案裡排在 body.dark 後面、specificity 相同
+   (0,1,1)，所以深色模式下淺色粉彩本來會蓋掉深色。body.dark[data-ci]
+   是 (0,2,1)，在兩者之上，深色模式一定吃到這組深色粉彩。
+   調色：深底是當天粉彩混近黑（粉彩味留著、夜裡不刺眼）；accent 用粉彩亮色。
+   對比度（WCAG，實測見 RESULT.md）：正文/底 12.0–12.6:1，次要文字/底
+   7.1–7.5:1，淡字/底 4.7–4.9:1，accent/底 8.3–10.7:1，次要文字/次要底
+   4.9–5.4:1，正文/柔底 6.8–7.8:1，accent/柔底 5.1–6.1:1。 */
+body.dark[data-ci="0"]{--bg:#2C2329;--surface:#42333E;--surface-2:#463843;--border:#745766;--text:#E8EAEE;--muted:#AFB6C0;--faint:#8A93A3;--accent:#F9A8C0;--accent-soft:#54414E;--accent-text:#F9A8C0;--warn:#E0A34F;--warn-soft:#2E2415;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+body.dark[data-ci="1"]{--bg:#2D2622;--surface:#433835;--surface-2:#473C3A;--border:#766055;--text:#E8EAEE;--muted:#AFB6C0;--faint:#8A93A3;--accent:#FDBE93;--accent-soft:#554742;--accent-text:#FDBE93;--warn:#E0A34F;--warn-soft:#2E2415;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+body.dark[data-ci="2"]{--bg:#2C2A1F;--surface:#423E30;--surface-2:#464235;--border:#746B4C;--text:#E8EAEE;--muted:#AFB6C0;--faint:#8A93A3;--accent:#F9DC7A;--accent-soft:#544F3C;--accent-text:#F9DC7A;--warn:#E0A34F;--warn-soft:#2E2415;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+body.dark[data-ci="3"]{--bg:#212A27;--surface:#323E3B;--surface-2:#364341;--border:#566C62;--text:#E8EAEE;--muted:#AFB6C0;--faint:#8A93A3;--accent:#A9DDB5;--accent-soft:#3F4F4B;--accent-text:#A9DDB5;--warn:#E0A34F;--warn-soft:#2E2415;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+body.dark[data-ci="4"]{--bg:#212630;--surface:#323848;--surface-2:#363D4D;--border:#566179;--text:#E8EAEE;--muted:#AFB6C0;--faint:#8A93A3;--accent:#A9C2F2;--accent-soft:#3F485B;--accent-text:#A9C2F2;--warn:#E0A34F;--warn-soft:#2E2415;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+body.dark[data-ci="5"]{--bg:#232630;--surface:#353848;--surface-2:#393C4D;--border:#5C6079;--text:#E8EAEE;--muted:#AFB6C0;--faint:#8A93A3;--accent:#B9BEF2;--accent-soft:#43475B;--accent-text:#B9BEF2;--warn:#E0A34F;--warn-soft:#2E2415;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+body.dark[data-ci="6"]{--bg:#272430;--surface:#3B3549;--surface-2:#3F3A4E;--border:#675B7B;--text:#E8EAEE;--muted:#AFB6C0;--faint:#8A93A3;--accent:#D6B2F8;--accent-soft:#4B445D;--accent-text:#D6B2F8;--warn:#E0A34F;--warn-soft:#2E2415;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+
+/* 內文連結：淺色沿用瀏覽器預設藍（對比 8.9:1，v3 定版原樣不動）；
+   深色預設藍在深底上只有約 1.5:1，幾乎看不見，改成當天粉彩 accent。
+   只限深色、只限 main 內，header 的 .seg/.brand 不受影響。 */
+body.dark main a{color:var(--accent)}
+
+/* 吉祥物深色配件（帽子十字、領帶、柱狀圖、法槌、天線燈、禮物盒、書、咖啡杯）
+   在深色底上幾乎看不見，改成當天粉彩亮色；眼睛、笑臉、腮紅不動。SVG 的
+   fill/stroke 屬性 specificity 為 0，CSS 規則一定蓋得過。 */
+body.dark .mascot svg [fill="#AD2E4F"]{fill:#F9A8C0}
+body.dark .mascot svg [stroke="#AD2E4F"]{stroke:#F9A8C0}
+body.dark .mascot svg [fill="#9C4A12"]{fill:#FDBE93}
+body.dark .mascot svg [stroke="#9C4A12"]{stroke:#FDBE93}
+body.dark .mascot svg [fill="#8A5A00"]{fill:#F9DC7A}
+body.dark .mascot svg [stroke="#8A5A00"]{stroke:#F9DC7A}
+body.dark .mascot svg [fill="#2E6B45"]{fill:#A9DDB5}
+body.dark .mascot svg [stroke="#2E6B45"]{stroke:#A9DDB5}
+body.dark .mascot svg [fill="#2F5AA8"]{fill:#A9C2F2}
+body.dark .mascot svg [stroke="#2F5AA8"]{stroke:#A9C2F2}
+body.dark .mascot svg [fill="#4C4C9E"]{fill:#B9BEF2}
+body.dark .mascot svg [stroke="#4C4C9E"]{stroke:#B9BEF2}
+body.dark .mascot svg [fill="#7A3EA8"]{fill:#D6B2F8}
+body.dark .mascot svg [stroke="#7A3EA8"]{stroke:#D6B2F8}
 
 /* ---------- v3 新版面元件（舊日報沒有這些 class，所以不受影響） ---------- */
 .mascot{text-align:center;margin-bottom:6px}
