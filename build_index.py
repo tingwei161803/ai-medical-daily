@@ -388,7 +388,7 @@ def why_bad_split(pages):
     return None
 
 
-def transform_report(src, rel, lang, date_str, desc):
+def transform_report(src, rel, lang, date_str, desc, ci=None, theme_key=""):
     """把一份中英並排的日報，變成只有一種語言的那一份。"""
     # 舊骨架把「用 CSS 藏起另一種語言」的規則寫在頁內，一併換掉；新骨架（共用
     # 樣式表，或從已拆過的日報複製來的）本來就沒有這些規則，跳過即可。
@@ -396,7 +396,13 @@ def transform_report(src, rel, lang, date_str, desc):
         src = src.replace(OLD_LANG_CSS, NEW_LANG_CSS, 1)
     src = src.replace(OLD_SEG_CSS, NEW_SEG_CSS, 1)
     src = keep_only(src, lang)
-    src = re.sub(r"<body\b[^>]*>", "<body>", src, count=1)
+    if ci is None:
+        src = re.sub(r"<body\b[^>]*>", "<body>", src, count=1)
+    else:
+        # v3：把星期輪值寫進 body，assets/report.css 依 data-ci 切粉彩配色。
+        # 舊的已拆日報不會經過這裡，所以 117 篇舊日報完全不受影響。
+        src = re.sub(r"<body\b[^>]*>",
+                     f'<body data-ci="{ci}" data-theme="{theme_key}">', src, count=1)
     src = SEG_BLOCK.sub(lambda _: lang_switch(rel, lang), src, count=1)
     src = SETLANG.sub("", src, count=1)
     src = set_head(src, rel, lang, TITLE["report"][lang].format(d=date_str), desc)
@@ -429,7 +435,8 @@ def split_reports(items):
         pages = None
         if why is None:
             pages = {lang: transform_report(src, rel, lang, date_str,
-                                            raw_meta(src, f"report-summary-{lang}"))
+                                            raw_meta(src, f"report-summary-{lang}"),
+                                            ci=d["ci"], theme_key=d["theme"])
                      for lang in ("zh", "en")}
             why = why_bad_split(pages)
         if why:
@@ -521,16 +528,16 @@ TEMPLATE = r"""<!DOCTYPE html>
   --text:#16181d;--muted:#5c636e;--faint:#8a919c;
   --accent:#0d7a6f;--accent-soft:#e3f2f0;--accent-text:#0a5c54;
   --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);
-  --c0:#0d7a6f;--c1:#1d5fa8;--c2:#a8562a;--c3:#6b4ba8;
-  --c4:#a83e6b;--c5:#2a7a3e;--c6:#8a6d1f;--c7:#5c636e;
+  --c0:#AD2E4F;--c1:#9C4A12;--c2:#8A5A00;--c3:#2E6B45;
+  --c4:#2F5AA8;--c5:#4C4C9E;--c6:#7A3EA8;--c7:#5c636e;
 }
 body.dark{
   --bg:#0e1014;--surface:#171a20;--surface-2:#1e222a;--border:#2a2f39;
   --text:#e8eaee;--muted:#a2a9b5;--faint:#6f7783;
   --accent:#3fbfae;--accent-soft:#12332f;--accent-text:#6fd6c6;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3);
-  --c0:#3fbfae;--c1:#63a8f0;--c2:#e0975c;--c3:#b192ee;
-  --c4:#ef8ab4;--c5:#63c47c;--c6:#d4b74e;--c7:#a2a9b5;
+  --c0:#F9A8C0;--c1:#FDBE93;--c2:#F9DC7A;--c3:#A9DDB5;
+  --c4:#A9C2F2;--c5:#B9BEF2;--c6:#D6B2F8;--c7:#a2a9b5;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -589,7 +596,7 @@ a.item:hover{transform:translateY(-1px);border-color:var(--accent)}
 .th{font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:5px;
   background:var(--surface-2);color:var(--bar,var(--accent))}
 a.item h3{margin:0 0 6px;font-size:17.5px;line-height:1.45;font-weight:700;letter-spacing:-.01em}
-a.item p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65}
+a.item p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 .cal{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;
   margin-bottom:14px;box-shadow:var(--shadow)}
@@ -674,8 +681,8 @@ __LANGSWITCH__
   <footer>
   <div class="foot-row">
     <div>
-      <span class="zh">由 Claude 自動產出並推送至此 repo。內容經來源查證，但不構成投資或醫療建議。</span>
-    <span class="en">Generated and pushed automatically by Claude. Sourced and checked, but not investment or medical advice.</span>
+      <span class="zh">由 Muse 自動產出並推送至此 repo。內容經來源查證，但不構成投資或醫療建議。</span>
+    <span class="en">Generated and pushed automatically by Muse. Sourced and checked, but not investment or medical advice.</span>
     </div>
     <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com / 返回 peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a></div>
   </div>

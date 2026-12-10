@@ -27,6 +27,35 @@ body{
 .lang-alt-link{margin:0}
 .lang-alt-link a{color:var(--accent);text-decoration:none;font-weight:600}
 
+
+/* ---------- v3 七日粉彩輪替（2026-12-10 定版）----------
+   只有 build_index.py 在 <body> 加上 data-ci="0..6" 的新日報才會吃到這組
+   變數；沒有 data-ci 的舊日報（117 篇）完全沿用上面 :root 的舊配色，
+   外觀一個字都不動。深色模式（body.dark）同樣不吃這組，只保留舊深色。 */
+body[data-ci="0"]{--bg:#FFF2F5;--surface:#ffffff;--surface-2:#FFE3EA;--border:#F8C6D3;--accent:#AD2E4F;--accent-soft:#FFE3EA;--accent-text:#AD2E4F}
+body[data-ci="1"]{--bg:#FFF4EC;--surface:#ffffff;--surface-2:#FFE9D6;--border:#F9CFAE;--accent:#9C4A12;--accent-soft:#FFE9D6;--accent-text:#9C4A12}
+body[data-ci="2"]{--bg:#FFF9E6;--surface:#ffffff;--surface-2:#FFF0C2;--border:#F5DC90;--accent:#8A5A00;--accent-soft:#FFF0C2;--accent-text:#8A5A00}
+body[data-ci="3"]{--bg:#EEF8F0;--surface:#ffffff;--surface-2:#D9EFDF;--border:#BCE4C6;--accent:#2E6B45;--accent-soft:#D9EFDF;--accent-text:#2E6B45}
+body[data-ci="4"]{--bg:#EFF4FF;--surface:#ffffff;--surface-2:#DEE9FF;--border:#C0D2F7;--accent:#2F5AA8;--accent-soft:#DEE9FF;--accent-text:#2F5AA8}
+body[data-ci="5"]{--bg:#F0F1FF;--surface:#ffffff;--surface-2:#E3E5FF;--border:#C9CFF7;--accent:#4C4C9E;--accent-soft:#E3E5FF;--accent-text:#4C4C9E}
+body[data-ci="6"]{--bg:#F8F0FF;--surface:#ffffff;--surface-2:#EDDFFF;--border:#DCC8F5;--accent:#7A3EA8;--accent-soft:#EDDFFF;--accent-text:#7A3EA8}
+
+/* ---------- v3 新版面元件（舊日報沒有這些 class，所以不受影響） ---------- */
+.mascot{text-align:center;margin-bottom:6px}
+.mascot svg{width:96px;height:96px}
+.mascot-name{text-align:center;font-size:13px;font-weight:800;color:var(--accent);margin:0 0 14px;letter-spacing:.06em}
+body[data-ci] .hero{background:var(--accent-soft);border:1px solid var(--border);border-radius:18px;padding:30px 24px 26px;margin-top:18px}
+section#tldr{padding:28px 0 8px}
+.tldr{background:var(--accent-soft);border:1px solid var(--border);border-radius:16px;padding:20px 24px}
+.tldr ul{margin:0;padding-left:18px}
+.tldr li{font-size:15px;margin-bottom:8px;color:var(--text)}
+.tldr li:last-child{margin-bottom:0}
+.takeaway{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--text)}
+.card details{margin-top:12px}
+.card details summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--accent);list-style:none}
+.card details summary::-webkit-details-marker{display:none}
+.card details p{margin-top:10px}
+
 /* ---------- top bar ---------- */
 header.bar{
   position:sticky; top:0; z-index:50;

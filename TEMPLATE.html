@@ -4,6 +4,11 @@
   日報的「中英並排原稿」骨架。這一份放在根目錄，build_index.py 只掃 reports/，
   所以它不會被拆、不會進首頁、不會進 sitemap，可以安心當參照。
 
+  v3（2026-12-10 定版）：七日粉彩輪替＋每天一隻吉祥物。顏色與吉祥物由
+  build_index.py 依 report-date 算出 data-ci 後、經 assets/report.css 切換；
+  寫稿時只要把 hero 裡的吉祥物 svg 換成當天那隻、填好 00 節的 30 秒重點、
+  每張卡片的一句話重點與展開摺疊。舊日報不受影響。
+
   用法：複製成 reports/YYYY-MM-DD.html，換掉 <head> 的 meta、把 ★ 標的地方
   換成當天內容，重複的區塊（card / tr / li）照樣式增生到需要的數量。
 
@@ -78,6 +83,10 @@
 
 <main>
 <div class="hero">
+  <!-- 吉祥物：把下面整段 svg 換成當天那隻（七隻的 svg 與名字都在 previews/generate_rainbow.py 的 mascot_svg 裡；
+       名字那行也要一起換）。這裡放的是星期一小醫師當範例。 -->
+  <div class="mascot"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mascot"><ellipse cx="50" cy="62" rx="34" ry="30" fill="#F9A8C0"/><path d="M20 44 Q50 14 80 44 L80 36 Q50 10 20 36 Z" fill="#FFFFFF" stroke="#AD2E4F" stroke-width="1.5"/><rect x="45" y="18" width="10" height="20" rx="2" fill="#AD2E4F"/><rect x="40" y="23" width="20" height="10" rx="2" fill="#AD2E4F"/><path d="M28 78 Q50 94 72 78" stroke="#AD2E4F" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="90" r="5" fill="#AD2E4F"/><circle cx="38" cy="56" r="4.5" fill="#222222"/><circle cx="62" cy="56" r="4.5" fill="#222222"/><path d="M44 66 Q50 71 56 66" stroke="#222222" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/><ellipse cx="72" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/></svg></div>
+  <p class="mascot-name"><span class="zh-inline">★ 小醫師 · 臨床</span><span class="en-inline">★ Little Doctor · Clinical</span></p>
   <div class="kicker">
     <span class="zh-inline">★ 星期X · 中文主題</span>
     <span class="en-inline">★ Weekday · English theme</span>
@@ -96,6 +105,7 @@
   </p>
 
   <nav class="toc">
+    <a href="#tldr"><span class="zh-inline">30 秒重點</span><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="zh-inline">重點新聞</span><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="zh-inline">產品分析</span><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="zh-inline">公司與競爭</span><span class="en-inline">Companies &amp; Competition</span></a>
@@ -104,6 +114,22 @@
     <a href="#refs"><span class="zh-inline">參考文獻</span><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<!-- ============ 00 30 秒重點：三條就好，不要多 ============ -->
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="zh">★ 30 秒先看這三句</span>
+    <span class="en">★ Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">★ 第一句重點。</span><span class="en">★ First key point.</span></li>
+      <li><span class="zh">★ 第二句重點。</span><span class="en">★ Second key point.</span></li>
+      <li><span class="zh">★ 第三句重點。</span><span class="en">★ Third key point.</span></li>
+    </ul>
+  </div>
+</section>
 
 <!-- ============ 01 重點新聞：這個 .card 整塊複製 5–8 次 ============ -->
 <section id="top">
@@ -122,6 +148,10 @@
       <span class="zh">★ 這則新聞的中文標題</span>
       <span class="en">★ English headline for this story</span>
     </h3>
+    <p class="takeaway">
+      <span class="zh">★ 一句話重點：這則新聞最值得帶走的結論。</span>
+      <span class="en">★ One-line takeaway: the conclusion worth carrying away from this story.</span>
+    </p>
     <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
       <p class="val">
         <span class="zh">★ 發生了什麼，含具體數字與<a href="https://例如.com/實際造訪過的網址" target="_blank" rel="noopener">就地連結</a>。</span>
@@ -140,6 +170,13 @@
       </p></div>
     <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
       <p class="val"><a href="https://例如.com/實際造訪過的網址" target="_blank" rel="noopener">★ 出處名稱, YYYY-MM-DD</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p>
+        <span class="zh">★ 補充背景、數字或脈絡，具體事實一樣要就地附<a href="https://例如.com/實際造訪過的網址" target="_blank" rel="noopener">出處連結</a>。沒有要補的就整段刪掉，不要留空的摺疊。</span>
+        <span class="en">★ Extra background, figures or context — concrete facts still carry an <a href="https://例如.com/實際造訪過的網址" target="_blank" rel="noopener">inline source</a>. If there is nothing to add, delete this whole block instead of leaving an empty fold.</span>
+      </p>
+    </details>
   </div>
 </section>
 
@@ -267,8 +304,8 @@
 <footer>
   <div class="foot-row">
     <div>
-      <span class="zh">AI／醫療AI 每日新知日報 · 由 Claude 於台北時間每日自動產出 · 本期主題：★ 星期X／中文主題<br>本報告內容經來源查證，但不構成投資或醫療建議。所有數據請以原始出處為準。</span>
-      <span class="en">AI &amp; Medical AI Daily · Generated automatically by Claude, daily, Taipei time · Today's rotation: ★ Weekday / English theme<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span>
+      <span class="zh">AI／醫療AI 每日新知日報 · 由 Muse 於台北時間每日自動產出 · 本期主題：★ 星期X／中文主題<br>本報告內容經來源查證，但不構成投資或醫療建議。所有數據請以原始出處為準。</span>
+      <span class="en">AI &amp; Medical AI Daily · Generated automatically by Muse, daily, Taipei time · Today's rotation: ★ Weekday / English theme<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span>
     </div>
     <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com / 返回 peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"></path></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
   </div>
