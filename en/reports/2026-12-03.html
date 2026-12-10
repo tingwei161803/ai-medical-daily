@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-12-03.html" />
 <link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-03.html" />
 <link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-12-03.html" />
-<meta name="description" content="On December 1 open weights covered cells, RNA and agents at once: CellGemma recovered 48.9% of signal against a 32.7% baseline, CodonFM 5B scaled five-fold, Ergo shipped at 1.1T with 55B active. Yet MedicalRSI fell to 37.2% on an unseen database and MedAgentBench v2 scored 88.67% on its own new tasks — verification is still the bottleneck.">
+<meta name="description" content="Dec 1 open weights covered cells, RNA and agents, shipped free; yet MedicalRSI fell to 37.2% on a new database and MedAgentBench v2 scored 88.67% on new tasks.">
 <meta name="report-date" content="2026-12-03">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="開源權重一日蓋滿三層，句句寫明非臨床用">
 <!-- 原標題：開源權重在 12/1 同一天蓋滿細胞、RNA 與 agent 三層，而每一層的新權重都自己附上一句「不是臨床用」——Google DeepMind 把 CellGemma 以 Apache 2.0 放上 Hugging Face（google/cellgemma-e4b），4.5B 有效參數、建在 Gemma 4 E4B 上、以約 5.64 億個單細胞輪廓（約 5,000 億 token）預訓練，在 32 個 held-out 設定上回收 48.9% 的可得訊號，而單純的族群平均基線是 32.7%、七個已發表的深度學習與基礎模型平均連這條基線都打不過（表現最好的 TxPert 在其適用的 30 個設定拿 30.8%），一張工作站 GPU 就跑得動；它的 GPNMB 概念驗證把 19,880 個基因敲降與約 15,000 個化合物各跑十次虛擬篩選、挑五個化合物進甲狀腺癌細胞株，三個真的拉高表面 GPNMB、只有 NVP-BHG712 在三株都有效並在兩株提升 CAR-T 殺傷，而技術報告自己寫明訓練資料集中在癌症細胞株與免疫細胞、未測對腫瘤相對健康組織的選擇性、抗原表現上升反而可能提高脫靶毒性風險。同一天 NVIDIA 在華府 GTC 放出與 Arc Institute 合作、比前一版 1B 放大五倍的 CodonFM 5B，另宣布 8B 的 Nemotron 3.5 Decision 十二月中開權重、Nemotron 4 Super 要等 2027 年初；Amazon 則把 1.1 兆參數、每 token 活化 550 億、256 個路由專家取 8 加 1 個共享專家、100 萬 token 上下文的 Ergo 以自家開放權重授權釋出，DeepSWE 74.2、Terminal-Bench 4.0 46.2、GDPval-AA 86.2，但模型卡明寫純文字、看不懂影像與截圖。真正把「誰來驗」寫成數字的是三份評測：Northwestern 的 MedicalRSI 讓同一個模型同時當 Solver 與 Improver、以反事實增益當獎勵，Qwen3.5-9B 在 MedAgentBench 從 36.9% 推到 85.1%，換到 eICU 這個沒見過的資料庫卻只剩 37.2%；PSB 2026 的 MedAgentBench v2 只靠改寫系統提示、換成結構化 FHIR 工具、加計算器與記憶，就把 GPT-4.1 從 91.0% 推到 98.0%，但自己新出的 300 題只有 88.67%；而 11/25 UW Health 與 Epic 把 PDSQI-9 這張九項量表連同「AI 裁判」放上 Epic 開源 repo 免費給所有醫院，七位醫師答了逾 8,000 題來證明量表可靠，新聞稿卻一個一致性數字都沒給。 -->
 <meta name="report-title-en" content="Open weights cover three layers in a day; none is for clinical use">
 <!-- 原標題：Open weights covered all three layers of medical AI on December 1, and every new set of weights came with its own line saying it is not for clinical use. Google DeepMind put CellGemma on Hugging Face under Apache 2.0 as google/cellgemma-e4b: 4.5B effective parameters on the Gemma 4 E4B architecture, pretrained on roughly 564 million single-cell profiles (about 500 billion tokens), recovering 48.9% of achievable signal across 32 held-out settings against 32.7% for a plain population-mean baseline, with none of seven published deep-learning and foundation models beating that baseline on average (the best broad-coverage one, TxPert, managed 30.8% across its 30 applicable settings) and the whole thing running on a single workstation GPU. Its GPNMB proof-of-concept ran ten prediction repeats over 19,880 gene knockdowns and about 15,000 compounds, carried five compounds into thyroid cancer lines, saw three actually raise surface GPNMB, and found only NVP-BHG712 working in all three lines and improving CAR T killing in two — while the technical report itself states that training data concentrate in cancer cell lines and immune cells, that selectivity for tumour over healthy tissue was never tested, and that raising antigen expression could instead increase off-tumour toxicity risk. The same day NVIDIA used GTC Washington to ship CodonFM 5B, built with the Arc Institute and a five-fold scale-up of its 1B predecessor, and to say the 8B Nemotron 3.5 Decision opens its weights in mid-December while Nemotron 4 Super waits for early 2027. Amazon released Ergo under its own open-weights licence: 1.1 trillion parameters, 55 billion active per token, 256 routed experts with 8 active plus one shared, a 1M-token context, DeepSWE 74.2, Terminal-Bench 4.0 46.2, GDPval-AA 86.2 — and a model card stating plainly that it is text-only and cannot read images or screenshots. What actually put numbers on who does the verifying were three evaluations: Northwestern's MedicalRSI makes one model play Solver and Improver at once with counterfactual gain as its reward, pushing Qwen3.5-9B from 36.9% to 85.1% on MedAgentBench but down to 37.2% on eICU, a database it had never seen; MedAgentBench v2 at PSB 2026 lifted GPT-4.1 from 91.0% to 98.0% on prompt rewriting, structured FHIR tools, a calculator and memory alone, yet scored 88.67% on its own 300 new tasks; and on November 25 UW Health and Epic put PDSQI-9, a nine-item scorecard, plus an AI judge on Epic's open-source repository free to any health system, backed by seven physicians answering more than 8,000 questions — with not a single agreement statistic in the announcement. -->
-<meta name="report-summary-zh" content="12/1 開源權重同一天蓋滿細胞、RNA 與 agent 三層：CellGemma 回收 48.9% 訊號對基線 32.7%、CodonFM 5B 放大五倍、Ergo 1.1 兆參數 550 億活化；但 MedicalRSI 換資料庫掉到 37.2%、MedAgentBench v2 自家新題只有 88.67%，驗證仍是瓶頸。">
-<meta name="report-summary-en" content="On December 1 open weights covered cells, RNA and agents at once: CellGemma recovered 48.9% of signal against a 32.7% baseline, CodonFM 5B scaled five-fold, Ergo shipped at 1.1T with 55B active. Yet MedicalRSI fell to 37.2% on an unseen database and MedAgentBench v2 scored 88.67% on its own new tasks — verification is still the bottleneck.">
+<meta name="report-summary-zh" content="12/1 權重蓋滿細胞、RNA、agent 三層；MedicalRSI 換庫掉到 37.2%、MedAgentBench v2 新題 88.67%，驗證是瓶頸。">
+<meta name="report-summary-en" content="Dec 1 open weights covered cells, RNA and agents, shipped free; yet MedicalRSI fell to 37.2% on a new database and MedAgentBench v2 scored 88.67% on new tasks.">
 <meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -72,6 +72,7 @@
   </p>
 
   <nav class="toc">
+        <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
     <a href="#top"><span class="en-inline">Top Stories</span></a>
     <a href="#product"><span class="en-inline">Product Analysis</span></a>
     <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
@@ -80,6 +81,20 @@
     <a href="#refs"><span class="en-inline">References</span></a>
   </nav>
 </div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+    <span class="en">Three lines first</span>
+  </div>
+  <div class="tldr">
+    <ul>
+      <li><span class="en">On Dec 1 open weights covered three layers: cells, RNA and agents.</span></li>
+      <li><span class="en">The week's real numbers all sit on the verification side: self-written tools, better prompts and tools.</span></li>
+      <li><span class="en">Capability was given away free this week. Responsibility was not.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section id="top">
   <h2>01 — Top Stories</h2>
@@ -95,10 +110,14 @@
     <h3>
       <span class="en">CellGemma opens under Apache 2.0: 4.5B parameters, one GPU, 48.9% of signal recovered across 32 settings — while seven published models cannot beat a population average</span>
     </h3>
+    <p class="takeaway"><span class="en">CellGemma recovered 48.9% of signal against a 32.7% baseline — the first time this field has been pushed past 'loses to the average'.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On December 1 Google DeepMind and the University of Pennsylvania released <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma</a>, built on the Gemma 4 E4B architecture with 4.5B effective parameters (8B including per-layer embeddings) and nearly 20,000 dedicated gene tokens so each human gene is a single unit. Pretraining used about 564 million single-cell profiles, roughly 500 billion tokens, followed by fine-tuning on ten perturbation datasets covering <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">15,905 perturbations, 235 cell lines and 20 tissue lineages</a>. The technical report, "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma," puts normalised recovery of achievable signal across 32 held-out settings at 48.9% on Pearson Δ, against 32.7% for a population-mean (mean-shift) baseline and 30.8% for TxPert, the best broad-coverage published model, across its 30 applicable settings. CellGemma beats the baseline in all 32 settings, while <a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">none of seven published deep-learning and foundation models beats it on average</a>. Weights and 13 dataset-specific decoders sit ungated on Hugging Face at <code>google/cellgemma-e4b</code> under Apache 2.0, with Colab and AI Studio access, designed to run on a single modern workstation GPU rather than a cloud cluster.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Google Blog, 2026-12-01</a> · <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">CellGemma technical report (preprint)</a> · <a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">Corollary Labs, 2026-12-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is the first time a model of cellular response to perturbation satisfies three things at once: the weights genuinely download, the licence genuinely permits commercial use, and the hardware floor genuinely drops to one card. The sharper number, though, is not 48.9% but 32.7%. A method using no neural network at all — simply taking the population mean shift — has for three years beaten almost every published deep-learning model in this field. CellGemma's contribution is therefore not only accuracy but being the first to pull the field out of a state where it could not beat an average. For drug development the consequence is a reordering: screen wet-lab first and explain with a model later becomes rank candidates with a million virtual screens first, then send the top five to the bench.</span>
@@ -107,8 +126,7 @@
       <p class="val">
         <span class="en">The technical report says it plainly: training data concentrate in cancer cell lines and immune cells, so broader tissue and disease generalisation is "not well characterised"; the scores are correlations against a baseline, not clinical outcomes; some benchmark margins are small with overlapping error bars and should be read as point estimates; and decoders do not transfer to assays with different normalisation. The GPNMB wet-lab validation is also small. Three of five compounds raised surface GPNMB, and only NVP-BHG712 worked in all three lines (B-CPAP, IHH-4, TPC-1); the CAR T killing gain appeared in two lines (B-CPAP and IHH-4) with limited added benefit in TPC-1; and only two T-cell donors (578 and 675) were used. The line most worth keeping is the authors' own: raising antigen expression could itself increase off-tumour toxicity risk, and selectivity for tumour over healthy tissue was not tested here. The model card also restricts it to research use and states it cannot be made conversational by prompting.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Google Blog, 2026-12-01</a> · <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">CellGemma technical report (preprint)</a> · <a href="https://corollary-labs.com/radar/2026-12-01-cellgemma" target="_blank" rel="noopener">Corollary Labs, 2026-12-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -119,10 +137,14 @@
     <h3>
       <span class="en">NVIDIA ships CodonFM 5B at GTC Washington: built with the Arc Institute, a five-fold scale-up, catching the silent RNA mutations smaller models miss</span>
     </h3>
+    <p class="takeaway"><span class="en">CodonFM 5B scaled five-fold to catch the silent RNA mutations small models miss — but the release carries no benchmark figure at all.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">At GTC Washington on December 1 NVIDIA <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">announced a batch of open models</a>, of which the only biomedical one is BioNeMo's CodonFM 5B — developed with the Arc Institute, a five-fold scale-up of the previous 1-billion-parameter release, and available now. NVIDIA says it captures the silent mutations in RNA that smaller models miss, with applications in precision medicine, diagnostics and therapeutic design including CAR-T, antibody and vaccine work; Therna Biosciences is using it. The same release said the 8B Nemotron 3.5 Decision will have open weights in mid-December, aimed at fast choices such as classifying documents and selecting tools, while Nemotron 4 Super, the first of the new Nemotron 4 family, waits until early 2027 with only "up to 5x higher throughput across coding, math and multilingual benchmarks" offered and no accuracy score at all. The robotics models GR00T 2 and the 2-billion-parameter Alpamayo 2 Edge appeared alongside. NVIDIA also introduced Model Risk Bench, a risk-assessment framework and benchmark covering cybersecurity, data protection and bias.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">NVIDIA Newsroom, 2026-12-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">CellGemma and CodonFM 5B arriving on the same day matters not because they compete but because stacked together they cover different layers of biology. CellGemma predicts whole-cell transcriptional response — how gene expression shifts after a drug. CodonFM works on the sequence itself at codon level — which synonymous substitution is not actually silent. CAR-T happens to sit on both: CellGemma's proof-of-concept raises antigen expression, and CodonFM's claimed applications include CAR-T design. For teams doing therapeutic design, this is the first day an open-weight toolchain from sequence to cellular response connects end to end, with neither end needing a cloud cluster. NVIDIA's other move deserves as much attention: Model Risk Bench amounts to conceding that the next bottleneck for open weights is not capability but risk assessment — and that NVIDIA would like to set that framework too.</span>
@@ -131,8 +153,7 @@
       <p class="val">
         <span class="en">The figures here are far thinner than CellGemma's. The press release gives CodonFM 5B no benchmark numbers and no licence terms, and "captures silent mutations" is a capability claim rather than a quantified result; Nemotron 3.5 Decision likewise has no benchmark. The only quantified results in the whole release are Nemotron 4 Super's "up to 5x higher throughput" and partners' post-training gains of "up to 60%" accuracy and "up to 3x" faster inference — all ceilings rather than medians, with no baseline stated. GR00T 2's toy assembly at "at least 97% of trials" against 71–84% without a reasoning agent is the one figure with a control, and it has nothing to do with medicine. Licence terms for every model are left unspecified in the release.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">NVIDIA Newsroom, 2026-12-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -143,10 +164,14 @@
     <h3>
       <span class="en">Amazon's first in-house open-weight model, Ergo: 1.1T parameters, 55B active per token, a 1M-token context — and the model card's first limitation is "text only, cannot read images"</span>
     </h3>
+    <p class="takeaway"><span class="en">Ergo ships at 1.1T parameters with 55B active per token, and its model card's first limitation reads 'text only — it cannot read images'.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On December 1 Amazon released <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Ergo</a>, its first internally developed open-weight model: a mixture-of-experts transformer with 1.1 trillion total parameters and 55 billion active per token, 256 routed experts per layer with 8 active plus one shared, a 1,048,576-token context, 128K maximum output and MXFP4 precision in the default repository. The licence is the Amazon Ergo Open-Weights License — free, permitting running, fine-tuning, modification, redistribution and commercial products subject to an acceptable use policy. Self-reported card scores: DeepSWE pass@1 74.2, Terminal-Bench 4.0 pass@1 46.2, FrontierSWE v2 31.5, GDPval-AA 1.0 weighted 86.2, AutomationBench-AA 70.0 (marked as an independently run public leaderboard result), Briefcase-AA 1.1 Elo 1615, and on the internal FMR-Bench, AI SWE 65.4 with Ultra Long Horizon at just 20.5. <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">TechCrunch</a> reports about six months of development, over 400 output tokens per second through Bedrock on Trainium3 with a turbo mode near 2,200, and self-hosting via SGLang or vLLM; Amazon's framing is letting enterprises keep prompts and data out of proprietary model makers' hands.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Amazon-FMR/Ergo model card, Hugging Face</a> · <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">TechCrunch, 2026-12-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">For health systems, Ergo matters less for its coding ability than for that licence and the phrase about keeping data in your own hands. The two hardest walls against generative AI in hospitals are PHI leaving the building and costs nobody can forecast; a self-hostable, commercially usable open-weight model with a 1M context loosens both at once. Put Ergo beside <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">John Snow Labs' on-premises decision models</a> from the same week and the direction is unmistakable: nearly every new capability this week moves toward never leaving the hospital. The Ultra Long Horizon score of 20.5 is worth remembering too — it says that even a model built for long-horizon agents has not solved genuinely multi-step, multi-system workflows, and hospital processes are almost entirely that kind.</span>
@@ -155,8 +180,7 @@
       <p class="val">
         <span class="en">Apart from AutomationBench-AA's 70.0, marked as an independently run public leaderboard result, every score is vendor-reported, and FMR-Bench is Amazon's own internal benchmark with no external reproduction. The card's own limitations are not light either: text only, so this release cannot read images, screenshots or diagrams; reasoning is always on, burning output tokens on simple tasks; first-attempt accuracy trails the strongest closed models, with the developer recommending agents test and verify their own changes; general knowledge and scientific reasoning score relatively lower; output can be confidently wrong, including code that fails, so changes need review before merging; and performance may be uneven across under-represented languages, frameworks and domains. Customers who fine-tune or self-host are responsible for evaluating and safeguarding their own deployments. TechCrunch also notes the card does not say whether Ergo was trained on Trainium, and the 400-tokens-per-second figure is tied to Trainium3 inference.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Amazon-FMR/Ergo model card, Hugging Face</a> · <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">TechCrunch, 2026-12-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -167,10 +191,14 @@
     <h3>
       <span class="en">Singapore-led EVLF-FM lands in Nature Medicine: ten imaging modalities, 89.5% diagnostic accuracy — and what it really sells is 84.2% lesion localisation</span>
     </h3>
+    <p class="takeaway"><span class="en">EVLF-FM hit 89.5% diagnostic accuracy across ten imaging modalities — but what it really sells is 84.2% lesion localisation.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On December 1 the SingHealth Duke-NUS AI in Medicine Institute, the Singapore National Eye Centre, the Singapore Eye Research Institute and A*STAR's Institute of Advanced Intelligence and Computing <a href="https://www.brightsurf.com/news/86ZM3068/singapore-led-research-team-develops-groundbreaking-medical-ai-model-that-analyses-and-explains-diagnoses-across-multiple-modalities-and-specialties.html" target="_blank" rel="noopener">announced EVLF-FM</a>, the Explainable Vision Language Foundation Model for Medicine. The paper, "A clinical multimodal vision language foundation model with fine-grain explainability," appeared online in Nature Medicine on 29 October 2026 (DOI 10.1038/s41591-026-04655-5), with Associate Professor Daniel Ting as corresponding author and Duke-NUS MD student Haoran Cheng as co-first author, alongside collaborators in eight other countries — the US, UK, China, Japan, South Korea, Canada, Austria and France — including Harvard Medical School, Stanford, Oxford and Tsinghua. The model spans six specialties (ophthalmology, radiology, dermatology, pathology, pulmonology, hepatology) and ten imaging modalities including CT, MRI, X-ray, ultrasound, retinal imaging, pathology slides, dermatology images, PET and endoscopy. It was developed on more than 1.3 million images from 18 datasets, with external validation on more than 13,000 independent test images from 17 further datasets. Internal testing: 89.5% average diagnostic accuracy across ten modalities, the highest of all generalist and specialist models evaluated; 84.2% mean localisation accuracy across nine modalities; about 90% on closed-ended visual question answering; and explanation quality rated 4.25 out of 5 by 12 independent clinicians using the S.C.O.R.E. framework.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.brightsurf.com/news/86ZM3068/singapore-led-research-team-develops-groundbreaking-medical-ai-model-that-analyses-and-explains-diagnoses-across-multiple-modalities-and-specialties.html" target="_blank" rel="noopener">BrightSurf / SingHealth Duke-NUS release, 2026-12-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The 89.5% is not itself novel — single-modality specialist models have reached that for years. What is new is the 84.2%: the model points at the part of the image it is reading and links its reasoning back to visual evidence, quantified across nine modalities. This connects directly to the line in the December 2 edition, where Julie Sullivan, who heads the FDA's radiological imaging device division, told RSNA that the regulatory path for generative AI is "still an open question." A regulator's hardest problem is reviewing an output that gives no reasons, and localisation accuracy is the first explainability metric that can actually go on a review form. The clinical consequence is more direct still: a model that circles a location can be overruled in three seconds, while a model that offers only a conclusion leaves a clinician nothing to do but believe it or not.</span>
@@ -179,8 +207,7 @@
       <p class="val">
         <span class="en">Every figure comes from retrospective dataset testing, not a prospective clinical trial — Ting himself says the next step is "rigorous prospective testing across diverse populations and care settings." That is a plan, not a result. Several other things need noting: both 89.5% and 84.2% are labelled internal testing, and the release does not give the corresponding external-validation figures; the 12-clinician rating comes with no sample size or methodology; the release says ten modalities but names only nine; and 4.25 out of 5 is a subjective score that does not compare across frameworks. This edition could not retrieve the Nature Medicine page directly, so all figures above come from the 1 December institutional release rather than the paper itself.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.brightsurf.com/news/86ZM3068/singapore-led-research-team-develops-groundbreaking-medical-ai-model-that-analyses-and-explains-diagnoses-across-multiple-modalities-and-specialties.html" target="_blank" rel="noopener">BrightSurf / SingHealth Duke-NUS release, 2026-12-01</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -191,10 +218,14 @@
     <h3>
       <span class="en">MedicalRSI makes one model play Solver and Improver at once: MedAgentBench from 36.9% to 85.1% — and 37.2% on an unseen eICU</span>
     </h3>
+    <p class="takeaway"><span class="en">MedicalRSI let the model write its own tools: MedAgentBench rose from 36.9% to 85.1%, but on unseen eICU it fell to 37.2%.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Ziqing Wang, Lili Zhao and Kaize Ding of Northwestern University, with Hamid Palangi of the University of Washington, published <a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">MedicalRSI</a> (Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution). The architecture is one model in two roles: a Solver that carries out EHR workflows, and an Improver that writes a medical harness — skills, tools and memory — from the Solver's failures, both trained together under one loss with reinforcement learning. The reward is counterfactual gain: each candidate harness scores by how much it raises the Solver above the initial harness, requiring no reference harness. Supervised fine-tuning on harnesses written by a stronger LLM warms the model up before RL, and memory keeps the best harness per workflow, replacing it only when a candidate wins by a 0.03 margin. Results: Qwen3.5-9B reaches 85.1% overall outcome on MedAgentBench against 36.9% for the base agent, 22.3 points above the strongest baseline (GRPO Solver, 62.8%), with 89.5% in-domain and 66.1% out-of-domain; Qwen3.5-4B reaches 80.5% against a 63.7% baseline, and Gemma-4-E4B 71.1%. On MedAgentGym's EHR-SeqSQL it scores 89.0% overall, 19.5 points above the strongest baseline, and three 9B training runs average 84.1% (SD 2.7). The line most worth noting is transfer: harnesses written by the trained 9B Improver raised every solver tested by 16.8 to 32.3 points.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">arXiv:2611.26806 (preprint)</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This paper and today's MedAgentBench v2 reach the same conclusion from opposite directions. v2 has human engineers hand-tune prompts and tools, lifting scores from 69.67% to 98.0%; MedicalRSI has the model do that itself. Together they say that the bottleneck in medical agents today is not model weights but the harness wrapped around them — a layer that has until now been labour-intensive handwork that did not transfer. The 16.8-to-32.3-point transfer range is the paper's most commercially meaningful figure: a harness tuned at one hospital may straightforwardly strengthen a different model at another, which would be the first genuinely replicable asset layer in medical AI.</span>
@@ -203,8 +234,7 @@
       <p class="val">
         <span class="en">The figure to discount most is that 37.2%. Transferred to eICU, a database it had never seen, with no weight updates, overall outcome drops to 37.2% — 11.0 points above the base agent and 4.7 above the next method, but more than fifty points below the 89.5% in-domain score. This is the classic failure mode of medical AI: solved on the benchmark, collapsing on another hospital's data structures. The paper also notes that early harnesses often hurt, with 29% of candidates in the first five rounds scoring below the Solver alone; the whole method depends on grader outcome feedback; and evaluation covers specific EHR and SQL task types across two benchmarks. This is an arXiv preprint, not peer reviewed, and the page content retrieved for this edition was truncated before a full limitations section.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://arxiv.org/pdf/2611.26806" target="_blank" rel="noopener">arXiv:2611.26806 (preprint)</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -215,10 +245,14 @@
     <h3>
       <span class="en">MedAgentBench v2: same model, new prompts and tools, GPT-4.1 from 91.0% to 98.0% — yet 88.67% on its own 300 new tasks</span>
     </h3>
+    <p class="takeaway"><span class="en">MedAgentBench v2 changed no model, only prompts and tools, taking accuracy from 69.67% to 98.0% — but its own new questions scored only 88.67%.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">Eric Chen of MIT, Sam Postelnik of Binghamton University, and Kameron Black, Yixing Jiang and Jonathan H. Chen of Stanford published MedAgentBench v2 at the <a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">Pacific Symposium on Biocomputing 2026 (pp. 354–371)</a>. They changed no model. They changed five engineering things: the system prompt was rewritten to require a step-by-step plan first, paraphrasing the instruction and identifying conditional logic before acting; three to four few-shot examples of good and bad output formatting were added, such as avoiding numbers wrapped in strings and empty results; raw HTTP requests were replaced with structured FHIR tools (<code>fhir_patient_search</code>, <code>fhir_observation_search</code> and others); a calculator and a <code>finish</code> tool enforcing output typing were introduced; and a memory component writes corrective instructions from failed tasks back into the system prompt. The original MedAgentBench has 300 tasks in 10 categories, where the best reported result was Claude 3.5 Sonnet v2 at 69.67%. In v2, GPT-4.1 scores 91.0% without memory and 98.0% with it, hitting 100% on Tasks 9 and 10 with memory and 96.67% on the tasks needing three or more tool calls (5, 6, 9, 10). The authors also added 300 new tasks — 10 types with 30 variations each — where GPT-4.1 managed 88.67% (266/300).</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">PSB 2026 Proceedings, pp. 354–371</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is today's cheapest and most actionable finding. It says a substantial part of the gap between medical agents and production is not model capability but prompt engineering and tool design — two things any hospital IT department can do without waiting for the next generation of weights. Three findings are especially useful: requiring the model to plan and identify conditional logic first markedly reduced clinical errors from premature or misread actions; few-shot formatting examples cut output-type errors; and swapping raw HTTP for purpose-built FHIR wrappers and in-head arithmetic for a calculator raised reliability. The most interesting result is an accident of the memory component: after corrective instructions were written back, the model also improved on an unrelated task (Task 9), which the authors attribute to the agent generalising how it handles conditional phrasing, and which they themselves describe as surprising.</span>
@@ -227,8 +261,7 @@
       <p class="val">
         <span class="en">The 98.0% is a score on a known task set inside an environment whose prompts and tools the authors tuned themselves, and the same method manages only 88.67% on the 300 tasks they newly wrote — a gap of nearly ten points that is exactly the distance between tuned-to-this-set and actually-does-the-job. The authors list two limitations: a search-result cap of 200 items during runs against 5,000 in evaluation, and rigid output-format matching that can mark correct answers wrong. The version timeline deserves care too: these are PSB 2026 proceedings with a copyright notice dated 2025, and v2's comparison baseline (the original best of 69.67%, by Claude 3.5 Sonnet v2) is well behind today's model generation — so the span from 69.67% to 98.0% should not all be credited to the engineering changes.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf" target="_blank" rel="noopener">PSB 2026 Proceedings, pp. 354–371</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -239,10 +272,14 @@
     <h3>
       <span class="en">UW Health and Epic open-source a nine-item scorecard plus an AI judge, free: seven physicians answered over 8,000 questions — and the announcement gives no agreement statistic at all</span>
     </h3>
+    <p class="takeaway"><span class="en">UW Health and Epic open-sourced a nine-item scale plus an 'AI judge' for free: physicians take about ten minutes per summary, the judge seconds.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 25 UW Health and the University of Wisconsin School of Medicine and Public Health put <a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">PDSQI-9</a> — the Provider Documentation Summarization Quality Instrument, a nine-item scorecard — plus an AI system acting as judge on Epic's open-source repository, free to any health system whether or not it uses Epic; Epic developers and clinicians helped build and test it. The instrument scores AI-written summaries of patient records on accuracy, completeness, organisation, clarity, usefulness and freedom from stigmatising language. The AI judge applies the scorecard and flags summaries that fall short, but does not rewrite or correct them — the coverage calls it a quality inspector. In the main study seven physicians answered more than 8,000 questions about AI summaries of real patient records, scoring closely in agreement with one another. A follow-up study compared five approaches across several commercial and free models and concluded that the best AI judge agreed with physician reviewers about as closely as the physicians agreed with each other. Physician review took about ten minutes per summary; the AI judge graded each in seconds. The main study appeared in JAMIA and the follow-up in npj Digital Medicine. <a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">HIStalk's December 2 roundup</a> also carried the item.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">WisBusiness / UW Health, 2026-11-25</a> · <a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">HIStalk, 2026-12-02</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">This is today's only item that gives the verification tooling itself away as a public good, and it addresses the exact wall every other item hits. CellGemma says research use only, Ergo says review it yourself, EVLF-FM says prospective testing comes next — each pushes the burden of verification back to the user, and users have had no usable ruler. PDSQI-9 builds that ruler, charges nothing for it, and does not tie it to Epic. Putting it on Epic's repository carries its own signal: the Menlo figures in the December 2 edition showed EHR-embedded scribing taking share from 33% to 46%, and Epic now not only does the scribing but supplies the instrument for scoring scribing quality — judge and player in its own ecosystem.</span>
@@ -251,8 +288,7 @@
       <p class="val">
         <span class="en">No agreement statistic appears anywhere in the public coverage. Both "physicians agreed closely" and "the best AI judge agreed with physicians about as closely as physicians agreed with each other" are qualitative — no kappa, no ICC, no confidence interval. The follow-up compared five approaches across "several commercial and free models" without naming a single model; the number of summaries is unstated (only more than 8,000 questions); and the AI judge's error types and failure modes go undiscussed entirely. The coverage also calls development, testing and training costs "considerable" without giving a figure. For actual numbers one has to read the JAMIA and npj Digital Medicine papers, neither of which this edition obtained in full.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.wisbusiness.com/2026/uw-health-uw-researchers-build-ai-judge-to-grade-ai-written-patient-summaries/" target="_blank" rel="noopener">WisBusiness / UW Health, 2026-11-25</a> · <a href="https://histalk2.com/2026/12/02/healthcare-ai-news-12-2-26/" target="_blank" rel="noopener">HIStalk, 2026-12-02</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -263,10 +299,14 @@
     <h3>
       <span class="en">John Snow Labs goes the other way: no generated text, just one option and a probability — 0.917 average across nine clinical tasks, a million notes for $13</span>
     </h3>
+    <p class="takeaway"><span class="en">John Snow Labs went the other way: no generated text, just one option plus a probability — 0.917 across nine clinical tasks, $13 per million notes.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">On November 23 John Snow Labs launched <a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">Medical Decision Models</a> (Medical DMs), which it calls the first commercially available decision models built for healthcare. The technical direction runs opposite to everything else today: instead of generating text, they answer a defined question about a document with a typed answer — yes/no, one option from a list, or a level on a scale — plus a probability, so uncertain cases route straight to human review and changing the decision criteria means editing the question rather than retraining. The numbers: averaged across nine clinical task areas, Medical DM Small scores 0.917 and Nano 0.901; Small reaches 0.958 on cohort identification and Nano 0.972 on adverse drug events; against five general-purpose decision models across eight task areas, Small has the highest average at 0.930. Speed and cost: Small takes about 40 ms per note on a 24 GB GPU, or 10 to 12 hours per million notes, roughly $13.00 to $15.60 at $1.30 per GPU hour; Nano takes about 24 ms per note, 6 to 7 hours per million, roughly $7.85 to $9.42. A separate PHI Guard de-identification QC model reports PR-AUC of 0.986 on the primary test set and 0.9992 for detecting whether an original note contains PHI, at about 3 million parameters, screening a million notes in about 1.8 hours on one CPU thread. Deployment runs on premises or on AWS, Azure, Databricks and Snowflake without sending patient data to external AI APIs; Small needs a single GPU with about 16 GB, Nano about 2 GB or a CPU.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">John Snow Labs, 2026-11-23</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The first six items today are about making models think better and improve themselves. This one is about making a model do less. A large class of hospital work needs no generative capability at all: does this note meet trial eligibility, does this text support this diagnosis code, did this de-identified file miss an identifier. What those need is an auditable binary or graded judgment plus a thresholdable probability, not a passage that reads well. Put 0.917 average accuracy, 40 ms latency and $13 per million notes side by side and it is clear why this route is financially hard to argue away. The probability matters more still: with it, a hospital can define exactly which cases must go to a human — a governance interface generative output struggles to provide.</span>
@@ -275,8 +315,7 @@
       <p class="val">
         <span class="en">Every figure is vendor-reported and not independently audited, including the comparison against five general-purpose decision models — the release names none of the five and gives no sample sizes or data sources per task area. Numbers like 0.917 and 0.930 are not labelled as accuracy, F1 or any particular AUC, and do not compare across tasks. The cost estimates rest on an assumption of $1.30 per GPU hour; real cloud or on-premises costs may differ markedly, and they exclude licensing, for which the release lists no price at all. The vendor also confines decision models to "repetitive, structured judgments," saying generative models remain necessary for summarisation, drafting and complex reasoning — so this is a division of labour, not a replacement.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" target="_blank" rel="noopener">John Snow Labs, 2026-11-23</a></p></div>
+    </details>
   </div>
 
   <div class="card">
@@ -287,10 +326,14 @@
     <h3>
       <span class="en">Two technical routes on the RSNA floor: 165 body-shape measurements predicting 13 disease probabilities with no AUC reported, and draft reporting cutting read time 27–31%</span>
     </h3>
+    <p class="takeaway"><span class="en">Two RSNA routes: 165 body measurements predicting 13 diseases with no AUC reported, versus draft reports saving 27–31% of reading time.</span></p>
     <div class="row"><div class="lab"><span class="en-inline">What</span></div>
       <p class="val">
         <span class="en">At the RSNA annual meeting on November 30, neuroradiologist Ayis Pyrros of Duly Health and Care in Illinois <a href="https://gizmodo.com/ai-is-getting-scary-good-at-predicting-disease-risk-from-just-3d-scans-of-your-gut-fat-2000847184" target="_blank" rel="noopener">presented a multi-task neural network</a> taking 165 body-shape measurements — width, depth, circumference and the like — derived from CT-based 3D body-surface models, and outputting 10 CT-derived biomarkers including excess fat and vascular calcification plus 13 disease probabilities covering heart failure, kidney disease, hypertension, all-cause mortality and type 2 diabetes. Training used about 23,500 abdominal CT scans from over 18,700 patients, processed with the University of Wisconsin's OSCAR tools; validation used more than 24,900 independent scans from Stanford's Merlin abdominal CT dataset. A second route at the same meeting sits closer to current purchasing: <a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">STAT's RSNA coverage</a> reports that Radiology Partners' Cognita draft reporting tool improved reading time by 27% on CTs and 31% on X-rays, with 1,400 radiologists using it, while Aidoc's First Read reported, from a retrospective review, that radiologists using it disagreed less on clinically meaningful chest X-ray and CT findings.</span>
       </p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://gizmodo.com/ai-is-getting-scary-good-at-predicting-disease-risk-from-just-3d-scans-of-your-gut-fat-2000847184" target="_blank" rel="noopener">Gizmodo, 2026-12-01</a> · <a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">News Minimalist / STAT, 2026-12-01</a></p></div>
+    <details><summary><span class="en-inline">Why it matters · Discount this ▾</span></summary>
     <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div>
       <p class="val">
         <span class="en">The technical significance of Pyrros's route is treating an already-acquired CT as a data source not yet fully read: beyond its original indication, the same scan yields ten biomarkers and thirteen disease probabilities at close to zero marginal cost. That is the same trend as the two "predict your future risk" clearances in the November 29 edition, with the difference that those hold 510(k)s and this is still a conference abstract. The 27% and 31% figures represent a different pragmatism: they predict nothing, they simply make today's work faster — which happens to be what radiology actually pays for right now. Side by side, the two routes describe the split on the RSNA floor: research is selling prediction, procurement is buying time.</span>
@@ -299,8 +342,7 @@
       <p class="val">
         <span class="en">Pyrros's study reports no AUC or C-index — the coverage says explicitly that no performance figures were given, only that the model is "decent" on type 2 diabetes risk, more accurate in women than men and in younger than older adults (possibly related to 57% of OSCAR patients being female), and weak on arterial calcium and bone density because age predicts those better. This is a conference abstract rather than a peer-reviewed paper, and it has no FDA clearance; the smartphone scanning prototype mentioned in the coverage has not been validated against CT. Cognita's 27%/31% comes with no participant count or methodology for the timing results, and Aidoc's review is retrospective with "disagreed less" never quantified as a percentage. Both are vendor-supplied figures, and the coverage itself notes continuing scepticism about clinical adoption among attendees.</span>
       </p></div>
-    <div class="row"><div class="lab"><span class="en-inline">Source</span></div>
-      <p class="val"><a href="https://gizmodo.com/ai-is-getting-scary-good-at-predicting-disease-risk-from-just-3d-scans-of-your-gut-fat-2000847184" target="_blank" rel="noopener">Gizmodo, 2026-12-01</a> · <a href="https://www.newsminimalist.com/articles/rsna-2026-ai-draft-reporting-boosts-radiology-accuracy-and-speed-99cb38b3" target="_blank" rel="noopener">News Minimalist / STAT, 2026-12-01</a></p></div>
+    </details>
   </div>
 </section>
 
