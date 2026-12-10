@@ -495,6 +495,13 @@ def render(items, lang):
     if lang == "en":
         for old, new in EN_ATTRS:
             src = src.replace(old, new)
+    # 首頁 hero 跟著最新一篇日報的星期走粉彩（淺色/深色見下方 CSS 的
+    # body[data-ci] .hero 規則）。items 已按日期倒序，items[0] 就是最新一篇。
+    if items:
+        newest = items[0]
+        assert src.count("<body>") == 1, "homepage <body> tag not found exactly once"
+        src = src.replace("<body>",
+                          f'<body data-ci="{newest["ci"]}" data-theme="{newest["theme"]}">', 1)
     return src
 
 
@@ -564,6 +571,20 @@ header.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--s
 
 main{max-width:1000px;margin:0 auto;padding:0 20px 90px}
 .hero{padding:46px 0 30px;border-bottom:1px solid var(--border)}
+body[data-ci="0"] .hero{background:#FFE3EA}
+body[data-ci="1"] .hero{background:#FFE9D6}
+body[data-ci="2"] .hero{background:#FFF0C2}
+body[data-ci="3"] .hero{background:#D9EFDF}
+body[data-ci="4"] .hero{background:#DEE9FF}
+body[data-ci="5"] .hero{background:#E3E5FF}
+body[data-ci="6"] .hero{background:#EDDFFF}
+body.dark[data-ci="0"] .hero{background:#54414E}
+body.dark[data-ci="1"] .hero{background:#554742}
+body.dark[data-ci="2"] .hero{background:#544F3C}
+body.dark[data-ci="3"] .hero{background:#3F4F4B}
+body.dark[data-ci="4"] .hero{background:#3F485B}
+body.dark[data-ci="5"] .hero{background:#43475B}
+body.dark[data-ci="6"] .hero{background:#4B445D}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 12px;letter-spacing:-.02em;font-weight:750}
 .tagline{font-size:16px;color:var(--muted);margin:0 0 20px;max-width:60ch}
