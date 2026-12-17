@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>AI &amp; Medical AI Daily · 2026-12-17</title>
+<meta property="og:url" content="https://ai-medical-daily.peteraim.com/en/reports/2026-12-17.html" />
+<link rel="canonical" href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-17.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-12-17.html" />
+<link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-17.html" />
+<link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-12-17.html" />
+<meta name="description" content="ClinicianBench tops out at 47% and 81% of full CT reports carry major errors; the same week, MANTA and Gemini Decision 2 pivot to calibrated probabilities.">
+<meta name="report-date" content="2026-12-17">
+<meta name="report-theme" content="technology">
+<meta name="report-title-zh" content="生成不及格，機率上場">
+<meta name="report-title-en" content="Generation fails; probabilities step in">
+<meta name="report-summary-zh" content="ClinicianBench 最強模型只過 47%、CT 全報告 81% 有重大錯誤；同週 MANTA 與 Gemini Decision 2 改走校準機率，窄而準取代全能生成。">
+<meta name="report-summary-en" content="ClinicianBench tops out at 47% and 81% of full CT reports carry major errors; the same week, MANTA and Gemini Decision 2 pivot to calibrated probabilities.">
+<meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HJLDQZDK5V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HJLDQZDK5V');
+</script>
+<link rel="stylesheet" href="/assets/report.css">
+</head>
+<body data-ci="3" data-theme="technology">
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html" title="Back to all reports" aria-label="Back to all reports"><span>◆</span> <span class="en-inline">AI &amp; Medical AI Daily</span></a>
+    <div class="bar-sp"></div>
+    <a class="gh-star" href="https://github.com/tingwei161803/ai-medical-daily" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star this project on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b id="ghs">–</b></a>
+    <!-- 剛好一組 .seg，建置時整塊會換成指向另一語言網址的真連結 -->
+    <div class="seg">
+      <a href="/reports/2026-12-17.html" hreflang="zh-Hant" lang="zh-Hant" rel="alternate">中文</a>
+      <a class="on" href="/en/reports/2026-12-17.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    </div>
+    <button class="btn" onclick="toggleTheme()"><span id="theme-ic">◐</span></button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="mascot"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mascot"><ellipse cx="50" cy="62" rx="34" ry="30" fill="#A9DDB5"/><line x1="50" y1="34" x2="50" y2="18" stroke="#222222" stroke-width="2.5"/><circle cx="50" cy="14" r="6" fill="#2E6B45"/><circle cx="50" cy="14" r="2.5" fill="#FFFFFF"/><rect x="12" y="50" width="6" height="12" rx="3" fill="#2E6B45"/><rect x="82" y="50" width="6" height="12" rx="3" fill="#2E6B45"/><circle cx="28" cy="76" r="2" fill="#2E6B45"/><circle cx="72" cy="76" r="2" fill="#2E6B45"/><circle cx="38" cy="56" r="4.5" fill="#222222"/><circle cx="62" cy="56" r="4.5" fill="#222222"/><path d="M44 66 Q50 71 56 66" stroke="#222222" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/><ellipse cx="72" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/></svg></div>
+  <p class="mascot-name"><span class="en-inline">Little Robot · Technology</span></p>
+  <div class="kicker"><span class="en-inline">Thursday · Technology Breakthroughs</span></div>
+  <h1>
+        <span class="en">Generation fails; probabilities step in</span></h1>
+  <div class="dateline"><span class="en-inline">Thursday, December 17, 2026 · Covering Dec 14–16 · Taipei time</span></div>
+  <p class="lede">
+        <span class="en">This week’s technical shape is clear: generative models fail complete clinical work — ClinicianBench tops out at 47% (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity News</a>) and 81.4% of full CT reports carry major errors (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>); so architectures are pivoting to decision models that only return probabilities — MANTA at 87.8% on medical decisions with 0.021 calibration error (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>), and Google’s Gemini Decision 2 upgrading the same week (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary coverage</a>). Narrow and accurate is replacing omnicompetent generation.</span></p>
+  <nav class="toc">
+    <a href="#tldr"><span class="en-inline">30-Second Brief</span></a>
+    <a href="#top"><span class="en-inline">Top Stories</span></a>
+    <a href="#product"><span class="en-inline">Product Analysis</span></a>
+    <a href="#company"><span class="en-inline">Companies &amp; Competition</span></a>
+    <a href="#taiwan"><span class="en-inline">Taiwan Angle</span></a>
+    <a href="#reading"><span class="en-inline">Further Reading</span></a>
+    <a href="#refs"><span class="en-inline">References</span></a>
+  </nav>
+</div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title">
+        <span class="en">Three lines first</span></div>
+  <div class="tldr"><ul>
+    <li>
+        <span class="en">Generation fails: ClinicianBench tops out at 47% pass@1 (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>); RadAIBench full CT reports start at 81.4% major errors (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>).</span></li>
+    <li>
+        <span class="en">Probabilities step in: MANTA returns calibrated probabilities with no generated text, 87.8% versus 71.2% (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>); Gemini Decision 2 spans 0–1 and old thresholds need refitting (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary</a>).</span></li>
+    <li>
+        <span class="en">Narrow and deep: RectalFM specialist pretraining lifts staging to 82.5% (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv</a>), ProteinSage writes structure into pretraining (<a href="https://www.nature.com/articles/s42256-026-01344-3" target="_blank" rel="noopener">Nature Machine Intelligence</a>), and Broad’s SCOUT virtual-tissue consortium launches (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>).</span></li>
+  </ul></div>
+</section>
+
+<section id="top">
+  <h2>01 — Top Stories</h2>
+  <div class="sec-title">
+        <span class="en">Seven technology stories: first puncture omnicompetence, then narrow-and-accurate</span></div>
+
+  <div class="card">
+    <div class="tags"><span class="tag hot"><span class="en-inline">Clinical benchmark</span></span><span class="tag">Alterra</span><span class="tag">ClinicianBench</span><span class="tag">12/16</span></div>
+    <h3>
+        <span class="en">ClinicianBench: best model passes only 47%</span></h3>
+    <p class="takeaway">
+        <span class="en">Doing full clinical work inside a simulated EHR, frontier models fail more than half the time — exam scores are not practising medicine.</span></p>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div><p class="val">
+        <span class="en">On December 16 Alterra Labs released ClinicianBench: 100 clinical tasks across 20 specialties, each built on more than 10 years of real de-identified records loaded into a simulated EHR with an image viewer (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity News</a>). With tools, OpenAI GPT-6.3 Astra led at 47% pass@1, ahead of Anthropic Claude Fable 5.2 at 36% and Google Gemini 4 Carbon at 34% (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>; <a href="https://letsdatascience.com/news/alterra-labs-releases-clinicianbench-where-top-model-passes-652e45ba" target="_blank" rel="noopener">summary coverage</a>). Rubrics average 24 weighted criteria, and missing a critical one is an automatic fail (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div><p class="val">
+        <span class="en">The failures are clinical, not technical: missing chart contents, mis-weighing evidence, knowing but not doing, inventing findings, and unfinished work (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>). Examples include clearing a Graves patient for pregnancy with no current TSH in 17 of 20 runs, and keeping a triple-positive antiphospholipid patient on apixaban rather than warfarin in all 30 runs (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>). Computer use was worse still: all 16 models compared in both modes dropped, by 11 points on average (<a href="https://letsdatascience.com/news/alterra-labs-releases-clinicianbench-where-top-model-passes-652e45ba" target="_blank" rel="noopener">summary coverage</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div><p class="val">
+        <span class="en">Alterra built the tasks, wrote the rubrics and ran the evaluation on proprietary data; with 100 tasks in the first release, between-model differences carry real uncertainty (<a href="https://letsdatascience.com/news/alterra-labs-releases-clinicianbench-where-top-model-passes-652e45ba" target="_blank" rel="noopener">summary coverage</a>). The 47% is a strict threshold — score at least 0.75 with no critical miss — not an accuracy rate (<a href="https://letsdatascience.com/news/alterra-labs-releases-clinicianbench-where-top-model-passes-652e45ba" target="_blank" rel="noopener">summary</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div><p class="val"><a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity News, 2026-12-16</a></p></div>
+    <details><summary><span class="en-inline">Read a little more ▾</span></summary><p>
+        <span class="en">Consistency is more unsettling: GPT-6.3 Astra passed all five trials on only 32 of 100 tasks (<a href="https://letsdatascience.com/news/alterra-labs-releases-clinicianbench-where-top-model-passes-652e45ba" target="_blank" rel="noopener">summary coverage</a>). Alterra’s message is not “do not use AI” but find where it works safely and push labs to improve (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>). That is the backdrop to today’s other stories: generative agents cannot yet do the whole job, so others are building decision models that only return probabilities.</span></p></details>
+  </div>
+  <div class="card">
+    <div class="tags"><span class="tag hot"><span class="en-inline">Imaging benchmark</span></span><span class="tag">RadAIBench</span><span class="tag">CT</span><span class="tag">12/15</span></div>
+    <h3>
+        <span class="en">RadAIBench: 81% of full CT reports carry major errors</span></h3>
+    <p class="takeaway">
+        <span class="en">A checklist AUC of 0.86 looks respectable; as full CT reports, only 13 of 70 come back clean.</span></p>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div><p class="val">
+        <span class="en">RadAIBench, built by radiologist Mark Bekhit and updated December 15, covers 356 X-ray, CT and MRI scans and eight frontier and medical AI models (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>). On 70 paired chest and abdominal CTs, the strongest model, GPT-6.3 Astra, produced only 13 full reports free of major clinically actionable errors — an 81.4% major-error rate; Claude Fable 5.2 scored 88.6%, Gemini 4 Neon 92.9% and NVIDIA’s native-3D NV-Reason-CT 95.7% (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>; <a href="https://icreat.ai/ai-news/items/p8v22uxh4444l8bj6vs6l72i2" target="_blank" rel="noopener">summary</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div><p class="val">
+        <span class="en">The gap is the evaluation method: the same model scores 0.860 AUC on a six-finding checklist yet misses 1.4 actionable findings and fabricates 0.9 per full report on average (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>). Clinical concordance ranged only from 2.1 to 2.8 out of 5 (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>). Selling “can write reports” on checklist scores is the bait-and-switch this benchmark exposes.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div><p class="val">
+        <span class="en">Scoring came from an automated clinical judge powered by Claude Opus 5.5, not radiologist-by-radiologist reading; samples are moderate, with slice-gap limitations (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>; <a href="https://icreat.ai/ai-news/items/p8v22uxh4444l8bj6vs6l72i2" target="_blank" rel="noopener">summary</a>). Independent but not peer-reviewed — read the numbers as a warning, not a verdict.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div><p class="val"><a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch, 2026-12-16</a></p></div>
+    <details><summary><span class="en-inline">Read a little more ▾</span></summary><p>
+        <span class="en">Read with ClinicianBench (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>), two independent benchmarks point the same way in one week: models are strong on narrow tasks and weak on complete clinical output. Procurement judged only on AUC and exam scores will systematically underestimate deployment risk.</span></p></details>
+  </div>
+  <div class="card">
+    <div class="tags"><span class="tag hot"><span class="en-inline">Decision model</span></span><span class="tag">MANTA</span><span class="tag">arXiv</span><span class="tag">12/14</span></div>
+    <h3>
+        <span class="en">MANTA: no generated text, only calibrated probabilities</span></h3>
+    <p class="takeaway">
+        <span class="en">A medical decision model at 87.8% versus 71.2% for the best general decision model, with calibration error of just 0.021 — the narrow-and-accurate route.</span></p>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div><p class="val">
+        <span class="en">A December 14 arXiv paper presents MANTA: given a case — text, images or both — with structured questions, it returns a calibrated probability per option in one forward pass, generating no text at all (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv:2612.23439</a>). Trained on 8.5 million decision requests converted from public datasets, it releases open weights for MANTA-27B and MANTA-4B, the latter running on a single 16 GB GPU (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>). On held-out data they answer 87.8% and 87.3% correctly, against 71.2% for the best general decision model, with expected calibration error of 0.021 for MANTA-27B (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div><p class="val">
+        <span class="en">More telling is the agent integration: plugged into ten published agentic medical systems to take over discrete decisions such as tool and final-answer selection, MANTA improved nine without fine-tuning, cutting language-model usage by up to 82% and raising final-answer accuracy by 4 to 37 percentage points (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>). Generative models handle understanding and communication; decision models make the call — division of labour beats omnicompetence.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div><p class="val">
+        <span class="en">This is a preprint, not peer-reviewed; test data are held out from training sources, so cross-hospital generalisation is unproven. The model card states MANTA-27B is a research model, not a medical device, and must not inform patient decisions without independent validation and clinician review (<a href="https://huggingface.co/gevaertlab/MANTA-27B" target="_blank" rel="noopener">Hugging Face model card</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div><p class="val"><a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv, 2026-12-14</a></p></div>
+    <details><summary><span class="en-inline">Read a little more ▾</span></summary><p>
+        <span class="en">Calibration is the core of clinical usability: cases scored 0.7 should be positive about 70% of the time before a hospital can set cost-based thresholds for human review. MANTA’s 0.021 calibration error (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>) matters more than a few accuracy points — if it replicates on external data.</span></p></details>
+  </div>
+  <div class="card">
+    <div class="tags"><span class="tag hot"><span class="en-inline">Decision model</span></span><span class="tag">Google</span><span class="tag">Gemini Decision 2</span><span class="tag">12/15</span></div>
+    <h3>
+        <span class="en">Gemini Decision 2: probabilities no longer clamped</span></h3>
+    <p class="takeaway">
+        <span class="en">Google’s decision model upgrades the same week: full 0–1 probabilities, up to a thousand questions per request, same price — but every old threshold needs refitting.</span></p>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div><p class="val">
+        <span class="en">Google released Gemini Decision 2 on December 15 via the Decisions API: given text, images, audio, video or PDFs plus fixed questions, it returns calibrated probabilities and confidence per option without generating text (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary coverage</a>). One request holds up to 1,000 questions in a 262,144-token context, at 120–170 ms latency, priced unchanged at $0.10 per million input tokens with no output charge (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary</a>). Google reports a score of 79 on the Artificial Analysis Decision Index, tied for first and up 13 points (<a href="https://www.ozercemkelahmet.com/articles/gemini-decision-2-calibrated-decisions-api" target="_blank" rel="noopener">analysis summary</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div><p class="val">
+        <span class="en">Arriving the same week as MANTA is no coincidence: decision models are becoming standard parts beside generative ones (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">MANTA paper</a>). For healthcare the fit is closed questions — triage, document classification, quality checks — where probabilities wire straight into thresholds and human review without parsing free text.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div><p class="val">
+        <span class="en">Migration is not drop-in: yes/no probabilities now span the full 0–1 range instead of 0.01–0.99 and rubric confidence changed meaning, so thresholds must be refit on your own labelled data (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary</a>). The preview guarantees no data residency and lacks customer-managed encryption keys — both blockers before medical data goes live (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary</a>). Google figures here come from secondary summaries, not the primary announcement.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div><p class="val"><a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">彙整報導, 2026-12-16（Google 12/15 釋出）</a></p></div>
+    <details><summary><span class="en-inline">Read a little more ▾</span></summary><p>
+        <span class="en">Calibration claims need home validation: group a few hundred labelled cases and check whether the 0.7 bucket is right about 70% of the time (<a href="https://www.ozercemkelahmet.com/articles/gemini-decision-2-calibrated-decisions-api" target="_blank" rel="noopener">analysis summary</a>). That contrasts with MANTA publishing a 0.021 calibration error (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>) — the open paper gives a number, the commercial API gives a promise; procurement should demand the former.</span></p></details>
+  </div>
+  <div class="card">
+    <div class="tags"><span class="tag hot"><span class="en-inline">Imaging foundation model</span></span><span class="tag">RectalFM</span><span class="tag">MRI</span><span class="tag">12/15</span></div>
+    <h3>
+        <span class="en">RectalFM lifts rectal MRI staging accuracy by 7.4 points</span></h3>
+    <p class="takeaway">
+        <span class="en">Disease-focused pretraining beats generalist foundation models, lifting six radiologists’ mean pathological staging accuracy from 75.1% to 82.5%.</span></p>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div><p class="val">
+        <span class="en">A December 15 arXiv preprint presents RectalFM, a vision–language foundation model pretrained on 21,626 routine rectal MRI examinations and reports, using hierarchical multi-sequence aggregation and random sequence dropout so missing sequences do not break it (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv:2612.23765</a>). Across 1,646 patients in internal, six external and prospective cohorts, the frozen model reached macro AUROCs of 0.775 internally, 0.713 externally and 0.804 prospectively on 13 tumour-characterisation tasks (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv</a>). With its help, six radiologists’ mean pathological staging accuracy rose from 75.1% to 82.5% (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div><p class="val">
+        <span class="en">The message is narrow-and-deep winning again: single-disease pretraining on routine clinical archives beat generalist foundation models and fine-tuned vision transformers (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv</a>). Against RadAIBench’s full-report wreckage (<a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>), usable imaging AI looks like specialist assistance, not generalist ghost-writing.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div><p class="val">
+        <span class="en">A preprint without peer review or regulatory clearance; external AUROC of 0.713 sits well below internal performance, so cross-site drop remains (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv</a>). The staging gain is a reading experiment, not patient-outcome evidence.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div><p class="val"><a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv, 2026-12-15</a></p></div>
+    <details><summary><span class="en-inline">Read a little more ▾</span></summary><p>
+        <span class="en">The same representations improved post-treatment complete-response prediction alongside clinical covariates (AUROC 0.740) and enabled pretreatment recurrence-risk stratification (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv</a>). For Taiwanese hospitals the lesson is to pick one high-volume specialist exam and pretrain on home archives, rather than buying a generalist model and hoping for general use.</span></p></details>
+  </div>
+  <div class="card">
+    <div class="tags"><span class="tag hot"><span class="en-inline">Protein model</span></span><span class="tag">ProteinSage</span><span class="tag">Nature</span><span class="tag">12/16</span></div>
+    <h3>
+        <span class="en">ProteinSage writes structure into pretraining</span></h3>
+    <p class="takeaway">
+        <span class="en">Trained with predicted structure, run on sequence alone — screening 210 million sequences found six wet-lab-validated proteins.</span></p>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div><p class="val">
+        <span class="en">On December 16 Nature Machine Intelligence published ProteinSage: structure-constrained pretraining using AlphaFold Database residue-proximity priors — structure-guided masking plus structural causal learning — while inference needs only the amino-acid sequence (<a href="https://www.nature.com/articles/s42256-026-01344-3" target="_blank" rel="noopener">Nature Machine Intelligence</a>). The authors report competitive or better performance with substantially less training data and compute (<a href="https://ai-news.ikangai.com/story/shen-et-al-present-proteinsage-a-protein-language-model-with-structural-constrai/" target="_blank" rel="noopener">summary coverage</a>). Screening 210,478,083 protein sequences from a metagenomic database, it prioritised six uncharacterised rhodopsin-like candidates, validated in wet-lab experiments as light-driven proton pumps (<a href="https://ai-news.ikangai.com/story/shen-et-al-present-proteinsage-a-protein-language-model-with-structural-constrai/" target="_blank" rel="noopener">summary</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div><p class="val">
+        <span class="en">Another case of writing domain knowledge into the objective rather than feeding more data — kin to MANTA writing decisions into the architecture (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>) and this week’s theme: structural priors beat brute scale. For drug and enzyme discovery, sequence-only inference makes screening at scale far cheaper.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div><p class="val">
+        <span class="en">Code is Apache-2.0 but the 650M weights are CC BY-NC 4.0, restricting commercial use, and the model card warns the output layer may need downstream training (<a href="https://ai-news.ikangai.com/story/shen-et-al-present-proteinsage-a-protein-language-model-with-structural-constrai/" target="_blank" rel="noopener">summary</a>). We could not verify exact data/compute savings from the primary text, so we cite no multiplier.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div><p class="val"><a href="https://www.nature.com/articles/s42256-026-01344-3" target="_blank" rel="noopener">Nature Machine Intelligence, 2026-12-16</a></p></div>
+    <details><summary><span class="en-inline">Read a little more ▾</span></summary><p>
+        <span class="en">Six new proton pumps are discovery evidence, not clinical evidence; the value is proving representations generalise to distant families. Taiwanese biotech teams should check licensing first: non-commercial weights need renegotiation before entering a product pipeline (<a href="https://ai-news.ikangai.com/story/shen-et-al-present-proteinsage-a-protein-language-model-with-structural-constrai/" target="_blank" rel="noopener">summary</a>).</span></p></details>
+  </div>
+  <div class="card">
+    <div class="tags"><span class="tag hot"><span class="en-inline">Virtual tissues</span></span><span class="tag">Broad</span><span class="tag">SCOUT</span><span class="tag">12/16</span></div>
+    <h3>
+        <span class="en">Broad SCOUT: a virtual-tissue consortium launches</span></h3>
+    <p class="takeaway">
+        <span class="en">Four million GPU-hours are committed and the model is promised open — but what launched today is a consortium, not a model.</span></p>
+    <div class="row"><div class="lab"><span class="en-inline">What</span></div><p class="val">
+        <span class="en">On December 16 the Broad Institute’s Eric and Wendy Schmidt Center launched an international consortium to build SCOUT (Spatial Causal OMICS Unified Transformer): a multi-billion-parameter causal foundation model for spatial biology integrating spatial, molecular and perturbational data, trained on millions of tissue images and measurements, and promised openly available (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad Institute</a>). Phase one builds a pathology foundation backbone from millions of digitised slides; phase two adds spatial profiling and perturbation data (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>). The Jen-Hsun and Lori Huang Foundation donated more than four million hours of NVIDIA GPU compute via CoreWeave (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Why it matters</span></div><p class="val">
+        <span class="en">“Causal” is the operative word: not merely classifying tissue but predicting which cellular programs cause disease and how tissue responds to treatment (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>). Its proof-of-concept, TissueFormer, already aligns whole-slide histology with single-cell spatial gene expression (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>). If it works, pathology moves from reading morphology to simulating interventions.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Discount this</span></div><p class="val">
+        <span class="en">Today there is no model, no benchmark and no timeline — only a consortium, partner list and compute donation (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>). “First causal foundation model” is the organiser’s claim; validation awaits the backbone model and external cohorts.</span></p></div>
+    <div class="row"><div class="lab"><span class="en-inline">Source</span></div><p class="val"><a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad Institute, 2026-12-16</a></p></div>
+    <details><summary><span class="en-inline">Read a little more ▾</span></summary><p>
+        <span class="en">Initial clinical and biobank partners span Israel, the UK, Spain and Finland (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>), and the consortium openly recruits institutions with large digitised slide collections. Taiwanese medical centres with digital pathology archives could trade data for a seat — once governance terms are clear.</span></p></details>
+  </div>
+</section>
+
+<section id="product">
+  <h2>02 — Product Analysis</h2>
+  <div class="sec-title">
+        <span class="en">Two decision models contrasted: open weights vs commercial API</span></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>MANTA-27B / MANTA-4B</h3>
+      <p class="sub"><span class="en-inline">Medical decision models · Gevaert Lab (Stanford), open weights</span></p>
+      <p>
+        <span class="en"><strong>Function and position.</strong> Case plus structured questions in, calibrated probability per option out in one forward pass, no generated text; 87.8% for the 27B, 87.3% for the 4B on a single 16 GB GPU (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>). Positioned as a decision layer for agentic systems and cross-modality predictor, not a chatbot.</span></p>
+      <ul class="clean">
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+        <span class="en">: published 0.021 calibration error; improves nine of ten agentic systems and cuts language-model usage by up to 82% (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>).</span></li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+        <span class="en">: preprint tested on held-out training sources; the model card says not a medical device, independent validation required (<a href="https://huggingface.co/gevaertlab/MANTA-27B" target="_blank" rel="noopener">model card</a>).</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Gemini Decision 2</h3>
+      <p class="sub"><span class="en-inline">General decision API · Google</span></p>
+      <p>
+        <span class="en"><strong>Function and position.</strong> Multimodal input plus fixed questions, returning calibrated probabilities and confidence; up to 1,000 questions per request, 120–170 ms latency, $0.10 per million input tokens (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary coverage</a>). Positioned as a judgment component inside software workflows: routing, compliance checks, content scoring.</span></p>
+      <ul class="clean">
+        <li><span class="pro"><span class="en-inline">Strength</span></span>
+        <span class="en">: Decision Index 79, tied first by Google’s account, at the previous price (<a href="https://www.ozercemkelahmet.com/articles/gemini-decision-2-calibrated-decisions-api" target="_blank" rel="noopener">analysis summary</a>).</span></li>
+        <li><span class="con"><span class="en-inline">Concern</span></span>
+        <span class="en">: full-range probabilities invalidate old thresholds; preview lacks data-residency guarantees and customer-managed keys, blocking medical data first (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary</a>).</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <h2>03 — Companies &amp; Competition</h2>
+  <div class="sec-title">
+        <span class="en">Who stands where, on what, against whom</span></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th><span class="en-inline">Body / Company</span></th><th><span class="en-inline">Recent state &amp; numbers</span></th><th><span class="en-inline">Position &amp; moat</span></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Alterra Labs</strong><br><span class="en-inline">Healthcare AI safety evaluation</span></td>
+        <td>
+        <span class="en">ClinicianBench released December 16: 100 tasks, 20 specialties, best model 47% (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>).</span></td>
+        <td>
+        <span class="en">Sells the evidence layer; moat is clinical rubrics and real records, weakness is grading its own homework.</span></td></tr>
+      <tr><td><strong>Google</strong><br><span class="en-inline">General decision API</span></td>
+        <td>
+        <span class="en">Gemini Decision 2 released December 15 at $0.10 per million input tokens, Decision Index 79 (<a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">summary</a>).</span></td>
+        <td>
+        <span class="en">Turns decisions into utilities via distribution and price; weakness is medical compliance — residency and keys — not yet there.</span></td></tr>
+      <tr><td><strong>Gevaert Lab</strong><br><span class="en-inline">Stanford computational medicine</span></td>
+        <td>
+        <span class="en">MANTA open weights 27B/4B at 87.8%/87.3%, calibration error 0.021 (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>).</span></td>
+        <td>
+        <span class="en">Claims the decision-layer standard with medical data and open weights; weakness is no product or regulatory path yet.</span></td></tr>
+      <tr><td><strong>Broad Institute</strong><br><span class="en-inline">Spatial-biology consortium</span></td>
+        <td>
+        <span class="en">SCOUT consortium launched December 16 with over four million donated GPU-hours; model promised open (<a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">Broad</a>).</span></td>
+        <td>
+        <span class="en">Claims the virtual-tissue standard via data consortium and openness; risk is launch without a model.</span></td></tr>
+      <tr><td><strong>Intuitive（直覺）</strong><br><span class="en-inline">da Vinci surgical systems</span></td>
+        <td>
+        <span class="en">Signed an MOU with Taiwan’s health ministry on December 15 to explore sovereign-cloud and digital-surgery cooperation (<a href="https://www.mohw.gov.tw/cp-16-88763-1.html" target="_blank" rel="noopener">MOHW</a>); over 100 Taiwanese hospitals already run da Vinci (<a href="https://www.rti.org.tw/news?uid=3&pid=1057592" target="_blank" rel="noopener">RTI</a>).</span></td>
+        <td>
+        <span class="en">Leverages installed base and surgical data for the digital-surgery platform; sovereign-cloud terms decide whose moat the data becomes.</span></td></tr>
+    </tbody></table></div>
+  <div class="panel"><p>
+        <span class="en"><strong>Today’s competitive shape:</strong> generative models compete on fluency, decision models on trustworthy probabilities, evaluators on exams closest to real clinical work — credibility is the new spec sheet.</span></p></div>
+</section>
+
+<section id="taiwan">
+  <h2>04 — Taiwan Angle</h2>
+  <div class="sec-title">
+        <span class="en">Sovereign-cloud MOU signed; decision models not yet in hospitals</span></div>
+  <div class="panel">
+    <p>
+        <span class="en"><strong>(1) Health ministry × Intuitive: data stays in Taiwan first.</strong> On December 15 the two signed a next-generation digital-health MOU exploring a compliant sovereign cloud, under principles including informed consent and opt-out, raw medical data not leaving Taiwan, and traceable use (<a href="https://www.mohw.gov.tw/cp-16-88763-1.html" target="_blank" rel="noopener">MOHW release</a>). The Economic Daily News quotes information chief Lee Chien-chang that the new da Vinci DV5 offers over 10,000× the previous compute, supporting real-time remote guidance and image annotation (<a href="https://money.udn.com/money/story/11799/9943236" target="_blank" rel="noopener">Economic Daily News</a>) — an official’s quoted figure, not independently verified.</span></p>
+    <p>
+        <span class="en"><strong>(2) This week’s direct homework for Taiwan.</strong> ClinicianBench and RadAIBench show adoption assessment must test complete work and complete reports, not exams and AUC alone (<a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">MedCity</a>; <a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">Chip Dispatch</a>); MANTA’s open weights can run on in-hospital GPUs (the 4B on a single 16 GB card), matching the sovereign-cloud “data does not leave” principle — after calibration is validated on Taiwanese data (<a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arXiv</a>). RectalFM shows specialist pretraining on home archives (<a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arXiv</a>); Taiwanese medical centres’ high-volume exam archives are exactly that asset.</span></p>
+  </div>
+</section>
+
+<section id="reading">
+  <h2>05 — Further Reading</h2>
+  <div class="sec-title">
+        <span class="en">How chosen: four pieces worth ten minutes today</span></div>
+  <ol class="reading">
+    <li><a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">Report: Frontier AI Models Practicing Medicine Fail Most of the Time — MedCity News (2026-12-16)</a><p class="why">
+        <span class="en">The failure cases behind the 47% matter more than the score.</span></p></li>
+    <li><a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">MANTA: Medical Answers, Natively from Text And images — arXiv (2026-12-14)</a><p class="why">
+        <span class="en">The primary decision-model paper; calibration numbers live here.</span></p></li>
+    <li><a href="https://www.nature.com/articles/s42256-026-01344-3" target="_blank" rel="noopener">From implicit learning to explicit structural constraints for efficient protein language modeling — Nature Machine Intelligence (2026-12-16)</a><p class="why">
+        <span class="en">Peer-reviewed evidence that structural priors beat scale.</span></p></li>
+    <li><a href="https://www.mohw.gov.tw/cp-16-88763-1.html" target="_blank" rel="noopener">衛福部啟動次世代數位醫療創新合作 公私協力升級民眾醫療照護 — 衛生福利部 (2026-12-15)</a><p class="why">
+        <span class="en">The sovereign-cloud principles in full — Taiwan’s latest data-governance text.</span></p></li>
+  </ol>
+</section>
+
+<section id="refs">
+  <h2>06 — References</h2>
+  <div class="sec-title">
+        <span class="en">References</span></div>
+  <div class="panel">
+    <ol class="refs">
+      <li>Report: Frontier AI Models Practicing Medicine Fail Most of the Time. <em>MedCity News</em>, 2026-12-16. <a href="https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/" target="_blank" rel="noopener">medcitynews.com</a></li>
+      <li>Alterra Labs Releases ClinicianBench, Where Top Model Passes 47%. <em>LetsDataScience</em>, 2026-12-16. <a href="https://letsdatascience.com/news/alterra-labs-releases-clinicianbench-where-top-model-passes-652e45ba" target="_blank" rel="noopener">letsdatascience.com</a></li>
+      <li>Medical AI Benchmark Reveals CT Report Errors. <em>Chip Dispatch</em>, 2026-12-16. <a href="https://chipdispatch.com/articles/81-4-of-full-ct-reports-carry-major-errors-benchmark-finds" target="_blank" rel="noopener">chipdispatch.com</a></li>
+      <li>10 years after “stop training radiologists”, AI fails 81–93% of full CT reports. <em>iCreat</em>, 2026-12-16. <a href="https://icreat.ai/ai-news/items/p8v22uxh4444l8bj6vs6l72i2" target="_blank" rel="noopener">icreat.ai</a></li>
+      <li>MANTA: Medical Answers, Natively from Text And images. <em>arXiv:2612.23439</em>, 2026-12-14. <a href="https://arxiv.org/abs/2612.23439v1" target="_blank" rel="noopener">arxiv.org</a></li>
+      <li>gevaertlab/MANTA-27B model card. <em>Hugging Face</em>, 2026-12. <a href="https://huggingface.co/gevaertlab/MANTA-27B" target="_blank" rel="noopener">huggingface.co</a></li>
+      <li>Google Releases Gemini Decision 2 for Probability-Based AI Decisions. <em>Blue Boffin</em>, 2026-12-16. <a href="https://www.blueboffin.com/news/google-releases-gemini-decision-2-for-probability-based-ai-decisions" target="_blank" rel="noopener">blueboffin.com</a></li>
+      <li>Gemini Decision 2: API, pricing, latency and thresholds. <em>ozercemkelahmet.com</em>, 2026-12-16. <a href="https://www.ozercemkelahmet.com/articles/gemini-decision-2-calibrated-decisions-api" target="_blank" rel="noopener">ozercemkelahmet.com</a></li>
+      <li>A multi-sequence MRI foundation model for rectal cancer assessment. <em>arXiv:2612.23765</em>, 2026-12-15. <a href="https://arxiv.org/abs/2612.23765v1" target="_blank" rel="noopener">arxiv.org</a></li>
+      <li>From implicit learning to explicit structural constraints for efficient protein language modeling. <em>Nature Machine Intelligence</em>, 2026-12-16. <a href="https://www.nature.com/articles/s42256-026-01344-3" target="_blank" rel="noopener">nature.com</a></li>
+      <li>Shen et al. present ProteinSage, a protein language model with structural constraints. <em>IKANGAI AI News</em>, 2026-12-16. <a href="https://ai-news.ikangai.com/story/shen-et-al-present-proteinsage-a-protein-language-model-with-structural-constrai/" target="_blank" rel="noopener">ai-news.ikangai.com</a></li>
+      <li>New consortium builds next-generation AI models for “virtual tissues”. <em>Broad Institute</em>, 2026-12-16. <a href="https://www.broad.dev/news/new-consortium-builds-next-generation-ai-models-virtual-tissues" target="_blank" rel="noopener">broad.dev</a></li>
+      <li>衛福部啟動次世代數位醫療創新合作 公私協力升級民眾醫療照護. <em>衛生福利部</em>, 2026-12-15. <a href="https://www.mohw.gov.tw/cp-16-88763-1.html" target="_blank" rel="noopener">mohw.gov.tw</a></li>
+      <li>衛福部攜手直覺公司簽署MOU 以主權雲留住AI大腦. <em>經濟日報</em>, 2026-12-16. <a href="https://money.udn.com/money/story/11799/9943236" target="_blank" rel="noopener">money.udn.com</a></li>
+      <li>衛福部推動數位醫療創新 石崇良：盼減輕醫護負擔. <em>中央廣播電臺</em>, 2026-12-15. <a href="https://www.rti.org.tw/news?uid=3&pid=1057592" target="_blank" rel="noopener">rti.org.tw</a></li>
+    </ol>
+    <div class="note">
+        <span class="en"><strong>Editor’s note:</strong> Covering Dec 14–16. MANTA and RectalFM are arXiv preprints without peer review; ClinicianBench is Alterra-built and self-evaluated on proprietary data; RadAIBench uses an automated judge and is not peer-reviewed. Some Gemini Decision 2 and ProteinSage figures come from secondary summaries rather than primary sources, marked in text; the DV5 compute multiplier is an official’s quoted figure, unverified. SCOUT is a consortium launch with no model or benchmark yet. No paywalled content was used.</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <div>
+      <span class="en">AI &amp; Medical AI Daily · Generated automatically by Muse, daily, Taipei time · Today's rotation: Thursday / Technology Breakthroughs<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span>
+    </div>
+    <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"></path></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+  </div>
+</footer>
+</main>
+
+<div class="fabs">
+  <button class="up" id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  <a class="home-fab" href="../index.html" title="Back to all reports" aria-label="Back to all reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg></a>
+</div>
+
+<script>
+/* setLang 只有並排原稿用得到，建置時會自動拆掉，其餘保留。原樣帶上就好。 */
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  document.getElementById('theme-ic').textContent =
+    document.body.classList.contains('dark') ? '◑' : '◐';
+}
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+  document.body.classList.add('dark');
+  document.getElementById('theme-ic').textContent = '◑';
+}
+window.addEventListener('scroll', function(){
+  document.getElementById('up').classList.toggle('show', window.scrollY > 600);
+});
+
+/* GitHub 星星數：無需授權，失敗或被限流時靜默保留佔位符 */
+(function(){
+  var el = document.getElementById('ghs');
+  if (!el || typeof fetch !== 'function') return;
+  fetch('https://api.github.com/repos/tingwei161803/ai-medical-daily', {headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || typeof d.stargazers_count !== 'number') return;
+      var n = d.stargazers_count;
+      el.textContent = n >= 1000 ? (Math.round(n/100)/10) + 'k' : String(n);
+    })
+    .catch(function(){});
+})();
+</script>
+<p class="lang-alt-link" style="text-align:center;padding:12px;"><a href="/reports/2026-12-17.html" hreflang="zh-Hant" rel="alternate" lang="zh-Hant">中文版</a></p>
+</body>
+</html>
