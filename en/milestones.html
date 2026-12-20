@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical AI Progress Map · AI & Medical AI Daily</title>
+<meta name="description" content="Where medical AI stands now — without reading all 127 daily reports.">
+<style>
+:root{--bg:#FBF9F6;--surface:#fff;--surface-2:#F0F2F5;--border:#E2E5EA;--text:#22242a;--muted:#5c636e;--faint:#6b7280;
+--accent:#7A3EA8;--accent-soft:#EDDFFF;--shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05)}
+body.dark{--bg:#14161c;--surface:#1e222a;--surface-2:#262b35;--border:#333a47;--text:#E8EAEE;--muted:#AFB6C0;--faint:#9aa3b2;
+--accent:#D6B2F8;--accent-soft:#3a3350;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+header.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 88%,transparent);
+backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.bar-in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}.bar-sp{flex:1}
+.btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;
+padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:920px;margin:0 auto;padding:0 20px 90px}
+.hero{padding:40px 0 8px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.22;margin:0 0 10px;letter-spacing:-.02em}
+.sub{font-size:17px;color:var(--muted);margin:0 0 6px}
+.updated{font-size:13px;color:var(--faint);margin:0}
+section{padding:36px 0 4px}
+h2{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-title{font-size:clamp(21px,3.4vw,27px);margin:0 0 20px;font-weight:720;line-height:1.3}
+.now{background:var(--accent-soft);border:1px solid var(--border);border-radius:18px;padding:24px}
+.now p{margin:0 0 18px;font-size:16.5px}
+.shifts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shift{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.shift h3{margin:0 0 6px;font-size:15px}
+.shift p{margin:0;font-size:14.5px;color:var(--text)}
+.anchor{margin:16px 0 0;font-size:14.5px;background:var(--surface);border:1px dashed var(--border);
+border-radius:12px;padding:12px 16px}
+.threads{display:grid;gap:14px}
+.thread{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.thread h3{margin:0 0 4px;font-size:16px}
+.thread .flow{font-weight:800;font-size:15px;margin:0 0 6px;color:var(--accent)}
+.thread p{margin:0;font-size:15px;color:var(--muted)}
+.tl{position:relative;margin-left:8px;padding-left:26px;border-left:3px solid var(--border)}
+.era{position:relative;margin-bottom:34px}
+.era::before{content:"";position:absolute;left:-37px;top:6px;width:19px;height:19px;border-radius:50%;
+background:var(--era-dot,#9aa3b2);border:3px solid var(--bg)}
+.era-head{background:var(--era-soft,var(--surface-2));border:1px solid var(--era-border,var(--border));
+border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.era-period{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--era-accent,var(--muted));margin:0 0 4px}
+.era-head h3{margin:0 0 6px;font-size:20px;line-height:1.35}
+.era-head p{margin:0;font-size:15px}
+.ms{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;
+margin-bottom:10px;box-shadow:var(--shadow)}
+.ms .date{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--era-accent,var(--muted));
+background:var(--era-soft,var(--surface-2));border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ms h4{margin:0 0 4px;font-size:16px;line-height:1.45}
+.ms p{margin:0;font-size:14.5px;color:var(--muted)}
+.ms a{color:var(--era-accent,var(--accent));font-weight:700;text-decoration:none;white-space:nowrap}
+.ms a:hover{text-decoration:underline}
+body.dark .ms a{color:var(--era-accent,var(--accent))}
+.era-hist{--era-soft:#EEF0F3;--era-border:#D5DAE1;--era-accent:#475569;--era-dot:#94a3b8}
+body.dark .era-hist{--era-soft:#262b35;--era-border:#3a4250;--era-accent:#C3CAD6;--era-dot:#64748b}
+.era-0{--era-soft:#FFE3EA;--era-border:#F8C6D3;--era-accent:#AD2E4F;--era-dot:#F9A8C0}
+.era-1{--era-soft:#FFE9D6;--era-border:#F9CFAE;--era-accent:#9C4A12;--era-dot:#FDBE93}
+.era-2{--era-soft:#FFF0C2;--era-border:#F5DC90;--era-accent:#8A5A00;--era-dot:#F9DC7A}
+.era-3{--era-soft:#D9EFDF;--era-border:#BCE4C6;--era-accent:#2E6B45;--era-dot:#A9DDB5}
+.era-4{--era-soft:#DEE9FF;--era-border:#C0D2F7;--era-accent:#2F5AA8;--era-dot:#A9C2F2}
+body.dark .era-0{--era-soft:#54414E;--era-border:#745766;--era-accent:#F9A8C0}
+body.dark .era-1{--era-soft:#554742;--era-border:#766055;--era-accent:#FDBE93}
+body.dark .era-2{--era-soft:#544F3C;--era-border:#746B4C;--era-accent:#F9DC7A}
+body.dark .era-3{--era-soft:#3F4F4B;--era-border:#566C62;--era-accent:#A9DDB5}
+body.dark .era-4{--era-soft:#3F485B;--era-border:#566179;--era-accent:#A9C2F2}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-size:13px;color:var(--faint);line-height:1.8}
+footer a{color:var(--accent)}
+@media(max-width:700px){.shifts{grid-template-columns:1fr}main{padding:0 15px 80px}.bar-in{padding:9px 14px;gap:8px}
+.brand{font-size:12.5px}.now{padding:18px}.tl{padding-left:20px}.era::before{left:-31px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="https://ai-medical-daily.peteraim.com/en/">AI & Medical AI Daily</a>
+<div class="bar-sp"></div>
+<a class="btn" href="https://ai-medical-daily.peteraim.com/en/">Home</a>
+<a class="btn" href="../milestones.html">中文</a>
+<button class="btn" onclick="toggleTheme()" aria-label="Toggle theme"><span id="theme-ic">◐</span></button>
+</div></header>
+<main>
+<div class="hero">
+<p class="kicker">Milestones · 2016 — 2026</p>
+<h1>Medical AI Progress Map</h1>
+<p class="sub">Where medical AI stands now — without reading all 127 daily reports.</p>
+<p class="updated">Last updated: 2026-12-20 (127 daily reports, 2026-08-16 to 2026-12-20)</p>
+</div>
+
+<section id="now">
+<h2>Where we are now</h2>
+<p class="sec-title">From “can the model do it?” to “who proves it, who is responsible?”</p>
+<div class="now"><p>As of December 2026, medical AI has finished the “can the model do it?” phase and entered the “who proves it, who is responsible?” phase. Capability is no longer scarce: agents can operate the chart, make calls, and pay, and the model inside an agent has become a swappable option.</p>
+<div class="shifts"><div class="shift"><h3>Money</h3><p>Money no longer flows to models but to distribution, deployment, and verification — the biggest cheques go to whoever gets AI into hospitals and can quantify the savings.</p></div><div class="shift"><h3>Evidence</h3><p>From “1,357 authorized devices, only 3 evaluated on patient outcomes” to verification layers and audit trails (MedLog in Nature) taking centre stage.</p></div><div class="shift"><h3>Responsibility</h3><p>The first federal AI disclosure duty landed on insurers; the week Galleri won approval, the question shifted from “is it accurate?” to “who answers when it goes wrong?”</p></div></div>
+<p class="anchor">One anchor number: FDA's list held 1,614 AI devices through 29 June 2026 (~76% radiology), yet as of September 2026 still no generative-AI/LLM device was authorized — hospitals run LLMs the approval list has never seen.</p>
+</div>
+</section>
+
+<section id="threads">
+<h2>Three threads</h2>
+<p class="sec-title">Money, evidence, responsibility — where each stands</p>
+<div class="threads"><div class="thread"><h3>Where the money goes</h3><p class="flow">Models → distribution → deployment &amp; verification</p><p>Money moved from models to distribution, deployment, and verification: buyers pay for who uses it, not how smart it is.</p></div><div class="thread"><h3>Where the evidence stands</h3><p class="flow">Exam scores → patient outcomes → auditability</p><p>Evidence is moving from exam scores to patient outcomes and auditability, but still trails capability by one step.</p></div><div class="thread"><h3>Who is responsible</h3><p class="flow">Vendor disclaimers → hospitals &amp; insurers → disclosure duties</p><p>Responsibility is shifting from vendor disclaimers toward hospitals, insurers, and disclosure duties.</p></div></div>
+</section>
+
+<section id="journey">
+<h2>The journey</h2>
+<p class="sec-title">A decade on one timeline</p>
+<div class="tl">
+<div class="era era-hist">
+<div class="era-head"><p class="era-period">2016 — Jul 2026 · Before the daily reports</p>
+<h3>From imaging breakthroughs to agents in hospitals</h3><p>Deep learning matched specialists in imaging, LLMs turned the interface into conversation, platforms absorbed AI into the chart, and agents started acting — capability sprinted, evidence and responsibility chased.</p></div>
+<div class="ms"><span class="date">2016-11</span><h4>Deep learning first matches specialists in a top journal</h4><p>Google's JAMA paper reached AUC 0.991 for diabetic retinopathy — imaging became medical AI's first beachhead. <a href="https://cdn.jamanetwork.com/article-minimal/2588763" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2017-01</span><h4>Skin-cancer classification reaches dermatologist level</h4><p>A single CNN matched 21 board-certified dermatologists in Nature, setting the “specialist-level” narrative. <a href="https://pubmed.ncbi.nlm.nih.gov/28117445/" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2017-02</span><h4>Watson exits: a $62M lesson</h4><p>MD Anderson's Watson project cost at least $62M and never treated a patient — integration and data quality were the real bottleneck. <a href="https://www.medscape.com/viewarticle/876070" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2017-11</span><h4>CheXNet beats radiologists on chest X-rays</h4><p>Trained on 112,120 public images, it sparked the radiology-AI gold rush and the “dataset score ≠ clinical value” debate. <a href="https://news.stanford.edu/stories/2017/11/algorithm-outperforms-radiologists-diagnosing-pneumonia" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2018-04</span><h4>FDA authorizes the first autonomous AI diagnostic (IDx-DR)</h4><p>The first AI device allowed to give a screening decision with no clinician interpreting the image. <a href="https://www.prnewswire.com/news-releases/fda-permits-marketing-of-artificial-intelligence-based-device-to-detect-certain-diabetes-related-eye-problems-300628218.html" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2020-12</span><h4>AlphaFold2 cracks the 50-year protein-folding problem</h4><p>Median GDT-TS 92.4 at CASP14, near experimental accuracy — rewriting the starting point of drug discovery. <a href="https://portlandpress.com/biochemj/article-split/478/10/1885/228727/The-breakthrough-in-protein-structure-prediction" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2022-11</span><h4>ChatGPT launches; LLMs enter medical conversation</h4><p>Patients and clinicians started asking it medical questions before regulation or evidence caught up. <a href="https://resources.rework.com/libraries/history-of-ai/history-of-chatgpt" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2023-03</span><h4>GPT-4 clears the USMLE bar</h4><p>A general-purpose model beat the passing score by 20+ points — shifting debate to what exam scores actually prove. <a href="https://huggingface.co/papers/2303.13375" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2023-04</span><h4>Epic × Microsoft puts generative AI inside the EHR</h4><p>Azure OpenAI integration started with auto-drafted patient replies — the battleground moved to who owns the chart entry point. <a href="https://news.microsoft.com/source/2023/04/17/microsoft-and-epic-expand-strategic-collaboration-with-integration-of-azure-openai-service/" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2023-08</span><h4>Med-PaLM in Nature: clinical knowledge becomes measurable</h4><p>First past the MedQA passing line; medical LLMs gained a serious evaluation framework and a shared language for “good.” <a href="https://ideas.repec.org/a/nat/nature/v620y2023i7972d10.1038_s41586-023-06291-2.html" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2024-08</span><h4>EU AI Act enters into force; medical AI is high-risk</h4><p>The first comprehensive AI law put medical AI in the highest risk class; a 2026 amendment pushed device-AI duties to 2 Aug 2028. <a href="https://eucompliance.org/eu-ai-act/timeline" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2024-10</span><h4>AlphaFold wins the Nobel Prize in Chemistry</h4><p>Honoured for predicting ~200 million protein structures — top scientific endorsement anchoring the AI-drug narrative. <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2024-12</span><h4>FDA finalizes PCCP guidance</h4><p>Manufacturers can pre-agree how model updates will be validated — regulation shifts from a frozen model to a controlled evolution path. <a href="https://www.foley.com/insights/publications/2025/01/fda-final-guidance-ai-device-software-predetermined-change-control-plan/" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2025-01</span><h4>FDA lifecycle draft guidance; zero generative-AI devices</h4><p>Over 1,000 AI devices authorized, none using generative AI — hospitals ran LLMs the approval list had never seen. <a href="https://www.dentons.com/en/insights/alerts/2025/february/11/fda-issues-draft-guidance-for-ai-enabled-devices" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2025-05</span><h4>HealthBench: evaluation moves from multiple choice to real conversations</h4><p>5,000 multi-turn conversations with physician-written rubrics; best model 60%, only 32% on Hard. <a href="https://ar5iv.labs.arxiv.org/html/2505.08775" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2025-08</span><h4>Epic builds its own ambient scribe; the platform reclaims the entry point</h4><p>After ambient scribing proved the first killer app, the platform moved in and independent vendors began losing pricing power. <a href="https://www.beckershospitalreview.com/healthcare-information-technology/ehrs/epics-ai-shift-what-health-system-leaders-need-to-know/" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2026-01</span><h4>ChatGPT Health: patients connect their records to a chatbot</h4><p>40M+ people asking health questions daily — medical AI's biggest entry point is consumer-side, not the hospital. <a href="https://www.medicaleconomics.com/view/openai-launches-chatgpt-health-directly-linking-patient-portals-to-the-ai-chatbot" target="_blank" rel="noopener">Source ↗</a></p></div><div class="ms"><span class="date">2026-07</span><h4>Agents leave the pilot and take over phones and workflows</h4><p>WellSpan's voice agent already handled 160,000+ patient calls a month — the question became who supervises it. <a href="https://www.beckershospitalreview.com/healthcare-information-technology/ai/12-health-systems-expanding-their-use-of-agentic-ai/" target="_blank" rel="noopener">Source ↗</a></p></div>
+</div>
+
+      <div class="era era-0">
+        <div class="era-head"><p class="era-period">2026-08 · Daily-report era</p>
+        <h3>Money arrived first; evidence is still on the road</h3><p>Capital and platforms took position while the evidence deficit got its first hard number: 1,357 authorized AI devices, only 3 evaluated on patient outcomes.</p></div>
+        <div class="ms"><span class="date">2026-08-16</span><h4>Money arrived first, evidence still on the road</h4><p>The theme of day one, re-tested for four months. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-08-16.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-08-21</span><h4>Epic week: AI becomes the OS, the FTC knocks</h4><p>The chart platform turned AI into an operating-system layer; regulators followed. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-08-21.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-08-23</span><h4>1,357 to 3: the evidence deficit gets a number</h4><p>Only 3 of 1,357 authorized AI devices were evaluated on patient outcomes. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-08-23.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-08-31</span><h4>Blood-draw robot approved; X-ray AI fast but not more accurate</h4><p>Capability and value coming apart, in miniature. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-08-31.html" target="_blank" rel="noopener">That day's report ↗</a></p></div>
+      </div>
+      <div class="era era-1">
+        <div class="era-head"><p class="era-period">2026-09 · Daily-report era</p>
+        <h3>Money stopped buying models and started buying distribution</h3><p>Deals bought channels, data, and position; Epic built its own AI charting, ambient AI lost pricing power, and regulation moved from accuracy to responsibility.</p></div>
+        <div class="ms"><span class="date">2026-09-05</span><h4>Nvidia buys Hugging Face; the model gateway changes hands</h4><p>$12.93B bought distribution position, not a model. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-05.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-09-12</span><h4>Agents stop demoing and start doing</h4><p>Agents moved from showcases into real workflows. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-12.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-09-18</span><h4>Epic builds its own AI charting; ambient AI loses pricing power</h4><p>Vendor savings claims collided with JAMA's measured numbers. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-18.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-09-30</span><h4>Regulation shifts from accuracy to responsibility</h4><p>The responsibility thread surfaces. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-09-30.html" target="_blank" rel="noopener">That day's report ↗</a></p></div>
+      </div>
+      <div class="era era-2">
+        <div class="era-head"><p class="era-period">2026-10 · Daily-report era</p>
+        <h3>Evaluation itself became the protagonist</h3><p>Capability curves rose while verification curves bent down; public benchmarks overlapped only ~30% with real clinical use.</p></div>
+        <div class="ms"><span class="date">2026-10-03</span><h4>Capability up, verification down</h4><p>Agent runaway incidents quantified the verification gap. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-03.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-10-11</span><h4>The burden of proof moved three times in a week</h4><p>Who must prove AI reliable? Three answers in seven days. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-11.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-10-15</span><h4>This week's protagonist was evaluation itself</h4><p>Public benchmarks overlapped only ~30% with real clinical use. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-15.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-10-20</span><h4>Money flows to whoever can quantify savings</h4><p>Capital started paying only for measurable savings. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-10-20.html" target="_blank" rel="noopener">That day's report ↗</a></p></div>
+      </div>
+      <div class="era era-3">
+        <div class="era-head"><p class="era-period">2026-11 · Daily-report era</p>
+        <h3>Agents got hands and a payment card</h3><p>The week Nvidia changed leadership, agents gained the ability to act and pay; the chart-agent layer went to war, and the field talked about one word: verification.</p></div>
+        <div class="ms"><span class="date">2026-11-14</span><h4>Nvidia changes leadership; agents get hands and a payment card</h4><p>Agents could act and pay; the one auditable benchmark said “not for clinical use.” <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-14.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-11-20</span><h4>The chart-agent layer goes to war</h4><p>Platforms and startups collided over the chart-agent layer. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-20.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-11-28</span><h4>One word this week: verification</h4><p>Without a verification layer, agent speed is attacker speed. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-28.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-11-30</span><h4>RSNA day one: prostate cancer detection up 15.7%</h4><p>A rare positive case for the evidence thread. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-11-30.html" target="_blank" rel="noopener">That day's report ↗</a></p></div>
+      </div>
+      <div class="era era-4">
+        <div class="era-head"><p class="era-period">2026-12 · Daily-report era</p>
+        <h3>Distribution is worth more than the model</h3><p>Agents became the product and models became options; medical AI started keeping audit trails, and approval turned out to be where responsibility begins.</p></div>
+        <div class="ms"><span class="date">2026-12-10</span><h4>Medical AI keeps records: MedLog in Nature</h4><p>Auditability gained a standard shape. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-10.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-12-11</span><h4>Agents are the product, models are options</h4><p>The model inside an agent became a swappable part. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-11.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-12-17</span><h4>Generation flunks; probability takes the stage</h4><p>Calibrated probabilistic models took over where generation failed. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-17.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-12-18</span><h4>Distribution is worth more than the model</h4><p>Competition shifted to channels and workflow ownership. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-18.html" target="_blank" rel="noopener">That day's report ↗</a></p></div><div class="ms"><span class="date">2026-12-20</span><h4>Approved — and responsibility is just beginning</h4><p>Galleri won the first multi-cancer approval; verification and responsibility take over. <a href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-20.html" target="_blank" rel="noopener">That day's report ↗</a></p></div>
+      </div>
+</div>
+</section>
+
+<footer>Historical milestones link to their sources; milestones from Aug 2026 link back to that day's report. Compiled by AI &amp; Medical AI Daily, last updated 2026-12-20. Sourced and checked, but not investment or medical advice.</footer>
+</main>
+<script>
+function toggleTheme(){document.body.classList.toggle('dark');
+var d=document.body.classList.contains('dark');
+document.getElementById('theme-ic').textContent=d?'◑':'◐';
+try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+document.body.classList.add('dark');document.getElementById('theme-ic').textContent='◑';}})();
+</script>
+</body>
+</html>

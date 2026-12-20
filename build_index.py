@@ -563,6 +563,7 @@ header.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--s
 .btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;
   padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .seg{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface-2)}
 .seg a{border:0;background:transparent;color:var(--muted);font-family:inherit;padding:5px 12px;
   font-size:13px;font-weight:600;cursor:pointer;transition:.15s;
@@ -668,6 +669,7 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="bar-in">
     <a class="brand" href="index.html" title="回到日報首頁" aria-label="回到日報首頁 / Back to all reports"><i>◆</i> <span class="zh">AI／醫療AI 日報</span><span class="en">AI &amp; Medical AI Daily</span></a>
     <div class="sp"></div>
+    <a class="btn" href="milestones.html" title="醫療 AI 進展地圖 / Medical AI milestones"><span class="zh">進展地圖</span><span class="en">Milestones</span></a>
     <a class="gh-star" href="https://github.com/tingwei161803/ai-medical-daily" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star this project on GitHub / 在 GitHub 給這個專案一顆星"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b id="ghs">–</b></a>
 __LANGSWITCH__
     <button class="btn" onclick="toggleTheme()"><span id="ti">◐</span></button>
