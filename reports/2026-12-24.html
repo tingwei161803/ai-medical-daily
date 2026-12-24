@@ -9,6 +9,10 @@
 <title>AI／醫療AI 每日新知日報 · 2026-12-24</title>
 <meta property="og:url" content="https://ai-medical-daily.peteraim.com/reports/2026-12-24.html" />
 <link rel="canonical" href="https://ai-medical-daily.peteraim.com/reports/2026-12-24.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://ai-medical-daily.peteraim.com/reports/2026-12-24.html" />
+<link rel="alternate" hreflang="en" href="https://ai-medical-daily.peteraim.com/en/reports/2026-12-24.html" />
+<link rel="alternate" hreflang="x-default" href="https://ai-medical-daily.peteraim.com/reports/2026-12-24.html" />
+<meta name="description" content="Claude 5.6 與 GPT-Ada 把前沿能力再推高，GLM-5.4 與 Mistral 則用開放權重回應；醫療端，RABIT 從病歷推估蛋白質體、IDPFold2 讓蛋白質從靜態結構變成動態影像。">
 <meta name="report-date" content="2026-12-24">
 <meta name="report-theme" content="technology">
 <meta name="report-title-zh" content="模型更強，門檻也更高">
@@ -30,17 +34,17 @@
 </script>
 <link rel="stylesheet" href="/assets/report.css">
 </head>
-<body class="lang-zh">
+<body data-ci="3" data-theme="technology">
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="../index.html" title="回到日報首頁" aria-label="回到日報首頁 / Back to all reports"><span>◆</span> <span class="zh-inline">AI／醫療AI 日報</span><span class="en-inline">AI &amp; Medical AI Daily</span></a>
+    <a class="brand" href="../index.html" title="回到日報首頁" aria-label="回到日報首頁 / Back to all reports"><span>◆</span> <span class="zh-inline">AI／醫療AI 日報</span></a>
     <div class="bar-sp"></div>
     <a class="gh-star" href="https://github.com/tingwei161803/ai-medical-daily" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star this project on GitHub / 在 GitHub 給這個專案一顆星"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b id="ghs">–</b></a>
     <!-- 剛好一組 .seg，建置時整塊會換成指向另一語言網址的真連結 -->
     <div class="seg">
-      <button id="b-zh" class="on" onclick="setLang('zh')">中文</button>
-      <button id="b-en" onclick="setLang('en')">EN</button>
+      <a class="on" href="/reports/2026-12-24.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">中文</a>
+      <a href="/en/reports/2026-12-24.html" hreflang="en" lang="en" rel="alternate">EN</a>
     </div>
     <button class="btn" onclick="toggleTheme()"><span id="theme-ic">◐</span></button>
   </div>
@@ -49,212 +53,212 @@
 <main>
 <div class="hero">
 <div class="mascot"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mascot"><ellipse cx="50" cy="62" rx="34" ry="30" fill="#A9DDB5"/><line x1="50" y1="34" x2="50" y2="18" stroke="#222222" stroke-width="2.5"/><circle cx="50" cy="14" r="6" fill="#2E6B45"/><circle cx="50" cy="14" r="2.5" fill="#FFFFFF"/><rect x="12" y="50" width="6" height="12" rx="3" fill="#2E6B45"/><rect x="82" y="50" width="6" height="12" rx="3" fill="#2E6B45"/><circle cx="28" cy="76" r="2" fill="#2E6B45"/><circle cx="72" cy="76" r="2" fill="#2E6B45"/><circle cx="38" cy="56" r="4.5" fill="#222222"/><circle cx="62" cy="56" r="4.5" fill="#222222"/><path d="M44 66 Q50 71 56 66" stroke="#222222" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/><ellipse cx="72" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/></svg></div>
-<p class="mascot-name"><span class="zh-inline">小機器人 · 技術</span><span class="en-inline">Little Robot · Technology</span></p>
-<div class="kicker"><span class="zh-inline">星期四 · 技術突破</span><span class="en-inline">Thursday · Technology Breakthroughs</span></div>
+<p class="mascot-name"><span class="zh-inline">小機器人 · 技術</span></p>
+<div class="kicker"><span class="zh-inline">星期四 · 技術突破</span></div>
 <h1><span class="zh">模型更強，門檻也更高</span>
-<span class="en">Stronger models, higher gates</span></h1>
-<div class="dateline"><span class="zh-inline">2026 年 12 月 24 日（四）· 涵蓋 12/18–12/23 · 台北時間</span><span class="en-inline">Thursday, December 24, 2026 · Covering Dec 18–23 · Taipei time</span></div>
+</h1>
+<div class="dateline"><span class="zh-inline">2026 年 12 月 24 日（四）· 涵蓋 12/18–12/23 · 台北時間</span></div>
 <p class="lede"><span class="zh">本週技術主線是「門檻」：Claude 5.6 公開同價升級卻加強防護（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>），GPT-Ada 只給受邀夥伴（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>），GLM-5.4 與 Mistral 用開放權重回應（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4</a>；<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）；醫療端則從病歷推估蛋白質體（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>）、讓蛋白質動起來（<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>）。</span>
-<span class="en">This week’s technology story is about gates: Claude 5.6 upgrades publicly at the same price with stronger safeguards (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>), GPT-Ada stays invite-only (<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>), GLM-5.4 and Mistral answer with open weights (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4</a>; <a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>), while medicine infers proteomes from records (<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>) and sets proteins in motion (<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>).</span></p>
+</p>
 <nav class="toc">
-<a href="#tldr"><span class="zh-inline">30 秒重點</span><span class="en-inline">30-Second Brief</span></a>
-<a href="#top"><span class="zh-inline">重點新聞</span><span class="en-inline">Top Stories</span></a>
-<a href="#product"><span class="zh-inline">產品分析</span><span class="en-inline">Product Analysis</span></a>
-<a href="#company"><span class="zh-inline">公司與競爭</span><span class="en-inline">Companies &amp; Competition</span></a>
-<a href="#taiwan"><span class="zh-inline">台灣視角</span><span class="en-inline">Taiwan Angle</span></a>
-<a href="#reading"><span class="zh-inline">延伸閱讀</span><span class="en-inline">Further Reading</span></a>
-<a href="#refs"><span class="zh-inline">參考文獻</span><span class="en-inline">References</span></a>
+<a href="#tldr"><span class="zh-inline">30 秒重點</span></a>
+<a href="#top"><span class="zh-inline">重點新聞</span></a>
+<a href="#product"><span class="zh-inline">產品分析</span></a>
+<a href="#company"><span class="zh-inline">公司與競爭</span></a>
+<a href="#taiwan"><span class="zh-inline">台灣視角</span></a>
+<a href="#reading"><span class="zh-inline">延伸閱讀</span></a>
+<a href="#refs"><span class="zh-inline">參考文獻</span></a>
 </nav>
 </div>
 <section id="tldr"><h2>00 — 30-Second Brief</h2>
 <div class="sec-title"><span class="zh">30 秒先看這三句</span>
-<span class="en">Three lines first</span></div>
+</div>
 <div class="tldr"><ul>
 <li><span class="zh">Claude 5.6 同價升級、Sonnet 成免費預設，但生物等高風險請求更容易被導向舊模型（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
-<span class="en">Claude 5.6 upgrades at the same price with Sonnet as the free default, but high-risk requests such as biology are more often redirected to older models (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>).</span></li>
+</li>
 <li><span class="zh">OpenAI 的 GPT-Ada 與 GPT-6.2 Cyber 都走受邀／分級存取；Z.ai GLM-5.4 與 Mistral Discovery 則押注開放權重（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>；<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4</a>）。</span>
-<span class="en">OpenAI’s GPT-Ada and GPT-6.2 Cyber both use invite-only or tiered access, while Z.ai’s GLM-5.4 and Mistral Discovery bet on open weights (<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>; <a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4</a>).</span></li>
+</li>
 <li><span class="zh">醫療技術往「補上缺的資料」走：RABIT 從病歷推估蛋白質體（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>），IDPFold2 預測蛋白質動態（<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>）。</span>
-<span class="en">Medical technology is filling in missing data: RABIT infers proteomes from records (<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>) and IDPFold2 predicts protein motion (<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>).</span></li>
+</li>
 </ul></div></section>
 <section id="top"><h2>01 — Top Stories</h2>
 <div class="sec-title"><span class="zh">能力往上，存取門檻也往上</span>
-<span class="en">Capability rises, and so do the access gates</span></div>
+</div>
 <div class="card">
-<div class="tags"><span class="tag hot"><span class="zh-inline">前沿模型</span><span class="en-inline">Frontier model</span></span><span class="tag">Anthropic</span><span class="tag">Claude 5.6</span><span class="tag">12/21</span></div>
+<div class="tags"><span class="tag hot"><span class="zh-inline">前沿模型</span></span><span class="tag">Anthropic</span><span class="tag">Claude 5.6</span><span class="tag">12/21</span></div>
 <h3><span class="zh">Claude 5.6 同價升級，Sonnet 成免費預設</span>
-<span class="en">Claude 5.6 upgrades at the same price; Sonnet becomes the free default</span></h3>
+</h3>
 <p class="takeaway"><span class="zh">能力大漲但價格不動，代價是生物、資安、密碼學等高風險請求更容易被導向舊模型（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
-<span class="en">Capability jumps while prices hold; the cost is that high-risk biology, cyber and cryptography requests are more often redirected to older models (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>).</span></p>
-<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div><p class="val"><span class="zh">Anthropic 12 月 21 日推出 Opus 5.6 與 Sonnet 5.6，兩者皆維持前代價格，Sonnet 5.6 成為免費方案預設模型；官方表列 Opus 5.6 在 FrontierCode 2.0 Main 得 57.6%、Terminal-Bench 4.1 得 73.0%，HealthBench Professional 得 76.7%（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic 官方公告</a>）。</span>
-<span class="en">On December 21 Anthropic launched Opus 5.6 and Sonnet 5.6 at predecessor prices, making Sonnet 5.6 the free-plan default; its table puts Opus 5.6 at 57.6% on FrontierCode 2.0 Main, 73.0% on Terminal-Bench 4.1 and 76.7% on HealthBench Professional (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic announcement</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div><p class="val"><span class="zh">這是「同價、更強、但管得更嚴」的典型前沿發布：Anthropic 明說曾延後 Opus 5.6 發布以強化防護，防護涵蓋生物、資安、LLM 預訓練與密碼學，多數情況把請求導向較舊模型（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。對醫療研究者而言，生物類誤擋會直接影響日常使用。</span>
-<span class="en">This is the archetypal frontier release — same price, stronger, more tightly gated: Anthropic says it held back Opus 5.6 to strengthen safeguards covering biology, cybersecurity, LLM pretraining and cryptography, usually redirecting requests to an earlier model (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>). For biomedical researchers, false-positive biology blocks are a daily-use issue, not an abstraction.</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div><p class="val"><span class="zh">基準分數多為廠商自報、最高 effort 設定；Anthropic 自己也註明 RoboDojo Sim 為自家執行、CVE Rediscovery 為關閉防護的內部評估（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
-<span class="en">Most scores are vendor-reported at the highest effort setting; Anthropic itself notes RoboDojo Sim was run in-house and CVE Rediscovery was an internal evaluation with safeguards off (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div><p class="val"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic, 2026-12-21</a></p></div>
-<details><summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary><p><span class="zh">空間能力被用來支撐新的 Claude 3D Builds 與 Claude Duet；官方稱 Sonnet 5.6 在 Claude Code 預設設定下成本約比 Sonnet 5.5 高 10%，因做事更徹底（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。同價不等於同帳單，effort 設定才是變數。</span>
-<span class="en">Spatial skills underpin the new Claude 3D Builds and Claude Duet; Anthropic says Sonnet 5.6 costs about 10% more than Sonnet 5.5 at default settings in Claude Code because it is more thorough (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>). Same price does not mean same bill — effort settings are the variable.</span></p></details>
+</p>
+<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div><p class="val"><span class="zh">Anthropic 12 月 21 日推出 Opus 5.6 與 Sonnet 5.6，兩者皆維持前代價格，Sonnet 5.6 成為免費方案預設模型；官方表列 Opus 5.6 在 FrontierCode 2.0 Main 得 57.6%、Terminal-Bench 4.1 得 73.0%，HealthBench Professional 得 76.7%（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic 官方公告</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div><p class="val"><span class="zh">這是「同價、更強、但管得更嚴」的典型前沿發布：Anthropic 明說曾延後 Opus 5.6 發布以強化防護，防護涵蓋生物、資安、LLM 預訓練與密碼學，多數情況把請求導向較舊模型（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。對醫療研究者而言，生物類誤擋會直接影響日常使用。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div><p class="val"><span class="zh">基準分數多為廠商自報、最高 effort 設定；Anthropic 自己也註明 RoboDojo Sim 為自家執行、CVE Rediscovery 為關閉防護的內部評估（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div><p class="val"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic, 2026-12-21</a></p></div>
+<details><summary><span class="zh-inline">展開看多一點 ▾</span></summary><p><span class="zh">空間能力被用來支撐新的 Claude 3D Builds 與 Claude Duet；官方稱 Sonnet 5.6 在 Claude Code 預設設定下成本約比 Sonnet 5.5 高 10%，因做事更徹底（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。同價不等於同帳單，effort 設定才是變數。</span>
+</p></details>
 </div><div class="card">
-<div class="tags"><span class="tag hot"><span class="zh-inline">前沿模型</span><span class="en-inline">Frontier model</span></span><span class="tag">OpenAI</span><span class="tag">GPT-Ada</span><span class="tag">12/21</span></div>
+<div class="tags"><span class="tag hot"><span class="zh-inline">前沿模型</span></span><span class="tag">OpenAI</span><span class="tag">GPT-Ada</span><span class="tag">12/21</span></div>
 <h3><span class="zh">GPT-Ada 只給受邀夥伴，晶片設計成招牌</span>
-<span class="en">GPT-Ada is invite-only, with chip design as its calling card</span></h3>
+</h3>
 <p class="takeaway"><span class="zh">OpenAI 把最強模型放進 Voyager 受邀計畫，先秀工程能力、暫不公開販售（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>）。</span>
-<span class="en">OpenAI put its strongest model behind the invite-only Voyager program, showing engineering feats before any public sale (<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>).</span></p>
-<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div><p class="val"><span class="zh">OpenAI 12 月 21 日宣布 Voyager 計畫，首個模型 GPT-Ada 只開放給少數夥伴；官方稱其設計的 RISC-V 核心能在模擬中開機 Linux，GPT-Ada agents 讓 GPT-6.3 Astra 在 Codex 的吞吐量提升逾 30%（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI 公告</a>）。二手整理引述的細節是：最高推理下 90% 設計通過三項標準、平均估計吞吐量為參考核心的 5.0 倍（<a href="https://explainx.ai/blog/openai-voyager-gpt-ada-early-access-program-chip-design-december-2026" target="_blank" rel="noopener">explainx.ai 整理</a>）。</span>
-<span class="en">On December 21 OpenAI announced Voyager, with GPT-Ada as its first model for a small group of partners; OpenAI says a GPT-Ada-designed RISC-V core booted Linux in simulation and GPT-Ada agents raised GPT-6.3 Astra throughput in Codex by over 30% (<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI announcement</a>). Secondary coverage adds that at maximum reasoning 90% of designs met all three criteria, averaging an estimated 5.0x the reference core throughput (<a href="https://explainx.ai/blog/openai-voyager-gpt-ada-early-access-program-chip-design-december-2026" target="_blank" rel="noopener">explainx.ai summary</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div><p class="val"><span class="zh">前沿競爭從「誰先公開」變成「誰能被信任先用」：存取資格本身成為產品的一部分。對一般團隊，公開模型與受邀模型之間的能力落差將更難從外部量測。</span>
-<span class="en">Frontier competition shifts from who ships publicly first to who is trusted with early access; eligibility itself becomes part of the product. For ordinary teams, the gap between public and invite-only models becomes harder to measure from outside.</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div><p class="val"><span class="zh">晶片數字來自 OpenAI 自設任務與模擬估計，不是流片實測；5.0 倍等細節經二手整理轉述，應以官方原文為準（<a href="https://explainx.ai/blog/openai-voyager-gpt-ada-early-access-program-chip-design-december-2026" target="_blank" rel="noopener">explainx.ai</a>）。</span>
-<span class="en">The chip figures come from OpenAI-designed tasks and simulation estimates, not fabricated silicon; details such as the 5.0x figure arrive via secondary summaries and should be checked against the original (<a href="https://explainx.ai/blog/openai-voyager-gpt-ada-early-access-program-chip-design-december-2026" target="_blank" rel="noopener">explainx.ai</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div><p class="val"><a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI, 2026-12-21</a></p></div>
-<details><summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary><p><span class="zh">Voyager 的申請資格依組織想解的問題與所需能力而定，不是付費升級就能取得（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>）。這與 Claude 5.6 的公開同價路線形成鮮明對比。</span>
-<span class="en">Voyager access depends on the problems an organization wants to solve and the capabilities it needs; it is not a paid upgrade (<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>). That contrasts sharply with Claude 5.6’s public, same-price route.</span></p></details>
+</p>
+<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div><p class="val"><span class="zh">OpenAI 12 月 21 日宣布 Voyager 計畫，首個模型 GPT-Ada 只開放給少數夥伴；官方稱其設計的 RISC-V 核心能在模擬中開機 Linux，GPT-Ada agents 讓 GPT-6.3 Astra 在 Codex 的吞吐量提升逾 30%（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI 公告</a>）。二手整理引述的細節是：最高推理下 90% 設計通過三項標準、平均估計吞吐量為參考核心的 5.0 倍（<a href="https://explainx.ai/blog/openai-voyager-gpt-ada-early-access-program-chip-design-december-2026" target="_blank" rel="noopener">explainx.ai 整理</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div><p class="val"><span class="zh">前沿競爭從「誰先公開」變成「誰能被信任先用」：存取資格本身成為產品的一部分。對一般團隊，公開模型與受邀模型之間的能力落差將更難從外部量測。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div><p class="val"><span class="zh">晶片數字來自 OpenAI 自設任務與模擬估計，不是流片實測；5.0 倍等細節經二手整理轉述，應以官方原文為準（<a href="https://explainx.ai/blog/openai-voyager-gpt-ada-early-access-program-chip-design-december-2026" target="_blank" rel="noopener">explainx.ai</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div><p class="val"><a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI, 2026-12-21</a></p></div>
+<details><summary><span class="zh-inline">展開看多一點 ▾</span></summary><p><span class="zh">Voyager 的申請資格依組織想解的問題與所需能力而定，不是付費升級就能取得（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>）。這與 Claude 5.6 的公開同價路線形成鮮明對比。</span>
+</p></details>
 </div><div class="card">
-<div class="tags"><span class="tag hot"><span class="zh-inline">開放權重</span><span class="en-inline">Open weights</span></span><span class="tag">Z.ai</span><span class="tag">GLM-5.4</span><span class="tag">12/23</span></div>
+<div class="tags"><span class="tag hot"><span class="zh-inline">開放權重</span></span><span class="tag">Z.ai</span><span class="tag">GLM-5.4</span><span class="tag">12/23</span></div>
 <h3><span class="zh">GLM-5.4 開放 754B 權重，靠迴圈層加深</span>
-<span class="en">GLM-5.4 opens 754B weights, deepened by looped layers</span></h3>
+</h3>
 <p class="takeaway"><span class="zh">78 層實體權重跑出 106 層計算，開放權重陣營把架構創新直接攤在檯面上（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes 整理</a>）。</span>
-<span class="en">78 stored layers run as 106 layers of compute, putting architectural innovation from the open-weights camp on full display (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes summary</a>).</span></p>
-<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div><p class="val"><span class="zh">Z.ai 12 月 23 日在 Hugging Face 公開 GLM-5.4 權重，約 754B 參數、780 GB；中段 28 層跑兩次，前段 26 層與後段 24 層各跑一次，API 價格為每百萬 token 輸入 1.40 美元、輸出 4.40 美元（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）。另一份同日查核指出授權門檻在發布當天由 100 億美元營收下修至 10 億美元，模型即服務業者須先通過 Z.ai 安全審查（<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>）。</span>
-<span class="en">On December 23 Z.ai published GLM-5.4 weights on Hugging Face — about 754B parameters and 780 GB; the middle 28 layers run twice while the 26 prelude and 24 coda layers run once, and API pricing is $1.40 per million input tokens and $4.40 per million output (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>). A same-day check notes the licence threshold was cut from $10 billion to $1 billion in revenue on release day, above which model-as-a-service operators need a Z.ai security review (<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div><p class="val"><span class="zh">Loop Transformer 用重複計算換深度、不換參數量，是「參數競賽」之外的新軸線；但 780 GB 也意味著自架仍是機房級工程，不是筆電玩具。</span>
-<span class="en">The Loop Transformer trades repeated compute for depth without more parameters — a new axis beyond the parameter race. But at 780 GB, self-hosting remains data-centre engineering, not a laptop toy.</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div><p class="val"><span class="zh">「媲美 2T–3T 參數模型」是 Z.ai 自述，尚待獨立基準驗證；授權條款發布當天就改過，商用前必須重讀（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>；<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>）。</span>
-<span class="en">The claim of rivalling 2T–3T parameter models is Z.ai’s own and awaits independent benchmarks; the licence changed on release day, so commercial users must re-read it (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>; <a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div><p class="val"><a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes, 2026-12-23</a></p></div>
-<details><summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary><p><span class="zh">GLM-5.4 思考模式在 API 上無法關閉，Z.ai 自承可能出現過長的「馬拉松思考」迴圈（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）——開放權重讓這類限制能被社群直接檢視與修補。</span>
-<span class="en">Thinking mode cannot be switched off on the GLM-5.4 API, and Z.ai itself flags possible overly long “marathon thinking” loops (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>) — open weights let the community inspect and patch exactly such limits.</span></p></details>
+</p>
+<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div><p class="val"><span class="zh">Z.ai 12 月 23 日在 Hugging Face 公開 GLM-5.4 權重，約 754B 參數、780 GB；中段 28 層跑兩次，前段 26 層與後段 24 層各跑一次，API 價格為每百萬 token 輸入 1.40 美元、輸出 4.40 美元（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）。另一份同日查核指出授權門檻在發布當天由 100 億美元營收下修至 10 億美元，模型即服務業者須先通過 Z.ai 安全審查（<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div><p class="val"><span class="zh">Loop Transformer 用重複計算換深度、不換參數量，是「參數競賽」之外的新軸線；但 780 GB 也意味著自架仍是機房級工程，不是筆電玩具。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div><p class="val"><span class="zh">「媲美 2T–3T 參數模型」是 Z.ai 自述，尚待獨立基準驗證；授權條款發布當天就改過，商用前必須重讀（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>；<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div><p class="val"><a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes, 2026-12-23</a></p></div>
+<details><summary><span class="zh-inline">展開看多一點 ▾</span></summary><p><span class="zh">GLM-5.4 思考模式在 API 上無法關閉，Z.ai 自承可能出現過長的「馬拉松思考」迴圈（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）——開放權重讓這類限制能被社群直接檢視與修補。</span>
+</p></details>
 </div><div class="card">
-<div class="tags"><span class="tag hot"><span class="zh-inline">資安模型</span><span class="en-inline">Cyber model</span></span><span class="tag">OpenAI</span><span class="tag">GPT-6.2 Cyber</span><span class="tag">12/21</span></div>
+<div class="tags"><span class="tag hot"><span class="zh-inline">資安模型</span></span><span class="tag">OpenAI</span><span class="tag">GPT-6.2 Cyber</span><span class="tag">12/21</span></div>
 <h3><span class="zh">GPT-6.2 Cyber 能掃編譯好的韌體</span>
-<span class="en">GPT-6.2 Cyber can scan compiled firmware</span></h3>
+</h3>
 <p class="takeaway"><span class="zh">「掃你出貨的東西」：直接分析二進位與韌體、修補並自我紅隊（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）。</span>
-<span class="en">“Scan what you ship”: analyse binaries and firmware directly, patch them, then red-team the patch (<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>).</span></p>
-<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div><p class="val"><span class="zh">OpenAI 12 月 21 日推出 GPT-6.2 Cyber，只給 Daybreak Red 受審客戶（含 Amazon Bedrock 管道）；官方稱其在 ExploitBench Plus 達成 82.7% 任意程式碼執行，Gemini Titanium 為 63.5%、Mythos 5.2 為 36.5%，且輸出 token 比 Gemini 模型少五倍以上（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI 官方公告</a>）。</span>
-<span class="en">On December 21 OpenAI introduced GPT-6.2 Cyber for vetted Daybreak Red customers only, including via Amazon Bedrock; OpenAI reports 82.7% arbitrary code execution on ExploitBench Plus versus 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, using over five times fewer output tokens than the Gemini model (<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI announcement</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div><p class="val"><span class="zh">醫療器材與醫院設備大量跑著沒有原始碼的韌體，能掃二進位檔的模型對醫材資安是實質能力躍升；但存取門檻意味多數醫院短期內用不到。</span>
-<span class="en">Medical devices and hospital equipment run plenty of firmware without source code, so a model that scans binaries is a real capability jump for device security — yet the access gate means most hospitals will not touch it soon.</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div><p class="val"><span class="zh">82.7% 等數字為 OpenAI 自報評估，未經獨立稽核；官方同時承認加強了帳號安全與濫用監控（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）。</span>
-<span class="en">Figures such as 82.7% are OpenAI-reported evaluations, not independently audited; OpenAI also notes tightened account security and misuse monitoring (<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div><p class="val"><a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI, 2026-12-21</a></p></div>
-<details><summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary><p><span class="zh">Daybreak Blue 同步擴大邀請，讓更多個人與公司以較少拒答測試 GPT-6 Astra 與 GPT-6.1 Sol（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）——分級存取正在變成資安模型的標準發行方式。</span>
-<span class="en">Daybreak Blue invitations also expanded, letting more individuals and companies test GPT-6 Astra and GPT-6.1 Sol with fewer refusals (<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>) — tiered access is becoming the standard release pattern for cyber models.</span></p></details>
+</p>
+<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div><p class="val"><span class="zh">OpenAI 12 月 21 日推出 GPT-6.2 Cyber，只給 Daybreak Red 受審客戶（含 Amazon Bedrock 管道）；官方稱其在 ExploitBench Plus 達成 82.7% 任意程式碼執行，Gemini Titanium 為 63.5%、Mythos 5.2 為 36.5%，且輸出 token 比 Gemini 模型少五倍以上（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI 官方公告</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div><p class="val"><span class="zh">醫療器材與醫院設備大量跑著沒有原始碼的韌體，能掃二進位檔的模型對醫材資安是實質能力躍升；但存取門檻意味多數醫院短期內用不到。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div><p class="val"><span class="zh">82.7% 等數字為 OpenAI 自報評估，未經獨立稽核；官方同時承認加強了帳號安全與濫用監控（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div><p class="val"><a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI, 2026-12-21</a></p></div>
+<details><summary><span class="zh-inline">展開看多一點 ▾</span></summary><p><span class="zh">Daybreak Blue 同步擴大邀請，讓更多個人與公司以較少拒答測試 GPT-6 Astra 與 GPT-6.1 Sol（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）——分級存取正在變成資安模型的標準發行方式。</span>
+</p></details>
 </div><div class="card">
-<div class="tags"><span class="tag hot"><span class="zh-inline">AI for Science</span><span class="en-inline">AI for science</span></span><span class="tag">Mistral</span><span class="tag">Discovery</span><span class="tag">12/22</span></div>
+<div class="tags"><span class="tag hot"><span class="zh-inline">AI for Science</span></span><span class="tag">Mistral</span><span class="tag">Discovery</span><span class="tag">12/22</span></div>
 <h3><span class="zh">Mistral 成立 Discovery，主張開放科學</span>
-<span class="en">Mistral launches Discovery, betting on open science</span></h3>
+</h3>
 <p class="takeaway"><span class="zh">約十二位科學家的團隊，把開放權重、資料集與思考軌跡當成科學主權（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）。</span>
-<span class="en">A team of about a dozen scientists treats open weights, datasets and thinking traces as scientific sovereignty (<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>).</span></p>
-<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div><p class="val"><span class="zh">Mistral 12 月 22 日宣布 Mistral Discovery，團隊已運作數月、約十二位科學家，與 CNRS、INRIA、CERN、ASML、Samsung 合作；官方稱 Mistral 5 Flash 與 Nano 在 CritPt 與 RiemannBench 領先開放權重模型，Flash 在 IMO 2026 得 42/42、成本低於 1 美元，Nano 以約 2 美元跨過 29 分金牌門檻（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral 官方公告</a>）。</span>
-<span class="en">On December 22 Mistral announced Mistral Discovery, a team of about a dozen scientists already operating for months, partnering with CNRS, INRIA, CERN, ASML and Samsung; Mistral says Mistral 5 Flash and Nano lead open-weight models on CritPt and RiemannBench, Flash scored 42/42 at IMO 2026 for under $1, and Nano cleared the 29-point gold threshold for about $2 (<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral announcement</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div><p class="val"><span class="zh">與 GPT-Ada 的受邀制對照，Mistral 把「研究者能否取得工具」本身當成競爭軸線；對台灣學術團隊，開放模型意味著可自架、可重現、可寫進論文方法。</span>
-<span class="en">Against GPT-Ada’s invite-only model, Mistral makes researcher access itself the competitive axis; for Taiwanese academic teams, open models mean self-hosting, reproducibility and methods sections that can actually be written.</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div><p class="val"><span class="zh">IMO 與 Putnam 測驗在沙盒環境、無網路無工具、由獨立前沿模型評分，非官方競賽委員會判定（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）。</span>
-<span class="en">The IMO and Putnam runs were sandboxed with no web or tools and graded by an independent frontier model, not official competition committees (<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div><p class="val"><a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral, 2026-12-22</a></p></div>
-<details><summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary><p><span class="zh">Discovery 的另一條線是物理模擬：與 École Polytechnique 的兩篇預印本提出量子物質的神經網路架構，並與 CERN 簽署意向，擬以數十億次模擬 LHC 碰撞訓練專用模型（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）。</span>
-<span class="en">Discovery’s other line is physical simulation: two preprints with École Polytechnique propose neural architectures for quantum matter, and a statement of intent with CERN aims to train a specialised model on billions of simulated LHC collisions (<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>).</span></p></details>
+</p>
+<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div><p class="val"><span class="zh">Mistral 12 月 22 日宣布 Mistral Discovery，團隊已運作數月、約十二位科學家，與 CNRS、INRIA、CERN、ASML、Samsung 合作；官方稱 Mistral 5 Flash 與 Nano 在 CritPt 與 RiemannBench 領先開放權重模型，Flash 在 IMO 2026 得 42/42、成本低於 1 美元，Nano 以約 2 美元跨過 29 分金牌門檻（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral 官方公告</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div><p class="val"><span class="zh">與 GPT-Ada 的受邀制對照，Mistral 把「研究者能否取得工具」本身當成競爭軸線；對台灣學術團隊，開放模型意味著可自架、可重現、可寫進論文方法。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div><p class="val"><span class="zh">IMO 與 Putnam 測驗在沙盒環境、無網路無工具、由獨立前沿模型評分，非官方競賽委員會判定（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div><p class="val"><a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral, 2026-12-22</a></p></div>
+<details><summary><span class="zh-inline">展開看多一點 ▾</span></summary><p><span class="zh">Discovery 的另一條線是物理模擬：與 École Polytechnique 的兩篇預印本提出量子物質的神經網路架構，並與 CERN 簽署意向，擬以數十億次模擬 LHC 碰撞訓練專用模型（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）。</span>
+</p></details>
 </div><div class="card">
-<div class="tags"><span class="tag hot"><span class="zh-inline">醫療 AI</span><span class="en-inline">Medical AI</span></span><span class="tag">RABIT</span><span class="tag">NIH</span><span class="tag">12/22</span></div>
+<div class="tags"><span class="tag hot"><span class="zh-inline">醫療 AI</span></span><span class="tag">RABIT</span><span class="tag">NIH</span><span class="tag">12/22</span></div>
 <h3><span class="zh">RABIT 從病歷推估蛋白質體，免抽血</span>
-<span class="en">RABIT infers proteomes from records, no blood draw</span></h3>
+</h3>
 <p class="takeaway"><span class="zh">用既有電子病歷估計 2,923 種蛋白質，再拿來預測疾病發生（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>）。</span>
-<span class="en">Estimate 2,923 proteins from existing electronic health records, then predict disease onset (<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>).</span></p>
-<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div><p class="val"><span class="zh">NIH 12 月 22 日報導 Stanford 團隊的 RABIT：以約 53,000 名 UK Biobank 參與者建模，在逾 449,000 人中比純病歷模型更能預測近 14 種疾病發生，並在約一百萬名 Stanford Health Care 病人與另外 218 種疾病上維持效果；論文 11 月 25 日刊於 Science Translational Medicine（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH Research Matters</a>）。</span>
-<span class="en">On December 22 NIH reported Stanford’s RABIT: built on about 53,000 UK Biobank participants, it beat EHR-only models at predicting onset of nearly 14 diseases among more than 449,000 people, holding up in about one million Stanford Health Care patients and across 218 further diseases; the paper appeared November 25 in Science Translational Medicine (<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH Research Matters</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div><p class="val"><span class="zh">蛋白質體量測貴且慢，推估讓分子層級資訊第一次能以族群規模回填進病歷；對健保資料完整的台灣，這條路線的想像空間很大，但推估值不是量測值，臨床決策前仍需驗證。</span>
-<span class="en">Proteomic measurement is expensive and slow; inference lets molecular information backfill records at population scale for the first time. For Taiwan, with comprehensive insurance data, the route is tantalising — but inferred values are not measurements and need validation before clinical use.</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div><p class="val"><span class="zh">NIH 報導為研究摘要，效能數字應回原文核對；模型在 UK Biobank 與 Stanford 驗證，跨族群與跨院所的泛化未在摘要中量化（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>）。</span>
-<span class="en">The NIH piece is a research summary and figures should be checked against the paper; validation was in UK Biobank and Stanford, with cross-population generalisation not quantified in the summary (<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div><p class="val"><a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH, 2026-12-22</a></p></div>
-<details><summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary><p><span class="zh">RABIT 對慢性腎臟病進展、中風與心肌梗塞等心血管事件、晚期肺癌治療反應的預測優於年齡、性別、生活型態等傳統風險因子模型（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>）。</span>
-<span class="en">RABIT beat conventional risk-factor models using age, sex and lifestyle for chronic kidney disease progression, cardiovascular events such as stroke and heart attack, and late-stage lung cancer treatment response (<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>).</span></p></details>
+</p>
+<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div><p class="val"><span class="zh">NIH 12 月 22 日報導 Stanford 團隊的 RABIT：以約 53,000 名 UK Biobank 參與者建模，在逾 449,000 人中比純病歷模型更能預測近 14 種疾病發生，並在約一百萬名 Stanford Health Care 病人與另外 218 種疾病上維持效果；論文 11 月 25 日刊於 Science Translational Medicine（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH Research Matters</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div><p class="val"><span class="zh">蛋白質體量測貴且慢，推估讓分子層級資訊第一次能以族群規模回填進病歷；對健保資料完整的台灣，這條路線的想像空間很大，但推估值不是量測值，臨床決策前仍需驗證。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div><p class="val"><span class="zh">NIH 報導為研究摘要，效能數字應回原文核對；模型在 UK Biobank 與 Stanford 驗證，跨族群與跨院所的泛化未在摘要中量化（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div><p class="val"><a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH, 2026-12-22</a></p></div>
+<details><summary><span class="zh-inline">展開看多一點 ▾</span></summary><p><span class="zh">RABIT 對慢性腎臟病進展、中風與心肌梗塞等心血管事件、晚期肺癌治療反應的預測優於年齡、性別、生活型態等傳統風險因子模型（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>）。</span>
+</p></details>
 </div><div class="card">
-<div class="tags"><span class="tag hot"><span class="zh-inline">蛋白質 AI</span><span class="en-inline">Protein AI</span></span><span class="tag">IDPFold2</span><span class="tag">Nature</span><span class="tag">12/18</span></div>
+<div class="tags"><span class="tag hot"><span class="zh-inline">蛋白質 AI</span></span><span class="tag">IDPFold2</span><span class="tag">Nature</span><span class="tag">12/18</span></div>
 <h3><span class="zh">IDPFold2 把蛋白質結構變成動態影像</span>
-<span class="en">IDPFold2 turns protein structure into motion</span></h3>
+</h3>
 <p class="takeaway"><span class="zh">預測蛋白質如何變形移動，露出短暫出現的結合位點（<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>）。</span>
-<span class="en">Predict how proteins change shape and move, revealing binding sites that appear only briefly (<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>).</span></p>
-<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div><p class="val"><span class="zh">China Daily 12 月 18 日報導上海交通大學團隊在 Nature 發表並開源的 IDPFold2：以 mixture-of-experts 分工處理穩定與柔性區域；團隊設計 60 個 GLP-1 類似物，31 個在實驗室結合力強於 semaglutide，入選候選在小鼠降血糖效果較佳、減重相當、半衰期較長（<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>）。</span>
-<span class="en">On December 18 China Daily reported Shanghai Jiao Tong University’s IDPFold2, published in Nature and open-sourced: a mixture-of-experts design splits stable and flexible regions; of 60 designed GLP-1 analogues, 31 bound more strongly than semaglutide in the lab, and selected candidates lowered glucose more in mice with comparable weight loss and longer half-life (<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div><p class="val"><span class="zh">AlphaFold 世代解決「長什麼樣」，下一代問題是「怎麼動」；短暫結合位點正是許多難成藥靶點的入口，動態預測把藥物設計的搜尋空間打開。</span>
-<span class="en">The AlphaFold generation answered what proteins look like; the next question is how they move. Transient binding sites are the entry point for many hard-to-drug targets, and motion prediction widens the design search space.</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div><p class="val"><span class="zh">證據仍在實驗室結合與小鼠階段，離人體安全與療效很遠；本則依 China Daily 報導，未讀 Nature 全文（<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>）。</span>
-<span class="en">Evidence is still at lab-binding and mouse stage, far from human safety and efficacy; this item follows China Daily’s report, not the full Nature text (<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>).</span></p></div>
-<div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div><p class="val"><a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily, 2026-12-18</a></p></div>
-<details><summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary><p><span class="zh">同一週，David Baker 團隊與 NVIDIA 的 SARP 預印本稱把搜尋增益寫回模型權重後，每 100 個設計的獨特成功酵素數由 11.2 升至 42.2（<a href="https://biofrontierdaily.com/story/sarp-search-augmented-rl-all-atom-protein-design-david-bakers-lab-nvidia.html" target="_blank" rel="noopener">BioFrontier Daily</a>）——蛋白質設計正在同時往「更動態」與「更會搜尋」兩頭走。</span>
-<span class="en">The same week, a SARP preprint from David Baker’s lab and NVIDIA reports baking search gains into model weights, lifting unique successful enzyme designs from 11.2 to 42.2 per 100 designs (<a href="https://biofrontierdaily.com/story/sarp-search-augmented-rl-all-atom-protein-design-david-bakers-lab-nvidia.html" target="_blank" rel="noopener">BioFrontier Daily</a>) — protein design is advancing toward both more motion and better search at once.</span></p></details>
+</p>
+<div class="row"><div class="lab"><span class="zh-inline">發生什麼</span></div><p class="val"><span class="zh">China Daily 12 月 18 日報導上海交通大學團隊在 Nature 發表並開源的 IDPFold2：以 mixture-of-experts 分工處理穩定與柔性區域；團隊設計 60 個 GLP-1 類似物，31 個在實驗室結合力強於 semaglutide，入選候選在小鼠降血糖效果較佳、減重相當、半衰期較長（<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span></div><p class="val"><span class="zh">AlphaFold 世代解決「長什麼樣」，下一代問題是「怎麼動」；短暫結合位點正是許多難成藥靶點的入口，動態預測把藥物設計的搜尋空間打開。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span></div><p class="val"><span class="zh">證據仍在實驗室結合與小鼠階段，離人體安全與療效很遠；本則依 China Daily 報導，未讀 Nature 全文（<a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily</a>）。</span>
+</p></div>
+<div class="row"><div class="lab"><span class="zh-inline">來源</span></div><p class="val"><a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">China Daily, 2026-12-18</a></p></div>
+<details><summary><span class="zh-inline">展開看多一點 ▾</span></summary><p><span class="zh">同一週，David Baker 團隊與 NVIDIA 的 SARP 預印本稱把搜尋增益寫回模型權重後，每 100 個設計的獨特成功酵素數由 11.2 升至 42.2（<a href="https://biofrontierdaily.com/story/sarp-search-augmented-rl-all-atom-protein-design-david-bakers-lab-nvidia.html" target="_blank" rel="noopener">BioFrontier Daily</a>）——蛋白質設計正在同時往「更動態」與「更會搜尋」兩頭走。</span>
+</p></details>
 </div>
 </section>
 <section id="product"><h2>02 — Product Analysis</h2>
 <div class="sec-title"><span class="zh">閉源同價升級，對上開放權重迴圈架構</span>
-<span class="en">Closed same-price upgrade versus open looped architecture</span></div>
+</div>
 <div class="grid2"><div class="panel"><h3>Claude Opus 5.6 / Sonnet 5.6</h3>
-<p class="sub"><span class="zh-inline">同價升級的閉源前沿 · Anthropic（美國）</span><span class="en-inline">Same-price closed frontier · Anthropic (US)</span></p>
+<p class="sub"><span class="zh-inline">同價升級的閉源前沿 · Anthropic（美國）</span></p>
 <p><span class="zh"><strong>功能與定位。</strong>Opus 5.6 主打複雜編碼、分析與設計，Sonnet 5.6 以一半 token 價格承接日常高量工作並成為免費預設（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
-<span class="en"><strong>Function and position.</strong> Opus 5.6 targets complex coding, analysis and design; Sonnet 5.6 takes high-volume everyday work at half the per-token price and becomes the free default (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>).</span></p>
+</p>
 <ul class="clean">
-<li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span><span class="zh">：HealthBench Professional 76.7%（Opus）與 76.1%（Sonnet），在官方表中高於 GPT-6.3 Astra 的 72.0%（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
-<span class="en">: HealthBench Professional 76.7% (Opus) and 76.1% (Sonnet), above GPT-6.3 Astra’s 72.0% in Anthropic’s table (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>).</span></li>
-<li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span><span class="zh">：生物等高風險防護目前偏保守，官方承認可能擋下有價值的工作（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
-<span class="en">: High-risk safeguards such as biology are currently conservative; Anthropic admits they may block valuable work (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>).</span></li>
+<li><span class="pro"><span class="zh-inline">優勢</span></span><span class="zh">：HealthBench Professional 76.7%（Opus）與 76.1%（Sonnet），在官方表中高於 GPT-6.3 Astra 的 72.0%（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
+</li>
+<li><span class="con"><span class="zh-inline">疑慮</span></span><span class="zh">：生物等高風險防護目前偏保守，官方承認可能擋下有價值的工作（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
+</li>
 </ul></div><div class="panel"><h3>GLM-5.4</h3>
-<p class="sub"><span class="zh-inline">開放權重的迴圈架構旗艦 · Z.ai</span><span class="en-inline">Open-weights looped flagship · Z.ai</span></p>
+<p class="sub"><span class="zh-inline">開放權重的迴圈架構旗艦 · Z.ai</span></p>
 <p><span class="zh"><strong>功能與定位。</strong>約 754B 參數、780 GB 權重公開下載，API 每百萬 token 輸入 1.40 美元、輸出 4.40 美元（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）。</span>
-<span class="en"><strong>Function and position.</strong> About 754B parameters with 780 GB of downloadable weights; API at $1.40 per million input tokens and $4.40 per million output (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>).</span></p>
+</p>
 <ul class="clean">
-<li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span><span class="zh">：28 層迴圈兩次讓 78 層權重跑出 106 層計算，架構與授權都可被直接檢視（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）。</span>
-<span class="en">: Looping 28 layers twice makes 78 stored layers run as 106 layers of compute, with architecture and licence open to inspection (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>).</span></li>
-<li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span><span class="zh">：自架需要機房級硬體，且「媲美 2T–3T」尚無獨立驗證（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）。</span>
-<span class="en">: Self-hosting needs data-centre hardware, and the 2T–3T comparison lacks independent verification (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>).</span></li>
+<li><span class="pro"><span class="zh-inline">優勢</span></span><span class="zh">：28 層迴圈兩次讓 78 層權重跑出 106 層計算，架構與授權都可被直接檢視（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）。</span>
+</li>
+<li><span class="con"><span class="zh-inline">疑慮</span></span><span class="zh">：自架需要機房級硬體，且「媲美 2T–3T」尚無獨立驗證（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">Flavio Copes</a>）。</span>
+</li>
 </ul></div></div></section>
 <section id="company"><h2>03 — Companies &amp; Competition</h2>
 <div class="sec-title"><span class="zh">誰站在哪裡、憑什麼、跟誰打</span>
-<span class="en">Who stands where, on what, against whom</span></div>
+</div>
 <div class="tbl-wrap"><table>
-<thead><tr><th><span class="zh-inline">公司</span><span class="en-inline">Company</span></th><th><span class="zh-inline">近況與數字</span><span class="en-inline">Recent state &amp; numbers</span></th><th><span class="zh-inline">競爭定位與護城河</span><span class="en-inline">Position &amp; moat</span></th></tr></thead>
-<tbody><tr><td><strong>Anthropic</strong><br><span class="zh-inline">公開同價、嚴格防護</span><span class="en-inline">Public, same price, strict safeguards</span></td><td><span class="zh">12/21 推出 Claude 5.6 雙模型，Sonnet 成免費預設，Opus 曾延後發布以強化防護（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
-<span class="en">Launched both Claude 5.6 models on Dec 21; Sonnet is the free default and Opus was delayed to strengthen safeguards (<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>).</span></td><td><span class="zh">護城河是公開可用性與安全品牌；弱點是誤擋傷害研究型用戶體驗。</span>
-<span class="en">Moat: public availability and a safety brand. Weakness: false-positive blocks hurt research users.</span></td></tr><tr><td><strong>OpenAI</strong><br><span class="zh-inline">受邀制前沿、分級存取</span><span class="en-inline">Invite-only frontier, tiered access</span></td><td><span class="zh">同日推出 Voyager/GPT-Ada 與 GPT-6.2 Cyber，兩者皆非公開販售（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>；<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）。</span>
-<span class="en">Launched Voyager/GPT-Ada and GPT-6.2 Cyber the same day; neither is publicly sold (<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>; <a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>).</span></td><td><span class="zh">護城河是能力上限與夥伴生態；弱點是外部無法驗證、一般團隊用不到。</span>
-<span class="en">Moat: capability ceiling and partner ecosystem. Weakness: outsiders cannot verify it and ordinary teams cannot use it.</span></td></tr><tr><td><strong>Z.ai</strong><br><span class="zh-inline">開放權重、架構創新</span><span class="en-inline">Open weights, architectural novelty</span></td><td><span class="zh">12/23 公開 GLM-5.4 約 754B 權重，授權門檻當天由 100 億下修至 10 億美元（<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>）。</span>
-<span class="en">Published roughly 754B GLM-5.4 weights on Dec 23; the licence threshold was cut from $10B to $1B the same day (<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>).</span></td><td><span class="zh">護城河是開放與迴圈架構話題性；弱點是自架成本與未驗證的能力宣稱。</span>
-<span class="en">Moat: openness and a novel looped architecture. Weakness: self-hosting cost and unverified capability claims.</span></td></tr><tr><td><strong>Mistral</strong><br><span class="zh-inline">開放科學與主權敘事</span><span class="en-inline">Open science and sovereignty</span></td><td><span class="zh">12/22 成立 Discovery，約十二位科學家，與 CERN 等合作（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）。</span>
-<span class="en">Launched Discovery on Dec 22 with about a dozen scientists and partners including CERN (<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>).</span></td><td><span class="zh">護城河是學術信任與可重現性；弱點是團隊規模與算力遠小於美國前沿實驗室。</span>
-<span class="en">Moat: academic trust and reproducibility. Weakness: team size and compute far below US frontier labs.</span></td></tr></tbody></table></div>
+<thead><tr><th><span class="zh-inline">公司</span></th><th><span class="zh-inline">近況與數字</span></th><th><span class="zh-inline">競爭定位與護城河</span></th></tr></thead>
+<tbody><tr><td><strong>Anthropic</strong><br><span class="zh-inline">公開同價、嚴格防護</span></td><td><span class="zh">12/21 推出 Claude 5.6 雙模型，Sonnet 成免費預設，Opus 曾延後發布以強化防護（<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a>）。</span>
+</td><td><span class="zh">護城河是公開可用性與安全品牌；弱點是誤擋傷害研究型用戶體驗。</span>
+</td></tr><tr><td><strong>OpenAI</strong><br><span class="zh-inline">受邀制前沿、分級存取</span></td><td><span class="zh">同日推出 Voyager/GPT-Ada 與 GPT-6.2 Cyber，兩者皆非公開販售（<a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>；<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）。</span>
+</td><td><span class="zh">護城河是能力上限與夥伴生態；弱點是外部無法驗證、一般團隊用不到。</span>
+</td></tr><tr><td><strong>Z.ai</strong><br><span class="zh-inline">開放權重、架構創新</span></td><td><span class="zh">12/23 公開 GLM-5.4 約 754B 權重，授權門檻當天由 100 億下修至 10 億美元（<a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">GPUJournal</a>）。</span>
+</td><td><span class="zh">護城河是開放與迴圈架構話題性；弱點是自架成本與未驗證的能力宣稱。</span>
+</td></tr><tr><td><strong>Mistral</strong><br><span class="zh-inline">開放科學與主權敘事</span></td><td><span class="zh">12/22 成立 Discovery，約十二位科學家，與 CERN 等合作（<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）。</span>
+</td><td><span class="zh">護城河是學術信任與可重現性；弱點是團隊規模與算力遠小於美國前沿實驗室。</span>
+</td></tr></tbody></table></div>
 <div class="panel"><p><span class="zh"><strong>競爭軸線從能力轉向存取。</strong>公開、受邀、分級、開放——四種發行方式同週並存，誰能用、用什麼條件用，正在和模型多強一樣重要。</span>
-<span class="en"><strong>The competitive axis is shifting from capability to access.</strong> Public, invite-only, tiered and open releases coexisted in one week; who can use a model, and on what terms, now matters as much as how strong it is.</span></p></div>
+</p></div>
 </section>
 <section id="taiwan"><h2>04 — Taiwan Angle</h2>
 <div class="sec-title"><span class="zh">台灣能自己掌握的那一半</span>
-<span class="en">The half Taiwan can control itself</span></div>
+</div>
 <div class="panel">
 <p><span class="zh"><strong>(1) 開放權重是台灣學研與醫院的實作路線。</strong>GLM-5.4 與 Mistral 的開放模型可自架、可重現（<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4</a>；<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>）；台灣本地案例也顯示邊緣運算與 PACS 串接是落地關鍵——助胰見 PANCREASaver 採院內邊緣架構、不上傳雲端，團隊稱特定驗證準確率 96.2%（<a href="https://ai.ettoday.net/news/3283574" target="_blank" rel="noopener">ETtoday</a>）。</span>
-<span class="en"><strong>(1) Open weights are the practical route for Taiwanese research and hospitals.</strong> GLM-5.4 and Mistral models can be self-hosted and reproduced (<a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4</a>; <a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral</a>); local cases likewise show edge computing and PACS integration as the deployment key — PANCREASaver runs on in-hospital edge infrastructure without cloud upload, with 96.2% accuracy in a specific validation per its team (<a href="https://ai.ettoday.net/news/3283574" target="_blank" rel="noopener">ETtoday</a>).</span></p>
+</p>
 <p><span class="zh"><strong>(2) RABIT 路線對健保資料是機會也是治理題。</strong>從病歷推估蛋白質體若能在台灣驗證，族群風險預測的成本結構會改寫（<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>）；但推估值進入臨床或保險決策前，驗證與責任歸屬必須先講清楚。</span>
-<span class="en"><strong>(2) The RABIT route is both opportunity and governance question for insurance data.</strong> If proteome inference from records validates in Taiwan, the cost structure of population risk prediction changes (<a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">NIH</a>); but before inferred values enter clinical or insurance decisions, validation and accountability must be settled.</span></p>
+</p>
 <p><span class="zh"><strong>(3) 醫材韌體資安需要分級存取的在地版本。</strong>GPT-6.2 Cyber 能掃二進位韌體卻只給受審客戶（<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>）；台灣醫材廠與醫院若無法取得同級工具，至少應把韌體掃描能力列入採購與委外檢測規格。</span>
-<span class="en"><strong>(3) Device-firmware security needs a local version of tiered access.</strong> GPT-6.2 Cyber scans binary firmware but only for vetted customers (<a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">OpenAI</a>); if Taiwanese device makers and hospitals cannot obtain equivalent tools, firmware-scanning capability should at least enter procurement and outsourced-testing specifications.</span></p>
+</p>
 </div></section>
 <section id="reading"><h2>05 — Further Reading</h2>
 <div class="sec-title"><span class="zh">先讀原始公告，再讀拆解</span>
-<span class="en">Primary announcements first, then the dissections</span></div>
+</div>
 <ol class="reading"><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Introducing Claude Opus 5.6 and Claude Sonnet 5.6 — Anthropic (2026-12-21)</a><p class="why"><span class="zh">官方基準表與防護設計的第一手說明，讀數字前先讀註腳。</span>
-<span class="en">First-hand benchmarks and safeguard design; read the footnotes before the numbers.</span></p></li><li><a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral Discovery: Open Science Research Team — Mistral (2026-12-22)</a><p class="why"><span class="zh">開放科學路線的完整論述，與受邀制前沿形成對照。</span>
-<span class="en">The full open-science argument, as a counterpoint to invite-only frontier access.</span></p></li><li><a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">Machine learning model improves disease prediction — NIH (2026-12-22)</a><p class="why"><span class="zh">RABIT 的族群規模驗證摘要，醫療 AI 本週最紮實的一則。</span>
-<span class="en">Population-scale validation of RABIT; the week’s most solid medical-AI item.</span></p></li><li><a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4 open weights — Flavio Copes (2026-12-23)</a><p class="why"><span class="zh">從 config.json 拆迴圈層與授權，數字可逐項核對。</span>
-<span class="en">Loop layers and licence dissected from config.json, with checkable numbers.</span></p></li><li><a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">Open-source AI model to boost drug innovation — China Daily (2026-12-18)</a><p class="why"><span class="zh">IDPFold2 動態蛋白質預測與 GLP-1 候選的報導入口。</span>
-<span class="en">Entry point to IDPFold2 motion prediction and its GLP-1 candidates.</span></p></li></ol></section>
+</p></li><li><a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral Discovery: Open Science Research Team — Mistral (2026-12-22)</a><p class="why"><span class="zh">開放科學路線的完整論述，與受邀制前沿形成對照。</span>
+</p></li><li><a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">Machine learning model improves disease prediction — NIH (2026-12-22)</a><p class="why"><span class="zh">RABIT 的族群規模驗證摘要，醫療 AI 本週最紮實的一則。</span>
+</p></li><li><a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">GLM-5.4 open weights — Flavio Copes (2026-12-23)</a><p class="why"><span class="zh">從 config.json 拆迴圈層與授權，數字可逐項核對。</span>
+</p></li><li><a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">Open-source AI model to boost drug innovation — China Daily (2026-12-18)</a><p class="why"><span class="zh">IDPFold2 動態蛋白質預測與 GLP-1 候選的報導入口。</span>
+</p></li></ol></section>
 <section id="refs"><h2>06 — References</h2>
 <div class="sec-title"><span class="zh">參考文獻</span>
-<span class="en">References</span></div>
+</div>
 <div class="panel"><ol class="refs"><li>Introducing Claude Opus 5.6 and Claude Sonnet 5.6. <em>Anthropic</em>, 2026-12-21. <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">www.anthropic.com</a></li><li>Introducing OpenAI Voyager and GPT-Ada. <em>OpenAI</em>, 2026-12-21. <a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">community.openai.com</a></li><li>OpenAI Voyager and GPT-Ada: What Partners Get First. <em>explainx.ai</em>, 2026-12-21. <a href="https://explainx.ai/blog/openai-voyager-gpt-ada-early-access-program-chip-design-december-2026" target="_blank" rel="noopener">explainx.ai</a></li><li>GLM-5.4 open weights: how looped layers work, the license, and hosting. <em>Flavio Copes</em>, 2026-12-23. <a href="https://flaviocopes.com/glm-5-4/" target="_blank" rel="noopener">flaviocopes.com</a></li><li>Z.ai releases GLM-5.4 open weights. <em>GPUJournal</em>, 2026-12-23. <a href="https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23" target="_blank" rel="noopener">gpujournal.ai</a></li><li>Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak. <em>OpenAI</em>, 2026-12-21. <a href="https://openai.com/index/introducing-gpt-6-2-cyber/?ref=testingcatalog.com" target="_blank" rel="noopener">openai.com</a></li><li>Mistral Discovery: Open Science Research Team. <em>Mistral</em>, 2026-12-22. <a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">mistral.ai</a></li><li>Machine learning model improves disease prediction. <em>NIH Research Matters</em>, 2026-12-22. <a href="https://www.nih.gov/our-science/nih-research-matters/machine-learning-model-improves-disease-prediction" target="_blank" rel="noopener">www.nih.gov</a></li><li>Open-source AI model to boost drug innovation. <em>China Daily</em>, 2026-12-18. <a href="https://www.chinadaily.com.cn/a/202612/18/WS6b2491a2e4b03ebf851a30da.html" target="_blank" rel="noopener">www.chinadaily.com.cn</a></li><li>AI走進醫院了！從胰臟癌偵測到仿生機器手臂. <em>ETtoday AI科技</em>, 2026-12-03. <a href="https://ai.ettoday.net/news/3283574" target="_blank" rel="noopener">ai.ettoday.net</a></li></ol>
 <div class="note"><span class="zh"><strong>編輯說明：</strong>Claude 5.6、GPT-6.2 Cyber 與 Mistral 的基準數字多為廠商自報、未經獨立稽核，已在各卡片標明；GPT-Ada 晶片細節與 GLM-5.4 授權數字引自二手整理並附連結；IDPFold2 依 China Daily 報導，未讀 Nature 全文；RABIT 依 NIH 摘要，論文 2026-11-25 刊出、NIH 於 12-22 報導。本期無付費牆來源。</span>
-<span class="en"><strong>Editor’s note:</strong> Benchmark figures for Claude 5.6, GPT-6.2 Cyber and Mistral are largely vendor-reported and unaudited, as flagged in each card; GPT-Ada chip details and GLM-5.4 licence figures come from linked secondary summaries; IDPFold2 follows China Daily rather than the full Nature text; RABIT follows the NIH summary of a paper published 2026-11-25 and reported 12-22. No paywalled sources this issue.</span></div>
+</div>
 </div></section>
 <footer><div class="foot-row"><div><span class="zh">AI／醫療AI 每日新知日報 · 由 Muse 於台北時間每日自動產出 · 本期主題：星期四／技術突破<br>本報告內容經來源查證，但不構成投資或醫療建議。所有數據請以原始出處為準。</span>
-<span class="en">AI &amp; Medical AI Daily · Generated automatically by Muse, daily, Taipei time · Today’s rotation: Thursday / Technology<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span></div>
+</div>
 <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com / 返回 peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"></path></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
 </div></footer>
 </main>
@@ -265,16 +269,6 @@
 
 <script>
 /* setLang 只有並排原稿用得到，建置時會自動拆掉，其餘保留。原樣帶上就好。 */
-function setLang(l){
-  document.body.classList.remove('lang-zh','lang-en');
-  document.body.classList.add('lang-'+l);
-  document.documentElement.lang = (l==='zh') ? 'zh-Hant' : 'en';
-  document.getElementById('b-zh').classList.toggle('on', l==='zh');
-  document.getElementById('b-en').classList.toggle('on', l==='en');
-  document.title = (l==='zh')
-    ? 'AI／醫療AI 每日新知日報 · 2026-12-24'
-    : 'AI & Medical AI Daily · 2026-12-24';
-}
 function toggleTheme(){
   document.body.classList.toggle('dark');
   document.getElementById('theme-ic').textContent =
@@ -302,5 +296,6 @@ window.addEventListener('scroll', function(){
     .catch(function(){});
 })();
 </script>
+<p class="lang-alt-link" style="text-align:center;padding:12px;"><a href="/en/reports/2026-12-24.html" hreflang="en" rel="alternate" lang="en">English version</a></p>
 </body>
 </html>
