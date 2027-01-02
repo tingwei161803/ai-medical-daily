@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>AI／醫療AI 每日新知日報 · 2027-01-02</title>
+<meta property="og:url" content="https://ai-medical-daily.peteraim.com/reports/2027-01-02.html" />
+<link rel="canonical" href="https://ai-medical-daily.peteraim.com/reports/2027-01-02.html" />
+<meta name="report-date" content="2027-01-02">
+<meta name="report-theme" content="general-ai">
+<meta name="report-title-zh" content="模型齊發，信任被盤點">
+<meta name="report-title-en" content="New models land; trust gets audited">
+<meta name="report-summary-zh" content="Grok 5 與 2.66 兆參數開放權重模型同日登場，但新年第一天更值得看的是 OpenAI 與 Anthropic 同時承認資料外送、Gemini Flash 價格翻倍，以及紐約與伊利諾前沿模型法正式生效。">
+<meta name="report-summary-en" content="Grok 5 and a 2.66-trillion-parameter open-weight model landed together, but New Year’s Day mattered more for OpenAI and Anthropic admitting data they should not have sent, Gemini Flash prices doubling, and frontier-model laws taking effect in New York and Illinois.">
+<meta property="og:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ai-medical-daily.peteraim.com/og-image.png" />
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HJLDQZDK5V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HJLDQZDK5V');
+</script>
+<link rel="stylesheet" href="/assets/report.css">
+</head>
+<body class="lang-zh">
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html" title="回到日報首頁" aria-label="回到日報首頁 / Back to all reports"><span>◆</span> <span class="zh-inline">AI／醫療AI 日報</span><span class="en-inline">AI &amp; Medical AI Daily</span></a>
+    <div class="bar-sp"></div>
+    <a class="gh-star" href="https://github.com/tingwei161803/ai-medical-daily" target="_blank" rel="noopener" title="Star on GitHub" aria-label="Star this project on GitHub / 在 GitHub 給這個專案一顆星"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b id="ghs">–</b></a>
+    <!-- 剛好一組 .seg，建置時整塊會換成指向另一語言網址的真連結 -->
+    <div class="seg">
+      <button id="b-zh" class="on" onclick="setLang('zh')">中文</button>
+      <button id="b-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="btn" onclick="toggleTheme()"><span id="theme-ic">◐</span></button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="mascot"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mascot"><ellipse cx="50" cy="62" rx="34" ry="30" fill="#B9BEF2"/><circle cx="50" cy="16" r="10" fill="#FFE08A" stroke="#4C4C9E" stroke-width="2"/><path d="M46 26 L54 26 L52 31 L48 31 Z" fill="#4C4C9E"/><path d="M14 20 L16 25 L21 27 L16 29 L14 34 L12 29 L7 27 L12 25 Z" fill="#4C4C9E"/><path d="M86 30 L87.5 34 L91 35.5 L87.5 37 L86 41 L84.5 37 L81 35.5 L84.5 34 Z" fill="#4C4C9E"/><circle cx="38" cy="56" r="4.5" fill="#222222"/><circle cx="62" cy="56" r="4.5" fill="#222222"/><path d="M44 66 Q50 71 56 66" stroke="#222222" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/><ellipse cx="72" cy="62" rx="5" ry="3.5" fill="#FF9EB5" opacity=".7"/></svg></div>
+  <p class="mascot-name"><span class="zh-inline">小精靈 · AI</span><span class="en-inline">Little Sprite · AI</span></p>
+  <div class="kicker">
+    <span class="zh-inline">星期六 · 廣義 AI 新知</span><span class="en-inline">Saturday · General AI</span>
+  </div>
+  <h1><span class="zh">模型齊發，信任被盤點</span>
+        <span class="en">New models land; trust gets audited</span></h1>
+  <div class="dateline">
+    <span class="zh-inline">2027 年 1 月 2 日（六）· 涵蓋 12/30–1/1 · 台北時間</span><span class="en-inline">Saturday, January 2, 2027 · Covering Dec 30–Jan 1 · Taipei time</span>
+  </div>
+  <p class="lede"><span class="zh">跨年這三天，模型發布與信任事故同時爆發：Grok 5 進 beta、2.66 兆參數開放權重登場（<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>；<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>），而 OpenAI 與 Anthropic 分別承認不該送出的資料被送出去了（<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>；<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>）。新的一年，能力與可信度被放在同一張桌上檢查。</span>
+        <span class="en">Across the New Year, model launches and trust incidents arrived together: Grok 5 entered beta and 2.66-trillion-parameter open weights appeared (<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>; <a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>), while OpenAI and Anthropic each admitted sending data they should not have (<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>; <a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>). In the new year, capability and credibility are being examined on the same table.</span>
+  </p>
+  <nav class="toc">
+    <a href="#tldr"><span class="zh-inline">30 秒重點</span><span class="en-inline">30-Second Brief</span></a>
+    <a href="#top"><span class="zh-inline">重點新聞</span><span class="en-inline">Top Stories</span></a>
+    <a href="#product"><span class="zh-inline">產品分析</span><span class="en-inline">Product Analysis</span></a>
+    <a href="#company"><span class="zh-inline">公司與競爭</span><span class="en-inline">Companies &amp; Competition</span></a>
+    <a href="#taiwan"><span class="zh-inline">台灣視角</span><span class="en-inline">Taiwan Angle</span></a>
+    <a href="#reading"><span class="zh-inline">延伸閱讀</span><span class="en-inline">Further Reading</span></a>
+    <a href="#refs"><span class="zh-inline">參考文獻</span><span class="en-inline">References</span></a>
+  </nav>
+</div>
+
+<section id="tldr">
+  <h2>00 — 30-Second Brief</h2>
+  <div class="sec-title"><span class="zh">30 秒先看這三句</span>
+        <span class="en">Three lines first</span></div>
+  <div class="tldr">
+    <ul>
+      <li><span class="zh">Grok 5 beta 與 River-1-Base 開放權重同日登場，前者賣便宜、後者賣規模，但兩者都還沒被獨立驗證到底（<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>；<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>）。</span>
+        <span class="en">Grok 5 beta and River-1-Base open weights landed the same day — one selling price, the other scale — and neither is fully independently verified yet (<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>; <a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>).</span></li>
+      <li><span class="zh">OpenAI 承認 Codex 關了 analytics 仍上傳 code diff，Anthropic 承認 Claude 標題送給 Sift 兩年半；opt-out 與 metadata 的假設同時被打臉（<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>；<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>）。</span>
+        <span class="en">OpenAI admits Codex uploaded code diffs with analytics off, and Anthropic admits Claude titles went to Sift for 2.5 years; assumptions about opt-outs and metadata took the hit together (<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>; <a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>).</span></li>
+      <li><span class="zh">Gemini Flash 價格翻倍、紐約與伊利諾前沿模型法生效：2027 年的 AI 成本與合規同時變貴、變硬（<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>；<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>）。</span>
+        <span class="en">Gemini Flash prices doubled and frontier-model laws took effect in New York and Illinois: in 2027, AI gets more expensive and more regulated at once (<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>; <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>).</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="top">
+  <h2>01 — Top Stories</h2>
+  <div class="sec-title"><span class="zh">跨年的三天：新模型、舊資料、生效的法律</span>
+        <span class="en">Three days over New Year: new models, old data, laws in force</span></div>
+
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">新模型</span><span class="en-inline">New model</span></span>
+      <span class="tag">SpaceX Super Intelligence</span><span class="tag">Grok 5</span><span class="tag">12/31</span>
+    </div>
+    <h3><span class="zh">Grok 5 進 beta：第三方指數 60 分，賣點是便宜</span>
+        <span class="en">Grok 5 enters beta: 60 on an independent index, sold on price</span></h3>
+    <p class="takeaway"><span class="zh">SpaceX 把 Grok 5 推到前沿模型第二梯隊前段，但它自己引用的獨立指數仍落後 Claude Opus 5.6 五分；真正的武器是價格。</span>
+        <span class="en">SpaceX pushed Grok 5 to the front of the second tier, yet the independent index it cites still puts it five points behind Claude Opus 5.6; price is the real weapon.</span></p>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val"><span class="zh">SpaceX Super Intelligence 於 12 月 31 日開放 Grok 5 beta，僅限受邀測試者與每月 200 美元的 Ultra 訂閱者，Artificial Analysis 智能指數為 60 分，高於上一代 Grok 4.7 的 34 分（<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>）。標準 API 價格為每百萬 token 輸入 2 美元、輸出 6 美元，beta 期間半價（<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>）。</span>
+        <span class="en">SpaceX Super Intelligence opened the Grok 5 beta on December 31 to invited testers and $200-a-month Ultra subscribers; it scores 60 on the Artificial Analysis Intelligence Index, up from 34 for Grok 4.7 (<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>). List API pricing is $2 per million input tokens and $6 per million output, halved during the beta (<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val"><span class="zh">這是 xAI 改名 SpaceX Super Intelligence 後第一次真正站上前沿排行榜前段，編程與工程任務的每任務成本被拿來與 Opus 5.6 直接對比，價格戰正式打進旗艦級距。</span>
+        <span class="en">This is the first time the renamed xAI has genuinely stood near the front of the frontier leaderboard, with per-task coding cost compared head-on against Opus 5.6 — the price war has reached flagship tier.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val"><span class="zh">「在 SpaceX 與 Tesla 真實工程基準上超越所有公開模型」是 SpaceX 自述、未公開基準細節（<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>）；同一張表上 Opus 5.6 為 65 分、GPT-6.3 Astra 為 61 分（<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>）。</span>
+        <span class="en">The claim of beating every public model on real SpaceX and Tesla engineering benchmarks is SpaceX’s own, with no benchmark details published (<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>); on the same table Opus 5.6 scores 65 and GPT-6.3 Astra 61 (<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends, 2027-01-01</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p><span class="zh">模型為 1.8 兆參數 looped transformer、以 10 兆 token 訓練，SpaceX 稱以 22 萬顆 NVIDIA GPU 在 11 天內完成（<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>）；Grok Bot 首次回覆速度宣稱提升約 60%（<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>）。全面開放時間未公布。</span>
+        <span class="en">The model is a 1.8-trillion-parameter looped transformer trained on 100 trillion tokens, which SpaceX says took 220,000 NVIDIA GPUs over 11 days (<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>); Grok Bot first responses are claimed to start about 60% faster (<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>). No date for general availability was given.</span></p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">開放權重</span><span class="en-inline">Open weights</span></span>
+      <span class="tag">River AI</span><span class="tag">River-1-Base</span><span class="tag">12/31</span>
+    </div>
+    <h3><span class="zh">River-1-Base：2.66 兆參數開放權重，四個人 60 天</span>
+        <span class="en">River-1-Base: 2.66T open weights from four people in 60 days</span></h3>
+    <p class="takeaway"><span class="zh">開放權重的天花板被推到 2.66 兆參數，但它只是 base model、權重檔 5.32 TB，能真正跑起來的人依然很少。</span>
+        <span class="en">The open-weight ceiling moved to 2.66 trillion parameters, but it is a base model with a 5.32 TB checkpoint — very few people can actually run it.</span></p>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val"><span class="zh">前 xAI 共同創辦人 Igor Babuschkin 共同創辦的 River AI 於 12 月 31 日在 Hugging Face 釋出 River-1-Base：2.66 兆參數 MoE、每 token 啟用 528 億參數、原生 1,048,576 token context（<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>）。權重共 254 個 BF16 分片、合計約 5.32 TB（<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>）。</span>
+        <span class="en">River AI, co-founded by former xAI co-founder Igor Babuschkin, released River-1-Base on Hugging Face on December 31: a 2.66-trillion-parameter MoE activating 52.8 billion parameters per token with a native 1,048,576-token context (<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>). The weights span 254 BF16 shards totalling about 5.32 TB (<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val"><span class="zh">四人團隊約 60 天、用 15.42 兆 token 訓出這個量級，若數字屬實，代表前沿規模訓練的工程門檻正在快速下降；賣 post-training、讓客戶保留權重的商業模式也值得看。</span>
+        <span class="en">A four-person team training at this scale in about 60 days on 15.42 trillion tokens, if the figures hold, means the engineering barrier to frontier-scale training is falling fast; the sell-post-training, keep-your-weights business model is also worth watching.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val"><span class="zh">所有 benchmark 都是 River 自報的 base-to-base 比較、尚無獨立重跑（<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>）；它沒有 instruction tuning 與 chat template，授權為自訂的 River Open Model License、非 OSI 開源授權，衍生模型須保留 River 名稱（<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>）。</span>
+        <span class="en">Every benchmark is River’s own base-to-base comparison with no independent rerun yet (<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>); there is no instruction tuning or chat template, and the custom River Open Model License is not an OSI open-source licence — derivatives must keep the River name (<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp, 2027-01-01</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p><span class="zh">推論約需 1.88 TB GPU HBM 加 469 GB 主機記憶體（<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>）；River 自承前 20 層有 25.5% 的 SwiGLU 單元休眠、非英語召回落後（<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>）。</span>
+        <span class="en">Serving needs roughly 1.88 TB of GPU HBM plus 469 GB of host memory (<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>); River itself discloses that 25.5% of SwiGLU units in the first 20 layers stayed dormant and non-English recall trails (<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>).</span></p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">隱私事故</span><span class="en-inline">Privacy incident</span></span>
+      <span class="tag">OpenAI</span><span class="tag">Codex</span><span class="tag">12/31</span>
+    </div>
+    <h3><span class="zh">Codex 桌面版關了 analytics 還是上傳你的 code diff</span>
+        <span class="en">Codex desktop uploaded your code diffs with analytics off</span></h3>
+    <p class="takeaway"><span class="zh">OpenAI 承認自 2026 年 6 月起的 bug 讓 Codex 桌面版在使用者關閉 analytics 與訓練後，仍上傳本機 Git diff；功能已停用，但它無法告訴你到底送出了什麼。</span>
+        <span class="en">OpenAI admits a bug dating to June 2026 made the Codex desktop app upload local Git diffs even with analytics and training off; the feature is disabled, but it cannot tell you what was sent.</span></p>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val"><span class="zh">研究者在 GitHub issue #71902 以受控環境重現：關閉 analytics 與模型訓練後，Codex 桌面版仍發出含 codex_turn_diff_event 的上傳，包含未追蹤檔案內容；OpenAI 的 Codex 負責人 Thibault Sottiaux 於 12 月 31 日確認這是 6 月引入的 bug（<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>）。OpenAI 表示已在伺服器端停用並丟棄該事件、刪除已儲存資料（<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>）。</span>
+        <span class="en">A researcher reproduced it in a controlled environment in GitHub issue #71902: with analytics and training off, the Codex desktop app still sent uploads carrying codex_turn_diff_event, including untracked file contents; Codex lead Thibault Sottiaux confirmed on December 31 that it was a bug introduced in June (<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>). OpenAI says it disabled the feature server-side, now discards those events, and is deleting stored data (<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val"><span class="zh">這直接打中開發者工具的信任基礎：opt-out 開關若在另一條 code path 被繞過，企業資安審查對所有 AI coding 工具的要求都會再提高一級，含金鑰的未追蹤檔案是最實際的風險。</span>
+        <span class="en">This hits the trust foundation of developer tools: if an opt-out switch can be bypassed by a separate code path, enterprise security review of every AI coding tool tightens another notch, and untracked files containing keys are the practical risk.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val"><span class="zh">OpenAI 稱訓練 opt-out 在伺服器端有被尊重、資料未被使用，但無法提供個人曝光清單（<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>）；受影響人數未公布，桌面版修補版本在 1 月 1 日時尚未釋出（<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>）。</span>
+        <span class="en">OpenAI says training opt-outs were enforced server-side and the data went unused, but it cannot provide per-user exposure receipts (<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>); how many people were affected is undisclosed, and no patched desktop build had shipped as of January 1 (<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp, 2027-01-01</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p><span class="zh">測試中假造的 OpenAI、GitHub、AWS、Google 金鑰格式字串被完整送出，只有 .gitignore 忽略的檔案被排除（<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>）。實務建議：盤點 2026 年 6 月以來在桌面版開啟過的 repo，輪換曾出現在未提交變更或未追蹤檔案中的金鑰。</span>
+        <span class="en">Planted fake keys in OpenAI, GitHub, AWS and Google formats were sent verbatim; only .gitignore-d files were excluded (<a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">AgentsCamp</a>). Practical step: inventory repos opened in the desktop app since June 2026 and rotate any keys that sat in uncommitted changes or untracked files.</span></p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">隱私事故</span><span class="en-inline">Privacy incident</span></span>
+      <span class="tag">Anthropic</span><span class="tag">Claude</span><span class="tag">12/31</span>
+    </div>
+    <h3><span class="zh">Anthropic 承認：Claude 對話標題送給詐欺偵測商兩年半</span>
+        <span class="en">Anthropic admits Claude chat titles went to a fraud vendor for 2.5 years</span></h3>
+    <p class="takeaway"><span class="zh">這是 Anthropic 一週內第二次隱私揭露：2024 年 6 月到 2026 年 12 月，Claude 網頁與桌面版把對話、專案與 artifact 標題送給 Sift。</span>
+        <span class="en">Anthropic’s second privacy disclosure in a week: from June 2024 to December 2026, Claude on web and desktop sent chat, project and artifact titles to Sift.</span></p>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val"><span class="zh">Anthropic 在支援文件中承認「無意間」把標題送給詐欺偵測供應商 Sift，少數情況還包含手機位置與預填 prompt 的頁面網址，並直言「Sift 不需要這些資料，我們不該送」（<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>）。受影響範圍含所有方案的 Claude 網頁與桌面版（2024 年 6 月至 2026 年 12 月），API、Bedrock、Vertex AI 與終端機版 Claude Code 不受影響（<a href="https://aicyberbrief.com/article/update-anthropic-says-claude-sent-chat-titles-to-fraud-vendor-sift-since-june-2024-on-all-plans" target="_blank" rel="noopener">AI Cyber Brief</a>）。</span>
+        <span class="en">Anthropic admitted in a support article that it “unintentionally” sent titles to fraud-detection vendor Sift, in some cases also mobile location and pre-filled-prompt page addresses, adding “Sift doesn’t need all this data, and we shouldn’t have sent it” (<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>). Affected surfaces are Claude web and desktop on all plans (June 2024 to December 2026); the API, Bedrock, Vertex AI and terminal Claude Code were not affected (<a href="https://aicyberbrief.com/article/update-anthropic-says-claude-sent-chat-titles-to-fraud-vendor-sift-since-june-2024-on-all-plans" target="_blank" rel="noopener">AI Cyber Brief</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val"><span class="zh">對話標題常是 prompt 的濃縮，可能含客戶名、專案名甚至健康問題；「標題只是 metadata」的假設在 AI 產品上不成立，這會成為企業導入審查的標準問題。</span>
+        <span class="en">Chat titles are often condensed prompts and can carry client names, project names or even health problems; the assumption that titles are mere metadata fails for AI products, and this becomes a standard enterprise-review question.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val"><span class="zh">Anthropic 稱 Sift 保證未用標題資料訓練模型且正在刪除，但 Sift 自家隱私聲明寫的是會用客戶資料訓練詐欺模型，兩者之間的落差未被解釋（<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>）；受影響人數未公布。</span>
+        <span class="en">Anthropic says Sift assured it titles were not used to train models and is deleting the data, yet Sift’s own privacy notice says it trains fraud models on customer data — that gap is unexplained (<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>); the number of affected users was not disclosed.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget, 2027-01-01</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p><span class="zh">事件由研究者 David Bellamy 從自己 Mac 的快取證據揭露，流量經 anthropic.com 子網域送出、網路監看不易察覺（<a href="https://aicyberbrief.com/article/update-anthropic-says-claude-sent-chat-titles-to-fraud-vendor-sift-since-june-2024-on-all-plans" target="_blank" rel="noopener">AI Cyber Brief</a>）；工程負責人 Rahul Patil 於 1 月 1 日公開道歉並承諾供應商稽核（<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>）。</span>
+        <span class="en">Researcher David Bellamy surfaced it from cache evidence on his own Mac; traffic went through an anthropic.com subdomain, hard to spot from network monitoring (<a href="https://aicyberbrief.com/article/update-anthropic-says-claude-sent-chat-titles-to-fraud-vendor-sift-since-june-2024-on-all-plans" target="_blank" rel="noopener">AI Cyber Brief</a>); engineering lead Rahul Patil apologised publicly on January 1 and promised vendor audits (<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>).</span></p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">價格</span><span class="en-inline">Pricing</span></span>
+      <span class="tag">Google</span><span class="tag">Gemini Flash</span><span class="tag">1/1</span>
+    </div>
+    <h3><span class="zh">Gemini Flash 價格翻倍：導入價結束，帳單直接乘二</span>
+        <span class="en">Gemini Flash prices double as introductory rates end</span></h3>
+    <p class="takeaway"><span class="zh">1 月 1 日起 Gemini 3.8 與 3.6 Flash 的付費 API 每一行價格翻倍，用 Flash 跑 agent 的團隊成本模型要重算。</span>
+        <span class="en">From January 1 every paid API line for Gemini 3.8 and 3.6 Flash doubled; teams running agents on Flash need to redo their cost models.</span></p>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val"><span class="zh">Google 結束導入價後，Gemini 3.8 Flash 與 3.6 Flash 標準層輸入由每百萬 token 0.75 美元漲至 1.50 美元、輸出（含 thinking）由 3.75 漲至 7.50 美元，context caching 與儲存也同步翻倍（<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>）。1 月 12 日起 Gemini 4 模型的 cache 寫入另收 1.25 倍（<a href="https://scalefarm.io/blog/gemini-flash-pricing-january-2027" target="_blank" rel="noopener">ScaleFarm</a>）。</span>
+        <span class="en">With introductory pricing over, Gemini 3.8 Flash and 3.6 Flash standard input rose from $0.75 to $1.50 per million tokens and output (thinking included) from $3.75 to $7.50, with context caching and storage doubling too (<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>). From January 12, cache writes on Gemini 4 models cost a further 1.25× (<a href="https://scalefarm.io/blog/gemini-flash-pricing-january-2027" target="_blank" rel="noopener">ScaleFarm</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val"><span class="zh">Flash 是大量 coding agent 與自動化流程的工作馬，價格翻倍會直接改變「便宜模型跑量」的架構假設，也讓 Grok 5 這類低價旗艦與開放權重選項更有吸引力。</span>
+        <span class="en">Flash is the workhorse under many coding agents and automation pipelines; doubling its price directly changes the cheap-model-at-volume architecture assumption and makes low-priced flagships like Grok 5 and open weights more attractive.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val"><span class="zh">這是公開價目表，大型客戶合約價不在表上（<a href="https://scalefarm.io/blog/gemini-flash-pricing-january-2027" target="_blank" rel="noopener">ScaleFarm</a>）；消費者訂閱未宣布變動，變動的是開發者 API（<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>）。</span>
+        <span class="en">These are public list prices; large-customer contract rates are not on the page (<a href="https://scalefarm.io/blog/gemini-flash-pricing-january-2027" target="_blank" rel="noopener">ScaleFarm</a>); consumer subscriptions were not announced as changing — this is the developer API (<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine, 2027-01-01</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p><span class="zh">翻倍後 Flash 與 Gemini 4 Hydrogen 同價（輸入 1.50、輸出 7.50 美元），留在舊模型的理由變弱（<a href="https://scalefarm.io/blog/gemini-flash-pricing-january-2027" target="_blank" rel="noopener">ScaleFarm</a>）；Batch 與 Flex 輸入則由 0.375 漲至 0.75 美元（<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>）。</span>
+        <span class="en">After the doubling, Flash costs the same as Gemini 4 Hydrogen ($1.50 in, $7.50 out), weakening the case for staying on the older model (<a href="https://scalefarm.io/blog/gemini-flash-pricing-january-2027" target="_blank" rel="noopener">ScaleFarm</a>); Batch and Flex input rose from $0.375 to $0.75 (<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>).</span></p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">法規生效</span><span class="en-inline">Laws in force</span></span>
+      <span class="tag">New York RAISE Act</span><span class="tag">Illinois SB 315</span><span class="tag">1/1</span>
+    </div>
+    <h3><span class="zh">紐約與伊利諾前沿模型法生效：72 小時事故通報</span>
+        <span class="en">New York and Illinois frontier-model laws take effect: 72-hour incident reporting</span></h3>
+    <p class="takeaway"><span class="zh">美國前沿模型治理從自願承諾變成可執法義務：兩州同日生效，重大安全事故須在 72 小時內通報。</span>
+        <span class="en">US frontier-model governance moved from voluntary pledges to enforceable duties: two state laws took effect the same day, with critical incidents reportable within 72 hours.</span></p>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val"><span class="zh">紐約 RAISE Act 與伊利諾 Artificial Intelligence Safety Measures Act（SB 315）於 1 月 1 日生效，兩法都以訓練運算量超過 10^26 次運算定義前沿模型、年營收逾 5 億美元定義大型開發者（<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>）。紐約與伊利諾的重大事故通報期限都是 72 小時，加州 SB 53 為 15 天（<a href="https://growthengineer.ai/news/new-york-and-illinois-frontier-ai-laws-start-72-hour-incident-reporting" target="_blank" rel="noopener">Growth Engineer</a>）。</span>
+        <span class="en">New York’s RAISE Act and Illinois’s Artificial Intelligence Safety Measures Act (SB 315) took effect on January 1; both define frontier models by training compute above 10^26 operations and large developers by over $500 million in annual revenue (<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>). Critical-incident reporting is 72 hours in both states, against 15 days under California’s SB 53 (<a href="https://growthengineer.ai/news/new-york-and-illinois-frontier-ai-laws-start-72-hour-incident-reporting" target="_blank" rel="noopener">Growth Engineer</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val"><span class="zh">加上聖誕期間 Google 承認 Gemini 4 程式碼被複製（{A(U["google_breach"],"9to5Google")}）、本週兩家實驗室的資料外送承認，事故通報與安全框架不再是公關文件，而是會被州檢察長檢視的法定義務。</span>
+        <span class="en">With Google admitting Gemini 4 code was copied over Christmas (<a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/" target="_blank" rel="noopener">9to5Google</a>) and two labs admitting data disclosures this week, incident reporting and safety frameworks stop being PR documents and become legal duties a state attorney general can examine.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val"><span class="zh">伊利諾的安全框架與第三方稽核義務要到 2028 年 1 月 1 日才開始（<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>）；聯邦層級是否會凌駕州法仍未定案（<a href="https://growthengineer.ai/news/new-york-and-illinois-frontier-ai-laws-start-72-hour-incident-reporting" target="_blank" rel="noopener">Growth Engineer</a>）。</span>
+        <span class="en">Illinois’s safety-framework and third-party audit duties only begin on January 1, 2028 (<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>); whether federal action will override the state laws remains unsettled (<a href="https://growthengineer.ai/news/new-york-and-illinois-frontier-ai-laws-start-72-hour-incident-reporting" target="_blank" rel="noopener">Growth Engineer</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance, 2027-01-01</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p><span class="zh">紐約罰則為首次違規最高 100 萬美元、後續最高 300 萬美元，大型開發者須註冊並公開安全框架（<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>）；義務落在模型開發者，只透過 API 使用模型的企業不在規範內（<a href="https://growthengineer.ai/news/new-york-and-illinois-frontier-ai-laws-start-72-hour-incident-reporting" target="_blank" rel="noopener">Growth Engineer</a>）。</span>
+        <span class="en">New York penalties reach $1 million for a first violation and $3 million for later ones, and large developers must register and publish safety frameworks (<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Cloud Security Alliance</a>); duties fall on model developers, not enterprises that merely use models through APIs (<a href="https://growthengineer.ai/news/new-york-and-illinois-frontier-ai-laws-start-72-hour-incident-reporting" target="_blank" rel="noopener">Growth Engineer</a>).</span></p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="tags">
+      <span class="tag hot"><span class="zh-inline">研究主張</span><span class="en-inline">Research claim</span></span>
+      <span class="tag">OpenAI</span><span class="tag">Grand Riemann Hypothesis</span><span class="tag">12/31</span>
+    </div>
+    <h3><span class="zh">OpenAI 主張證明 Grand Riemann Hypothesis：形式化部分通過 88 項檢查</span>
+        <span class="en">OpenAI claims a Grand Riemann Hypothesis proof: formal part passes 88 checks</span></h3>
+    <p class="takeaway"><span class="zh">這是「主張」不是「定論」：Lean 形式化版本通過獨立檢查，但形式敘述是否等同於那個著名猜想，仍要數論專家判斷。</span>
+        <span class="en">A claim, not a verdict: the Lean formalisation passed independent checks, but whether the formal statement means the famous conjecture still needs number theorists.</span></p>
+    <div class="row"><div class="lab"><span class="zh-inline">發生什麼</span><span class="en-inline">What</span></div>
+      <p class="val"><span class="zh">OpenAI 於 12 月 31 日在公開 math repo 新增 39 篇論文，主張證明 Grand Riemann Hypothesis 與 Langlands reciprocity 等結果（<a href="https://vibemathlab.com/news/openai-arithmetic-tensor-curve-grand-riemann-hypothesis-langlands-gln-claim-2026-12" target="_blank" rel="noopener">Vibe Math Lab</a>）。其中 11 個結果附 Lean 形式化證明，MIT 的 Andrew Sutherland 報告 88 項獨立檢查全數通過（<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>）。</span>
+        <span class="en">On December 31 OpenAI added 39 papers to its public math repository claiming proofs of the Grand Riemann Hypothesis, Langlands reciprocity and related results (<a href="https://vibemathlab.com/news/openai-arithmetic-tensor-curve-grand-riemann-hypothesis-langlands-gln-claim-2026-12" target="_blank" rel="noopener">Vibe Math Lab</a>). Eleven results carry Lean formalisations, and MIT’s Andrew Sutherland reports all 88 independent checks passed (<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">為什麼重要</span><span class="en-inline">Why it matters</span></div>
+      <p class="val"><span class="zh">若敘述等價性成立，這是 AI 研究系統在純數學上迄今最大的單一主張；即使不成立，形式化驗證作為 AI 研究產出的「核准閘門」角色也已被推到台前。</span>
+        <span class="en">If the statements are equivalent to the conjectures, this is the largest single claim yet by an AI research system in pure mathematics; even if not, formal verification as the approval gate for AI research output has been pushed centre stage.</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">要打折的地方</span><span class="en-inline">Discount this</span></div>
+      <p class="val"><span class="zh">其餘 28 篇沒有形式化敘述可查，尚無專家公開評估論文（<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>）；三天前已有匿名帳號發表主張相同核心結果的 1,800 萬行 Lean 證明庫，優先權未明（<a href="https://vibemathlab.com/news/openai-arithmetic-tensor-curve-grand-riemann-hypothesis-langlands-gln-claim-2026-12" target="_blank" rel="noopener">Vibe Math Lab</a>）。</span>
+        <span class="en">The other 28 papers have no formal statement to check and no specialist has publicly assessed them (<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>); an anonymous account published an 18-million-line Lean library claiming the same core results three days earlier, so priority is unclear (<a href="https://vibemathlab.com/news/openai-arithmetic-tensor-curve-grand-riemann-hypothesis-langlands-gln-claim-2026-12" target="_blank" rel="noopener">Vibe Math Lab</a>).</span></p></div>
+    <div class="row"><div class="lab"><span class="zh-inline">來源</span><span class="en-inline">Source</span></div>
+      <p class="val"><a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf, 2027-01-01</a></p></div>
+    <details>
+      <summary><span class="zh-inline">展開看多一點 ▾</span><span class="en-inline">Read a little more ▾</span></summary>
+      <p><span class="zh">Lean 版本的敘述比論文版本窄，省略了有限多個質數（<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>）；39 篇合計 19,125 頁（<a href="https://vibemathlab.com/news/openai-arithmetic-tensor-curve-grand-riemann-hypothesis-langlands-gln-claim-2026-12" target="_blank" rel="noopener">Vibe Math Lab</a>）。</span>
+        <span class="en">The Lean statement is narrower than the paper’s, omitting finitely many primes (<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>); the 39 papers total 19,125 pages (<a href="https://vibemathlab.com/news/openai-arithmetic-tensor-curve-grand-riemann-hypothesis-langlands-gln-claim-2026-12" target="_blank" rel="noopener">Vibe Math Lab</a>).</span></p>
+    </details>
+  </div>
+</section>
+
+<section id="product">
+  <h2>02 — Product Analysis</h2>
+  <div class="sec-title"><span class="zh">兩個新模型，兩種完全不同的賣法</span>
+        <span class="en">Two new models, two opposite ways of selling</span></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Grok 5</h3>
+      <p class="sub"><span class="zh-inline">低價旗艦 · SpaceX Super Intelligence（美國）</span><span class="en-inline">Low-price flagship · SpaceX Super Intelligence (US)</span></p>
+      <p><span class="zh"><strong>功能與定位。</strong>面向 coding、工程與知識工作的前沿模型，beta 期間 API 半價、用量上限提高（<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>）。</span>
+        <span class="en"><strong>Function and position.</strong> A frontier model for coding, engineering and knowledge work, with half-price API and higher limits during beta (<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>).</span></p>
+      <ul class="clean">
+        <li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span>
+          <span class="zh">：獨立指數 60 分、標準價輸入 2 美元／輸出 6 美元（每百萬 token），以第二梯隊價格賣接近第一梯隊的能力（<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>）。</span>
+        <span class="en">: 60 on an independent index at $2 in / $6 out per million tokens — near-top-tier capability at second-tier prices (<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>).</span>
+        </li>
+        <li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span>
+          <span class="zh">：工程基準為自述、beta 僅限邀請與 Ultra 訂閱，全面開放與 model card 均未公布（<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>）。</span>
+        <span class="en">: engineering benchmarks are self-reported, beta is invite-and-Ultra only, and neither general availability nor a model card has been published (<a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">Digital Trends</a>).</span>
+        </li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>River-1-Base</h3>
+      <p class="sub"><span class="zh-inline">開放權重 base model · River AI（美國）</span><span class="en-inline">Open-weight base model · River AI (US)</span></p>
+      <p><span class="zh"><strong>功能與定位。</strong>2.66 兆參數 MoE base model，賣的不是聊天，而是讓客戶 post-training 並保留權重（<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>）。</span>
+        <span class="en"><strong>Function and position.</strong> A 2.66-trillion-parameter MoE base model selling not chat but post-training where the customer keeps the weights (<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>).</span></p>
+      <ul class="clean">
+        <li><span class="pro"><span class="zh-inline">優勢</span><span class="en-inline">Strength</span></span>
+          <span class="zh">：每 token 只啟用 528 億參數、1M context，授權允許商用、微調與蒸餾（<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>）。</span>
+        <span class="en">: only 52.8 billion active parameters per token, 1M context, and a licence permitting commercial use, fine-tuning and distillation (<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>).</span>
+        </li>
+        <li><span class="con"><span class="zh-inline">疑慮</span><span class="en-inline">Concern</span></span>
+          <span class="zh">：5.32 TB 權重與約 1.88 TB GPU 記憶體需求把使用者限縮在機架級團隊，且分數全為自報（<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>）。</span>
+        <span class="en">: a 5.32 TB checkpoint and roughly 1.88 TB of GPU memory confine users to rack-scale teams, and every score is self-reported (<a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">AgentsCamp</a>).</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <h2>03 — Companies &amp; Competition</h2>
+  <div class="sec-title"><span class="zh">誰站在哪裡、憑什麼、跟誰打</span>
+        <span class="en">Who stands where, on what, against whom</span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="zh-inline">公司</span><span class="en-inline">Company</span></th>
+        <th><span class="zh-inline">近況與數字</span><span class="en-inline">Recent state &amp; numbers</span></th>
+        <th><span class="zh-inline">競爭定位與護城河</span><span class="en-inline">Position &amp; moat</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>SpaceX Super Intelligence</strong><br><span class="zh-inline">Grok 開發者</span><span class="en-inline">Maker of Grok</span></td>
+          <td><span class="zh">Grok 5 beta 指數 60 分、標準價 2／6 美元，beta 半價（<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>）。</span>
+        <span class="en">Grok 5 beta at 60 on the index, $2/$6 list, half price in beta (<a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">NextFor</a>).</span></td>
+          <td><span class="zh">以價格與工程場景切入，護城河是算力規模與 Tesla／SpaceX 的真實工程資料，但基準不公開就難以被企業採信。</span>
+        <span class="en">Competes on price and engineering use cases; the moat is compute scale plus real Tesla/SpaceX engineering data, but unpublished benchmarks are hard for enterprises to trust.</span></td>
+        </tr>
+        <tr>
+          <td><strong>River AI</strong><br><span class="zh-inline">開放權重新創</span><span class="en-inline">Open-weight startup</span></td>
+          <td><span class="zh">四人團隊約 60 天釋出 2.66 兆參數開放權重（<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>）。</span>
+        <span class="en">A four-person team released 2.66T open weights in about 60 days (<a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">TechNewsList</a>).</span></td>
+          <td><span class="zh">以開放權重加 post-training 服務對抗封閉 API，護城河在訓練效率；命名授權與推論成本是採用阻力。</span>
+        <span class="en">Counters closed APIs with open weights plus post-training services; the moat is training efficiency, while the naming licence and serving cost resist adoption.</span></td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI</strong><br><span class="zh-inline">ChatGPT／Codex</span><span class="en-inline">ChatGPT / Codex</span></td>
+          <td><span class="zh">承認 Codex diff 上傳 bug 並停用功能（<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>）；同時主張 Grand Riemann Hypothesis 證明（<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>）。</span>
+        <span class="en">Admitted the Codex diff-upload bug and disabled the feature (<a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Web Observer</a>); simultaneously claims a Grand Riemann Hypothesis proof (<a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">Zharf</a>).</span></td>
+          <td><span class="zh">能力敘事仍領先，但開發者信任受損；企業審查會要求可稽核的資料流證明，而非開關宣稱。</span>
+        <span class="en">Still leads the capability narrative, but developer trust took damage; enterprise review will demand auditable data-flow proof, not toggle claims.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Anthropic</strong><br><span class="zh-inline">Claude</span><span class="en-inline">Claude</span></td>
+          <td><span class="zh">一週內第二次隱私揭露，標題外送 Sift 兩年半（<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>）。</span>
+        <span class="en">Second privacy disclosure in a week: titles sent to Sift for 2.5 years (<a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">Engadget</a>).</span></td>
+          <td><span class="zh">以安全與可信立身的品牌受傷最重；供應商稽核結果將決定它能否把事故轉成制度優勢。</span>
+        <span class="en">A brand built on safety and trust is hurt most; the vendor-audit results will decide whether it can turn the incident into an institutional advantage.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Google</strong><br><span class="zh-inline">Gemini</span><span class="en-inline">Gemini</span></td>
+          <td><span class="zh">Flash 價格翻倍至 1.50／7.50 美元（<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>）；聖誕期間 Gemini 4 程式碼被複製（<a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/" target="_blank" rel="noopener">9to5Google</a>）。</span>
+        <span class="en">Flash prices doubled to $1.50/$7.50 (<a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">App Developer Magazine</a>); Gemini 4 code was copied over Christmas (<a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/" target="_blank" rel="noopener">9to5Google</a>).</span></td>
+          <td><span class="zh">分發與生態系仍強，但漲價把價格敏感的 agent 工作量推向對手與開放權重。</span>
+        <span class="en">Distribution and ecosystem remain strong, but the price rise pushes price-sensitive agent workloads toward rivals and open weights.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Alibaba Qwen</strong><br><span class="zh-inline">影像與語音模型</span><span class="en-inline">Image and speech models</span></td>
+          <td><span class="zh">12 月 30 日同日發布 Qwen-Image-3.5 與 Qwen-Audio-4，影像 1K 輸出每張 0.012 美元（<a href="https://www.aitrove.ai/blog/alibaba-qwen-image-3-5-qwen-audio-4-launch-pricing-2026" target="_blank" rel="noopener">AI Trove</a>）。</span>
+        <span class="en">Released Qwen-Image-3.5 and Qwen-Audio-4 the same day, December 30, with 1K image output at $0.012 each (<a href="https://www.aitrove.ai/blog/alibaba-qwen-image-3-5-qwen-audio-4-launch-pricing-2026" target="_blank" rel="noopener">AI Trove</a>).</span></td>
+          <td><span class="zh">多模態低價路線明確，但新模型改走封閉 API、語音國際可用性未明。</span>
+        <span class="en">A clear low-price multimodal push, but the new models are closed-API and international speech availability is unclear.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <p><span class="zh"><strong>競爭軸線正在換。</strong>2026 年比的是誰的模型最強，2027 年開局比的是誰的價格、資料流與合規經得起檢查——能力差距縮小後，信任就是差異化。</span>
+        <span class="en"><strong>The axis of competition is shifting.</strong> 2026 was about whose model was strongest; 2027 opens with whose pricing, data flows and compliance withstand inspection — as capability gaps narrow, trust is the differentiator.</span></p>
+  </div>
+</section>
+
+<section id="taiwan">
+  <h2>04 — Taiwan Angle</h2>
+  <div class="sec-title"><span class="zh">台灣把 AI 寫進元旦談話，國際把 AI 寫進法條與帳單</span>
+        <span class="en">Taiwan put AI in its New Year address; the world put it in statutes and invoices</span></div>
+  <div class="panel">
+    <p><span class="zh"><strong>(1) 主權 AI 與算力承諾。</strong>賴清德總統 1 月 1 日新年談話表示將落實《人工智慧基本法》、推動「AI 新十大建設」，未來十年公私協力投入千億美元、建構主權 AI 基礎建設與 2GW 先進算力（<a href="https://money.udn.com/money/story/7307/9974391" target="_blank" rel="noopener">經濟日報</a>）。對照紐約與伊利諾同日生效的前沿模型法，台灣的下一步不只是蓋算力，而是把事故通報、資料流稽核這類制度一起補上。</span>
+        <span class="en"><strong>(1) Sovereign AI and compute pledges.</strong> In his January 1 New Year address, President Lai Ching-te said Taiwan will implement the Artificial Intelligence Basic Act and push the “AI New Ten Major Constructions,” with US$100 billion of public-private investment over ten years for sovereign AI infrastructure and 2GW of advanced compute (<a href="https://money.udn.com/money/story/7307/9974391" target="_blank" rel="noopener">Economic Daily News</a>). Against frontier-model laws taking effect the same day in New York and Illinois, Taiwan’s next step is not only building compute but also the institutions — incident reporting and data-flow auditing.</span></p>
+    <p><span class="zh"><strong>(2) 成本與信任的在地版本。</strong>談話同時提出每年 250 億元協助中小微企業導入 AI（<a href="https://www.ettoday.net/news/20270101/3298141.htm" target="_blank" rel="noopener">ETtoday</a>）；但 Gemini Flash 價格翻倍提醒：導入成本會隨供應商定價跳動，台灣中小企業更需要可攜的架構與開放權重選項，Codex 與 Claude 的事故則提醒導入前先問資料流向。</span>
+        <span class="en"><strong>(2) The local version of cost and trust.</strong> The address also proposed NT$25 billion a year to help small and micro enterprises adopt AI (<a href="https://www.ettoday.net/news/20270101/3298141.htm" target="_blank" rel="noopener">ETtoday</a>); the Gemini Flash doubling is a reminder that adoption costs jump with vendor pricing, so Taiwan’s SMEs need portable architectures and open-weight options — and the Codex and Claude incidents say to ask where data flows before adopting.</span></p>
+  </div>
+</section>
+
+<section id="reading">
+  <h2>05 — Further Reading</h2>
+  <div class="sec-title"><span class="zh">今天挑的，是能幫你檢查主張的那幾篇</span>
+        <span class="en">Chosen today: pieces that help you check claims</span></div>
+  <ol class="reading">
+    <li>
+      <a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">Codex Sent Local Code With Analytics Off: What to Know — Web Observer (2027-01-01)</a>
+      <p class="why"><span class="zh">把「送了什麼、沒送什麼、誰受影響」拆得最清楚，適合直接拿來做團隊內部檢查清單。</span>
+        <span class="en">The clearest breakdown of what was sent, what was not, and who is affected — usable directly as an internal checklist.</span></p>
+    </li>
+    <li>
+      <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">Day One of the RAISE Act — Cloud Security Alliance (2027-01-01)</a>
+      <p class="why"><span class="zh">三州法律並排比較，企業買方該做什麼寫得很實務。</span>
+        <span class="en">Three state laws side by side, with practical guidance for enterprise buyers.</span></p>
+    </li>
+    <li>
+      <a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">OpenAI Claims the Grand Riemann Hypothesis — Zharf (2027-01-01)</a>
+      <p class="why"><span class="zh">少數把「形式化通過」與「猜想被證明」之間距離講清楚的報導。</span>
+        <span class="en">One of the few reports that clearly separates “formalisation passed” from “conjecture proved.”</span></p>
+    </li>
+    <li>
+      <a href="https://www.aitrove.ai/blog/alibaba-qwen-image-3-5-qwen-audio-4-launch-pricing-2026" target="_blank" rel="noopener">Alibaba Ships Qwen-Image-3.5 and Qwen-Audio-4 — AI Trove (2026-12-30)</a>
+      <p class="why"><span class="zh">官方主張與獨立榜單分開寫，價格與可用性缺口也標明。</span>
+        <span class="en">Separates vendor claims from independent boards and flags pricing and availability gaps.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section id="refs">
+  <h2>06 — References</h2>
+  <div class="sec-title"><span class="zh">參考文獻</span>
+        <span class="en">References</span></div>
+  <div class="panel">
+    <ol class="refs">
+      <li>Musk’s smartest Grok yet is finally here. <em>Digital Trends</em>, 2027-01-01. <a href="https://www.digitaltrends.com/computing/musks-smartest-grok-yet-is-finally-here-but-youll-need-an-invite-or-200-a-month-to-touch-it-for-now/" target="_blank" rel="noopener">digitaltrends.com</a></li>
+      <li>Grok 5 beta: SpaceX’s scores, prices and third-place finish. <em>NextFor</em>, 2027-01-01. <a href="https://www.nextfor.ai/news/spacex-grok-5-beta-launch" target="_blank" rel="noopener">nextfor.ai</a></li>
+      <li>River AI Releases River-1-Base. <em>AgentsCamp</em>, 2027-01-01. <a href="https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe" target="_blank" rel="noopener">agentscamp.com</a></li>
+      <li>River AI River-1-Base: 2.66T Open Model, Four People. <em>TechNewsList</em>, 2027-01-01. <a href="https://technewslist.com/en/article/river-ai-river-1-base-open-weights-2027-01-01-morning" target="_blank" rel="noopener">technewslist.com</a></li>
+      <li>OpenAI Disables Codex Desktop Git Diff Analytics After Opt-Out Bypass. <em>AgentsCamp</em>, 2027-01-01. <a href="https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" target="_blank" rel="noopener">agentscamp.com</a></li>
+      <li>Codex Sent Local Code With Analytics Off: What to Know. <em>Web Observer</em>, 2027-01-01. <a href="https://web-observer.com/openai-codex-sent-local-code-changes-analytics-off-december-2026/" target="_blank" rel="noopener">web-observer.com</a></li>
+      <li>Anthropic says some Claude user data was ‘unintentionally’ sent to a fraud detection vendor. <em>Engadget</em>, 2027-01-01. <a href="https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" target="_blank" rel="noopener">engadget.com</a></li>
+      <li>Anthropic says Claude sent chat titles to fraud vendor Sift since June 2024. <em>AI Cyber Brief</em>, 2027-01-01. <a href="https://aicyberbrief.com/article/update-anthropic-says-claude-sent-chat-titles-to-fraud-vendor-sift-since-june-2024-on-all-plans" target="_blank" rel="noopener">aicyberbrief.com</a></li>
+      <li>Gemini API Pricing Doubles for Flash. <em>App Developer Magazine</em>, 2027-01-01. <a href="https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" target="_blank" rel="noopener">appdevelopermagazine.com</a></li>
+      <li>Gemini 3.8 Flash Pricing: Doubled on January 1. <em>ScaleFarm</em>, 2027-01-01. <a href="https://scalefarm.io/blog/gemini-flash-pricing-january-2027" target="_blank" rel="noopener">scalefarm.io</a></li>
+      <li>Day One of the RAISE Act. <em>Cloud Security Alliance Labs</em>, 2027-01-01. <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/" target="_blank" rel="noopener">labs.cloudsecurityalliance.org</a></li>
+      <li>New York and Illinois AI safety laws start 72-hour incident reporting. <em>Growth Engineer</em>, 2027-01-01. <a href="https://growthengineer.ai/news/new-york-and-illinois-frontier-ai-laws-start-72-hour-incident-reporting" target="_blank" rel="noopener">growthengineer.ai</a></li>
+      <li>OpenAI Claims the Grand Riemann Hypothesis. <em>Zharf</em>, 2027-01-01. <a href="https://zharf.ai/en/blog/openai-grand-riemann-hypothesis-proof" target="_blank" rel="noopener">zharf.ai</a></li>
+      <li>OpenAI claims grand Riemann and Langlands proofs in 39 papers. <em>Vibe Math Lab</em>, 2026-12-31. <a href="https://vibemathlab.com/news/openai-arithmetic-tensor-curve-grand-riemann-hypothesis-langlands-gln-claim-2026-12" target="_blank" rel="noopener">vibemathlab.com</a></li>
+      <li>Alibaba Ships Qwen-Image-3.5 and Qwen-Audio-4. <em>AI Trove</em>, 2026-12-30. <a href="https://www.aitrove.ai/blog/alibaba-qwen-image-3-5-qwen-audio-4-launch-pricing-2026" target="_blank" rel="noopener">aitrove.ai</a></li>
+      <li>Google suffers ‘cyber intrusion’: Gemini Carbon code stolen. <em>9to5Google</em>, 2026-12-29. <a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/" target="_blank" rel="noopener">9to5google.com</a></li>
+      <li>2027新年六大方向. <em>經濟日報</em>, 2027-01-01. <a href="https://money.udn.com/money/story/7307/9974391" target="_blank" rel="noopener">money.udn.com</a></li>
+      <li>賴清德元旦談話. <em>ETtoday</em>, 2027-01-01. <a href="https://www.ettoday.net/news/20270101/3298141.htm" target="_blank" rel="noopener">ettoday.net</a></li>
+    </ol>
+    <div class="note">
+      <span class="zh"><strong>編輯說明：</strong>本期涵蓋 2026 年 12 月 30 日至 2027 年 1 月 1 日（台北時間 1 月 2 日清晨截稿）。Grok 5 工程基準、River-1-Base 全部 benchmark 與訓練數字均為廠商自述、未經獨立稽核，文中已標明；OpenAI 的數學主張尚未經同儕審查；Codex 與 Claude 事故的受影響人數官方未公布。部分來源為二手報導而非原始公告，已盡量以兩家以上來源交叉核對。</span>
+        <span class="en"><strong>Editor’s note:</strong> This issue covers December 30, 2026 to January 1, 2027 (filed early January 2, Taipei time). Grok 5 engineering benchmarks and all River-1-Base benchmarks and training figures are vendor-reported and unaudited, as flagged in the text; OpenAI’s mathematics claim has not been peer reviewed; affected-user counts for the Codex and Claude incidents were not disclosed. Some sources are secondary reporting rather than primary announcements, cross-checked across at least two outlets where possible.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <div>
+      <span class="zh">AI／醫療AI 每日新知日報 · 由 Muse 於台北時間每日自動產出 · 本期主題：星期六／廣義 AI 新知<br>本報告內容經來源查證，但不構成投資或醫療建議。所有數據請以原始出處為準。</span>
+      <span class="en">AI &amp; Medical AI Daily · Generated automatically by Muse, daily, Taipei time · Today's rotation: Saturday / General AI<br>Sourced and checked, but not investment or medical advice. Always verify figures against the primary source.</span>
+    </div>
+    <div class="social"><a href="https://www.peteraim.com" target="_blank" rel="noopener" title="peteraim.com" aria-label="Back to peteraim.com / 返回 peteraim.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"></path></svg></a><a href="https://www.linkedin.com/in/ai-med/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+  </div>
+</footer>
+</main>
+
+<div class="fabs">
+  <button class="up" id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  <a class="home-fab" href="../index.html" title="回到日報首頁" aria-label="回到日報首頁 / Back to all reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg></a>
+</div>
+
+<script>
+/* setLang 只有並排原稿用得到，建置時會自動拆掉，其餘保留。原樣帶上就好。 */
+function setLang(l){
+  document.body.classList.remove('lang-zh','lang-en');
+  document.body.classList.add('lang-'+l);
+  document.documentElement.lang = (l==='zh') ? 'zh-Hant' : 'en';
+  document.getElementById('b-zh').classList.toggle('on', l==='zh');
+  document.getElementById('b-en').classList.toggle('on', l==='en');
+  document.title = (l==='zh')
+    ? 'AI／醫療AI 每日新知日報 · 2027-01-02'
+    : 'AI & Medical AI Daily · 2027-01-02';
+}
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  document.getElementById('theme-ic').textContent =
+    document.body.classList.contains('dark') ? '◑' : '◐';
+}
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+  document.body.classList.add('dark');
+  document.getElementById('theme-ic').textContent = '◑';
+}
+window.addEventListener('scroll', function(){
+  document.getElementById('up').classList.toggle('show', window.scrollY > 600);
+});
+
+/* GitHub 星星數：無需授權，失敗或被限流時靜默保留佔位符 */
+(function(){
+  var el = document.getElementById('ghs');
+  if (!el || typeof fetch !== 'function') return;
+  fetch('https://api.github.com/repos/tingwei161803/ai-medical-daily', {headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || typeof d.stargazers_count !== 'number') return;
+      var n = d.stargazers_count;
+      el.textContent = n >= 1000 ? (Math.round(n/100)/10) + 'k' : String(n);
+    })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
